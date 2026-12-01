@@ -1,4 +1,14 @@
 #!/usr/bin/env bash
+# >>> secret-gate (managed block) >>>
+# secret-gate: refuses a push whose added lines carry a credential (H8764).
+# Remove this block: run --uninstall from Uprava tools/secret_gate/install_secret_gate.py
+if command -v python3 >/dev/null 2>&1; then
+  python3 "$(dirname "$0")/secret_gate.py" --pushed || exit $?
+else
+  echo "secret-gate: python3 not found — push blocked (fail-closed)" >&2
+  exit 1
+fi
+# <<< secret-gate <<<
 # Uprava pre-push guard — stale-base silent-revert block (Uprava#1516, H2280),
 # CRLF-in-blob gate (H2301), CHANGELOG [Unreleased] queue gate + committed
 # conflict-marker gate (both H3355, 26-08-2026).
