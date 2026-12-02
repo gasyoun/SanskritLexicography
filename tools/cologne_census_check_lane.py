@@ -40,7 +40,7 @@ Exit codes (also in the deploy README and the manifest row):
             4 page delivery failed · 5 already running
 
 Seams (bench/controls only; never set in a plist):
-  CCC_LAKE, CCC_REPO, CCC_CLONE, CCC_PIN_SHA, CCC_WT_BASE, CCC_LAUNCHAGENTS,
+  CCC_LAKE, CCC_REPO, CCC_CLONE, CCC_PIN_SHA, CCC_LAUNCHAGENTS,
   CCC_ALERT, CCC_PYTHON, CCC_TOLERANCE_S, CCC_REPAGE_S, CCC_UTC_HOUR,
   CCC_DRY_RUN, CCC_NO_PAGE, CCC_KEEP
 
@@ -62,7 +62,9 @@ from cologne_census_check.pins import (  # noqa: F401  (re-exported contract)
     EXPECT_ROWS, HANDOFF, KEEP, LABEL, PIN_SHA, PIN_SHORT, REPAGE_FLOOR_S, REPORT_REL,
     SCHEMA,
 )
-from cologne_census_check.runner import cmd_run, remove_worktree  # noqa: F401
+from cologne_census_check.runner import (  # noqa: F401  (re-exported)
+    cmd_run, env_broke, remove_worktree,
+)
 from cologne_census_check.util import iso, utc_now
 
 

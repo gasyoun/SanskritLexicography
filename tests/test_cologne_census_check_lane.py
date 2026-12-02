@@ -316,3 +316,28 @@ def test_lane_uses_the_estate_alert_channel_and_never_its_own_bot(lane):
     source = (REPO / LANE).read_text(encoding="utf-8")
     assert "api.telegram.org" not in source  # the channel owns the transport
     assert "sendMessage" not in source
+
+
+# ------------------------------------------------- 7. environment vs content
+def test_environment_break_is_not_a_content_failure(lane):
+    """H8772 live 02-12-2026: a vanished pinned worktree is ERROR, never FAIL."""
+    broken = ("git grep failed for 3a45c5ab: fatal: cannot change to "
+              "'/tmp/h8772-census-x/pin': No such file or directory")
+    assert lane.env_broke(broken) is True
+    assert lane.env_broke("CHECK FAIL: /x differs from a fresh re-run (1 vs 2 lines)") is False
+    assert lane.env_broke("check PASS: /x byte-identical on re-run (4502111 rows)") is False
+
+
+def test_ephemeral_worktrees_stay_out_of_the_sweepable_shared_tree():
+    """The 57-minute tick must not host its worktrees in ~/Documents/GitHub-worktrees.
+
+    Measured 02-12-2026: the pinned worktree there vanished mid-`git grep` and the
+    census died on a missing directory. Private mkdtemp + --no-checkout is the cure.
+    """
+    runner = (REPO / "tools/cologne_census_check/runner.py").read_text(encoding="utf-8")
+    body = runner.split('"""', 2)[2] if runner.startswith('"""') else runner  # code, not prose
+    assert "tempfile.mkdtemp" in body
+    assert "GitHub-worktrees" not in body, (
+        "an ephemeral worktree may not live in the shared sweepable tree")
+    assert "--no-checkout" in runner, (
+        "the pin needs no working-tree files: git log / git grep <sha> read the object store")
