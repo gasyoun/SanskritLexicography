@@ -67,10 +67,13 @@ from cologne_census_check.util import iso, utc_now
 
 
 def main(argv: list[str]) -> int:
+    # line buffering: under launchd stdout is a FILE, so the default block
+    # buffering would leave the log empty for the whole ~15-minute tick — the
+    # one surface the next repair session is told to start from.
     if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
     if hasattr(sys.stderr, "reconfigure"):
-        sys.stderr.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8", line_buffering=True)
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("command", nargs="?", default="run", choices=("run", "deadman"))
     args = ap.parse_args(argv)
