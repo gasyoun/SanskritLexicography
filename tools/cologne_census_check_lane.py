@@ -40,7 +40,7 @@ Exit codes (also in the deploy README and the manifest row):
             4 page delivery failed · 5 already running
 
 Seams (bench/controls only; never set in a plist):
-  CCC_LAKE, CCC_REPO, CCC_CLONE, CCC_PIN_SHA, CCC_LAUNCHAGENTS,
+  CCC_LAKE, CCC_REPO, CCC_CLONE, CCC_PIN_SHA, CCC_WS_ROOT, CCC_LAUNCHAGENTS,
   CCC_ALERT, CCC_PYTHON, CCC_TOLERANCE_S, CCC_REPAGE_S, CCC_UTC_HOUR,
   CCC_DRY_RUN, CCC_NO_PAGE, CCC_KEEP
 

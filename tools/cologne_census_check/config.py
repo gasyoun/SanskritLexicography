@@ -30,6 +30,7 @@ def cfg() -> dict:
         "repo": _env_path("CCC_REPO", SCRIPT_REPO),
         "clone": _env_path("CCC_CLONE", HOME / "Documents" / "GitHub" / "csl-orig"),
         "pin": env.get("CCC_PIN_SHA", "").strip() or PIN_SHA,
+        "ws_root": _env_path("CCC_WS_ROOT", HOME / "cologne-census-wt"),
         "lake": _env_path("CCC_LAKE",
                           HOME / "DataLake" / "SanskritLexicography" / "census_check"),
         "launchagents": _env_path("CCC_LAUNCHAGENTS", HOME / "Library" / "LaunchAgents"),

@@ -352,3 +352,18 @@ def test_worktree_names_match_the_collector_pid_regex(lane):
         assert m and m.group("pid") == "4242"
     assert lane.WT_NAME_RE.match("cologne-census-pin") is None
     assert lane.WT_NAME_RE.match("csl-orig-h8772-") is None
+
+
+def test_workspace_root_is_the_pinned_runtime_root(lane, monkeypatch):
+    """Veche worktree_gc.PINNED_RUNTIME_ROOTS must contain this lane's root.
+
+    The two trees are clean+detached+ancestor-of-origin by design, so any sweeper
+    reads them as "content on origin"; the pin is what keeps them alive for the
+    40-60 minutes a tick needs. A one-word drift here is invisible until a tick
+    dies mid-run.
+    """
+    from pathlib import Path
+
+    assert lane.cfg()["ws_root"] == Path.home() / "cologne-census-wt"
+    monkeypatch.setenv("CCC_WS_ROOT", "/tmp/cologne-bench-wt")
+    assert lane.cfg()["ws_root"] == Path("/tmp/cologne-bench-wt")
