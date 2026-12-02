@@ -367,3 +367,9 @@ def test_workspace_root_is_the_pinned_runtime_root(lane, monkeypatch):
     assert lane.cfg()["ws_root"] == Path.home() / "cologne-census-wt"
     monkeypatch.setenv("CCC_WS_ROOT", "/tmp/cologne-bench-wt")
     assert lane.cfg()["ws_root"] == Path("/tmp/cologne-bench-wt")
+
+
+def test_pin_is_a_full_sha_and_short_is_its_prefix(lane):
+    """A truncated or copied-from-prose pin is the exact defect this lane found."""
+    assert len(lane.PIN_SHA) == 40 and all(c in "0123456789abcdef" for c in lane.PIN_SHA)
+    assert lane.PIN_SHORT == lane.PIN_SHA[:8]

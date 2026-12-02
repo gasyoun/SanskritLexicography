@@ -12,7 +12,15 @@ HANDOFF = "H8772"
 SCHEMA = "cologne_census_check_receipt/1"
 
 # The csl-orig revision the shipped report was derived at (H7228 / PR #2541).
-PIN_SHA = "55e8addbd96e8d9001b8789026b026763f4049c1"
+#
+# MEASURED 02-12-2026 (H8772), not read off the handoff: the first complete
+# canary run at the then-documented pin 55e8add produced 4,502,055 rows against
+# the shipped 4,502,111 — exactly 57 short; and `--limit 15` on the clone
+# attributes exactly 57 rows to the 15 `v02` commits between 55e8add and the
+# clone HEAD cf53a42. Shipped = pin + 57 ⇒ the artifact was derived at cf53a42
+# (2026-11-15), NOT at 55e8add (2026-09-26) as the handoff states. `--no-checkout`
+# was ruled out as a cause in the same pass (identical --limit 50 output).
+PIN_SHA = "cf53a4240ac83c8f7dfd275533ebd0a0639e6b57"
 PIN_SHORT = PIN_SHA[:8]
 REPORT_REL = "reports/cologne_entry_census.tsv.gz"
 EXPECT_ROWS = 4502111
