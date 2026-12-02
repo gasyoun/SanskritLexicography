@@ -34,6 +34,14 @@ The handoff documents the shipped report as derived at csl-orig `55e8add`. **It 
 
 This is the canary doing its job on its first real tick: the number every other document quotes had a documentation pin that does not reproduce it. Anyone re-deriving the report must re-measure the pin the same way rather than copy it from prose.
 
+## What gates a tick, and what merely gets recorded
+
+The canary's verdict is **byte-identity at the measured pin + the row count + the artifact's gzip sha256** — that trio answers the only question the lane exists for: *does the shipped number still reproduce?*
+
+The four invariants ride along, recorded verbatim in every receipt, but they do not gate the tick on their own. Reason, measured on the first green tick: invariant 3 (**per-year commits**) compares the rows against constants baked into `tools/cologne_entry_census.py`, and those constants do not describe the shipped artifact at all — all eight years differ (`34/262/352/147/159/203/253/635` vs the baked `32/248/326/141/151/200/245/580`) while the row count, the `(dict,L)` pair count and the 2019-addition count match exactly. Gating on it would page every week forever about a baseline-side artifact.
+
+So: `PASS` = byte-identical, no drift. `PASS_DRIFT` = byte-identical **and** at least one named invariant differs from its baked baseline (exit 0, drift in the receipt under `invariants_drift`). A drift that **moves** (a changed value, not a stable one) pages once through the estate channel — a stable, named baseline gap is a receipt field; a value that moved is news. Nothing is silent in either case.
+
 ## How the tick stays about drift, not corpus growth
 
 `~/Documents/GitHub/csl-orig` moves forward with every correction batch (`cf53a42` at build time, 15 `v02` commits ahead of the pin). If the lane ran `--check` against the clone's HEAD it would go red on legitimate corpus growth, i.e. it would be a bad lane within a week. So the tick checks out **the pinned revision** in a detached worktree — `PIN_SHA` in [tools/cologne_census_check_lane.py](https://github.com/gasyoun/SanskritLexicography/blob/master/tools/cologne_census_check_lane.py) — and records the clone's live HEAD beside it as `corpus_ahead` / `corpus_ahead_v02_commits`, so a corpus advance is visible without being mistaken for drift.

@@ -373,3 +373,29 @@ def test_pin_is_a_full_sha_and_short_is_its_prefix(lane):
     """A truncated or copied-from-prose pin is the exact defect this lane found."""
     assert len(lane.PIN_SHA) == 40 and all(c in "0123456789abcdef" for c in lane.PIN_SHA)
     assert lane.PIN_SHORT == lane.PIN_SHA[:8]
+
+
+# ------------------------------------------------ 8. invariant drift policy
+def test_moved_invariants_only_reports_values_that_changed(lane):
+    """A stable baseline gap is a receipt field; a value that MOVED is news."""
+    parsed = {"pairs": 1508919, "add_2019": 1263842,
+              "per_year_commits": "34/262/352/147/159/203/253/635", "residual_pct": 0.12}
+    same = {"pairs": 1508919, "add_2019": 1263842,
+            "per_year_commits": "34/262/352/147/159/203/253/635", "residual_pct": 0.12}
+    assert lane.moved_invariants(same, parsed) == []
+    older = dict(same, per_year_commits="32/248/326/141/151/200/245/580")
+    assert lane.moved_invariants(older, parsed) == ["per_year_commits"]
+    none_yet = {"pairs": None, "per_year_commits": None}
+    assert lane.moved_invariants(none_yet, parsed) == []
+
+
+def test_byte_identity_is_the_verdict_and_drift_is_named_not_swallowed():
+    """The canary answers 'does the shipped number reproduce'; the invariants ride along."""
+    source = (REPO / "tools/cologne_census_check/runner.py").read_text(encoding="utf-8")
+    assert 'return finish("PASS_DRIFT", 0' in source
+    assert '"invariants_drift"' in source, "drift must be recorded in the receipt"
+    assert 'if not parsed["invariants_all_pass"]' not in source, (
+        "invariant 3 compares against constants baked into the tool, which do not "
+        "describe the shipped artifact — it must not gate the tick by itself")
+    # ...but it is still RECORDED verbatim in the receipt
+    assert '"all_pass": parsed["invariants_all_pass"]' in source
