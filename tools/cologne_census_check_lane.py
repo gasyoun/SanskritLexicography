@@ -63,7 +63,7 @@ from cologne_census_check.pins import (  # noqa: F401  (re-exported contract)
     SCHEMA,
 )
 from cologne_census_check.runner import (  # noqa: F401  (re-exported)
-    cmd_run, env_broke, remove_worktree,
+    WT_NAME_RE, claim_marker, cmd_run, env_broke, remove_worktree,
 )
 from cologne_census_check.util import iso, utc_now
 
