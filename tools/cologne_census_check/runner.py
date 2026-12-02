@@ -1,7 +1,9 @@
 """H8772 — the tick: fresh worktree + pinned clone + `--check` + receipt + page.
 
-Both ephemeral worktrees live in a private `mkdtemp()` root AND are declared
-LIVE to the estate's own worktree collector. Measured 02-12-2026 on the first
+Both ephemeral worktrees live under `~/cologne-census-wt/` — a PINNED RUNTIME
+ROOT in Veche `tools/worktree_gc.py` (`PINNED_RUNTIME_ROOTS`, honored by
+worktree_gc / worktree_salvage / worktree_ttl_sweep alike) — and are also
+declared LIVE to those collectors. Measured 02-12-2026 on the first
 two live ticks: the hourly `uprava-light-salvage-hourly` lane
 (Veche `tools/worktree_salvage.py --apply`) removed them mid-run —
 `[REMOVED] cologne-census-pin B1 content on origin at
@@ -10,8 +12,9 @@ content is on origin is exactly what that lane is built to reclaim. Moving the
 tree out of `~/Documents/GitHub-worktrees/` was not enough: the collector
 enumerates worktrees per REPOSITORY, so location is irrelevant.
 
-The contract it publishes (H8510, claim_pid_liveness) is what this module now
-satisfies, deliberately and not by accident:
+A private `mkdtemp()` root does NOT help: the sweep enumerates worktrees per
+REPOSITORY (`git worktree list`), so location alone changed nothing. The
+contract is what this module satisfies, deliberately and not by accident:
 
   * the directory is named `<repo>-h8772-<pid>` — signal 4, "a live creator pid
     parsed from the canonical name", existence-only, so it holds for a tick of
@@ -135,7 +138,8 @@ def cmd_run(c: dict) -> int:
                          f"🔴 H8772 Cologne census-check: git fetch failed in {repo} "
                          f"({fetch.stderr.strip()[:200]})", "fetch failed")
 
-        tmp_root = Path(tempfile.mkdtemp(prefix="h8772-census-"))
+        c["ws_root"].mkdir(parents=True, exist_ok=True)
+        tmp_root = Path(tempfile.mkdtemp(prefix="run-", dir=c["ws_root"]))
         rec["temp_root"] = str(tmp_root)
         pid = os.getpid()
         wt = tmp_root / f"SanskritLexicography-h8772-{pid}"
