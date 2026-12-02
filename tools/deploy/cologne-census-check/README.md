@@ -28,6 +28,12 @@ Neither was reviewable, both were measurable:
 
 The pin is additionally added with `--no-checkout` — `git log` and `git grep <sha>` read the object store, so the 1 GB working-tree checkout was never needed: the pin is one `.git` file plus that marker.
 
+## Known pin correction (measured 02-12-2026, first complete tick)
+
+The handoff documents the shipped report as derived at csl-orig `55e8add`. **It is not.** The first complete canary run at that pin produced 4,502,055 rows against the shipped 4,502,111 — exactly 57 short — and `--limit 15` on the clone attributes exactly 57 rows to the 15 `v02` commits between `55e8add` and the clone HEAD `cf53a42`. Shipped = pin + 57, so the artifact was derived at **`cf53a42` (2026-11-15)**, and `PIN_SHA` now names that revision. `--no-checkout` was ruled out as a cause in the same pass (identical `--limit 50` output from a `--no-checkout` and a fully checked-out worktree of the same commit).
+
+This is the canary doing its job on its first real tick: the number every other document quotes had a documentation pin that does not reproduce it. Anyone re-deriving the report must re-measure the pin the same way rather than copy it from prose.
+
 ## How the tick stays about drift, not corpus growth
 
 `~/Documents/GitHub/csl-orig` moves forward with every correction batch (`cf53a42` at build time, 15 `v02` commits ahead of the pin). If the lane ran `--check` against the clone's HEAD it would go red on legitimate corpus growth, i.e. it would be a bad lane within a week. So the tick checks out **the pinned revision** in a detached worktree — `PIN_SHA` in [tools/cologne_census_check_lane.py](https://github.com/gasyoun/SanskritLexicography/blob/master/tools/cologne_census_check_lane.py) — and records the clone's live HEAD beside it as `corpus_ahead` / `corpus_ahead_v02_commits`, so a corpus advance is visible without being mistaken for drift.
