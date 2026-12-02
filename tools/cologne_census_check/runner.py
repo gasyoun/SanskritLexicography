@@ -1,17 +1,33 @@
 """H8772 — the tick: fresh worktree + pinned clone + `--check` + receipt + page.
 
-Both ephemeral worktrees live in a PRIVATE `mkdtemp()` root, never in the
-shared `~/Documents/GitHub-worktrees/` tree: that tree is a sweepable surface
-(nightly janitor, twice-weekly gc, session cleanups), and a 57-minute tick is
-a wide window for something to reclaim the directory under it. Measured
-02-12-2026 on the first live tick: the pinned worktree vanished mid-`git grep`
-and the census died with `cannot change to ...cologne-census-pin`. The pin is
-additionally checked out with `--no-checkout` — `git log` and `git grep <sha>`
-read the object store, so 1 GB of working-tree files were never needed, and
-what remains on disk is a single `.git` file nothing can usefully sweep."""
+Both ephemeral worktrees live in a private `mkdtemp()` root AND are declared
+LIVE to the estate's own worktree collector. Measured 02-12-2026 on the first
+two live ticks: the hourly `uprava-light-salvage-hourly` lane
+(Veche `tools/worktree_salvage.py --apply`) removed them mid-run —
+`[REMOVED] cologne-census-pin B1 content on origin at
+salvage/cologne-census-pin@55e8addbd9 (verified)` — because a clean tree whose
+content is on origin is exactly what that lane is built to reclaim. Moving the
+tree out of `~/Documents/GitHub-worktrees/` was not enough: the collector
+enumerates worktrees per REPOSITORY, so location is irrelevant.
+
+The contract it publishes (H8510, claim_pid_liveness) is what this module now
+satisfies, deliberately and not by accident:
+
+  * the directory is named `<repo>-h8772-<pid>` — signal 4, "a live creator pid
+    parsed from the canonical name", existence-only, so it holds for a tick of
+    any length;
+  * a `.claim` marker is written inside each tree — signal 2, "a .claim marker
+    younger than 60 minutes"; belt and braces for a tick that outlives the
+    name check's window.
+
+The pin is additionally added with `--no-checkout` — `git log` and
+`git grep <sha>` read the object store, so the 1 GB working-tree checkout was
+never needed and the pin is one `.git` file plus that marker."""
 from __future__ import annotations
 
 import json
+import os
+import re
 import shutil
 import subprocess
 import sys
@@ -46,6 +62,18 @@ ENV_FAIL_SIGNS = ("git grep failed", "git log failed in", "cannot change to ")
 
 def env_broke(blob: str) -> bool:
     return any(sign in blob for sign in ENV_FAIL_SIGNS)
+
+
+# Veche tools/worktree_salvage.py `_DIR_PID_RE` — the canonical worktree name
+# whose trailing pid the collector probes for liveness. Keeping the shape here
+# is the difference between a 50-minute tick surviving and being reclaimed.
+WT_NAME_RE = re.compile(r"^(?P<repo>.+)-h8772-(?P<pid>\d+)$")
+
+
+def claim_marker(path: Path, note: str) -> None:
+    """Signal 2 of the collector's liveness gate: a fresh `.claim` in the tree."""
+    (path / ".claim").write_text(
+        f"H8772 pid={os.getpid()} {iso(utc_now())} {note}\n", encoding="utf-8")
 
 
 def _fail(c: dict, rec: dict, finish, text: str, note: str) -> int:
@@ -109,7 +137,8 @@ def cmd_run(c: dict) -> int:
 
         tmp_root = Path(tempfile.mkdtemp(prefix="h8772-census-"))
         rec["temp_root"] = str(tmp_root)
-        wt = tmp_root / "repo"
+        pid = os.getpid()
+        wt = tmp_root / f"SanskritLexicography-h8772-{pid}"
         added = git("worktree", "add", "--detach", str(wt), "origin/master", cwd=repo)
         if added.returncode != 0:
             print(f"FATAL: worktree add failed: {added.stderr.strip()}", file=sys.stderr)
@@ -117,6 +146,8 @@ def cmd_run(c: dict) -> int:
             return _fail(c, rec, finish,
                          "🔴 H8772 Cologne census-check: worktree add failed "
                          f"({added.stderr.strip()[:200]})", "worktree add failed")
+
+        claim_marker(wt, "census-check tick (fresh checkout of origin/master)")
 
         report = wt / REPORT_REL
         tool = wt / "tools" / "cologne_entry_census.py"
@@ -145,7 +176,7 @@ def cmd_run(c: dict) -> int:
         rec["report_sha256"] = sha256_file(report)
         rec["report_sha256_matches_pin"] = rec["report_sha256"] == EXPECT_GZIP_SHA256
 
-        pin_wt = tmp_root / "pin"
+        pin_wt = tmp_root / f"csl-orig-h8772-{pid}"
         pin = git("worktree", "add", "--detach", "--no-checkout", str(pin_wt),
                   c["pin"], cwd=clone)
         if pin.returncode != 0:
@@ -155,6 +186,7 @@ def cmd_run(c: dict) -> int:
                          f"🔴 H8772 Cologne census-check: pinned worktree at "
                          f"{c['pin'][:8]} failed ({pin.stderr.strip()[:200]})",
                          "pin worktree failed")
+        claim_marker(pin_wt, "census-check pinned clone (--no-checkout, object store only)")
         rec["pin_worktree"] = str(pin_wt)
         rec["pin_worktree_head"] = git_out("rev-parse", "HEAD", cwd=pin_wt)
         rec["worktree"] = str(wt)

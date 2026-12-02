@@ -328,11 +328,13 @@ def test_environment_break_is_not_a_content_failure(lane):
     assert lane.env_broke("check PASS: /x byte-identical on re-run (4502111 rows)") is False
 
 
-def test_ephemeral_worktrees_stay_out_of_the_sweepable_shared_tree():
-    """The 57-minute tick must not host its worktrees in ~/Documents/GitHub-worktrees.
-
-    Measured 02-12-2026: the pinned worktree there vanished mid-`git grep` and the
-    census died on a missing directory. Private mkdtemp + --no-checkout is the cure.
+def test_ephemeral_worktrees_declare_themselves_live_to_the_estate_collector():
+    """Measured 02-12-2026: the hourly `uprava-light-salvage-hourly` lane reclaimed
+    both ephemeral worktrees mid-tick (`[REMOVED] cologne-census-pin … content on
+    origin`). Veche tools/worktree_salvage.py `claim_pid_liveness` (H8510) publishes
+    the escape: a `-h<id>-<pid>` directory name with a live creator pid, or a
+    `.claim` marker younger than 60 minutes. Both are pinned here, because losing
+    either one silently turns every future tick into a 40-minute environment error.
     """
     runner = (REPO / "tools/cologne_census_check/runner.py").read_text(encoding="utf-8")
     body = runner.split('"""', 2)[2] if runner.startswith('"""') else runner  # code, not prose
@@ -341,3 +343,12 @@ def test_ephemeral_worktrees_stay_out_of_the_sweepable_shared_tree():
         "an ephemeral worktree may not live in the shared sweepable tree")
     assert "--no-checkout" in runner, (
         "the pin needs no working-tree files: git log / git grep <sha> read the object store")
+
+
+def test_worktree_names_match_the_collector_pid_regex(lane):
+    """The name the collector probes must actually parse: `-h<id>-<pid>` at the end."""
+    for name in ("SanskritLexicography-h8772-4242", "csl-orig-h8772-4242"):
+        m = lane.WT_NAME_RE.match(name)
+        assert m and m.group("pid") == "4242"
+    assert lane.WT_NAME_RE.match("cologne-census-pin") is None
+    assert lane.WT_NAME_RE.match("csl-orig-h8772-") is None
