@@ -1,7 +1,18 @@
-"""H8772 — the tick: fresh worktree + pinned clone + `--check` + receipt + page."""
+"""H8772 — the tick: fresh worktree + pinned clone + `--check` + receipt + page.
+
+Both ephemeral worktrees live in a PRIVATE `mkdtemp()` root, never in the
+shared `~/Documents/GitHub-worktrees/` tree: that tree is a sweepable surface
+(nightly janitor, twice-weekly gc, session cleanups), and a 57-minute tick is
+a wide window for something to reclaim the directory under it. Measured
+02-12-2026 on the first live tick: the pinned worktree vanished mid-`git grep`
+and the census died with `cannot change to ...cologne-census-pin`. The pin is
+additionally checked out with `--no-checkout` — `git log` and `git grep <sha>`
+read the object store, so 1 GB of working-tree files were never needed, and
+what remains on disk is a single `.git` file nothing can usefully sweep."""
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -19,9 +30,22 @@ from cologne_census_check.util import (
 )
 
 
-def remove_worktree(repo: Path, path: Path) -> None:
-    git("worktree", "remove", "--force", str(path), cwd=repo)
+def remove_worktree(repo: Path, path: Path | None) -> None:
+    """Remove one worktree and prune — tolerant of a directory already gone."""
+    if path is not None and path.exists():
+        git("worktree", "remove", "--force", str(path), cwd=repo)
     git("worktree", "prune", cwd=repo)
+
+
+# The census dies on an environment break, not on a data mismatch, when git
+# cannot reach its own repository. Those two classes are never conflated: an
+# environment break is ERROR (exit 2, "could not prove"), a content difference
+# is FAIL (exit 1, "the numbers moved").
+ENV_FAIL_SIGNS = ("git grep failed", "git log failed in", "cannot change to ")
+
+
+def env_broke(blob: str) -> bool:
+    return any(sign in blob for sign in ENV_FAIL_SIGNS)
 
 
 def _fail(c: dict, rec: dict, finish, text: str, note: str) -> int:
@@ -49,6 +73,7 @@ def cmd_run(c: dict) -> int:
         "report_rel": REPORT_REL, "expect_rows": EXPECT_ROWS,
     }
     out_parts: list[str] = []
+    tmp_root: Path | None = None
     wt: Path | None = None
     pin_wt: Path | None = None
     repo: Path = c["repo"]
@@ -82,9 +107,9 @@ def cmd_run(c: dict) -> int:
                          f"🔴 H8772 Cologne census-check: git fetch failed in {repo} "
                          f"({fetch.stderr.strip()[:200]})", "fetch failed")
 
-        c["wt_base"].mkdir(parents=True, exist_ok=True)
-        wt = Path(tempfile.mkdtemp(prefix="SanskritLexicography-census-", dir=c["wt_base"]))
-        wt.rmdir()
+        tmp_root = Path(tempfile.mkdtemp(prefix="h8772-census-"))
+        rec["temp_root"] = str(tmp_root)
+        wt = tmp_root / "repo"
         added = git("worktree", "add", "--detach", str(wt), "origin/master", cwd=repo)
         if added.returncode != 0:
             print(f"FATAL: worktree add failed: {added.stderr.strip()}", file=sys.stderr)
@@ -120,11 +145,9 @@ def cmd_run(c: dict) -> int:
         rec["report_sha256"] = sha256_file(report)
         rec["report_sha256_matches_pin"] = rec["report_sha256"] == EXPECT_GZIP_SHA256
 
-        pin_wt = c["wt_base"].parent / "csl-orig" / "cologne-census-pin"
-        pin_wt.parent.mkdir(parents=True, exist_ok=True)
-        if pin_wt.exists():
-            remove_worktree(clone, pin_wt)
-        pin = git("worktree", "add", "--detach", str(pin_wt), c["pin"], cwd=clone)
+        pin_wt = tmp_root / "pin"
+        pin = git("worktree", "add", "--detach", "--no-checkout", str(pin_wt),
+                  c["pin"], cwd=clone)
         if pin.returncode != 0:
             print(f"FATAL: pinned worktree failed: {pin.stderr.strip()}", file=sys.stderr)
             pin_wt = None
@@ -138,6 +161,13 @@ def cmd_run(c: dict) -> int:
         rec["worktree_head"] = git_out("rev-parse", "HEAD", cwd=wt)
 
         # 3. the check itself, from the fresh worktree
+        if not (pin_wt / ".git").exists():
+            print(f"FATAL: pinned worktree disappeared before the check: {pin_wt}",
+                  file=sys.stderr)
+            return _fail(c, rec, finish,
+                         "🔴 H8772 Cologne census-check ENVIRONMENT: the pinned worktree "
+                         f"{pin_wt} vanished before the check could start — nothing was proven",
+                         "pin worktree vanished (environment)")
         cmd = [c["python"], str(tool), "--check", "--out", str(report),
                "--clone", str(pin_wt)]
         print(f"$ {' '.join(cmd)}", flush=True)
@@ -160,6 +190,16 @@ def cmd_run(c: dict) -> int:
         }
         rec["sample_digest"] = parsed["sample_digest"]
         rec["sample_rows"] = parsed["sample_rows"]
+
+        blob = (proc.stdout or "") + "\n" + (proc.stderr or "")
+        if env_broke(blob) and not parsed["check_pass"] and not parsed["check_fail_reason"]:
+            print("ENVIRONMENT: the census could not reach its own repository — "
+                  "not a content mismatch", file=sys.stderr)
+            return _fail(c, rec, finish,
+                         "🔴 H8772 Cologne census-check ENVIRONMENT: the census could not "
+                         f"read the pinned clone {pin_wt} (exit {proc.returncode}) — nothing "
+                         f"was proven · receipt {json_path}",
+                         "environment break: git could not reach the pinned clone")
 
         reasons = []
         if proc.returncode != 0:
@@ -186,8 +226,8 @@ def cmd_run(c: dict) -> int:
             return finish("FAIL", 3, why)
         return finish("FAIL", 1, why)
     finally:
-        if pin_wt is not None and pin_wt.exists():
-            remove_worktree(c["clone"], pin_wt)
-        if wt is not None and wt.exists():
-            remove_worktree(repo, wt)
+        remove_worktree(c["clone"], pin_wt)
+        remove_worktree(repo, wt)
+        if tmp_root is not None:
+            shutil.rmtree(tmp_root, ignore_errors=True)
         held.close()

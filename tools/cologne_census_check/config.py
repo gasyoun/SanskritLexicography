@@ -32,9 +32,6 @@ def cfg() -> dict:
         "pin": env.get("CCC_PIN_SHA", "").strip() or PIN_SHA,
         "lake": _env_path("CCC_LAKE",
                           HOME / "DataLake" / "SanskritLexicography" / "census_check"),
-        "wt_base": _env_path(
-            "CCC_WT_BASE",
-            HOME / "Documents" / "GitHub-worktrees" / "SanskritLexicography"),
         "launchagents": _env_path("CCC_LAUNCHAGENTS", HOME / "Library" / "LaunchAgents"),
         "alert": _env_path(
             "CCC_ALERT",

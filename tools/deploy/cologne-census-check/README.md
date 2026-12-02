@@ -19,6 +19,13 @@ _Dr. Mārcis Gasūns_
 
 The deadman never reads the previous verdict — a red tick one hour ago is the runner's business, not its. That is the whole point of separating them: "the alarm fired and failed" and "the alarm is not there any more" need different pages.
 
+## Two hardening facts, both found on the first live tick (02-12-2026)
+
+Neither was reviewable, both were measurable:
+
+- **stdout is block-buffered under launchd.** The first armed tick sat in `state = running` with a 0-byte log for its whole run — a false "nothing happened" on the one surface the next repair session is told to start from. Cured with `PYTHONUNBUFFERED=1` in the plists plus `line_buffering=True` in the entry point ([PR #2543](https://github.com/gasyoun/SanskritLexicography/pull/2543)).
+- **an ephemeral worktree may not live in `~/Documents/GitHub-worktrees/`.** The first unattended tick lost its pinned worktree mid-`git grep` (57 minutes is a wide window on a shared, sweepable tree) and the census died on `cannot change to …cologne-census-pin`. Both worktrees now live in a private `mkdtemp()` root that nothing sweeps, and the pin is checked out with `--no-checkout` — `git log` and `git grep <sha>` read the object store, so the 1 GB of working-tree files was never needed (the pin is one `.git` file on disk). A vanished pin is now classified **ENVIRONMENT (exit 2, "could not prove")**, never FAIL (exit 1, "the numbers moved").
+
 ## How the tick stays about drift, not corpus growth
 
 `~/Documents/GitHub/csl-orig` moves forward with every correction batch (`cf53a42` at build time, 15 `v02` commits ahead of the pin). If the lane ran `--check` against the clone's HEAD it would go red on legitimate corpus growth, i.e. it would be a bad lane within a week. So the tick checks out **the pinned revision** in a detached worktree — `PIN_SHA` in [tools/cologne_census_check_lane.py](https://github.com/gasyoun/SanskritLexicography/blob/master/tools/cologne_census_check_lane.py) — and records the clone's live HEAD beside it as `corpus_ahead` / `corpus_ahead_v02_commits`, so a corpus advance is visible without being mistaken for drift.
