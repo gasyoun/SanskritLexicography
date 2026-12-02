@@ -1,0 +1,24 @@
+"""Constants pinned to the shipped census report (H8772).
+
+`PIN_SHA`, `EXPECT_ROWS` and `EXPECT_GZIP_SHA256` describe ONE artifact:
+`reports/cologne_entry_census.tsv.gz` as H7228 shipped it. A deliberate
+re-derivation moves all three together with the file, in the same PR —
+`tests/test_cologne_census_check_lane.py` goes red if only one moves.
+"""
+
+LABEL = "com.gasyoun.cologne-census-check"
+DEADMAN_LABEL = "com.gasyoun.cologne-census-check-deadman"
+HANDOFF = "H8772"
+SCHEMA = "cologne_census_check_receipt/1"
+
+# The csl-orig revision the shipped report was derived at (H7228 / PR #2541).
+PIN_SHA = "55e8addbd96e8d9001b8789026b026763f4049c1"
+PIN_SHORT = PIN_SHA[:8]
+REPORT_REL = "reports/cologne_entry_census.tsv.gz"
+EXPECT_ROWS = 4502111
+EXPECT_GZIP_SHA256 = "b0bb8181256be70a21cda1b493f5ba5d71dda66d1c5257a4752ca045e527e59a"
+
+DEADMAN_TOLERANCE_S = 8 * 86400  # weekly cadence + 1 day of slack
+REPAGE_FLOOR_S = 21600           # 6 h per purpose
+AWARE_FROM_H, AWARE_TO_H = 6, 19  # UTC awake window of the estate channel
+KEEP = 26                        # half a year of weekly receipts
