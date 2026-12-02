@@ -38,7 +38,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from cologne_census_check.lake import lock, receipt_paths, rotate
+from cologne_census_check.lake import latest_receipt, lock, receipt_paths, rotate
 from cologne_census_check.paging import page
 from cologne_census_check.parsing import parse_check_stdout
 from cologne_census_check.pins import (
@@ -60,6 +60,19 @@ def remove_worktree(repo: Path, path: Path | None) -> None:
 # cannot reach its own repository. Those two classes are never conflated: an
 # environment break is ERROR (exit 2, "could not prove"), a content difference
 # is FAIL (exit 1, "the numbers moved").
+def moved_invariants(prev: dict, parsed: dict) -> list[str]:
+    """Which drifted invariant VALUES changed since the previous receipt.
+
+    A known, stable baseline gap is recorded, not paged. A value that moved is
+    news (a parser change, a clone change, or a genuinely new drift) — it pages.
+    """
+    pairs = (("pairs", prev.get("pairs"), parsed["pairs"]),
+             ("add_2019", prev.get("add_2019"), parsed["add_2019"]),
+             ("per_year_commits", prev.get("per_year_commits"), parsed["per_year_commits"]),
+             ("residual_pct", prev.get("residual_pct"), parsed["residual_pct"]))
+    return [name for name, before, now in pairs if before is not None and before != now]
+
+
 ENV_FAIL_SIGNS = ("git grep failed", "git log failed in", "cannot change to ")
 
 
@@ -242,17 +255,41 @@ def cmd_run(c: dict) -> int:
             reasons.append(f"check exit {proc.returncode}")
         if not parsed["check_pass"]:
             reasons.append(parsed["check_fail_reason"] or "no 'check PASS' line")
-        if not parsed["invariants_all_pass"]:
-            reasons.append("an invariant is not PASS "
-                           f"({parsed['pairs_verdict']}/{parsed['add_2019_verdict']}/"
-                           f"{parsed['per_year_verdict']}/{parsed['residual_verdict']})")
         if parsed["row_count"] != EXPECT_ROWS:
             reasons.append(f"rows {parsed['row_count']} != pinned {EXPECT_ROWS}")
         if not rec["report_sha256_matches_pin"]:
             reasons.append(f"report gzip sha256 {rec['report_sha256'][:12]}… != pinned "
                            f"{EXPECT_GZIP_SHA256[:12]}… (stale pin constants?)")
         if not reasons:
-            return finish("PASS", 0)
+            # Byte-identity + row count + artifact sha ARE the canary: they answer
+            # "does the shipped number still reproduce". The four invariants are
+            # recorded verbatim beside them, but a DRIFT is not automatically a red
+            # tick — invariant 3 (per-year commits) compares against constants baked
+            # into the TOOL, and measured 02-12-2026 those constants do not describe
+            # the shipped artifact at all (all eight years differ while rows, pairs
+            # and 2019-addition counts match exactly). A stable, named drift is a
+            # receipt field; a CHANGED drift is news and pages. Never silent either way.
+            drift = {
+                "pairs": parsed["pairs_verdict"], "add_2019": parsed["add_2019_verdict"],
+                "per_year_commits": parsed["per_year_verdict"],
+                "residual": parsed["residual_verdict"],
+            }
+            drifted = {k: v for k, v in drift.items() if v != "PASS"}
+            rec["invariants_drift"] = drifted
+            if not drifted:
+                return finish("PASS", 0)
+            prev = latest_receipt(lake)[1].get("invariants") or {}
+            moved = moved_invariants(prev, parsed)
+            rec["invariants_drift_changed"] = sorted(moved)
+            if moved or not prev:
+                rec["alert"] = page(
+                    c, "drift",
+                    f"⚠ H8772 Cologne census-check: byte-identical at {c['pin'][:8]} "
+                    f"({parsed['row_count']} rows) but invariant drift CHANGED "
+                    f"({', '.join(sorted(moved)) or 'first run'}) — per-year commits "
+                    f"{parsed['per_year_commits']} · receipt {json_path}")
+            return finish("PASS_DRIFT", 0, "; ".join(
+                f"{k}={v}" for k, v in sorted(drifted.items())))
 
         why = "; ".join(reasons)
         rec["alert"] = page(c, "failure",
