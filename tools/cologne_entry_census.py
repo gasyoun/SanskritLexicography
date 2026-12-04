@@ -245,7 +245,6 @@ def census(clone: Path, limit=None, progress=True):
     rows = []
     stats = collections.Counter()
     nonentry = collections.Counter()
-    seen = set()
     stats["commits"] = len(commits)
     order = list(added)
     for n, key in enumerate(order, 1):
@@ -254,6 +253,10 @@ def census(clone: Path, limit=None, progress=True):
         seq = added[key]
         stats[f"files:{dictname}"] += len(seq)
         recs = grep_records(clone, sha, [p for p, _ in seq])
+        # Dedup scope is this one (dict, commit) group: the seen key embeds both
+        # sha and dictname, so a record legitimately cannot recur in another
+        # group, and a fresh set bounds the state to one commit's records.
+        seen = set()
         attribute(seq, recs, sha, dictname, year, issue, date, rows, seen, stats, nonentry)
         if progress and n % 100 == 0:
             print(f"  [{n}/{len(order)}] commits-{dictname} rows={len(rows)}",
