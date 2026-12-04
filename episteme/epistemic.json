@@ -1,20 +1,20 @@
 {
- "generated_at": "2026-11-03T14:15:47Z",
+ "generated_at": "2026-12-04T06:42:26Z",
  "side": "Sanskrit-data",
  "repo_url": "https://github.com/gasyoun/SanskritLexicography/blob/master",
  "core": {
   "key": "FINDINGS",
   "act": "measuring — the settled facts the seven siblings graduate into",
   "url": "https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md",
-  "total": 306,
+  "total": 307,
   "by_importance": {
    "3": 120,
    "2": 146,
-   "1": 40
+   "1": 41
   },
   "by_origin": {
    "auto": 0,
-   "human": 306
+   "human": 307
   }
  },
  "layers": [
@@ -355,18 +355,18 @@
    "key": "DEAD_ENDS",
    "act": "abandoning an approach",
    "url": "https://github.com/gasyoun/SanskritLexicography/blob/master/DEAD_ENDS.md",
-   "total": 16,
+   "total": 17,
    "by_importance": {
     "3": 11,
-    "2": 4,
+    "2": 5,
     "1": 1
    },
    "by_origin": {
     "auto": 1,
-    "human": 15
+    "human": 16
    },
    "categories": 4,
-   "interlinks": 15,
+   "interlinks": 16,
    "entries": [
     {
      "title": "§1. Body-text / reverse-dict headword mining — abandoned",
@@ -463,6 +463,12 @@
      "importance": 2,
      "origin": "human",
      "url": "https://github.com/gasyoun/SanskritLexicography/blob/master/DEAD_ENDS.md#14-waiting-on-druzhinins-russian-aṣṭāṅgahṛdaya-to-reach-the-guda-chapters--abandoned-on-the-translators-own-pace"
+    },
+    {
+     "title": "§16. Direct-Anthropic-API Batches transport probe (H4531) — abandoned on the credential",
+     "importance": 2,
+     "origin": "human",
+     "url": "https://github.com/gasyoun/SanskritLexicography/blob/master/DEAD_ENDS.md#16-direct-anthropic-api-batches-transport-probe-h4531--abandoned-on-the-credential"
     }
    ]
   },
@@ -673,19 +679,19 @@
   "url": "https://github.com/gasyoun/SanskritLexicography/blob/master/epistemic_dashboard/FINDINGS_VERIFIABILITY_RULING_2026.md"
  },
  "totals": {
-  "rows": 197,
+  "rows": 198,
   "auto": 120,
-  "human": 77,
+  "human": 78,
   "by_importance": {
    "3": 25,
-   "2": 37,
+   "2": 38,
    "1": 13
   },
   "layers": 7,
-  "entry_rows": 83,
+  "entry_rows": 84,
   "candidates": 6,
   "categories": 21,
-  "interlinks": 62,
-  "findings": 306
+  "interlinks": 63,
+  "findings": 307
  }
 }
