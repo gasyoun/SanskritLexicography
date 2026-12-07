@@ -1,9 +1,17 @@
 #!/usr/bin/env bash
 # >>> secret-gate (managed block) >>>
 # secret-gate: refuses a push whose added lines carry a credential (H8764).
+# The ref lines on stdin are BUFFERED and handed back to this hook afterwards:
+# reading stdin for the scan would otherwise leave every later guard with EOF.
 # Remove this block: run --uninstall from Uprava tools/secret_gate/install_secret_gate.py
 if command -v python3 >/dev/null 2>&1; then
-  python3 "$(dirname "$0")/secret_gate.py" --pushed || exit $?
+  _sg_refs="$(mktemp "${TMPDIR:-/tmp}/secret-gate-refs.XXXXXX")"
+  cat > "$_sg_refs" || exit 2
+  python3 "$(dirname "$0")/secret_gate.py" --pushed < "$_sg_refs"
+  _sg_rc=$?
+  exec 0< "$_sg_refs"
+  rm -f "$_sg_refs" 2>/dev/null || true
+  [ "$_sg_rc" -eq 0 ] || exit "$_sg_rc"
 else
   echo "secret-gate: python3 not found — push blocked (fail-closed)" >&2
   exit 1
