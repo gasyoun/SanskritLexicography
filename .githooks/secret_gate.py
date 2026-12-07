@@ -23,7 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from secret_rules import scan_line  # noqa: E402 - sibling module, same directory
 
-GATE_VERSION = "1.10.0"
+GATE_VERSION = "1.11.0"
 _QUIET = False
 MARKER = "secret_gate.py"
 
