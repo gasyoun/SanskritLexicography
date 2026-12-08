@@ -49,6 +49,11 @@ Conventions to keep when touching data:
 - **Run a link check** before opening the PR (CI runs a Markdown link-check
   job too); fix any broken relative link.
 - Add a `CHANGELOG.md` `[Unreleased]` entry for anything notable.
+- Never leave a **pointer / bookkeeping** fragment in `changelog_queue/`: every
+  fragment is flushed verbatim as a content bullet at the next cut. If the
+  substantive entry already sits in a released section, delete the fragment
+  instead of queuing a note about it (H7596 was flushed into `[1.144.179]` as a
+  pointer after its full entry had landed in `[1.144.176]`).
 
 ## Hygiene
 
