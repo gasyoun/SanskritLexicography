@@ -1076,6 +1076,13 @@
     "repo": "gasyoun/SanskritLexicography"
   },
   {
+    "id": "L23",
+    "section": "IV. Tools — import the toolkit, call the external stacks",
+    "title": "ocr-benchmark-ru — Sanskrit-OCR measurement harness (H8905–H8909, 13-12-2026)",
+    "url": "https://github.com/gasyoun/ocr-benchmark-ru",
+    "repo": "gasyoun/ocr-benchmark-ru"
+  },
+  {
     "id": "L8",
     "section": "IV. Tools — import the toolkit, call the external stacks",
     "title": "ZettelkastenWiki",
