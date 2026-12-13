@@ -95,6 +95,14 @@ def _findings_module(monkeypatch, root: Path):
     fs = bf.findings_supersession
     monkeypatch.setattr(fs, "REPO", root)
     monkeypatch.setattr(fs, "OUT_PATH", root / "data" / "findings_supersession.json")
+    # Pin "today": the fixture's stale count is date-dependent (180-day line),
+    # so a real clock turns this assertion into a time bomb (2026-06 crosses
+    # 180d on 2026-12-03). Fixed date keeps the expected counts exact forever.
+    class _FixedDate(bf.date):
+        @classmethod
+        def today(cls):
+            return bf.date(2026, 10, 1)
+    monkeypatch.setattr(bf, "date", _FixedDate)
     return bf, here
 
 
