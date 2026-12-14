@@ -1,4 +1,4 @@
-_Created: 01-08-2026 · Last updated: 30-11-2026_
+_Created: 01-08-2026 · Last updated: 14-12-2026_
 
 # Changelog
 
@@ -17,6 +17,13 @@ not an error.
 ## [Unreleased]
 <!-- entries land in changelog_queue/ -- appended via tools/changelog_queue_consume.py, consumed by cut_release.py at release-cut (H3355); direct bullets here are hook-blocked -->
 
+## [1.144.182] - 2026-12-14
+- **H7228/H8772 census entries:** re-derived cologne census v2 and canary lane determinism proof per 14-12-2026 org drain
+
+## [1.144.181] - 2026-12-14
+
+- **H7228 (DeepSeek Flash `deepseek-v4.1-flash`) — Cologne entry census re-derived with record-boundary attribution (v2).** `tools/cologne_entry_census.py` no longer guesses a record from the nearest `<L>` inside a `-U6` hunk: it maps every added line's post-image line number into the `<L>` span that contains it (`git log -p -U0` plus one `git grep` per changed file at its commit). Re-derived dataset: **4,502,111 rows** (v1 4,439,695; +62,416 = 62,213 rows restored to the records that were really edited + 203 rows from 122 commits v1 left empty + 5 new `(dict, L)` pairs, 0 lost), attribution residual **0.12%** (17,280 preamble lines) against v1's 5.88%, with the remaining 259,030 added lines named as a non-entry class (212 files under `v02/<dict>/` that carry no `<L>` records: header XML, README/PAPER docs, helper scripts, etymology TSVs). Every report table is now emitted from the TSV by `tools/cologne_census_tables.py`; the 10-row hand spot-check is committed (`reports/COLOGNE_H7228_SPOTCHECK_02-12-2026.md`, `tools/cologne_census_spotcheck.py`); `--selftest` pins the mid-hunk `\ No newline` marker that silently dropped 204 rows on the first v2 run; `--check` re-run is byte-identical.
+- **H8772 (DeepSeek v4.1 Flash `deepseek-v4.1-flash`) — the census `--check` determinism proof is now unattended, and its ABSENCE is a page of its own.** `tools/cologne_census_check_lane.py` (+ the `tools/cologne_census_check/` package) runs the shipped `--check` weekly from a fresh detached worktree off `origin/master`, against a **detached csl-orig worktree pinned at `55e8add`** — the revision the shipped report was derived at. That pin is the design's load-bearing choice: the clone's own HEAD is already `cf53a42`, **15 `v02` commits ahead**, so a HEAD-based check would go red on legitimate corpus growth, i.e. be a bad lane within a week; the tick therefore records `corpus_ahead` (commits ahead on `v02`) beside the verdict so growth is visible without being mistaken for drift. Each tick writes a dated receipt plus machine JSON into `~/DataLake/SanskritLexicography/census_check/` (verdict, `check_exit`, row count, the four invariants, the 10-row sample **and its sha256 digest**, pin + live clone HEAD, the report's gzip sha256, the alert outcome) with keep-26 rotation, and pages on failure through the estate channel Uprava `tools/uprava_alert.sh` («Вестник», MG 23-11-2026) under the inherited quiet-hours contract (awake 06–19 UTC, 6 h re-page floor) — no new bot, no new chat, no direct `api.telegram.org` call in the code. A **separate** `deadman` label owns the other failure class (a scheduled window that passed WITHOUT a tick): it reads the newest receipt's age and the lane's plist presence and nothing about the run's outcome, so "the tick fired and failed" and "the tick is not there any more" stay distinguishable. `PIN_SHA` / `EXPECT_ROWS` / `EXPECT_GZIP_SHA256` must move together with a re-derived report in one PR — 21 offline pins in `tests/test_cologne_census_check_lane.py` go red if only one moves. Plists + arm/disarm/controls: `tools/deploy/cologne-census-check/`.
 ## [1.144.179] - 2026-11-30
 
 - **DEAD_ENDS §15: direct-Anthropic Batches probe lane закрыт решением MG**
