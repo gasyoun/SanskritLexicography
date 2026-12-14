@@ -134,10 +134,10 @@ def scan_diffs(clone: Path, limit=None):
             in_hunk = False
             continue
         if line.startswith("@@"):
-            if cur_path is None or not HUNK_RE.match(line):
+            hm = HUNK_RE.match(line) if cur_path is not None else None
+            if hm is None:
                 in_hunk = False
                 continue
-            hm = HUNK_RE.match(line)
             new_ln = int(hm.group(1))
             in_hunk = True
             if cur_lines is None:
@@ -270,13 +270,15 @@ def census(clone: Path, limit=None, progress=True):
 def rollup(rows, stats):
     per_year = collections.defaultdict(lambda: collections.Counter())
     per_year_commits = collections.defaultdict(set)
+    per_year_dicts = collections.defaultdict(set)
     for year, d, _l, _hw, kind, _iss, sha, _date in rows:
         per_year[year]["entries"] += 1
         per_year[year][f"kind_{kind}"] += 1
         per_year_commits[year].add(sha)
+        per_year_dicts[year].add(d)
     lines = ["== per DC-year: commits / dicts-touched / entries (add+mod) =="]
     for year in sorted(per_year):
-        dicts = len({d for y, d, *_ in rows if y == year})
+        dicts = len(per_year_dicts[year])
         c = per_year[year]
         lines.append(
             f"{year}  commits={len(per_year_commits[year])}  dicts={dicts}  "
@@ -358,6 +360,16 @@ def invariants(rows, stats):
     return "\n".join(out)
 
 
+def print_report(rows, stats, limit):
+    print(rollup(rows, stats))
+    print(matrix(rows, sorted({r[0] for r in rows})))
+    print(residual_line(stats))
+    if limit is None:
+        print(invariants(rows, stats))
+    else:
+        print(f"== PARTIAL RUN (--limit {limit}): invariants not evaluated ==")
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -383,13 +395,7 @@ def main():
         "\t".join(r) + "\n" for r in rows
     )
     if args.check:
-        print(rollup(rows, stats))
-        print(matrix(rows, sorted({r[0] for r in rows})))
-        print(residual_line(stats))
-        if args.limit is None:
-            print(invariants(rows, stats))
-        else:
-            print(f"== PARTIAL RUN (--limit {args.limit}): invariants not evaluated ==")
+        print_report(rows, stats, args.limit)
         old = read_out(out)
         if old != content:
             sys.exit(f"CHECK FAIL: {out} differs from a fresh re-run "
@@ -397,13 +403,7 @@ def main():
         print(f"check PASS: {out} byte-identical on re-run ({len(rows)} rows)")
         return
     write_out(out, content)
-    print(rollup(rows, stats))
-    print(matrix(rows, sorted({r[0] for r in rows})))
-    print(residual_line(stats))
-    if args.limit is None:
-        print(invariants(rows, stats))
-    else:
-        print(f"== PARTIAL RUN (--limit {args.limit}): invariants not evaluated ==")
+    print_report(rows, stats, args.limit)
     print(f"wrote {out} ({len(rows)} rows)")
 
 
