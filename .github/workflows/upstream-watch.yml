@@ -35,7 +35,7 @@ jobs:
           path: csl-orig
           fetch-depth: 0        # git show of the last-seen commit needs history
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.11"
 
