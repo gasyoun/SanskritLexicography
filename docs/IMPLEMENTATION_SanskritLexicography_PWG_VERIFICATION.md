@@ -7,7 +7,7 @@ _Dr. Mārcis Gasūns_
 Companion to
 [PLAN_SanskritLexicography_PWG_VERIFICATION_2026-12.md](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/PLAN_SanskritLexicography_PWG_VERIFICATION_2026-12.md).
 
-## W1a — V12/V13 verification (Opus 4.8, hard)
+## W1a — V12/V13 verification (GLM, hard — retiered from Opus tier at mint 14-12-2026)
 
 1. Re-read the strangler plan's V12/V13 sections and its Wave-1 verdict record;
    enumerate exactly which artifacts V12 sign-off requires.
@@ -23,7 +23,7 @@ Companion to
    and even then the disable itself is a follow-up human-approved step, not this handoff.
 5. Zero store writes throughout: no `--apply`, no store row edits, no writer changes.
 
-## W1b — epistemic gate triage (Sonnet 5, medium)
+## W1b — epistemic gate triage (DeepSeek, medium — retiered from Sonnet tier at mint 14-12-2026)
 
 1. Reproduce issue [#2411](https://github.com/gasyoun/SanskritLexicography/issues/2411)
    with the exact gate command from CI on current `master`; capture the first

@@ -34,8 +34,8 @@ and the Cologne census v2 lane that shipped in December (H7228/H8772/Z5S).
 
 | Handoff slug | Model tier | Deliverable |
 |---|---|---|
-| `sanskritlexicography-pwg-v12-v13-verification` | Opus 4.8 (`claude-opus-4-8`) | V12 sign-off evidence pack + V13 bounded two-call canary + verdict document; no legacy writer disabled, no store writes |
-| `sanskritlexicography-epistemic-gate-triage` | Sonnet 5 (`claude-sonnet-5`) | Reproduce/classify/fix-or-file report for issue #2411 (and #2499/#2500 if same root) |
+| `sanskritlexicography-pwg-v12-v13-verification` | GLM (retiered from Opus tier 14-12-2026: Claude lanes budget-gated at mint, exit 11) | V12 sign-off evidence pack + V13 bounded two-call canary + verdict document; no legacy writer disabled, no store writes |
+| `sanskritlexicography-epistemic-gate-triage` | DeepSeek (retiered from Sonnet tier 14-12-2026: Claude lanes budget-gated at mint, exit 11) | Reproduce/classify/fix-or-file report for issue #2411 (and #2499/#2500 if same root) |
 
 Later waves (not minted by this batch): census v2 hardening (L-F3), `promote_en.py`
 one-write-switch hardening (L-F6), and any re-segmentation only after the parked
