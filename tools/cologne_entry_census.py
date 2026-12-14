@@ -33,6 +33,7 @@ import argparse
 import array
 import bisect
 import collections
+from concurrent.futures import ThreadPoolExecutor
 import gzip
 import random
 import re
@@ -193,6 +194,7 @@ def grep_records(clone: Path, sha: str, paths):
         raise SystemExit(f"git grep failed for {sha}: "
                          f"{proc.stderr.decode('utf-8', 'replace').strip()}")
     out = collections.defaultdict(list)
+    paths = {}
     for line in proc.stdout.splitlines():
         f = line.split(b":", 3)
         if len(f) < 4:
@@ -206,7 +208,10 @@ def grep_records(clone: Path, sha: str, paths):
         lid = (match[3:] if end < 0 else match[3:end]).decode("utf-8", "replace")
         k = match.find(K1B)
         headword = match[k + 4:].decode("utf-8", "replace") if k >= 0 else ""
-        out[f[1].decode("utf-8", "replace")].append((lno, lid, headword))
+        path = paths.get(f[1])
+        if path is None:
+            path = paths[f[1]] = f[1].decode("utf-8", "replace")
+        out[path].append((lno, lid, headword))
     for recs in out.values():
         recs.sort()
     return out
@@ -257,20 +262,31 @@ def census(clone: Path, limit=None, progress=True):
     nonentry = collections.Counter()
     stats["commits"] = len(commits)
     order = list(added)
-    for n, key in enumerate(order, 1):
+
+    def fetch_recs(key):
         dictname, sha = key
-        year, issue, date = commits[sha]
-        seq = added[key]
-        stats[f"files:{dictname}"] += len(seq)
-        recs = grep_records(clone, sha, [p for p, _ in seq])
-        # Dedup scope is this one (dict, commit) group: the seen key embeds both
-        # sha and dictname, so a record legitimately cannot recur in another
-        # group, and a fresh set bounds the state to one commit's records.
-        seen = set()
-        attribute(seq, recs, sha, dictname, year, issue, date, rows, seen, stats, nonentry)
-        if progress and n % 100 == 0:
-            print(f"  [{n}/{len(order)}] commits-{dictname} rows={len(rows)}",
-                  file=sys.stderr, flush=True)
+        return grep_records(clone, sha, [p for p, _ in added[key]])
+
+    # grep_records is subprocess-bound (git grep + output parse dominates the
+    # profile), so prefetch it on threads in bounded chunks; attribution stays
+    # sequential in diff order, keeping rows, stats and progress identical.
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for base in range(0, len(order), 32):
+            chunk = order[base:base + 32]
+            for n, (key, recs) in enumerate(zip(chunk, pool.map(fetch_recs, chunk)), base + 1):
+                dictname, sha = key
+                year, issue, date = commits[sha]
+                seq = added[key]
+                stats[f"files:{dictname}"] += len(seq)
+                # Dedup scope is this one (dict, commit) group: the seen key
+                # embeds both sha and dictname, so a record legitimately cannot
+                # recur in another group, and a fresh set bounds the state to
+                # one commit's records.
+                seen = set()
+                attribute(seq, recs, sha, dictname, year, issue, date, rows, seen, stats, nonentry)
+                if progress and n % 100 == 0:
+                    print(f"  [{n}/{len(order)}] commits-{dictname} rows={len(rows)}",
+                          file=sys.stderr, flush=True)
     stats["nonentry_files"] = len(nonentry)
     for path, cnt in nonentry.most_common(8):
         print(f"  nonentry {cnt:>7}  {path}", file=sys.stderr)
