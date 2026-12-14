@@ -15,7 +15,7 @@ RE_PAIRS = re.compile(
     r"^1\. distinct \(dict,L\) pairs: (\d+) \(v1 \d+, delta ([+-]\d+)\) (\w+)$")
 RE_ADD19 = re.compile(
     r"^2\. 2019 additions: (\d+) \(v1 \d+, delta ([+-]\d+)\) (\w+)$")
-RE_YEARS = re.compile(r"^3\. per-year commits: (\S+) \(v1 (\S+)\) (\w+)(?: (.*))?$")
+RE_YEARS = re.compile(r"^3\. per-year commits: (\S+) \((?:v1|v2) (\S+)\) (\w+)(?: (.*))?$")
 RE_RESID = re.compile(
     r"^4\. residual: (\d+) preamble lines = ([\d.]+)% of entry added "
     r"lines \(([\d.]+)% on the v1 row denominator\) (\w+)")
@@ -30,7 +30,7 @@ def parse_check_stdout(text: str) -> dict:
     info = {
         "pairs": None, "pairs_delta": None, "pairs_verdict": "",
         "add_2019": None, "add_2019_delta": None, "add_2019_verdict": "",
-        "per_year_commits": "", "per_year_v1": "", "per_year_verdict": "",
+        "per_year_commits": "", "per_year_baseline": "", "per_year_verdict": "",
         "residual_lines": None, "residual_pct": None, "residual_row_pct": None,
         "residual_verdict": "", "invariants_all_pass": False,
         "sample_rows": [], "sample_digest": "",
@@ -53,7 +53,7 @@ def parse_check_stdout(text: str) -> dict:
             continue
         m = RE_YEARS.match(line)
         if m:
-            info["per_year_commits"], info["per_year_v1"] = m.group(1), m.group(2)
+            info["per_year_commits"], info["per_year_baseline"] = m.group(1), m.group(2)
             info["per_year_verdict"] = m.group(3)
             continue
         m = RE_RESID.match(line)
