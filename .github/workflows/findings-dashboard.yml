@@ -17,7 +17,7 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: master
 
@@ -71,7 +71,7 @@ jobs:
             --body "Automated monthly FINDINGS-dashboard data refresh. Auto-merges when required checks pass." 2>/dev/null || true
           gh pr merge "$BRANCH" --squash --auto || gh pr merge "$BRANCH" --squash
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: gh-pages
           path: pages
