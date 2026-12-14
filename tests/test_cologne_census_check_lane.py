@@ -39,7 +39,7 @@ CHECK_PASS_STDOUT = """\
 == invariants (own-data canary) ==
 1. distinct (dict,L) pairs: 1509612 (v1 1508914, delta +698) PASS
 2. 2019 additions: 1263901 (v1 1263842, delta +59) PASS
-3. per-year commits: 32/248/326/141/151/200/245/580 (v1 32/248/326/141/151/200/245/580) PASS
+3. per-year commits: 34/262/352/147/159/203/253/635 (v2 34/262/352/147/159/203/253/635) PASS
 4. residual: 5389 preamble lines = 0.12% of entry added lines (0.12% on the v1 row denominator) PASS (target <=1.00%)
 5. hand spot-check sample (verify each against `git show <commit>`):
    dc_year\tdict\tL\theadword\tkind\tcommit
@@ -72,7 +72,8 @@ def test_parse_check_stdout_extracts_the_four_invariants(lane):
     assert info["pairs"] == 1509612 and info["pairs_delta"] == 698
     assert info["pairs_verdict"] == "PASS"
     assert info["add_2019"] == 1263901 and info["add_2019_delta"] == 59
-    assert info["per_year_commits"] == "32/248/326/141/151/200/245/580"
+    assert info["per_year_commits"] == "34/262/352/147/159/203/253/635"
+    assert info["per_year_baseline"] == "34/262/352/147/159/203/253/635"
     assert info["residual_lines"] == 5389
     assert info["residual_pct"] == 0.12 and info["residual_row_pct"] == 0.12
     assert info["residual_verdict"] == "PASS"

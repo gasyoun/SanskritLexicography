@@ -48,8 +48,18 @@ PAIRS_V1 = 1508914
 ADD_2019_V1 = 1263842
 PER_YEAR_COMMITS_V1 = {2019: 32, 2020: 248, 2021: 326, 2022: 141,
                        2023: 151, 2024: 200, 2025: 245, 2026: 580}
+# v2 baseline = the shipped artifact at pin cf53a424 (4,502,111 rows, H8772),
+# counted directly over reports/cologne_entry_census.tsv.gz. 2026 accumulated
+# extra DC-subject commits between the v1-era pin (2026-09) and cf53a424
+# (2026-11); the rest of the years are offset by the new record-boundary
+# attribution heuristic (span vs -U6). Invariant 3 checks against V2.
+PER_YEAR_COMMITS_V2 = {2019: 34, 2020: 262, 2021: 352, 2022: 147,
+                       2023: 159, 2024: 203, 2025: 253, 2026: 635}
 RESIDUAL_V1 = 277536
 TOTAL_V1 = 4717231
+# v2 row total of the baked artifact; must equal EXPECT_ROWS in
+# tools/cologne_census_check/pins.py — the two move together or not at all.
+TOTAL_V2 = 4502111
 
 L_RE = re.compile(r"^<L>([^<\s]+)")
 K1_RE = re.compile(r"<k1>([^<]*)")
@@ -340,11 +350,11 @@ def invariants(rows, stats):
     out.append(f"2. 2019 additions: {add_2019} (v1 {ADD_2019_V1}, delta {dadd:+d}) "
                f"{'PASS' if abs(dadd) <= 5000 else 'DRIFT'}")
     drift = {y: (len(commits_by_year.get(y, ())), want)
-             for y, want in PER_YEAR_COMMITS_V1.items()
+             for y, want in PER_YEAR_COMMITS_V2.items()
              if len(commits_by_year.get(y, ())) != want}
-    got = "/".join(str(len(commits_by_year.get(y, ()))) for y in sorted(PER_YEAR_COMMITS_V1))
-    want = "/".join(str(PER_YEAR_COMMITS_V1[y]) for y in sorted(PER_YEAR_COMMITS_V1))
-    out.append(f"3. per-year commits: {got} (v1 {want}) "
+    got = "/".join(str(len(commits_by_year.get(y, ()))) for y in sorted(PER_YEAR_COMMITS_V2))
+    want = "/".join(str(PER_YEAR_COMMITS_V2[y]) for y in sorted(PER_YEAR_COMMITS_V2))
+    out.append(f"3. per-year commits: {got} (v2 {want}) "
                f"{'PASS' if not drift else 'DRIFT ' + str(sorted(drift))}")
     out.append(f"4. residual: {unattr} preamble lines = {pct:.2f}% of entry added lines "
                f"({row_pct:.2f}% on the v1 row denominator) "
