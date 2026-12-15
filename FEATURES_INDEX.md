@@ -26,7 +26,7 @@ carries a **real example** and its **first-introduced month/year**.
 > Some linked repos are private ([`github-spine`](https://github.com/gasyoun/github-spine),
 > [`Uprava`](https://github.com/gasyoun/Uprava)).
 
-**At a glance:** 44 dictionaries · 23 interfaces (17 live) · 48 data assets · 19 tools · 4 external stacks · 12 learner-facing drill/practice sets (P1–P12) · 30 catalogued methods/algorithms (Q1–Q30).
+**At a glance:** 44 dictionaries · 28 interfaces (21 live) · 48 data assets · 19 tools · 4 external stacks · 12 learner-facing drill/practice sets (P1–P12) · 30 catalogued methods/algorithms (Q1–Q30).
 
 **IDs & tiers.** Every asset has a **stable ID** — a **running number within its category**
 (1–N; it does *not* restart at each sub-section) prefixed by a **section letter** (`A`–`F` data ·
@@ -279,6 +279,7 @@ first appearance where the repo predates it).
 | K18 | [CSL App (Flutter)](https://github.com/sanskrit-lexicon/csl-app) | Offline cross-platform dictionary, 50+ dicts | 🟢 Live | offline lookup with ITRANS / HK / SLP1 / Devanāgarī input | 03/26 | Flutter · Riverpod · sqflite · [csl-app](https://github.com/sanskrit-lexicon/csl-app) |
 | K19 | [Systema Sanscriticum](https://github.com/gasyoun/Systema-Sanscriticum) | Laravel LMS for a Sanskrit school | 🟡 Beta | the student workbench + course shop | 02/26 | Laravel 10 · Filament · MySQL · [Systema-Sanscriticum](https://github.com/gasyoun/Systema-Sanscriticum) |
 | K20 | [csl-santam — Tamil lexicon search](https://github.com/sanskrit-lexicon/csl-santam) | PHP/Perl search over combined Tamil SQLite | 🟡 Beta | a Harvard-Kyoto search over 321k combined entries | 06/15 | PHP · Perl · SQLite · [csl-santam](https://github.com/sanskrit-lexicon/csl-santam) |
+| K21 | [Drumam — samāsa trainer](https://gasyoun.github.io/SamasaChakram/drumam/) | Interactive compound-analysis trainer: guided `ask_*` decision tree (tatpuruṣa / bahuvrīhi / dvandva…) with hints from curated `KNOWN_SPLITS` → 1,031 attested splits (`ATTESTED_SPLITS`, from `top1000_typed.tsv`, CC BY 4.0) → MW slot-mate examples (examples only, never answers); companion [samasa_trainer](https://gasyoun.github.io/SamasaChakram/drumam/samasa_trainer.html) drill page; canonical clickthrough gate (767/779 agree, 0 harmful) guards every hint change; type-prior probe verdict DEFER recorded, no prior wiring | 🟢 Live | walk a compound through the tree (`pūrvavat` → `pūrva` via attested tier, `caurabhayam` via curated splits) | 11/26 | Vanilla JS single-file pages · Node build (`scripts/build_drumam.mjs --check` parity for both pages) · [SamasaChakram](https://github.com/gasyoun/SamasaChakram) · [drumam.js](https://github.com/gasyoun/SamasaChakram/blob/main/drumam/src/drumam.js) |
 
 ---
 
@@ -484,6 +485,7 @@ is rendered on the interactive artifact._
 
 | When | Change |
 |---|---|
+| 12/26 | **K21** — drumam (SamasaChakram samāsa-analysis trainer) registered in §III.K: live guided compound-analysis decision tree + trainer drill page, hint tiers `KNOWN_SPLITS` → `ATTESTED_SPLITS` (1,031 attested splits) → MW slot-mate examples, canonical clickthrough zero-harm gate; at-a-glance interface counts reconciled to the table (28 interfaces, 21 live). Closes GTD ZLQ (Uprava). |
 | 12/26 | **L23** — `ocr-benchmark-ru` registered as the shared Sanskrit-OCR measurement harness (H8905–H8909): six-engine panel, per-script CER/WER, median + catastrophe share, pre-registered gates, no second-model page rewrite; four Russian Sanskrit grammars (Knauer 1908, Ivanov–Toporov 1960, Elizarenkova 1982, Burrow 1976), gold pages and Stage-1/Stage-2 specs in [ocr-benchmark-ru](https://github.com/gasyoun/ocr-benchmark-ru). |
 | 10/26 | **F52** — sandhi-bench v2 public junction-recovery benchmark released (ruling B4, [H6063](https://github.com/gasyoun/Uprava/blob/main/handoffs/H6063-GLM_SanskritLexicography_sandhi-bench-v2-release_04.10.26.md)): 7,979 DCS-derived items in text-disjoint train/dev/test splits, MFS 57.3 % / local-LLM 3.0 % baselines, A1–A4 automated gold audit, deterministic submission grader, self-contained leaderboard; data CC BY-SA 4.0, code MIT. |
 | 09/26 | **J22** — the public ELI5 explainer hub registered: picture-led, one-question-per-page explanations of our own pipelines in English and Russian. First full page is the PWG→RU translation line ([H3970](https://github.com/gasyoun/Uprava/blob/main/handoffs/H3970-Opus_gasyoun.github.io_pwg-ru-pipeline-eli5-explainer_02.09.26.md)) — masking trick, eight stations, requeue/quarantine loop, ~11,500 store rows measured 02-09-2026, and one real `āpta` row in three states. |

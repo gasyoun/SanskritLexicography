@@ -936,6 +936,13 @@
     "repo": "sanskrit-lexicon/csl-santam"
   },
   {
+    "id": "K21",
+    "section": "III. Interfaces — sites, search UIs, dashboards, reader apps, APIs",
+    "title": "Drumam — samāsa trainer",
+    "url": "https://github.com/gasyoun/SamasaChakram",
+    "repo": "gasyoun/SamasaChakram"
+  },
+  {
     "id": "L1",
     "section": "IV. Tools — import the toolkit, call the external stacks",
     "title": "sanskrit-util",
