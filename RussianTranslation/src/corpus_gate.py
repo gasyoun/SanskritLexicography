@@ -301,7 +301,7 @@ def lookup_binomials(key1, key2=None):
 # Members[] are raw IAST, may self-reference and duplicate; self-exclusion
 # and dedup applied here (not upstream in build_sinonimy.py).
 # Rights: local research data — evidence-only posture (see sinonimy/README.md).
-_SINONIMY_SYN_IDX = None    # SLP1 key → set of IAST synonym strings
+_SINONIMY_SYN_IDX = None    # lazy view: SLP1 key → set of IAST synonym strings
 _SINONIMY_SENSE_IDX = None  # SLP1 key → list of English sense strings
 
 _SINONIMY_PATH = os.path.join(HERE, '..', 'research', 'sinonimy', 'sinonimy.jsonl')
@@ -313,12 +313,67 @@ def _sinonimy_key(iast_lemma):
     return form_key(iast_to_slp1(_DISAMBIG_RE.sub('', iast_lemma.strip())))
 
 
+class _LazySynonymIndex:
+    """Read-only mapping SLP1 key → set of IAST synonyms, resolved per key on demand.
+
+    The eager reverse index materialises sum(n_g²) entries over every synonym
+    group (46.5M on the real 47k-row file) and measured 24.6 s to build on
+    16-12-2026 (C-level set ops only got it to 9.0 s), while a pipeline process
+    looks up a handful of keys. Here each group is stored once and a key's
+    union is computed on first access, then cached: 454k stored member
+    occurrences, microseconds per lookup.
+
+    Self-exclusion stays EXACT per occurrence: one key can be anchored on
+    different IAST spellings in different groups, and (G1−{m1}) ∪ (G2−{m2}) is
+    not (G1∪G2)−{m1}−{m2} (m1 can be a member of G2 and vice versa), so every
+    stored (group, own) pair contributes group − {own} separately.
+    """
+
+    def __init__(self, groups):
+        self._groups = groups  # SLP1 key → [(frozenset member strings, own string), ...]
+        self._cache = {}
+
+    def __getitem__(self, key):
+        hit = self._cache.get(key)
+        if hit is not None:
+            return hit
+        pairs = self._groups.get(key)
+        if not pairs:
+            return set()
+        syn = set()
+        for group, own in pairs:
+            syn |= group - {own}
+        self._cache[key] = syn
+        return syn
+
+    def get(self, key, default=None):
+        if key in self._groups or key in self._cache:
+            return self[key]
+        return default
+
+    def __contains__(self, key):
+        return key in self._groups or key in self._cache
+
+
 def load_sinonimy_index():
     global _SINONIMY_SYN_IDX, _SINONIMY_SENSE_IDX
     if _SINONIMY_SYN_IDX is not None:
         return _SINONIMY_SYN_IDX, _SINONIMY_SENSE_IDX
-    syn_idx = defaultdict(set)
+    groups = defaultdict(list)
     sense_idx = defaultdict(list)
+    key_memo = {}
+
+    def key(iast_lemma):
+        # One iast_to_slp1 call per DISTINCT stripped spelling: the file repeats
+        # members across groups (454,851 occurrences over 40,210 distinct
+        # strings), and the un-memoised form was 10.8 s of str.replace work.
+        stripped = _DISAMBIG_RE.sub('', iast_lemma.strip())
+        k = key_memo.get(stripped)
+        if k is None:
+            k = form_key(iast_to_slp1(stripped))
+            key_memo[stripped] = k
+        return k
+
     for _code, e in _iter_jsonl_path(_SINONIMY_PATH):
         row_type = e.get('type', '')
         if row_type in ('synonym_group_lemma', 'synonym_group_gloss'):
@@ -327,24 +382,28 @@ def load_sinonimy_index():
             seen = {}
             members_norm = []
             for m in members_raw:
-                k = _sinonimy_key(m)
+                k = key(m)
                 if k and k not in seen:
                     seen[k] = m
                     members_norm.append((k, m))
-            # Reverse-index: each member ← all other members (self-exclude)
-            for i, (ki, _) in enumerate(members_norm):
-                syn_idx[ki].update(m for j, (_, m) in enumerate(members_norm) if j != i)
+            if not members_norm:
+                continue
+            group = frozenset(m for _, m in members_norm)
+            # Reverse-index: each member ← all other members (self-exclude),
+            # recorded per group instead of expanded eagerly.
+            for k, m in members_norm:
+                groups[k].append((group, m))
         elif row_type == 'sense_inventory':
             lemma = e.get('lemma', '')
             if lemma:
-                k = _sinonimy_key(lemma)
+                k = key(lemma)
                 if k:
                     senses = e.get('senses', [])
                     if senses:
                         sense_idx[k].extend(senses)
-    _SINONIMY_SYN_IDX = syn_idx
+    _SINONIMY_SYN_IDX = _LazySynonymIndex(groups)
     _SINONIMY_SENSE_IDX = sense_idx
-    return syn_idx, sense_idx
+    return _SINONIMY_SYN_IDX, _SINONIMY_SENSE_IDX
 
 
 def lookup_sinonimy_synonyms(key1, key2=None, limit=12):
