@@ -1,0 +1,99 @@
+{
+  "kind": "benchmark-harness baseline (BEFORE config change)",
+  "repo": "gasyoun/SanskritLexicography",
+  "measured_at": "2026-12-16T20:10:00+03:00",
+  "source": "gh api repos/gasyoun/SanskritLexicography/actions/runs?created=>2026-12-09 (277 runs, 7-day window 2026-12-09..2026-12-16)",
+  "raw_evidence": "NOT committed (regenerable bulk, token-size-gate). Reproduce with: gh api 'repos/gasyoun/SanskritLexicography/actions/runs?created=>2026-12-09&per_page=100' --paginate --jq '.workflow_runs[] | [.name, .id, .run_started_at, .updated_at, .conclusion, .event] | @tsv' -> 277 rows; parse started->updated delta per run (fmt %Y-%m-%dT%H:%M:%SZ)",
+  "context": {
+    "repo_visibility": "public",
+    "billing": "public repo: hosted-runner minutes free -> optimization metric is wall-time-per-change and runner-queue starvation, not cost",
+    "head_at_baseline": "988ca9335ff12313f073b6bad38c58a0abdb6f39",
+    "concurrency_limit": "~20 concurrent hosted standard-runner jobs (free tier); a heavy push fires 7 push-triggered workflows at once"
+  },
+  "per_workflow_week": {
+    "unit": "minutes; wall per run",
+    "CI": {
+      "runs": 28,
+      "p50": 3.6,
+      "p90": 12.4,
+      "max": 21.8,
+      "total": 153.2
+    },
+    "CodeQL": {
+      "runs": 29,
+      "p50": 2.7,
+      "p90": 6.7,
+      "max": 21.1,
+      "total": 122.7
+    },
+    "secret-scan": {
+      "runs": 57,
+      "p50": 0.5,
+      "p90": 4.7,
+      "max": 18.2,
+      "total": 95.5
+    },
+    "Changelog lint": {
+      "runs": 28,
+      "p50": 0.6,
+      "p90": 4.8,
+      "max": 17.8,
+      "total": 55.6
+    },
+    "F821": {
+      "runs": 28,
+      "p50": 0.6,
+      "p90": 4.0,
+      "max": 17.3,
+      "total": 49.9
+    },
+    "paper-priv-guard": {
+      "runs": 28,
+      "p50": 0.5,
+      "p90": 4.7,
+      "max": 16.1,
+      "total": 49.0
+    },
+    "AIAS": {
+      "runs": 28,
+      "p50": 0.5,
+      "p90": 3.1,
+      "max": 16.0,
+      "total": 38.6
+    }
+  },
+  "slowest_run_decomposition": {
+    "run_id": 49219555204,
+    "workflow": "CI (pull_request, 2026-12-14T05:27:39Z)",
+    "wall_minutes": 21.8,
+    "max_single_job_minutes": 3.6,
+    "job_start_offsets_minutes": {
+      "YAML lint": 1.1,
+      "Python lint": 7.0,
+      "docs_site build test": 16.9,
+      "UTF-8 validity": 17.8,
+      "Markdown lint": 18.1,
+      "JS lint": 18.1,
+      "RussianTranslation gates": 18.3,
+      "Offline contract pins": 18.3
+    },
+    "verdict": "compute is NOT the wall; 6 of 8 jobs queued 17-18 min for a runner -> starvation"
+  },
+  "known_waste": [
+    "secret-scan triggers push:branches:['**'] AND pull_request -> two runs per PR-SHA (57 runs/wk vs 28 for CI); file is template-deployed (Uprava tools/secret_gate installer) -> fix lives in the template, not in this repo",
+    "codeql/f821-gate/paper-priv-guard/aias-gate lack concurrency cancel-in-progress (ci.yml and 6 others have it) -> superseded runs queue instead of dying",
+    "zero `cache:` usage in any workflow -> every job cold-installs pip toolchain incl. two git-pinned packages (csl-pyutil, sanskrit-util) per run"
+  ],
+  "planned_change_set": [
+    "add concurrency{group:<name>-${{ github.ref }}, cancel-in-progress:true} to codeql.yml, f821-gate.yml, paper-priv-guard.yml, aias-gate.yml",
+    "add cache:'pip' + cache-dependency-path:requirements.txt to every actions/setup-python step in ci.yml (6 jobs) and f821-gate.yml",
+    "NOT touched here (template-owned): secret-scan.yml, changelog-lint.yml -> GTD residual @DO"
+  ],
+  "verdict_rule_pre_registered": {
+    "window": "first >=10 completed CI runs on master after merge",
+    "primary": "CI p90 wall drops below 12.4 min (target <=6) while p50 stays <= 4.5 min",
+    "secondary": "on a burst push, job start offsets compress (no job waits >10 min where baseline waited 17-18)",
+    "fail_action": "if p90 unchanged after >=10 runs, revert the concurrency additions (keep caches) and re-classify the wall as runner-plan-bound"
+  },
+  "raw_row_count": 277
+}
