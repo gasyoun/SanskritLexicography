@@ -1,8 +1,10 @@
 # SanskritLexicography OxAlpha code-review roadmap
 
-_Created: 26-08-2026 · Last updated: 26-08-2026_
+_Created: 26-08-2026 · Last updated: 16-12-2026_
 
-Owner: H3547 (OxAlpha) — SanskritLexicography 30-day risk-ranked code review and future independent review gate; intended executor OxAlpha (x-preview-f-free).
+> **Truth-pass 16-12-2026.** Adapter setup and the case-marker default-target fix landed. The linked PRs do not establish completion of every retrospective step. Evidence: [#1934](https://github.com/gasyoun/SanskritLexicography/pull/1934), [#1935](https://github.com/gasyoun/SanskritLexicography/pull/1935).
+
+Original review plan (H3547): SanskritLexicography 30-day risk-ranked code review and future independent review gate.
 
 ## Wave 0 — adapter
 
