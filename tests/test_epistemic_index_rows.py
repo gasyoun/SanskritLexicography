@@ -64,6 +64,15 @@ class EpistemicIndexRowsTest(unittest.TestCase):
         ], after_findings=LINKED + "\n")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_fenced_level_two_header_does_not_end_the_index(self):
+        result = self.run_fixture([
+            LINKED, BETA,
+            "```markdown", "## Example, not a section header", BARE, "```",
+            BARE,
+        ])
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("FINDINGS.md: duplicate Index row §1 (2 rows)", result.stderr)
+
     def test_missing_and_dangling_diagnostics_preserved(self):
         result = self.run_fixture([LINKED, "- §9. No heading"])
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)

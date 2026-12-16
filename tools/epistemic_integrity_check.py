@@ -55,6 +55,7 @@ INDEX_ENTRY_BARE = re.compile(
 INDEX_ROW = re.compile(
     r"^-[ \t]+(?:[🔴🟠🟡🟢🔵🟣⚫🟤][ \t]*)?\[?§[ \t]*(\d+)([a-z]?)[ \t]*[.—–:-]")
 INDEX_FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+SECTION_HEADING = re.compile(r"^##[ \t]+(.+?)[ \t]*$")
 MARKER = re.compile(r"currently\s*§\s*(\d+)")
 
 
@@ -91,11 +92,12 @@ def index_block(text):
     return rest[:nxt.start()] if nxt else rest
 
 
-def index_row_counts(idx):
-    """Count top-level Index bullets, skipping fenced Markdown examples."""
+def index_row_counts(text):
+    """Count top-level bullets in the Index section outside Markdown fences."""
     counts = Counter()
+    in_index = False
     fence = ""
-    for line in idx.splitlines():
+    for line in text.splitlines():
         marker = INDEX_FENCE.match(line)
         if marker:
             run, tail = marker.groups()
@@ -104,7 +106,15 @@ def index_row_counts(idx):
             elif run.startswith(fence) and not tail.strip():
                 fence = ""
             continue
-        row = None if fence else INDEX_ROW.match(line)
+        if fence:
+            continue
+        heading = SECTION_HEADING.match(line)
+        if heading:
+            if in_index:
+                break
+            in_index = heading[1] == "Index"
+            continue
+        row = INDEX_ROW.match(line) if in_index else None
         if row and not row[2]:
             counts[int(row[1])] += 1
     return counts
@@ -126,7 +136,9 @@ def check_findings_index(defects, text):
     if dangling:
         defects.append(f"FINDINGS.md: {len(dangling)} Index row(s) with no heading "
                        f"(dangling): " + ", ".join(f"§{n}" for n in dangling))
-    for n, count in sorted(index_row_counts(idx).items()):
+    # Multiplicity sees the full document: a display of "## ..." in a fenced
+    # example is not the end of the Index. Keep the legacy parity checks above.
+    for n, count in sorted(index_row_counts(text).items()):
         if n in head_nums and count > 1:
             defects.append(f"FINDINGS.md: duplicate Index row §{n} ({count} rows)")
 
