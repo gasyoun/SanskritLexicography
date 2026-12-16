@@ -160,7 +160,7 @@ def _division_is_childless(marks, i):
     return True
 
 
-def split_senses(body):
+def split_senses(body, *, preserve_head=False):
     """Slice the body at sense markers that are NOT inside a protected span.
 
     Four tiers (H3948 / FINDINGS §453), outermost first:
@@ -174,15 +174,26 @@ def split_senses(body):
     the two tiers that existed before this change, so every pre-existing (n, sub)
     consumer keeps its exact old values on every pre-existing record.
     """
-    spans = protected(body)
-    def inside(p):
-        return any(a <= p < b for a, b in spans)
-    marks = [(m.start(), mark_token(m)) for m in MARK.finditer(body) if not inside(m.start())]
+    # Both iterators are in source order. Advance the protected-span cursor
+    # only once, rather than re-scanning every earlier citation for each mark.
+    spans = iter(PROT.finditer(body))
+    span = next(spans, None)
+    marks = []
+    for match in MARK.finditer(body):
+        pos = match.start()
+        while span is not None and span.end() <= pos:
+            span = next(spans, None)
+        if span is None or pos < span.start():
+            marks.append((pos, mark_token(match)))
     if not marks:
         return [{'div': None, 'n': '1', 'sub': None, 'sub2': None, 'text': body}]
     out, cur_div, cur_n, cur_sub = [], None, '1', None
-    head = body[:marks[0][0]].strip()
-    if clean_de(head):
+    # Fragment export must preserve even a markup-only preamble and
+    # whitespace. The default portrait/leaf behavior remains unchanged.
+    head = body[:marks[0][0]]
+    if not preserve_head:
+        head = head.strip()
+    if (preserve_head and head) or clean_de(head):
         # pre-sense head (grammar/general)
         out.append({'div': None, 'n': '0', 'sub': None, 'sub2': None, 'text': head})
     for i, (pos, tok) in enumerate(marks):

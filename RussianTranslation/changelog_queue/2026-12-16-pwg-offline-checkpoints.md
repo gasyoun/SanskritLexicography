@@ -1,0 +1,1 @@
+- fix/perf (PWG RU): stream exact-memory indexing once per local run, protect addenda, homonyms, sense boundaries and immutable markup, and commit each TM window as a resumable, sealed unit. Missing sources stop the run. Optional whole-gloss proposals are review-only. See `src/PWG_OFFLINE.md` for v1 migration, local smoke tests and split-checkout worklist paths.

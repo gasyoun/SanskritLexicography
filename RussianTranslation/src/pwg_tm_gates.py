@@ -28,7 +28,7 @@ from markup_fidelity_gates import (  # noqa: E402
     SAN_RE, markup_span_flags, markup_wrapper_soft_flags, missing_target_flag,
 )
 
-GATE_VERSION = 'pwg.tm.gate.v1'
+GATE_VERSION = 'pwg.tm.gate.v2'
 PROMOTE_STATUSES = ('pass',)
 QUARANTINE_TIER = 'uncertain'
 
@@ -77,6 +77,22 @@ def source_anchor_flags(fragment):
     if got != want:
         flags.append('SOURCE-HASH-MISMATCH')
     return flags
+
+
+# Counts alone cannot detect a changed citation, dropped repeated Sanskrit
+# span or a citation moved across a definition boundary. Keep the shared
+# legacy thresholds, and require exact structural identity in this TM lane.
+STRUCTURE_RE = re.compile(
+    PRESERVE_SPAN_RE.pattern + r'|<[^>]+>|\{%|%\}|\[Page[^\]]+\]|'
+    r'(?<![^\s—])(?:[0-9]{1,3}|[a-zα-ωϑϰ]|[IV]+)〉', re.S)
+
+
+def structure_flags(source, target):
+    if not target:
+        return []   # MISSING-RU is the actionable reason
+    if STRUCTURE_RE.findall(source or '') != STRUCTURE_RE.findall(target):
+        return ['STRUCTURE-CHANGED']
+    return []
 
 
 def markup_flags(source, target, fragment_class):
@@ -207,6 +223,7 @@ def gate_fragment(fragment, sibling_dup=None):
     hard.extend(source_anchor_flags(fragment))
     m_hard, m_soft = markup_flags(src, tgt, klass)
     hard.extend(m_hard)
+    hard.extend(structure_flags(src, tgt))
     soft.extend(m_soft)
     hard.extend(sanskrit_flags(src, tgt))
     hard.extend(completeness_flags(fragment))
@@ -214,10 +231,19 @@ def gate_fragment(fragment, sibling_dup=None):
     if klass not in COPY_SAFE:
         hard.extend(german_gloss_flags(tgt))
     hard.extend(ab_identity_flags(src, tgt))
+    # Source-text assembly is not translation of surrounding prose. Do
+    # not mark a partially merged German sense as ready for exact reuse.
+    if (klass == 'sense' and (fragment.get('generation') or {}).get('origin') == 'sense_merge'
+            and LATIN_RE.search(STRUCTURE_RE.sub(' ', tgt))):
+        hard.append('UNTRANSLATED-PROSE')
+    if klass == 'definition_gloss' and tgt and not CYR_RE.search(_strip_preserve(tgt)):
+        hard.append('EMPTY-RU-GLOSS')
     hard.extend(provenance_flags(fragment))
     if sibling_dup:
         hard.extend(sibling_dup)
     ok = not hard
+    exact = ok and (fragment.get('generation') or {}).get('origin') not in (
+        'glossary_proposal', 'sense_merge', 'editorial_draft')
     return {
         'schema': 'pwg.tm.gate.receipt.v1',
         'gate_version': GATE_VERSION,
@@ -228,8 +254,8 @@ def gate_fragment(fragment, sibling_dup=None):
         'hard': hard,
         'soft': soft,
         'confidence_tier': 'machine_gated' if ok else QUARANTINE_TIER,
-        'reuse_policy': 'auto_exact' if ok else 'suggest_only',
-        'trust_level': 'machine_exact' if ok else 'suggestion',
+        'reuse_policy': 'auto_exact' if exact else 'suggest_only',
+        'trust_level': 'machine_exact' if exact else 'suggestion',
     }
 
 
@@ -368,7 +394,7 @@ def main(argv=None):
         return _selftest()
     if args.scan:
         result = scan_fragments(args.scan)
-        print('=== pwg.tm.gate.v1 GAPS §17 census: %s' % args.scan)
+        print('=== %s GAPS §17 census: %s' % (GATE_VERSION, args.scan))
         print('rows=%d GLOSS-DE-RESIDUE=%d AB-MUTATED=%d' % (
             result['rows'], len(result['gloss_de_residue']), len(result['ab_mutated'])))
         for rec in (result['gloss_de_residue'] + result['ab_mutated'])[:30]:
