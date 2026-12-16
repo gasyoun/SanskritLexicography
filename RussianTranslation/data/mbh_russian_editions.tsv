@@ -6,8 +6,8 @@
 #	series-standard = стандартный том академической серии; needs-check = требует сверки
 #	с физическим изданием (человеком, до цитирования в статье).
 #	scan: есть ли скан/цифровая копия В ОРГАНИЗАЦИИ (не «в интернете вообще»).
-#	H3501 (25-08-2026): у ВСЕХ 18 парв есть выровненная цифровая копия (sa+ru) в
-#	SamudraManthanam/web/corpus_builder/jsonl/ — перепись 25-08-2026 (число стихов в note);
+#	H3501 (25-08-2026): у всех 18 парв есть файлы, но сегмент ru не гарантирует перевод
+#	в SamudraManthanam/web/corpus_builder/jsonl/ (см. уточнения для XII и XIII в note);
 #	контентная сверка с печатным изданием проведена пока только для парвы 5 (стих 5.145.21
 #	корпуса сверен с PWG ni√viś caus. 8, svarājye).
 parvan	name_ru	name_iast	volume_ru	translator	year	publisher	series	scan	confidence	source	note
@@ -22,8 +22,8 @@ parvan	name_ru	name_iast	volume_ru	translator	year	publisher	series	scan	confide
 9	Шальяпарва	Śalyaparvan	Кн. 9	В. И. Кальянов	1996	СПб.: Наука	Литературные памятники	есть	series-standard	SamudraManthanam/web/corpus_builder/jsonl/09_mahabharata-shalyaparva.jsonl	533 пар; последний том, подготовленный В. И. Кальяновым
 10	Сауптикапарва	Sauptikaparvan	Кн. 10–11 (один том)	Я. В. Васильков, С. Л. Невелева	1998	М.: Наука	Литературные памятники	есть	series-standard	SamudraManthanam/web/corpus_builder/jsonl/10_mahabharata-sauptikaparva.jsonl	85 пар
 11	Стрипарва	Strīparvan	Кн. 10–11 (один том)	Я. В. Васильков, С. Л. Невелева	1998	М.: Наука	Литературные памятники	есть	series-standard	SamudraManthanam/web/corpus_builder/jsonl/11_mahabharata-striparva.jsonl	122 пары
-12	Шантипарва	Śāntiparvan	нет печатного полного издания	цифровая полная копия в организации; печатная атрибуция открыта	—	—	—	есть	needs-check	SamudraManthanam/web/corpus_builder/jsonl/12_mahabharata-shantiparva.jsonl	12692 пары, главы 1–353 — ПОЛНЫЙ текст; чей это перевод при отсутствии полного печатного (частично Мокшадхарма и Нараяния — Б. Л. Смирнов, 1961/1983) — сверить
-13	Анушасанапарва	Anuśāsanaparvan	нет печатного полного издания	цифровая полная копия в организации; печатная атрибуция открыта	—	—	—	есть	needs-check	SamudraManthanam/web/corpus_builder/jsonl/13_mahabharata-anushasanaparva.jsonl	6537 пар, главы 1–154 — полный текст; «самая длинная непереведённая парва» устарело (H3501)
+12	Шантипарва	Śāntiparvan	полного перевода нет в файле	С. Л. Невелева (гл. 1–7)	2017	Письменные памятники Востока, т. 14, № 4, с. 5–22	—	частично	needs-check	SamudraManthanam/web/corpus_builder/jsonl/12_mahabharata-shantiparva.jsonl	SamudraManthanam@d6475eca: из 12692 блоков 21 с текстом перевода (гл. 1–7), 12670 только с многоточием, 1 только с многоточием и указанием говорящего (12.168.47). Для гл. 174–335 проверить отдельно Б. Л. Смирнова (РГБ 01001155326); нумерацию не переносить автоматически.
+13	Анушасанапарва	Anuśāsanaparvan	полного перевода нет в файле	не установлен	—	—	—	нет текста RU	needs-check	SamudraManthanam/web/corpus_builder/jsonl/13_mahabharata-anushasanaparva.jsonl	SamudraManthanam@d6475eca: во всех 6537 блоках (гл. 1–154) на стороне RU только многоточие. Это проверка файла, не вывод об отсутствии переводов в других источниках.
 14	Ашвамедхикапарва	Āśvamedhikaparvan	Кн. 14	Я. В. Васильков, С. Л. Невелева	2003	М.: Наука	Литературные памятники	есть	series-standard	SamudraManthanam/web/corpus_builder/jsonl/14_mahabharata-ashvamedhikaparva.jsonl	517 пар; Анугита (14.16–50) отдельно переведена Б. Л. Смирновым
 15	Ашрамавасикапарва	Āśramavāsikaparvan	Кн. 15–18 (один том)	Я. В. Васильков, С. Л. Невелева	2005	М.: Наука	Литературные памятники	есть	series-standard	SamudraManthanam/web/corpus_builder/jsonl/15_mahabharata-ashramavasikaparva.jsonl	162 пары
 16	Маусалапарва	Mausalaparvan	Кн. 15–18 (один том)	Я. В. Васильков, С. Л. Невелева	2005	М.: Наука	Литературные памятники	есть	org-verified	SamudraManthanam/web/corpus_builder/jsonl/16_mahabharata-mausalaparva.jsonl	42 пары; есть также неопубликованный перевод А. Игнатьева (mahabharata-mausalaparva-ignatiev.jsonl)
