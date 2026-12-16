@@ -25,6 +25,7 @@ import argparse
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -49,6 +50,11 @@ HEADING = re.compile(r"^#{2,4}\s*§\s*(\d+)([a-z]?)\s*[.—–:-]", re.M)
 INDEX_ENTRY = re.compile(r"\[§\s*(\d+)([a-z]?)\s*[.—–:-]")
 INDEX_ENTRY_BARE = re.compile(
     r"^-\s*(?:[🔴🟠🟡🟢🔵🟣⚫🟤]\s*)?§\s*(\d+)([a-z]?)\s*[.—–:-]", re.M)
+# For multiplicity, count only the primary number on each Index bullet, not
+# another linked reference on that row or a linked example in ordinary prose.
+INDEX_ROW = re.compile(
+    r"^-[ \t]+(?:[🔴🟠🟡🟢🔵🟣⚫🟤][ \t]*)?\[?§[ \t]*(\d+)([a-z]?)[ \t]*[.—–:-]")
+INDEX_FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 MARKER = re.compile(r"currently\s*§\s*(\d+)")
 
 
@@ -85,6 +91,25 @@ def index_block(text):
     return rest[:nxt.start()] if nxt else rest
 
 
+def index_row_counts(idx):
+    """Count top-level Index bullets, skipping fenced Markdown examples."""
+    counts = Counter()
+    fence = ""
+    for line in idx.splitlines():
+        marker = INDEX_FENCE.match(line)
+        if marker:
+            run, tail = marker.groups()
+            if not fence:
+                fence = run
+            elif run.startswith(fence) and not tail.strip():
+                fence = ""
+            continue
+        row = None if fence else INDEX_ROW.match(line)
+        if row and not row[2]:
+            counts[int(row[1])] += 1
+    return counts
+
+
 def check_findings_index(defects, text):
     idx = index_block(text)
     if idx is None:
@@ -101,6 +126,9 @@ def check_findings_index(defects, text):
     if dangling:
         defects.append(f"FINDINGS.md: {len(dangling)} Index row(s) with no heading "
                        f"(dangling): " + ", ".join(f"§{n}" for n in dangling))
+    for n, count in sorted(index_row_counts(idx).items()):
+        if n in head_nums and count > 1:
+            defects.append(f"FINDINGS.md: duplicate Index row §{n} ({count} rows)")
 
 
 def check_marker(defects, text):
