@@ -11,11 +11,10 @@ asset of H3152.
 
 Reads ``data/mbh_russian_editions.tsv``, 18 rows, one per parvan.
 
-Two parvans have no complete Russian translation and say so **in words** rather
-than with an empty cell — Śānti (12) and Anuśāsana (13). Śānti is the larger
-gap in practice: PWG cites it heavily (5,647 Mahābhārata citations in the store,
-a large share from parvan 12) and only Mokṣadharma and Nārāyaṇīya have ever been
-put into Russian, by Smirnov, outside the academic series.
+Two parvans lack a complete Russian translation in the indexed digital witness.
+Śānti (12) carries a published excerpt; Anuśāsana (13) has empty markers.
+A row tagged as Russian is not evidence of a translation. These findings do
+not establish absence of translations in other editions.
 
 Confidence is a column, not a footnote
 --------------------------------------
@@ -58,6 +57,7 @@ CONFIDENCE = (ORG_VERIFIED, SERIES_STANDARD, NEEDS_CHECK)
 #: how a row without a published translation is written, so the absence is a
 #: statement and never an empty cell
 NO_EDITION = "нет издания"
+INCOMPLETE_FILE = "полного перевода нет в файле"
 
 _rows = None
 
@@ -91,6 +91,10 @@ def describe(parvan):
     r = for_parvan(parvan)
     if not r:
         return None
+    if r["volume_ru"] == INCOMPLETE_FILE:
+        return "{} ({}): {}; {}. {} [{}]".format(
+            r["name_ru"], r["name_iast"], r["volume_ru"],
+            r["translator"], r["note"], r["confidence"])
     if r["volume_ru"] == NO_EDITION:
         return "{} ({}): полного русского перевода нет — {}".format(
             r["name_ru"], r["name_iast"], r["note"])
@@ -130,15 +134,16 @@ def selftest():
              if v is None or not str(v).strip()]
     check(not empty, "no empty cell in any row ({!r})".format(empty[:4]))
 
-    # absence is written in words, never left blank
+    # Only the pinned file is being audited, not every published translation.
     for p in (12, 13):
         r = rows[p]
-        check(r["volume_ru"] == NO_EDITION and "нет" in r["translator"],
-              "parvan %d records the absence of a translation in words: %r"
-              % (p, r["translator"]))
-    check(describe(12).startswith("Шантипарва"), "describe() for a gap parvan")
-    check("полного русского перевода нет" in describe(13),
-          "describe() says so plainly for Anuśāsana")
+        check(r["volume_ru"] == INCOMPLETE_FILE and r["confidence"] == NEEDS_CHECK
+              and INCOMPLETE_FILE in describe(p),
+              "parvan %d scopes missing coverage to the indexed file" % p)
+    check(rows[12]["scan"] == "частично" and "12.168.47" in describe(12),
+          "distinguishes the published excerpt from a speaker cue")
+    check(rows[13]["scan"] == "нет текста RU" and "6537" in describe(13),
+          "distinguishes Russian slots from translated text")
 
     # every confidence value is from the vocabulary — no ad-hoc third state
     bad = sorted({r["confidence"] for r in rows.values()} - set(CONFIDENCE))
@@ -147,7 +152,7 @@ def selftest():
     # the org-verified rows must name the file that verifies them
     for p, r in rows.items():
         if r["confidence"] == ORG_VERIFIED:
-            check("/" in r["source"] and r["source"].endswith(("json", "txt")),
+            check("/" in r["source"] and r["source"].endswith((".json", ".jsonl", ".txt")),
                   "parvan %d cites the file that verifies it: %s" % (p, r["source"]))
 
     # the multi-parvan volumes agree with one another
