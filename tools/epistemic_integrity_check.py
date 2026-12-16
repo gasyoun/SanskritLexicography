@@ -83,19 +83,9 @@ def check_duplicates(defects, name, text):
 
 
 def index_block(text):
-    """The lines of FINDINGS.md's `## Index` section (up to the next `## `)."""
-    m = re.search(r"^##\s+Index\s*$", text, re.M)
-    if not m:
-        return None
-    rest = text[m.end():]
-    nxt = re.search(r"^##\s+(?!Index)", rest, re.M)
-    return rest[:nxt.start()] if nxt else rest
-
-
-def index_row_counts(text):
-    """Count top-level bullets in the Index section outside Markdown fences."""
-    counts = Counter()
-    in_index = False
+    """Return contiguous, non-fenced spans in FINDINGS.md's `## Index` section."""
+    spans = None
+    current = []
     fence = ""
     for line in text.splitlines():
         marker = INDEX_FENCE.match(line)
@@ -103,6 +93,9 @@ def index_row_counts(text):
             run, tail = marker.groups()
             if not fence:
                 fence = run
+                if spans is not None and current:
+                    spans.append("\n".join(current))
+                    current.clear()
             elif run.startswith(fence) and not tail.strip():
                 fence = ""
             continue
@@ -110,24 +103,38 @@ def index_row_counts(text):
             continue
         heading = SECTION_HEADING.match(line)
         if heading:
-            if in_index:
+            if spans is not None:
                 break
-            in_index = heading[1] == "Index"
+            if heading[1] == "Index":
+                spans = []
             continue
-        row = INDEX_ROW.match(line) if in_index else None
-        if row and not row[2]:
-            counts[int(row[1])] += 1
+        if spans is not None:
+            current.append(line)
+    if spans is not None and current:
+        spans.append("\n".join(current))
+    return spans
+
+
+def index_row_counts(spans):
+    """Count primary, nonsuffixed bullets without changing the legacy ref grammar."""
+    counts = Counter()
+    for span in spans:
+        for line in span.splitlines():
+            row = INDEX_ROW.match(line)
+            if row and not row[2]:
+                counts[int(row[1])] += 1
     return counts
 
 
 def check_findings_index(defects, text):
-    idx = index_block(text)
-    if idx is None:
+    spans = index_block(text)
+    if spans is None:
         defects.append("FINDINGS.md: no `## Index` section found")
         return
     head_nums = {n for n, suf in headings(text) if suf == ""}
-    idx_nums = {int(n) for n, suf in INDEX_ENTRY.findall(idx) if suf == ""}
-    idx_nums |= {int(n) for n, suf in INDEX_ENTRY_BARE.findall(idx) if suf == ""}
+    # Apply the existing patterns to each span so removing a fence can't join two rows.
+    idx_nums = {int(n) for span in spans for n, suf in INDEX_ENTRY.findall(span) if suf == ""}
+    idx_nums |= {int(n) for span in spans for n, suf in INDEX_ENTRY_BARE.findall(span) if suf == ""}
     missing = sorted(head_nums - idx_nums)
     dangling = sorted(idx_nums - head_nums)
     if missing:
@@ -136,9 +143,7 @@ def check_findings_index(defects, text):
     if dangling:
         defects.append(f"FINDINGS.md: {len(dangling)} Index row(s) with no heading "
                        f"(dangling): " + ", ".join(f"§{n}" for n in dangling))
-    # Multiplicity sees the full document: a display of "## ..." in a fenced
-    # example is not the end of the Index. Keep the legacy parity checks above.
-    for n, count in sorted(index_row_counts(text).items()):
+    for n, count in sorted(index_row_counts(spans).items()):
         if n in head_nums and count > 1:
             defects.append(f"FINDINGS.md: duplicate Index row §{n} ({count} rows)")
 

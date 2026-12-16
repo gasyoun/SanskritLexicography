@@ -73,6 +73,23 @@ class EpistemicIndexRowsTest(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn("FINDINGS.md: duplicate Index row §1 (2 rows)", result.stderr)
 
+    def test_first_real_row_after_fenced_h2_is_not_missing(self):
+        result = self.run_fixture([
+            LINKED, "~~~markdown", "## An example heading", "- §9. Example only", "~~~",
+            BETA, "- §7a. Ignored suffix without a finding",
+        ])
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_real_dangling_row_after_fenced_h2_is_detected(self):
+        result = self.run_fixture([
+            LINKED, BETA,
+            "~~~markdown", "## An example heading", "- §14. Example only", "~~~",
+            "- §9. Actual dangling row",
+        ])
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("1 Index row(s) with no heading (dangling): §9", result.stderr)
+        self.assertNotIn("§14", result.stderr)
+
     def test_missing_and_dangling_diagnostics_preserved(self):
         result = self.run_fixture([LINKED, "- §9. No heading"])
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
