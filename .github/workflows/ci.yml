@@ -44,6 +44,10 @@ jobs:
         with:
           fetch-depth: 2
       - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.11"
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
       - run: pip install pyyaml
       - name: Validate all YAML
         run: |
@@ -67,6 +71,8 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.11"
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
       - name: Gate selftest (positive and negative controls)
         run: python tools/utf8_gate.py --selftest
       - name: Refuse non-UTF-8 tracked text files
@@ -87,6 +93,8 @@ jobs:
         uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.11"
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
       - if: steps.check.outputs.has_python == 'true'
         run: pip install ruff
       - if: steps.check.outputs.has_python == 'true'
@@ -100,6 +108,8 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.11"
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
       - run: pip install pytest "sanskrit-util @ git+https://github.com/sanskrit-lexicon/sanskrit-util@e977c66ae422c0e7369e1b71cfa734b180578aa2#subdirectory=py"
       - run: python tests/run_offline_suite.py
 
@@ -113,6 +123,8 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.11"
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
       - uses: actions/setup-node@v7
         with:
           node-version: "20"
@@ -539,6 +551,8 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.11"
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
       - run: pytest docs_site/test_docs_site.py -q
 
