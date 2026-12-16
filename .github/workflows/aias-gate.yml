@@ -19,6 +19,9 @@ on:
   pull_request:
   push:
     branches: [master]
+concurrency:
+  group: aias-gate-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
