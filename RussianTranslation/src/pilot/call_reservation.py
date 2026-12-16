@@ -225,7 +225,8 @@ def _read(path):
                 or next_ordinal != spent + 1):
             raise ValueError('{}: reservation counters are inconsistent'.format(run_id))
         ids, idempotency_keys, ordinals = set(), set(), []
-        for item in reservations:
+        normalized_telemetry = {}
+        for index, item in enumerate(reservations):
             if (not isinstance(item, dict)
                     or not isinstance(item.get('reservation_id'), str)
                     or not item['reservation_id']
@@ -244,7 +245,11 @@ def _read(path):
                     raise ValueError('{}: reservation idempotency key is invalid'.format(run_id))
                 idempotency_keys.add(idempotency_key)
             if item.get('finalized'):
-                normalize_telemetry(item.get('telemetry'))
+                # Normalize ONCE per item per read: the usage cross-check below needs the
+                # same canonical telemetry, and re-deriving it doubled the validation work
+                # on every ledger read (measured 16-12-2026: the read path is the
+                # second-largest cost of a paid-call run behind the durable write).
+                normalized_telemetry[index] = normalize_telemetry(item.get('telemetry'))
                 evidence = item.get('finalization_evidence')
                 if evidence is not None and not isinstance(evidence, dict):
                     raise ValueError('{}: finalization evidence is invalid'.format(run_id))
@@ -257,11 +262,11 @@ def _read(path):
         if usage is not None:
             expected = _empty_usage()
             expected['pending_calls'] = 0
-            for item in reservations:
+            for index, item in enumerate(reservations):
                 if not item.get('finalized'):
                     expected['pending_calls'] += 1
                     continue
-                telemetry = normalize_telemetry(item['telemetry'])
+                telemetry = normalized_telemetry[index]
                 for name in TOKEN_FIELDS:
                     expected[name] += telemetry[name]
                 expected['observed_cost_usd'] += telemetry['observed_cost_usd']
@@ -303,7 +308,10 @@ def _write(path, value):
     tmp = '%s.tmp.%d.%s' % (path, os.getpid(), uuid.uuid4().hex)
     try:
         with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
-            json.dump(value, f, ensure_ascii=False, indent=1)
+            # One string, one write: json.dump(indent=1) emits the document as thousands of
+            # tiny write() calls (measured 16-12-2026), and the file bytes are IDENTICAL
+            # because json.dumps runs the same encoder with the same options.
+            f.write(json.dumps(value, ensure_ascii=False, indent=1))
             f.write('\n')
             f.flush()
             os.fsync(f.fileno())
