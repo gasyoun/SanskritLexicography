@@ -721,7 +721,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "H1624",
     "verified_sha256": {
       "src/promote_final_cards.py": "f5f8118865a29fec3258cf92390ecb4b5509d6134ba5da9f4312f175c285c8f3",
-      "src/microstructure.py": "37596c9191ed41fa5d76f018e0797e93d9302fe2cbec99486308ffda84adad1e",
+      "src/microstructure.py": "5115f46b4683ec38f13ed03cb513448ceef4ce2efc6e31b8f28219c894c6aba2",
       "src/pilot/enrich_portrait_government.py": "dcbcaaeabd4754436c295ad08eaf18acefab8cf9263fe2262d7f92c6ecf49660",
       "src/annotate_government.py": "ff00bdce1aa9174d726edfbb516ed938125d2e0aa003ca8e5f86ca81ffafc153",
       "src/government_census.py": "be4331980ff0696d36107217ec05f0aaeaec843f2f35edf6dacfbb2d0b188a65"
@@ -748,7 +748,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "src/form_labels.py": "ddd51c21bc86e84cf1abbc46ba78fdb477d1906283a3deae4a840b6bbd38311b",
       "src/annotate_form_labels.py": "267cecdef3be3b8ca3cece9c33422016b323ec653d3ac4b9c600a6771ba4493a",
       "src/promote_final_cards.py": "f5f8118865a29fec3258cf92390ecb4b5509d6134ba5da9f4312f175c285c8f3",
-      "src/microstructure.py": "37596c9191ed41fa5d76f018e0797e93d9302fe2cbec99486308ffda84adad1e",
+      "src/microstructure.py": "5115f46b4683ec38f13ed03cb513448ceef4ce2efc6e31b8f28219c894c6aba2",
       "src/pilot/gen_opt_harness2.py": "05fb183738e7f0b5816a9011de08f7d11a7871c6d74459c0bab4bb9e5b105e4e"
     }
   },
@@ -772,7 +772,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "src/form_labels.py": "ddd51c21bc86e84cf1abbc46ba78fdb477d1906283a3deae4a840b6bbd38311b",
       "src/annotate_form_labels.py": "267cecdef3be3b8ca3cece9c33422016b323ec653d3ac4b9c600a6771ba4493a",
       "src/promote_final_cards.py": "f5f8118865a29fec3258cf92390ecb4b5509d6134ba5da9f4312f175c285c8f3",
-      "src/microstructure.py": "37596c9191ed41fa5d76f018e0797e93d9302fe2cbec99486308ffda84adad1e"
+      "src/microstructure.py": "5115f46b4683ec38f13ed03cb513448ceef4ce2efc6e31b8f28219c894c6aba2"
     }
   },
   {
@@ -1910,7 +1910,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "src/citation_edges.py": "e9ebe19853b9541a7e283fd6ff089eea3de81ff00ca640c410cbc51183cb04c0",
       "src/annotate_citation_edges.py": "b5462244bcaa5c5712b73bd1c67ae5414549f2fd55760d6704dc5559218a701c",
       "src/promote_final_cards.py": "f5f8118865a29fec3258cf92390ecb4b5509d6134ba5da9f4312f175c285c8f3",
-      "src/microstructure.py": "37596c9191ed41fa5d76f018e0797e93d9302fe2cbec99486308ffda84adad1e",
+      "src/microstructure.py": "5115f46b4683ec38f13ed03cb513448ceef4ce2efc6e31b8f28219c894c6aba2",
       "src/pilot/gen_opt_harness2.py": "05fb183738e7f0b5816a9011de08f7d11a7871c6d74459c0bab4bb9e5b105e4e"
     }
   },
@@ -2223,8 +2223,8 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "note": "H2684 Track B is the Wave-1 German to Russian fragment TM route. The runner is opt-in via --route grok-4.6 and does not change default headless or EN production routes. An EN fragment wave needs its own prompt, residue gate, and independent judge packet; it is not a silent same-session port.",
     "tracking": "H2684",
     "verified_sha256": {
-      "src/pwg_tm_generate.py": "d00f4fd78f709156df785e0c40152adc15a9c1036a2254d334a7c8f8111f3ce1",
-      "src/pwg_tm_gates.py": "96699d465e72c180b4065447734fa0472445ededf64068c0f89660721adf29c6",
+      "src/pwg_tm_generate.py": "92d2fd738b1fdc1d507d887d30482bccd1b82ded8537cc45710d857c1020b935",
+      "src/pwg_tm_gates.py": "e24be30a8bb6aa99f168ab7403b7b1b955b1cdf7c27d314ec60af04f5ab74710",
       "src/pwg_tm_quality.py": "42b7c292f2d2aa28eba3bdb483caaa4509e1ae0c9d4c27ea0fc145c42950531e"
     }
   },

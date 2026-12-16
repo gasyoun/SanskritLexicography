@@ -165,6 +165,9 @@ RU_MAP = {
     # usage / register labels, same class as Bein./N. pr. above:
     'euphem.': 'эвфем.', 'myst.': 'мист.', 'metr.': 'метр.',
     'etymol.': 'этимол.', 'Patron.': 'патроним.',
+    # PWG also prints the lower-case label. Both readings are checked
+    # in Cologne's pwgab table; these are editorial, not grammar labels.
+    'patron.': 'патроним.', 'geschr.': 'написано',
 }
 
 # Bucket B — grammatical-category sigla that STAY international Latin in the RU

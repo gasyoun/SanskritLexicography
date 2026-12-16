@@ -10,14 +10,16 @@ in a named quarantine tier. Resume from checkpoint. Never silent-drop.
   python src/pwg_tm_generate.py run --route grok-4.6 --drafts FILE --limit 12 --out-dir DIR
   python src/pwg_tm_generate.py drain --route grok-4.6 --resume --seed-dir SLICE --out-dir DIR
   python src/pwg_tm_generate.py needed --route grok-4.6 --out-dir DIR
-  python src/pwg_tm_generate.py refill --route grok-4.6 --drafts FILE --out-dir DIR
+  # v2 refill: rerun with --drafts into a NEW directory; refill is legacy only.
   python src/pwg_tm_generate.py reconcile --out-dir DIR
 """
 from __future__ import annotations
 
 import argparse
-import gc
+from collections import Counter
 import json
+import hashlib
+from pathlib import Path
 import os
 import re
 import sys
@@ -34,11 +36,13 @@ import pwg_tm_canonical as C  # noqa: E402
 import pwg_tm_fragmentize as F  # noqa: E402
 import pwg_tm_gates as G  # noqa: E402
 import pwg_tm_wave2_policy as W2  # noqa: E402
-from rt_io import append_jsonl, save_json  # noqa: E402
+from promote_lock import PromoteClaim
+from pilot.window_common import atomic_write_json
+from rt_io import append_jsonl, iter_jsonl, save_json  # noqa: E402
 
 ROUTE_ID = 'grok-4.6'
 MODEL_ID = 'grok-4.6'
-PIPELINE_VERSION = 'pwg_tm_generate.v1'
+PIPELINE_VERSION = 'pwg_tm_generate.v2'
 PROMPT_NAME = 'grok46_fragment_v1'
 PROMPT_PATH = os.path.join(HERE, 'pwg_tm_prompts', 'grok46_fragment_v1.txt')
 DEFAULT_PRODUCTION_ROUTE = None
@@ -240,23 +244,6 @@ def load_checkpoint(path):
         return json.load(f)
 
 
-_FID_RE = re.compile(r'"fragment_id"\s*:\s*"([^"]+)"')
-
-
-def load_seen_ids(out_dir):
-    seen = set()
-    for name in ('promoted.jsonl', 'quarantine.jsonl'):
-        path = os.path.join(out_dir, name)
-        if not os.path.exists(path):
-            continue
-        with open(path, encoding='utf-8') as f:
-            for line in f:
-                m = _FID_RE.search(line)
-                if m:
-                    seen.add(m.group(1))
-    return seen
-
-
 def records_from_pwg(path, wanted):
     import pwg_mask
     import microstructure as M
@@ -280,17 +267,17 @@ def records_from_pwg(path, wanted):
     return found
 
 
-def source_publication(rec):
+def source_publication(rec, suffix=''):
     import microstructure as M
     units = []
-    for seg in M.split_senses(rec['body']):
-        tag = seg['n'] if not seg.get('sub') else '%s%s' % (seg['n'], seg['sub'])
+    for seg in M.split_senses(rec['body'], preserve_head=True):
+        tag = M.sense_path(seg)
         units.append({'tag': tag, 'german': seg['text'], 'russian': ''})
-    if not units:
-        units = [{'tag': '1', 'german': rec['body'], 'russian': ''}]
+    if ''.join(unit['german'] for unit in units) != rec['body']:
+        raise SystemExit('PWG sense boundary lost source text: ' + rec['k1'])
     return {
         'schema': 'pwg.translation_memory.publication.v1',
-        'tm_record_id': 'wave1b:src:%s:%s' % (rec['k1'], rec['h'] or '0'),
+        'tm_record_id': 'wave1b:src:%s:%s%s' % (rec['k1'], rec['h'] or '0', suffix),
         'record_type': 'wave1b_source',
         'lang': 'ru',
         'trust_level': 'suggestion',
@@ -314,8 +301,18 @@ def source_publication(rec):
 def extract_records(pwg_recs, generated_at=None):
     generated_at = generated_at or C.utc_now()
     parents, fragments = [], []
+    # Addenda often share both k1 and an empty <h> with the main record.
+    # Keep existing addresses for unambiguous records. In collisions only,
+    # bind each fragment to the printed Cologne locus, including decimal L.
+    counts = Counter((r['k1'], r['h'] or '0') for r in pwg_recs)
     for rec in pwg_recs:
-        pub = source_publication(rec)
+        suffix = ''
+        if counts[rec['k1'], rec['h'] or '0'] > 1:
+            locus = re.match(r'<L>([\d.]+)<pc>', rec.get('header', ''))
+            if not locus:
+                raise SystemExit('ambiguous PWG record without L: %s' % rec['k1'])
+            suffix = ':L' + locus[1]
+        pub = source_publication(rec, suffix)
         parent = C.migrate_publication(pub, generated_at=generated_at)
         parents.append(parent)
         fragments.extend(F.fragmentize_record(parent))
@@ -368,22 +365,25 @@ def deterministic_target(fragment):
     return None, None
 
 
-def stamp_generation(fragment, *, origin, usage=None):
+def stamp_generation(fragment, *, origin, usage=None, prompt_hash=None):
     out = dict(fragment)
     src = out.get('source_string') or ''
     gen = {
         'model_id': MODEL_ID,
         'route_id': ROUTE_ID,
         'prompt_name': PROMPT_NAME,
-        'prompt_sha256': prompt_sha256(),
+        'prompt_sha256': prompt_hash or prompt_sha256(),
         'pipeline_version': PIPELINE_VERSION,
         'gate_version': G.GATE_VERSION,
         'source_hash': out.get('source_hash') or C.sha256_text(src),
         'origin': origin,
         'usage': usage or {'input_tokens': 0, 'output_tokens': 0, 'cost_usd': 0.0},
     }
+    # A target filled without a model call is NOT a new Grok translation.
+    if origin not in ('grok-4.6-live', 'grok-4.6-draft'):
+        gen['model_id'] = 'none:local'
     out['generation'] = gen
-    out['model_version'] = MODEL_ID
+    out['model_version'] = gen['model_id']
     out['pipeline_version'] = PIPELINE_VERSION
     out['lang'] = out.get('lang') or 'ru'
     if out.get('target_string') is not None:
@@ -398,6 +398,8 @@ def load_drafts(path):
     for row in C.read_jsonl(path):
         fid = row.get('fragment_id')
         if fid:
+            if fid in out and out[fid] != row:
+                raise SystemExit('conflicting drafts: %s' % fid)
             out[fid] = row
     return out
 
@@ -408,49 +410,128 @@ GLOSS_SPAN = re.compile(r'\{%.*?%\}', re.S)
 def merge_glosses(source, gloss_map):
     def repl(match):
         key = match.group(0)
-        return gloss_map.get(key, key)
-    return GLOSS_SPAN.sub(repl, source or '')
+        return gloss_map.get(key) or key
+    merged = GLOSS_SPAN.sub(repl, source or '')
+    # A narrow PWG convention: a bare German 'im' or 'in' *between*
+    # two citations, not inside either protected span. No prose guessing.
+    if merged != source:
+        merged = re.sub(r'(?<=</ls>)_(?:im|in)_(?=<ls\b)', '_в_', merged)
+    return merged
 
 
 def source_lexicon_key(fragment_class, source_string):
     return '%s\t%s' % (fragment_class or '', C._norm_reuse(source_string))
 
 
-def build_source_lexicon(publication_path, extra_paths=None):
-    """Exact class+source reuse. Lemma address is not required; same German
-    gloss/formula may be reused across headwords. Sense wrappers are excluded.
+def load_glossary(path):
+    """Opt-in, exact *whole* German gloss -> RU proposal. No fuzzy matching."""
+    pairs = {}
+    if path:
+        with open(path, encoding='utf-8-sig') as f:
+            for n, line in enumerate(f, 1):
+                values = line.rstrip('\r\n').split('\t')
+                if len(values) != 2 or not all(v.strip() for v in values):
+                    raise SystemExit('invalid glossary row %d' % n)
+                source, target = ('{%' + value + '%}' for value in values)
+                if (source in pairs or W2.is_denied_short_gloss(source)
+                        or not G.CYR_RE.search(target)
+                        or G.structure_flags(source, target)
+                        or G.surface_form_flags(source, target)):
+                    raise SystemExit('ambiguous or invalid glossary row %d' % n)
+                pairs[source] = target
+    return pairs
+
+
+def _admit(mapping, key, value):
+    # Identical repeated evidence is fine. Conflicting evidence never wins
+    # on the accidental order of the file, set iteration or processing window.
+    if key not in mapping:
+        mapping[key] = value
+    elif mapping[key] != value:
+        mapping[key] = None
+
+
+def _indexes(publication_path, extra_paths=(), wanted=None):
+    """Stream the publication once. Build full context IDs only for requested
+    lemmas. Other lemmas contribute just aligned gloss pairs, not 100k unused
+    citation, example and grammar objects. Never guess unaligned glosses.
     """
-    index = {}
+    lex, exact = {}, {}
 
     def add(klass, src, tgt):
-        if klass not in SOURCE_REUSE_CLASSES:
-            return
-        if not src or tgt is None or not str(tgt).strip():
-            return
-        if not W2.allow_exact_source_reuse(src, klass):
+        if (klass not in SOURCE_REUSE_CLASSES or not src or not tgt
+                or not tgt.strip() or not W2.allow_exact_source_reuse(src, klass)):
             return
         key = source_lexicon_key(klass, src)
-        if key not in index:
-            index[key] = tgt
+        _admit(lex, key, tgt)
 
-    if publication_path and os.path.exists(publication_path):
-        pubs = C.read_jsonl(publication_path)
-        parents = [
-            C.migrate_publication(p, generated_at='1970-01-01T00:00:00Z')
-            for p in pubs]
-        for frag in F.fragmentize_rows(parents):
-            add(frag.get('fragment_class'), frag.get('source_string'),
-                frag.get('target_string'))
-    for path in extra_paths or []:
-        if not path or not os.path.exists(path):
+    for pub in iter_jsonl(publication_path):
+        if (pub.get('lang') != 'ru' or pub.get('reuse_policy') != 'auto_exact'
+                or pub.get('gate_status') not in ('pass', 'legacy_promoted')):
             continue
-        for row in C.read_jsonl(path):
+        if wanted is None or C.lemma_of(pub) in wanted:
+            parent = C.migrate_publication(pub, generated_at='1970-01-01T00:00:00Z')
+            for row in F.fragmentize_record(parent):
+                src, tgt = row['source_string'], row['target_string']
+                if not tgt or W2.is_denied_short_gloss(src):
+                    continue
+                key = row['reuse_key']
+                if key not in exact:
+                    exact[key] = row
+                elif exact[key] and exact[key]['target_string'] != tgt:
+                    exact[key] = None
+        for _, de, ru, _, _ in C.sense_units(pub):
+            if '{%' not in de:
+                continue
+            srcs = F.GLOSS_FULL.findall(F._rejoin_is_interrupted_glosses(de))
+            tgts = F.GLOSS_FULL.findall(F._rejoin_is_interrupted_glosses(ru))
+            for src, tgt in F._pair(srcs, tgts):
+                add('definition_gloss', src, tgt)
+    for path in extra_paths or ():
+        for row in iter_jsonl(path):
+            if (row.get('lang', 'ru') != 'ru'
+                    or row.get('gate_status') == 'fail'
+                    or row.get('reuse_policy') == 'suggest_only'):
+                continue
             add(row.get('fragment_class'), row.get('source_string'),
                 row.get('target_string') or row.get('target'))
-    return index
+    return ({k: v for k, v in lex.items() if v},
+            {k: v for k, v in exact.items() if v})
 
 
-def apply_targets(fragments, drafts, reuse_index, source_lexicon=None):
+def build_source_lexicon(publication_path, extra_paths=None):
+    return _indexes(publication_path, extra_paths, wanted=set())[0]
+
+
+def _scope(frag):
+    # The fragmentizer numbers glosses as sense ordinal * 1000 + position.
+    # Text alone, and even a repeated printed sense tag, are unsafe keys.
+    ctx = frag.get('context') or {}
+    ordinal = ctx.get('local_index', 0)
+    if frag.get('fragment_class') == 'definition_gloss':
+        ordinal //= 1000
+    return (frag.get('parent_record_id'), ctx.get('homonym'), ordinal)
+
+
+def _eligible_gloss(row):
+    src, tgt = row.get('source_string'), row.get('target_string')
+    if not src or not tgt:
+        return False
+    ph = placeholder_ru(src)
+    return (not G.structure_flags(src, tgt) and G.CYR_RE.search(tgt)
+            and not G.surface_form_flags(src, tgt)
+            and (ph is None or tgt.strip() == '{%' + ph + '%}'))
+
+
+def _window_indexes(args, wanted):
+    if args.no_reuse:
+        return {}, {}
+    return _indexes(args.publication or C.DEFAULT_PUBLICATION, args.lexicon_extra, wanted)
+
+
+def apply_targets(fragments, drafts, reuse_index, source_lexicon=None, glossary=None):
+    glossary = glossary or {}
+    prompt_hash = prompt_sha256()
     filled = []
     stats = {
         'reuse_exact': 0, 'deterministic': 0, 'drafted': 0,
@@ -462,7 +543,11 @@ def apply_targets(fragments, drafts, reuse_index, source_lexicon=None):
     for frag in fragments:
         src = frag.get('source_string') or ''
         frag = dict(frag)
+        if frag.get('source_hash') and frag['source_hash'] != C.sha256_text(src):
+            raise SystemExit('fragment source hash mismatch: %s' % frag.get('fragment_id'))
         frag['source_hash'] = C.sha256_text(src)
+        frag['target_string'] = frag['target_hash'] = None
+        klass = frag.get('fragment_class')
         origin = None
         usage = {'input_tokens': 0, 'output_tokens': 0, 'cost_usd': 0.0}
         reuse_key = frag.get('reuse_key')
@@ -471,7 +556,15 @@ def apply_targets(fragments, drafts, reuse_index, source_lexicon=None):
         # wave-1-carried rows are how {%an%}/{%einen%} verb phrases re-entered.
         if hit and W2.is_denied_short_gloss(src):
             hit = None
-        if hit and hit.get('target_string') and hit.get('reuse_policy') == 'auto_exact':
+        # Machine-readable abbreviations stay source-identical. Translation
+        # is performed by the renderer (pwg_ab_ru), not inside <ab>.
+        if klass == 'recurring_formula' and PURE_AB.fullmatch(src):
+            frag['target_string'] = src
+            origin = 'copy:ab'
+            stats['deterministic'] += 1
+        elif (hit and hit.get('target_string') and hit.get('reuse_policy') == 'auto_exact'
+              and hit.get('source_string') == src and hit.get('gate_status') != 'fail'
+              and hit.get('lang', 'ru') == 'ru' and not placeholder_ru(src)):
             frag['target_string'] = hit['target_string']
             origin = 'exact_reuse'
             stats['reuse_exact'] += 1
@@ -483,10 +576,17 @@ def apply_targets(fragments, drafts, reuse_index, source_lexicon=None):
                 stats['deterministic'] += 1
             elif frag.get('fragment_id') in drafts:
                 row = drafts[frag['fragment_id']]
+                if (row.get('source_string', src) != src
+                        or row.get('source_hash', frag['source_hash']) != frag['source_hash']):
+                    raise SystemExit('draft source mismatch: %s' % frag['fragment_id'])
                 frag['target_string'] = row.get('target_string')
                 origin = row.get('origin') or 'grok-4.6-draft'
                 usage = row.get('usage') or usage
                 stats['drafted'] += 1
+            elif klass == 'definition_gloss' and src in glossary:
+                frag['target_string'] = glossary[src]
+                origin = 'glossary_proposal'
+                stats['deterministic'] += 1
             else:
                 lex = None
                 if (frag.get('fragment_class') in SOURCE_REUSE_CLASSES
@@ -500,18 +600,14 @@ def apply_targets(fragments, drafts, reuse_index, source_lexicon=None):
                     stats['source_reuse'] += 1
                 else:
                     origin = 'unfilled'
-        if (frag.get('fragment_class') == 'definition_gloss'
-                and frag.get('target_string')):
-            ph = placeholder_ru(src)
-            safe = ph is None or (
-                (frag.get('target_string') or '').strip()
-                == '{%%%s%%}' % ph)
-            if safe:
-                gloss_map[src] = frag['target_string']
+        if klass == 'definition_gloss' and _eligible_gloss(frag):
+            _admit(gloss_map.setdefault(_scope(frag), {}), src, frag['target_string'])
+
         pending.append((frag, origin, usage))
     for frag, origin, usage in pending:
         if origin == 'unfilled' and frag.get('fragment_class') == 'sense':
-            merged = merge_glosses(frag.get('source_string') or '', gloss_map)
+            mapping = gloss_map.get(_scope(frag), {})
+            merged = merge_glosses(frag.get('source_string') or '', mapping)
             if merged != (frag.get('source_string') or '') and GLOSS_SPAN.search(
                     frag.get('source_string') or ''):
                 frag['target_string'] = merged
@@ -521,37 +617,27 @@ def apply_targets(fragments, drafts, reuse_index, source_lexicon=None):
                 stats['unfilled'] += 1
         elif origin == 'unfilled':
             stats['unfilled'] += 1
-        filled.append(stamp_generation(frag, origin=origin, usage=usage))
+        filled.append(stamp_generation(frag, origin=origin, usage=usage, prompt_hash=prompt_hash))
     return filled, stats
 
 
 def reuse_index_from_publication(path):
-    if not path or not os.path.exists(path):
-        return {}
-    pubs = C.read_jsonl(path)
-    parents = [C.migrate_publication(p, generated_at='1970-01-01T00:00:00Z') for p in pubs]
-    index = {}
-    for frag in F.fragmentize_rows(parents):
-        key = frag.get('reuse_key')
-        if not key:
-            continue
-        if frag.get('reuse_policy') != 'auto_exact':
-            continue
-        if not frag.get('target_string'):
-            continue
-        if W2.is_denied_short_gloss(frag.get('source_string')):
-            continue
-        index[key] = frag
-    return index
+    return _indexes(path)[1]
 
 
 def promote_rows(filled):
+    if len({r['fragment_id'] for r in filled}) != len(filled):
+        raise SystemExit('duplicate PWG fragment ID: refusing an ambiguous gate receipt')
     receipts = G.gate_rows(filled)
     by_id = {r['fragment_id']: r for r in receipts}
     promoted, quarantine = [], []
     for frag in filled:
         rec = by_id[frag['fragment_id']]
         row = G.apply_gate(frag, rec)
+        # Passing mechanical checks is not editorial approval. Never
+        # auto-reuse a proposal or a sense assembled from proposals.
+        if rec['ok'] and rec['reuse_policy'] == 'suggest_only':
+            row['review_status'] = 'needs_review'
         if rec['ok']:
             promoted.append(row)
         else:
@@ -562,6 +648,9 @@ def promote_rows(filled):
 def window_keys(queue, *, offset, limit, keys=None, compact=False):
     if keys:
         want = set(keys)
+        unknown = sorted(want - {r['k1'] for r in queue})
+        if unknown:
+            raise SystemExit('unknown queue keys: ' + ', '.join(unknown))
         return [r for r in queue if r['k1'] in want]
     rows = queue[offset:offset + limit] if limit else queue[offset:]
     if compact:
@@ -608,7 +697,7 @@ def add_usage(ledger, usage):
 
 
 def reconcile(queue_rows, processed, promoted, quarantine, missing_source, ledger,
-              manifest):
+              manifest, extracted=None):
     processed_keys = [r['k1'] for r in processed]
     acc = {
         'schema': 'pwg.tm.generate.reconciliation.v1',
@@ -637,35 +726,12 @@ def reconcile(queue_rows, processed, promoted, quarantine, missing_source, ledge
         'ok': True,
     }
     accounted = len(promoted) + len(quarantine)
-    extracted = accounted
-    if extracted != accounted:
+    if extracted is not None and extracted != accounted:
         acc['silent_drops'] = extracted - accounted
         acc['ok'] = False
-    if acc['missing_source_keys'] and not processed_keys:
+    if acc['missing_source_keys'] or not processed_keys:
         acc['ok'] = False
     return acc
-
-
-def write_run(out_dir, promoted, quarantine, receipts, checkpoint, ledger, recon):
-    os.makedirs(out_dir, exist_ok=True)
-    C.write_jsonl(os.path.join(out_dir, 'promoted.jsonl'), promoted)
-    C.write_jsonl(os.path.join(out_dir, 'quarantine.jsonl'), quarantine)
-    C.write_jsonl(os.path.join(out_dir, 'gate_receipts.jsonl'), receipts)
-    save_json(os.path.join(out_dir, 'checkpoint.json'), checkpoint)
-    save_json(os.path.join(out_dir, 'cost_ledger.json'), ledger)
-    save_json(os.path.join(out_dir, 'reconciliation.json'), recon)
-    return recon
-
-
-def count_jsonl(path):
-    if not path or not os.path.exists(path):
-        return 0
-    n = 0
-    with open(path, encoding='utf-8') as f:
-        for line in f:
-            if line.strip():
-                n += 1
-    return n
 
 
 def merge_counter(dst, src):
@@ -696,32 +762,17 @@ def seed_out_dir(out_dir, seed_dir):
     return copied
 
 
-def load_or_build_pwg_cache(pwg_path, wanted, cache_path):
-    cached = {}
-    if cache_path and os.path.exists(cache_path):
-        for rec in C.read_jsonl(cache_path):
-            cached.setdefault(rec['k1'], []).append(rec)
-    missing = set(wanted) - set(cached)
-    if missing and os.path.exists(pwg_path):
-        found = records_from_pwg(pwg_path, missing)
-        new_rows = [rec for k in sorted(missing) for rec in found.get(k, [])]
-        if cache_path and new_rows:
-            append_jsonl(cache_path, new_rows)
-        for rec in new_rows:
-            cached.setdefault(rec['k1'], []).append(rec)
-    return cached
-
-
 def unique_unfilled_rows(filled):
     seen = {}
     rows = []
     for frag in filled:
-        if (frag.get('generation') or {}).get('origin') != 'unfilled':
+        origin = (frag.get('generation') or {}).get('origin')
+        if origin != 'unfilled' and not (origin == 'sense_merge' and not G.gate_fragment(frag)['ok']):
             continue
         klass = frag.get('fragment_class')
         if klass not in ('definition_gloss', 'sense'):
             continue
-        key = source_lexicon_key(klass, frag.get('source_string') or '')
+        key = frag['fragment_id']
         if key in seen:
             seen[key] += 1
             continue
@@ -729,7 +780,10 @@ def unique_unfilled_rows(filled):
         rows.append({
             'fragment_id': frag.get('fragment_id'),
             'fragment_class': klass,
+            'source_locator': frag.get('source_locator'),
+            'context': frag.get('context'),
             'source_string': frag.get('source_string'),
+            'source_hash': frag.get('source_hash'),
             'target_string': None,
             'origin': 'grok-4.6-draft',
             'usage': {
@@ -738,94 +792,28 @@ def unique_unfilled_rows(filled):
             },
         })
     for row in rows:
-        key = source_lexicon_key(row['fragment_class'], row['source_string'] or '')
+        key = row['fragment_id']
         row['n_same_source'] = seen[key]
     return rows
 
 
-def process_records(pwg_recs, drafts, reuse, lexicon, live=False, live_batch=LIVE_BATCH_SIZE):
+def process_records(pwg_recs, drafts, reuse, lexicon, live=False, live_batch=LIVE_BATCH_SIZE,
+                    glossary=None):
     _parents, fragments = extract_records(pwg_recs)
     if live:
-        preview, _st = apply_targets(fragments, drafts, reuse, lexicon)
+        preview, _st = apply_targets(fragments, drafts, reuse, lexicon, glossary)
         need = [f for f in preview
                 if (f.get('generation') or {}).get('origin') == 'unfilled']
         if need:
             drafts = dict(drafts)
             drafts.update(live_complete(need, batch_size=live_batch))
-    filled, fill_stats = apply_targets(fragments, drafts, reuse, lexicon)
+    filled, fill_stats = apply_targets(fragments, drafts, reuse, lexicon, glossary)
     promoted, quarantine, receipts = promote_rows(filled)
     return fragments, filled, promoted, quarantine, receipts, fill_stats
 
 
 def run_window(args):
-    require_route(args.route)
-    manifest = load_manifest(args.manifest)
-    queue = load_queue(args.queue)
-    pin_frozen(manifest, queue, require_frozen=not args.allow_unfrozen)
-    ckpt = load_checkpoint(args.checkpoint) if args.resume else None
-    done = set((ckpt or {}).get('processed_keys') or [])
-    chosen = window_keys(
-        queue, offset=args.offset, limit=args.limit,
-        keys=args.keys.split(',') if args.keys else None,
-        compact=args.compact)
-    pending = [r for r in chosen if r['k1'] not in done]
-    wanted = {r['k1'] for r in pending}
-    pwg_path = args.pwg or _default_pwg()
-    found = records_from_pwg(pwg_path, wanted) if os.path.exists(pwg_path) else {}
-    missing = sorted(wanted - set(found))
-    pwg_recs = [rec for k in wanted for rec in found.get(k, [])]
-    drafts = load_drafts(args.drafts)
-    extra_lex = []
-    if getattr(args, 'lexicon_extra', None):
-        extra_lex.extend(args.lexicon_extra)
-    lexicon = {} if args.no_reuse else build_source_lexicon(
-        args.publication or C.DEFAULT_PUBLICATION, extra_lex)
-    reuse = {} if args.no_reuse else reuse_index_from_publication(
-        args.publication or C.DEFAULT_PUBLICATION)
-    fragments, filled, promoted, quarantine, receipts, fill_stats = process_records(
-        pwg_recs, drafts, reuse, lexicon,
-        live=args.live, live_batch=getattr(args, 'live_batch', LIVE_BATCH_SIZE))
-    ledger = empty_ledger()
-    for frag in filled:
-        if (frag.get('generation') or {}).get('origin') in (
-                'grok-4.6-draft', 'grok-4.6-live'):
-            add_usage(ledger, (frag.get('generation') or {}).get('usage'))
-    processed = pending
-    recon = reconcile(queue, processed, promoted, quarantine, missing, ledger, manifest)
-    recon['fill_stats'] = fill_stats
-    recon['extracted_fragments'] = len(fragments)
-    recon['accounted_fragments'] = len(promoted) + len(quarantine)
-    if recon['extracted_fragments'] != recon['accounted_fragments']:
-        recon['silent_drops'] = (
-            recon['extracted_fragments'] - recon['accounted_fragments'])
-        recon['ok'] = False
-    checkpoint = {
-        'schema': 'pwg.tm.generate.checkpoint.v1',
-        'manifest_sha256': manifest.get('manifest_sha256'),
-        'route_id': ROUTE_ID,
-        'model_id': MODEL_ID,
-        'prompt_sha256': prompt_sha256(),
-        'pipeline_version': PIPELINE_VERSION,
-        'processed_keys': sorted(done | {r['k1'] for r in processed}),
-        'pending_keys': [r['k1'] for r in queue
-                         if r['k1'] not in (done | {x['k1'] for x in processed})],
-        'offset': args.offset,
-        'limit': args.limit,
-        'promoted_fragments': len(promoted),
-        'quarantine_fragments': len(quarantine),
-        'missing_source': missing,
-        'resumable': True,
-    }
-    write_run(args.out_dir, promoted, quarantine, receipts, checkpoint, ledger, recon)
-    print(json.dumps({
-        'ok': recon['ok'],
-        'processed': len(processed),
-        'promoted': len(promoted),
-        'quarantine': len(quarantine),
-        'missing_source': len(missing),
-        'out_dir': args.out_dir,
-    }, ensure_ascii=False))
-    return 0 if recon['ok'] else 1
+    return _execute(args, drain=False)
 
 
 def _default_pwg():
@@ -845,7 +833,7 @@ def cmd_extract(args):
     pwg_path = args.pwg or _default_pwg()
     found = records_from_pwg(pwg_path, wanted) if os.path.exists(pwg_path) else {}
     missing = sorted(wanted - set(found))
-    pwg_recs = [rec for k in wanted for rec in found.get(k, [])]
+    pwg_recs = [rec for r in chosen for rec in found.get(r['k1'], [])]
     parents, fragments = extract_records(pwg_recs)
     os.makedirs(args.out_dir, exist_ok=True)
     C.write_jsonl(os.path.join(args.out_dir, 'extracted_parents.jsonl'), parents)
@@ -863,7 +851,7 @@ def cmd_extract(args):
     })
     print('extract keys=%d found=%d frags=%d missing=%d' % (
         len(wanted), len(found), len(fragments), len(missing)))
-    return 0
+    return 1 if missing or not chosen else 0
 
 
 def cmd_reconcile(args):
@@ -872,6 +860,13 @@ def cmd_reconcile(args):
         print('no reconciliation at %s' % recon_path)
         return 1
     recon = json.load(open(recon_path, encoding='utf-8'))
+    ckpt = load_checkpoint(Path(args.out_dir) / 'checkpoint.json')
+    if ckpt and ckpt.get('schema') == _CKPT:
+        if ckpt.get('live_pending') or recon != ckpt.get('reconciliation'):
+            raise SystemExit('incomplete projection: inspect checkpoint before resuming')
+        for name, seal in ckpt['outputs'].items():
+            if name not in _OUTPUTS or C.sha256_file(Path(args.out_dir) / name) != seal['sha256']:
+                raise SystemExit('incomplete or changed output: %s' % name)
     print(json.dumps(recon, ensure_ascii=False, indent=2))
     return 0 if recon.get('ok') else 1
 
@@ -910,141 +905,229 @@ def _drain_totals(out_dir, processed_n, missing, ledger, manifest, fill_stats,
     return acc
 
 
-def cmd_drain(args):
+_OUTPUTS = ('promoted.jsonl', 'quarantine.jsonl', 'gate_receipts.jsonl')
+_CKPT = 'pwg.tm.generate.checkpoint.v2'
+
+
+def _identity(args, queue, pwg, draft):
+    files = [pwg, args.manifest, PROMPT_PATH]
+    if draft:
+        files.append(draft)
+    if not args.no_reuse:
+        files.extend([args.publication or C.DEFAULT_PUBLICATION] + (args.lexicon_extra or []))
+    if args.glossary:
+        files.append(args.glossary)
+    for path in files:
+        if not os.path.isfile(path):
+            raise SystemExit('missing input: %s' % path)
+        with open(path, 'rb') as f:
+            if f.read(64).startswith(b'version https://git-lfs.github.com/spec/'):
+                raise SystemExit('missing LFS content: %s' % path)
+    return C.sha256_json({
+        'inputs': [C.sha256_file(path) for path in files],
+        'queue': queue, 'live': args.live, 'reuse': not args.no_reuse,
+        'glossary': bool(args.glossary), 'draft': bool(draft),
+        'pipeline': PIPELINE_VERSION, 'gate': G.GATE_VERSION, 'route': args.route,
+    })
+
+
+def _restore_outputs(out, ckpt):
+    """Verify committed prefixes before appending. Any interrupted local
+    append is preserved separately before rolling back to the last commit.
+    Never auto-replay an interrupted live window: cost may be unknown.
+    """
+    hashes, tails = {}, {}
+    for name in _OUTPUTS:
+        path = out / name
+        h = hashes[name] = hashlib.sha256()
+        seal = ckpt['outputs'][name]
+        with path.open('rb') as f:
+            remaining = seal['bytes']
+            while remaining:
+                data = f.read(min(remaining, 1024 * 1024))
+                if not data:
+                    raise SystemExit('truncated output: ' + name)
+                h.update(data)
+                remaining -= len(data)
+            if h.hexdigest() != seal['sha256']:
+                raise SystemExit('changed output: ' + name)
+            tail = f.read()
+            if tail:
+                tails[path] = tail
+    if ckpt.get('live_pending'):
+        raise SystemExit('interrupted live window: reconcile costs before retry')
+    for path, tail in tails.items():
+        with tempfile.NamedTemporaryFile(dir=out, prefix='.uncommitted-', delete=False) as f:
+            f.write(tail)
+            f.flush()
+            os.fsync(f.fileno())
+        with path.open('r+b') as f:
+            f.truncate(ckpt['outputs'][path.name]['bytes'])
+            f.flush()
+            os.fsync(f.fileno())
+    return hashes
+
+
+def _commit(out, ckpt, hashes, batches):
+    """Checkpoint is the single commit point. Summaries are projections."""
+    for name, rows in zip(_OUTPUTS, batches):
+        path = out / name
+        with path.open('ab') as f:
+            for row in rows:
+                b = (json.dumps(row, ensure_ascii=False) + '\n').encode()
+                hashes[name].update(b)
+                f.write(b)
+            f.flush()
+            os.fsync(f.fileno())
+            ckpt['outputs'][name] = {'sha256': hashes[name].hexdigest(), 'bytes': f.tell()}
+    ckpt['live_pending'] = False
+    atomic_write_json(str(out / 'checkpoint.json'), ckpt)
+
+
+def _project(out, ckpt):
+    atomic_write_json(str(out / 'cost_ledger.json'), ckpt['reconciliation']['ledger'])
+    atomic_write_json(str(out / 'reconciliation.json'), ckpt['reconciliation'])
+
+
+def _execute(args, *, drain):
     require_route(args.route)
+    if args.live and args.glossary:
+        raise SystemExit('--glossary is for offline proposals only')
+    if drain and (args.keys or args.offset or args.compact):
+        raise SystemExit('drain uses --max-keys; use run for --keys/--offset/--compact')
+    out = Path(args.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / 'checkpoint.json'
+    if args.checkpoint and Path(args.checkpoint).resolve() != path.resolve():
+        raise SystemExit('checkpoint must belong to the selected --out-dir')
+    with PromoteClaim(str(path)):
+        return _execute_locked(args, drain, out, path)
+
+
+def _execute_locked(args, drain, out, path):
     manifest = load_manifest(args.manifest)
     queue = load_queue(args.queue)
     pin_frozen(manifest, queue, require_frozen=not args.allow_unfrozen)
-    out_dir = args.out_dir
-    if args.seed_dir:
-        seed_out_dir(out_dir, args.seed_dir)
-    ckpt_path = args.checkpoint or os.path.join(out_dir, 'checkpoint.json')
-    ckpt = load_checkpoint(ckpt_path) if args.resume else None
-    done = set((ckpt or {}).get('processed_keys') or [])
-    pending = [r for r in queue if r['k1'] not in done]
-    if args.max_keys and args.max_keys > 0:
+    if not queue or min(args.limit, args.offset, args.max_keys) < 0:
+        raise SystemExit('empty queue or negative bounds')
+    if args.seed_dir and not path.exists():
+        seed = load_checkpoint(Path(args.seed_dir) / 'checkpoint.json')
+        if not seed or seed.get('schema') != _CKPT or not args.resume:
+            raise SystemExit('need a sealed v2 seed with --resume; do not mix legacy outputs')
+        if any((out / name).exists() for name in _OUTPUTS):
+            raise SystemExit('seed requires an empty output directory')
+        seed_out_dir(out, args.seed_dir)
+    prev = load_checkpoint(path)
+    if not prev and any((out / name).exists() for name in _OUTPUTS):
+        raise SystemExit('unsealed outputs: use a new --out-dir')
+    if prev and not args.resume:
+        raise SystemExit('existing output: use --resume or a new --out-dir')
+    pwg = args.pwg or _default_pwg()
+    drafts_path = args.drafts
+    if not drafts_path and drain and (out / 'grok46_drafts.jsonl').is_file():
+        drafts_path = out / 'grok46_drafts.jsonl'
+    identity = _identity(args, queue, pwg, drafts_path)
+    if prev and (prev.get('schema') != _CKPT or prev.get('identity') != identity):
+        raise SystemExit('checkpoint/source mismatch: use a new --out-dir')
+    done = set((prev or {}).get('processed_keys', []))
+    chosen = queue if drain else window_keys(
+        queue, offset=args.offset, limit=args.limit,
+        keys=args.keys.split(',') if args.keys else None, compact=args.compact)
+    if not chosen:
+        raise SystemExit('empty selection')
+    pending = [r['k1'] for r in chosen if r['k1'] not in done]
+    if drain and args.max_keys:
         pending = pending[:args.max_keys]
-    window = max(1, args.window_size)
-    extra_lex = [os.path.join(out_dir, 'grok46_drafts.jsonl')]
-    if args.drafts:
-        extra_lex.append(args.drafts)
-    if getattr(args, 'lexicon_extra', None):
-        extra_lex.extend(args.lexicon_extra)
-    lexicon = {} if args.no_reuse else build_source_lexicon(
-        args.publication or C.DEFAULT_PUBLICATION, extra_lex)
-    reuse = {} if args.no_reuse else reuse_index_from_publication(
-        args.publication or C.DEFAULT_PUBLICATION)
-    drafts = load_drafts(args.drafts or os.path.join(out_dir, 'grok46_drafts.jsonl'))
-    pwg_path = args.pwg or _default_pwg()
-    cache_path = os.path.join(out_dir, 'pwg_records_cache.jsonl')
-    wanted_all = {r['k1'] for r in pending}
-    found = load_or_build_pwg_cache(pwg_path, wanted_all, cache_path)
-    missing_all = set()
-    fill_stats_sum = {
-        'reuse_exact': 0, 'deterministic': 0, 'drafted': 0,
-        'sense_merge': 0, 'unfilled': 0, 'source_reuse': 0,
+    if prev:
+        if not done.issubset({r['k1'] for r in queue}) or len(done) != prev['reconciliation']['processed_keys']:
+            raise SystemExit('checkpoint key accounting mismatch')
+        hashes = _restore_outputs(out, prev)
+        _project(out, prev)
+        if not pending:
+            print(json.dumps({'ok': prev['reconciliation']['ok'], 'resumed': True,
+                              'processed': len(done), 'new': 0}))
+            return 0 if prev['reconciliation']['ok'] else 1
+    # Read the input only once. Never silently process old records from an
+    # unversioned cache or count absent source keys as translated.
+    wanted = set(pending)
+    found = records_from_pwg(pwg, wanted)
+    missing = sorted(wanted - found.keys())
+    if missing:
+        error = {'ok': False, 'missing_source_keys': missing, 'new': 0}
+        atomic_write_json(str(out / 'source_error.json'), error)
+        print(json.dumps(error), file=sys.stderr)
+        return 1
+    lexicon, reuse = _window_indexes(args, wanted)
+    drafts = load_drafts(drafts_path)
+    glossary = load_glossary(args.glossary)
+    ckpt = prev or {
+        'schema': _CKPT, 'identity': identity, 'processed_keys': [],
+        'pending_count': len(queue), 'outputs': {}, 'resumable': True,
+        'manifest_sha256': manifest.get('manifest_sha256'), 'route_id': ROUTE_ID,
+        'model_id': MODEL_ID, 'prompt_sha256': prompt_sha256(),
+        'pipeline_version': PIPELINE_VERSION, 'missing_source': [],
+        'reconciliation': _drain_totals(out, 0, [], empty_ledger(), manifest,
+                                        {}, 0, len(queue), 0, 0),
     }
-    extracted_n = 0
-    recon_path = os.path.join(out_dir, 'reconciliation.json')
-    if os.path.exists(recon_path):
-        prev = json.load(open(recon_path, encoding='utf-8'))
-        extracted_n = int(prev.get('extracted_fragments') or 0)
-        merge_counter(fill_stats_sum, prev.get('fill_stats') or {})
-    promoted_n = count_jsonl(os.path.join(out_dir, 'promoted.jsonl'))
-    quarantine_n = count_jsonl(os.path.join(out_dir, 'quarantine.jsonl'))
-    seeded_accounted = promoted_n + quarantine_n
-    if extracted_n < seeded_accounted:
-        extracted_n = seeded_accounted
-    ledger = empty_ledger()
-    ledger_path = os.path.join(out_dir, 'cost_ledger.json')
-    if os.path.exists(ledger_path):
-        try:
-            ledger = json.load(open(ledger_path, encoding='utf-8'))
-        except json.JSONDecodeError:
-            ledger = empty_ledger()
-    os.makedirs(out_dir, exist_ok=True)
-    seen_ids = load_seen_ids(out_dir)
-    windows = 0
-    for i in range(0, len(pending), window):
-        batch = pending[i:i + window]
-        wanted = {r['k1'] for r in batch}
-        missing = sorted(wanted - set(found))
-        missing_all.update(missing)
-        pwg_recs = [rec for k in wanted for rec in found.get(k, [])]
-        fragments, filled, promoted, quarantine, receipts, fill_stats = process_records(
-            pwg_recs, drafts, reuse, lexicon,
-            live=args.live, live_batch=getattr(args, 'live_batch', LIVE_BATCH_SIZE))
-        promoted = [r for r in promoted if r.get('fragment_id') not in seen_ids]
-        quarantine = [r for r in quarantine if r.get('fragment_id') not in seen_ids]
-        receipts = [r for r in receipts if r.get('fragment_id') not in seen_ids]
-        append_jsonl(os.path.join(out_dir, 'promoted.jsonl'), promoted)
-        append_jsonl(os.path.join(out_dir, 'quarantine.jsonl'), quarantine)
-        append_jsonl(os.path.join(out_dir, 'gate_receipts.jsonl'), receipts)
-        for row in promoted + quarantine:
-            fid = row.get('fragment_id')
-            if fid:
-                seen_ids.add(fid)
-        merge_counter(fill_stats_sum, fill_stats)
-        promoted_n += len(promoted)
-        quarantine_n += len(quarantine)
-        extracted_n = promoted_n + quarantine_n
-        for frag in filled:
-            if (frag.get('generation') or {}).get('origin') in (
-                    'grok-4.6-draft', 'grok-4.6-live'):
-                add_usage(ledger, (frag.get('generation') or {}).get('usage'))
-        done |= wanted
-        remaining_n = len(queue) - len(done)
-        checkpoint = {
-            'schema': 'pwg.tm.generate.checkpoint.v1',
-            'manifest_sha256': manifest.get('manifest_sha256'),
-            'route_id': ROUTE_ID,
-            'model_id': MODEL_ID,
-            'prompt_sha256': prompt_sha256(),
-            'pipeline_version': PIPELINE_VERSION,
-            'processed_keys': sorted(done),
-            'pending_count': remaining_n,
-            'offset': 0,
-            'limit': window,
-            'promoted_fragments': promoted_n,
-            'quarantine_fragments': quarantine_n,
-            'missing_source': sorted(missing_all),
-            'resumable': True,
-            'last_window_keys': sorted(wanted),
-        }
+    if not prev:
+        hashes = {name: hashlib.sha256() for name in _OUTPUTS}
+        _commit(out, ckpt, hashes, ([], [], []))
+    recon = ckpt['reconciliation']
+    counts = Counter(recon.get('by_class_promoted', {}))
+    failures = Counter(recon.get('by_class_quarantine', {}))
+    reasons = Counter(recon.get('quarantine_reasons', {}))
+    ledger, stats = recon['ledger'], recon['fill_stats']
+    step = max(1, args.window_size) if drain else len(pending)
+    for i in range(0, len(pending), step):
+        keys = pending[i:i + step]
+        recs = [rec for k in keys for rec in found[k]]
+        if args.live:
+            ckpt['live_pending'] = True
+            atomic_write_json(str(path), ckpt)
+        fragments, filled, accepted, rejected, receipts, added = process_records(
+            recs, drafts, reuse, lexicon, live=args.live,
+            live_batch=args.live_batch, glossary=glossary)
+        ids = {f['fragment_id'] for f in fragments}
+        if (not ids or len(ids) != len(fragments)
+                or len(ids) != len(accepted) + len(rejected)
+                or ids != {r['fragment_id'] for r in accepted + rejected}
+                or len(receipts) != len(ids)
+                or ids != {r['fragment_id'] for r in receipts}):
+            raise SystemExit('fragment identity/accounting mismatch')
+        for f in filled:
+            if f['generation']['origin'] in ('grok-4.6-draft', 'grok-4.6-live'):
+                add_usage(ledger, f['generation']['usage'])
+        merge_counter(stats, added)
+        done.update(keys)
+        counts.update(r['fragment_class'] for r in accepted)
+        failures.update(r['fragment_class'] for r in rejected)
+        reasons.update(reason for r in rejected for reason in r['quarantine_reasons'])
         recon = _drain_totals(
-            out_dir, len(done), missing_all, ledger, manifest,
-            fill_stats_sum, extracted_n, len(queue), promoted_n, quarantine_n)
-        save_json(os.path.join(out_dir, 'checkpoint.json'), checkpoint)
-        save_json(os.path.join(out_dir, 'cost_ledger.json'), ledger)
-        save_json(os.path.join(out_dir, 'reconciliation.json'), recon)
-        windows += 1
-        print(json.dumps({
-            'window': windows,
-            'keys': sorted(wanted),
-            'ok': recon['ok'],
-            'processed_total': len(done),
-            'pending_total': remaining_n,
-            'promoted': recon['promoted_fragments'],
-            'quarantine': recon['quarantine_fragments'],
-            'fill_stats': fill_stats,
-        }, ensure_ascii=False), flush=True)
+            out, len(done), [], ledger, manifest, stats,
+            recon['extracted_fragments'] + len(fragments), len(queue),
+            recon['promoted_fragments'] + len(accepted),
+            recon['quarantine_fragments'] + len(rejected))
+        recon.update(by_class_promoted=dict(counts), by_class_quarantine=dict(failures),
+                     quarantine_reasons=dict(reasons), pending_count=len(queue) - len(done),
+                     all_fragments_pass=not failures and len(done) == len(queue),
+                     source_records=ckpt['reconciliation'].get('source_records', 0) + len(recs))
+        ckpt.update(processed_keys=sorted(done), pending_count=len(queue) - len(done),
+                    last_window_keys=keys, promoted_fragments=recon['promoted_fragments'],
+                    quarantine_fragments=recon['quarantine_fragments'], reconciliation=recon)
+        _commit(out, ckpt, hashes, (accepted, rejected, receipts))
+        _project(out, ckpt)
+        print(json.dumps({'ok': recon['ok'], 'processed': len(done),
+                          'promoted': recon['promoted_fragments'],
+                          'quarantine': recon['quarantine_fragments'],
+                          'all_fragments_pass': recon['all_fragments_pass'],
+                          'pending': len(queue) - len(done), 'out_dir': str(out)}), flush=True)
         if not recon['ok']:
             return 1
-        gc.collect()
-    recon = _drain_totals(
-        out_dir, len(done), missing_all, ledger, manifest,
-        fill_stats_sum, extracted_n, len(queue), promoted_n, quarantine_n)
-    print(json.dumps({
-        'ok': recon['ok'],
-        'processed': len(done),
-        'pending': len(queue) - len(done),
-        'promoted': recon['promoted_fragments'],
-        'quarantine': recon['quarantine_fragments'],
-        'extracted': extracted_n,
-        'fill_stats': fill_stats_sum,
-        'out_dir': out_dir,
-    }, ensure_ascii=False))
-    return 0 if recon['ok'] else 1
+    return 0
+
+
+def cmd_drain(args):
+    return _execute(args, drain=True)
 
 
 def cmd_needed(args):
@@ -1053,26 +1136,26 @@ def cmd_needed(args):
     queue = load_queue(args.queue)
     pin_frozen(manifest, queue, require_frozen=not args.allow_unfrozen)
     ckpt = load_checkpoint(args.checkpoint or os.path.join(args.out_dir, 'checkpoint.json'))
+    # A v2 checkpoint says a key was accounted for, NOT that all its senses
+    # passed. Export blocked work as well; use a new run directory to refill.
     done = set((ckpt or {}).get('processed_keys') or [])
+    if ckpt and ckpt.get('schema') == _CKPT:
+        done.clear()
     pending = [r for r in queue if r['k1'] not in done]
     if args.max_keys and args.max_keys > 0:
         pending = pending[:args.max_keys]
     wanted = {r['k1'] for r in pending}
     pwg_path = args.pwg or _default_pwg()
-    cache_path = os.path.join(args.out_dir, 'pwg_records_cache.jsonl')
-    found = load_or_build_pwg_cache(pwg_path, wanted, cache_path)
-    pwg_recs = [rec for k in wanted for rec in found.get(k, [])]
-    extra_lex = [os.path.join(args.out_dir, 'promoted.jsonl'),
-                 os.path.join(args.out_dir, 'grok46_drafts.jsonl')]
-    if args.drafts:
-        extra_lex.append(args.drafts)
-    lexicon = {} if args.no_reuse else build_source_lexicon(
-        args.publication or C.DEFAULT_PUBLICATION, extra_lex)
-    reuse = {} if args.no_reuse else reuse_index_from_publication(
-        args.publication or C.DEFAULT_PUBLICATION)
+    found = records_from_pwg(pwg_path, wanted) if wanted else {}
+    if wanted - found.keys():
+        raise SystemExit('missing PWG keys: %s' % sorted(wanted - found.keys()))
+    pwg_recs = [rec for r in pending for rec in found[r['k1']]]
+    lexicon, reuse = _window_indexes(args, wanted)
+    glossary = load_glossary(args.glossary)
+
     drafts = load_drafts(args.drafts or os.path.join(args.out_dir, 'grok46_drafts.jsonl'))
     _parents, fragments = extract_records(pwg_recs)
-    filled, stats = apply_targets(fragments, drafts, reuse, lexicon)
+    filled, stats = apply_targets(fragments, drafts, reuse, lexicon, glossary)
     rows = unique_unfilled_rows(filled)
     os.makedirs(args.out_dir, exist_ok=True)
     out = args.needed_out or os.path.join(args.out_dir, 'needed_drafts.jsonl')
@@ -1091,33 +1174,23 @@ def cmd_refill(args):
     """Re-apply drafts/lexicon to quarantined unfilled rows and re-gate."""
     require_route(args.route)
     out_dir = args.out_dir
+    ckpt = load_checkpoint(Path(out_dir) / 'checkpoint.json')
+    if ckpt and ckpt.get('schema') == _CKPT:
+        raise SystemExit('sealed v2 outputs: run with --drafts in a new --out-dir instead of mutating them')
     q_path = os.path.join(out_dir, 'quarantine.jsonl')
     p_path = os.path.join(out_dir, 'promoted.jsonl')
     if not os.path.exists(q_path):
         raise SystemExit('pwg_tm_generate refill: no quarantine at %s' % q_path)
     quarantine = C.read_jsonl(q_path)
-    extra_lex = [p_path, os.path.join(out_dir, 'grok46_drafts.jsonl')]
-    if args.drafts:
-        extra_lex.append(args.drafts)
+    extra_lex = [p_path]
     if getattr(args, 'lexicon_extra', None):
         extra_lex.extend(args.lexicon_extra)
     lexicon = {} if args.no_reuse else build_source_lexicon(
         args.publication or C.DEFAULT_PUBLICATION, extra_lex)
     drafts = load_drafts(args.drafts or os.path.join(out_dir, 'grok46_drafts.jsonl'))
-    drafts_by_src = {}
-    for row in drafts.values():
-        src = row.get('source_string')
-        tgt = row.get('target_string')
-        if src and tgt:
-            drafts_by_src[source_lexicon_key(
-                row.get('fragment_class') or 'definition_gloss', src)] = row
     stay, moved, receipts = [], [], []
     fill = {'drafted': 0, 'source_reuse': 0, 'sense_merge': 0, 'unchanged': 0}
     gloss_map = {}
-    for row in quarantine:
-        if (row.get('fragment_class') == 'definition_gloss'
-                and row.get('target_string')):
-            gloss_map[row.get('source_string') or ''] = row['target_string']
     for row in quarantine:
         origin = (row.get('generation') or {}).get('origin')
         if origin != 'unfilled':
@@ -1129,13 +1202,18 @@ def cmd_refill(args):
         usage = {'input_tokens': 0, 'output_tokens': 0, 'cost_usd': 0.0}
         new_origin = None
         tgt = None
-        det, det_origin = deterministic_target(row)
+        if klass == 'recurring_formula' and PURE_AB.fullmatch(src):
+            det, det_origin = src, 'copy:ab'
+        else:
+            det, det_origin = deterministic_target(row)
         if det is not None:
             tgt = det
             new_origin = det_origin
             fill['source_reuse'] += 1
         elif row.get('fragment_id') in drafts:
             d = drafts[row['fragment_id']]
+            if d.get('source_string', src) != src:
+                raise SystemExit('draft source mismatch: %s' % row['fragment_id'])
             tgt = d.get('target_string')
             new_origin = d.get('origin') or 'grok-4.6-draft'
             usage = d.get('usage') or usage
@@ -1147,15 +1225,8 @@ def cmd_refill(args):
                 tgt = lex
                 new_origin = 'exact_source_reuse'
                 fill['source_reuse'] += 1
-            else:
-                d = drafts_by_src.get(source_lexicon_key(klass, src))
-                if d:
-                    tgt = d.get('target_string')
-                    new_origin = d.get('origin') or 'grok-4.6-draft'
-                    usage = d.get('usage') or usage
-                    fill['drafted'] += 1
         if tgt is None and klass == 'sense':
-            merged = merge_glosses(src, gloss_map)
+            merged = merge_glosses(src, gloss_map.get(_scope(row), {}))
             if merged != src and GLOSS_SPAN.search(src):
                 tgt = merged
                 new_origin = 'sense_merge'
@@ -1173,7 +1244,7 @@ def cmd_refill(args):
         if rec.get('ok'):
             moved.append(gated)
             if klass == 'definition_gloss':
-                gloss_map[src] = tgt
+                _admit(gloss_map.setdefault(_scope(row), {}), src, tgt)
         else:
             stay.append(gated)
     C.write_jsonl(q_path, stay)
@@ -1461,6 +1532,7 @@ def build_parser():
         p.add_argument('--compact', action='store_true')
         p.add_argument('--allow-unfrozen', action='store_true')
         p.add_argument('--drafts', default=None)
+        p.add_argument('--glossary', help='UTF-8 TSV (DE, RU), exact whole-gloss proposals')
         p.add_argument('--checkpoint', default=None)
         p.add_argument('--resume', action='store_true')
         p.add_argument('--no-reuse', action='store_true')

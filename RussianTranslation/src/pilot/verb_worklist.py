@@ -37,9 +37,29 @@ if SRC not in sys.path:
     sys.path.insert(0, SRC)
 
 from safe_filename import candidate_names
+from sibling_root import sibling_root
+from store_path import canonical_store
 
 
-def verb_universe(path=PREVERB):
+def _paths():
+    # A coordinator may apply --data-root *after* this module is imported.
+    # Resolve on every invocation, not once at process startup.
+    preverb = os.path.join(sibling_root(SRC), 'PWG', 'verbs01', 'pwg_preverb1.txt')
+    return (preverb, os.getenv('PWG_FREQ_MANIFEST') or MANIFEST, canonical_store(STORE),
+            os.getenv('PWG_INPUT_DIR') or ROOTMAP_DIR)
+
+
+def _require(path, what):
+    if not os.path.isfile(path):
+        raise SystemExit('verb_worklist: missing %s: %s' % (what, path))
+    with open(path, 'rb') as f:
+        if f.read(64).startswith(b'version https://git-lfs.github.com/spec/'):
+            raise SystemExit('verb_worklist: fetch LFS content before continuing: %s' % path)
+
+
+def verb_universe(path=None):
+    path = path or _paths()[0]
+    _require(path, 'PWG verbs01 (set CSL_SIBLING_ROOT)')
     roots = set()
     with open(path, encoding='utf-8') as f:
         for line in f:
@@ -49,10 +69,10 @@ def verb_universe(path=PREVERB):
     return roots
 
 
-def store_roots(path=STORE):
+def store_roots(path=None):
+    path = path or canonical_store(STORE)
+    _require(path, 'translation store (set PWG_RU_STORE)')
     done = set()
-    if not os.path.exists(path):
-        return done
     with open(path, encoding='utf-8') as f:
         for line in f:
             line = line.strip()
@@ -61,19 +81,25 @@ def store_roots(path=STORE):
     return done
 
 
-def has_rootmap(root, rootmap_dir=ROOTMAP_DIR):
+def has_rootmap(root, rootmap_dir=None):
+    rootmap_dir = rootmap_dir or os.getenv('PWG_INPUT_DIR') or ROOTMAP_DIR
     for stem in candidate_names(root):
         if os.path.exists(os.path.join(rootmap_dir, stem + '.rootmap.json')):
             return True
     return False
 
 
-def build_worklist(preverb=PREVERB, manifest=MANIFEST, store=STORE, rootmap_dir=ROOTMAP_DIR):
-    verbs = verb_universe(preverb)
+def build_worklist(preverb=None, manifest=None, store=None, rootmap_dir=None):
+    defaults = _paths()
+    verbs = verb_universe(preverb or defaults[0])
+    manifest = manifest or defaults[1]
+    store = store or defaults[2]
+    rootmap_dir = rootmap_dir or defaults[3]
+    _require(manifest, 'frequency manifest (run freq_route.py or set PWG_FREQ_MANIFEST)')
     freq = {it['key1']: it for it in json.load(open(manifest, encoding='utf-8'))}
     done = store_roots(store)
     attested = [k for k in verbs if k in freq]
-    remain = sorted((k for k in attested if k not in done), key=lambda k: -freq[k]['score'])
+    remain = sorted((k for k in attested if k not in done), key=lambda k: (-freq[k]['score'], k))
     runnable = [k for k in remain if has_rootmap(k, rootmap_dir)]
     runnable_set = set(runnable)
     blocked = [k for k in remain if k not in runnable_set]
@@ -101,9 +127,10 @@ def main():
     args = ap.parse_args()
 
     payload = build_worklist()
-    freq = {it['key1']: it for it in json.load(open(MANIFEST, encoding='utf-8'))}
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, 'w', encoding='utf-8') as f:
+    freq = {it['key1']: it for it in json.load(open(_paths()[1], encoding='utf-8'))}
+    out = os.path.join(os.getenv('PWG_OUTPUT_DIR') or os.path.dirname(OUT), os.path.basename(OUT))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, 'w', encoding='utf-8') as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
 
     print(f"verbs01 universe: {payload['universe_verbs01']}  DCS-attested: {payload['dcs_attested']}  "
@@ -111,7 +138,7 @@ def main():
           f"({payload['remaining_bytes']:,} source bytes)")
     print(f"runnable: {payload['runnable_count']} ({payload['runnable_bytes']:,} source bytes)  "
           f"missing rootmap: {len(payload['blocked_missing_rootmap'])}")
-    print(f"worklist written: {OUT}")
+    print(f"worklist written: {out}")
     if args.top:
         roots = payload['remaining'] if args.include_unrunnable else payload['runnable_remaining']
         label = 'raw remaining' if args.include_unrunnable else 'runnable'
