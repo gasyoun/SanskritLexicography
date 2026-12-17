@@ -35,6 +35,6 @@ Ranked by leverage. Build handoffs are **not** minted this session (memo-only). 
 
 ---
 
-_[Part 04 of 5 · Index](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/README.md) · [Part 05 — Deferred + GTD](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/05-deferred-and-gtd.md)_
+_[Part 04 of 6 · Index](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/README.md) · [Part 05 — Deferred + GTD](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/05-deferred-and-gtd.md)_
 
 _Dr. Mārcis Gasūns_
