@@ -15,6 +15,8 @@ _Created: 16-12-2026 · Last updated: 17-12-2026 (addendum part 06, MG's 17-12 s
 | 05 | §7 Deferred / out-of-scope + @DECIDE/@DO surfaced | [05-deferred-and-gtd.md](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/05-deferred-and-gtd.md) |
 | 06 | **ADDENDUM 17-12-2026** — lexicography-literature anchoring (A1–A9) + estate-layer upgrades (B1–B8) + learner §F | [06-addendum-literature.md](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/06-addendum-literature.md) |
 
+**Companion spec (executed 17-12-2026 under [/acl-uplift](https://github.com/gasyoun/claude-config/blob/main/commands/acl-uplift.md)):** [docs/COMPANION_DH2H3_SEMEVAL2020T1_FIT_17-12-2026.md](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/COMPANION_DH2H3_SEMEVAL2020T1_FIT_17-12-2026.md) — SemEval-2020 Task 1 (Latin) benchmark fit for DH2-H3: reporting transform to the shared task's terms, live-verified data sources (CC BY 4.0), pre-registered acceptance rule, homonym-keying two-way finding, honest-gap rule. Spec-only; the run rides part 04 rank 7.
+
 ## Prior art (checked first, per the /prior-art reflex — this memo deliberately does not reword either)
 
 - [ReverseDictionary/ACL_DH_COMPATIBILITY_ANALYSIS.md](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/ACL_DH_COMPATIBILITY_ANALYSIS.md) (H265, 07-07-2026) — venue landscape + DH data-publication standards, **ReverseDictionary-scoped**. Its venue facts are reused (part 03) with one dated correction surfaced below.

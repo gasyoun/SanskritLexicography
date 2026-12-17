@@ -1,0 +1,59 @@
+# COMPANION — DH2-H3 benchmark fit: SemEval-2020 Task 1 (Latin) as the validation instrument
+
+_Created: 17-12-2026 · For: [RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/README.md) part 01, hypothesis [DH2-H3](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/01-hypotheses.md) · Executed by [/acl-uplift](https://github.com/gasyoun/claude-config/blob/main/commands/acl-uplift.md)_
+
+**What this is.** An `/acl-uplift` **benchmark-fit** item (shape 1: "re-express existing results in a published shared task's reporting terms — a *reporting* transform plus the citation; no re-running the system"). DH2-H3 ("stable categories, drifting collocates") cites the SemEval-2020 Task 1 protocol as an import; this companion **fits our instrument's reporting to that shared task and verifies every external fact**, so a future build session can run our drift instrument against a field-standard gold before it ever claims a Sanskrit number. **Spec-only: no build, no benchmark run in this pass** — the run rides the existing backlog row (part 04, rank 7) as its first stage.
+
+## Phase 0 — prior art + fences
+
+- Prior art: the agenda's own crosswalk row ([part 03](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/03-acl-crosswalk.md), `2020.semeval-1.1`, live-verified 16-12-2026) is **extended, not repeated**; no LSC/DWUG/SemEval asset exists anywhere in the estate (grepped `data/`, manifests, [REUSE_INDEX.md](https://github.com/gasyoun/Uprava/blob/main/REUSE_INDEX.md), GTD — zero hits beyond an unrelated definition-typology filename). Nothing to consume; this spec mints the estate's first contact with the LSC line.
+- **Fences quoted (never re-litigated):** [DEAD_ENDS §6](https://github.com/gasyoun/SanskritLexicography/blob/master/DEAD_ENDS.md) — DCS `OccId`/`sent_id` are **not** keys (`OccId` reused across sub-sentences; `sent_id` collides within a chapter, silently dropping 449 sentences); any corpus-side join in the benchmark run keys on lemma text, never occurrence ids. [FINDINGS §45](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md) — siglum-prefix families bundle distinct works: a "period split" must split by the work's own dating (the [E53 table](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/work_dating_table.json)), never by siglum prefix. [FINDINGS §487](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md) — a cross-scheme join is a transliteration step through `form_key`; report the join rate beside the result.
+- **Goal stop condition:** the fit is DONE when our instrument's outputs have (a) named equivalents in the shared task's two subtasks and metric set, and (b) a written, falsifiable acceptance rule for the Latin dry run — and FAILS if any step requires a Sanskrit gold that does not exist (honest-gap rule below).
+
+## 1. The benchmark, live-verified (17-12-2026)
+
+- Task paper: Schlechtweg, McGillivray, Hengchen, Dubossarsky & Tahmasebi, [SemEval-2020 Task 1: Unsupervised Lexical Semantic Change Detection](https://aclanthology.org/2020.semeval-1.1/) (SemEval@COLING 2020; ID verified 16-12-2026).
+- **Latin test data** (the target for this fit): Zenodo [10.5281/zenodo.3992738](https://zenodo.org/records/3992738) (v3, 62.2 MB: lemma + token corpus versions) — corpus pair from LatinISE (McGillivray & Kilgarriff 2013): **corpus1 ≈ 1.7 M tokens (2nd c. BC – 1st c. BC)**, **corpus2 ≈ 9.4 M tokens (1st c. AD – 21st c. AD)**, lemmatized, ≥2-token sentences, shuffled; **40 annotated target lemmas** (`targets.txt`); gold in `truth/binary.txt` (Subtask 1) and `truth/graded.txt` (Subtask 2). **License: CC BY 4.0** (verified on the record — redistributable; the corpus itself is a Sketch Engine-derived compilation, licence recorded per license-gated-ingest discipline). All-versions DOI: [10.5281/zenodo.3674098](https://doi.org/10.5281/zenodo.3674098); canonical landing page: [IMS Stuttgart, sem-eval-ulscd](https://www.ims.uni-stuttgart.de/en/research/resources/corpora/sem-eval-ulscd/).
+- Scoring program + baselines + final rankings: post-evaluation Zenodo [10.5281/zenodo.3931969](https://zenodo.org/records/3931969) (scoring_program/, results/, plots).
+- **Graded gold lineage**: the 40 Latin targets carry DWUG-style annotation — [DWUG LA](https://doi.org/10.5281/zenodo.5255228) (Schlechtweg et al. 2021); the resource paper is Schlechtweg, Tahmasebi, Hengchen, Dubossarsky & McGillivray, [DWUG: A large Resource of Diachronic Word Usage Graphs in Four Languages](https://aclanthology.org/2021.emnlp-main.567/) (EMNLP 2021, ID live-verified 17-12-2026). **Latin-gold caveats that a run must report:** the Latin DWUG is the thinnest of the four (≈59 usages/word, 9k judgments, essentially single-annotator — resource Table 3: SPR .64 / KRI .62), and LatinISE lemmatization accuracy on a two-text sample against PROIEL was 92.77 %/80.96 % — instrument noise the dry run carries as a stated error bar, not a hidden constant.
+- Homonym convention in the keys: lemmas carry `#N` homonym numbers per **Lewis & Short** (`dico` vs `dico#2`) — see §4 (two-way finding).
+
+## 2. Why Latin is the right validation target — and why we still get a Sanskrit-lane payoff
+
+Latin is the closest field-standard sibling to our problem: an ancient IE language, morphologically rich, lemmatized corpus pair, **real human graded-change gold** — everything DH2-H3 wants to measure about Sanskrit, the field has already gold-labelled for Latin. Our appendix-6/7 instrument (`dcs-sintagmatic-appendix6-periods` 19,076 rows vs `dcs-sintagmatic-appendix7` 82,800 rows, per [FINDINGS §489](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md)) can be expressed, unchanged in shape, as a **subtask-2-style graded ranker** whose per-target inputs are collocate-set drift instead of embeddings. Validating that shape on Latin gives the Sanskrit claim its pedigree: "instrument validated on the field's benchmark" instead of "instrument invented for one corpus".
+
+## 3. The reporting transform (shape 1 — what a future run must emit)
+
+| Our instrument field | Shared-task reporting term | Where the term is defined |
+|---|---|---|
+| per-lemma period-pair collocate drift score | **graded change score** (Subtask 2) | task paper §Task, `truth/graded.txt` |
+| thresholded variant of the same score | **binary change** (Subtask 1) | `truth/binary.txt` |
+| instrument quality | **Spearman ρ** vs graded gold (Subtask 2); **accuracy + weighted F1** (Subtask 1) | task paper's scoring program ([3931969](https://zenodo.org/records/3931969)) |
+| gold provenance | **DURel/DWUG annotation discipline** (usage-graph sense annotation, aggregation to graded score) | [DWUG LA](https://doi.org/10.5281/zenodo.5255228) |
+| Sanskrit-side measure (appendix-6/7 drift) | *unvalidatable today* — see the honest-gap rule | this doc §5 |
+
+**Acceptance rule for the Latin dry run (pre-registered, falsifiable):** the fit counts as PASS if our collocation-drift instrument, run on the Latin corpus pair, achieves **Spearman ρ ≥ 0.20** against `truth/graded.txt` on the 40 targets — the field's own floor band (the SemEval paper's baseline and bottom-quartile systems sit near this range; the exact per-team numbers stay quotable from the post-eval tables, never from memory). Below that, the instrument shape is REFUTED for graded change and DH2-H3 must fall back to pure descriptive reporting (no predictive claim). The dry run reports both denominators (40/40 targets, corpus sizes) and the join rate per §487.
+
+## 4. The two-way finding — the benchmark speaks our homonym language
+
+The Latin keys carry **dictionary-homonym numbers from Lewis & Short** (`dico` / `dico#2`). That is the exact identity class this estate already burned its fingers on: PWG's `~~h<N>` positional keys ([DANGER_FACTS](https://github.com/gasyoun/Uprava/blob/main/DANGER_FACTS.md): "NEVER re-spell — it is the IDENTITY of promoted rows"), DCS `lemma_id` splits ([GAPS §4](https://github.com/gasyoun/SanskritLexicography/blob/master/GAPS.md) homonym ceiling), and the H3984 finding that `bhagavat`/`bhagavant` are one lexeme under two spellings. The transferable reading: **the field's own gold standard had to key homonymy to make graded change measurable** — DH2-H3's Sanskrit claims are capped by the same [38-lump ceiling](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md) (FINDINGS §2/§494), and the Latin fit must report which of its 40 targets are homonym-split keys (state the count; the keys are in `targets.txt`).
+
+## 5. Honest-gap rule (stated in the deliverable itself, per Phase 3)
+
+No Sanskrit diachronic gold exists: the DCS period tables are corpus-derived, not sense-annotated. Therefore **nothing in the Sanskrit lane can claim validated graded change today**; the Latin fit validates the *instrument shape*, and a future Sanskrit gold would follow the DWUG LA protocol (usage graphs over concordance lines, aggregated to graded scores) — a human annotation undertaking the memo deliberately does **not** mint. Until then every DH2-H3 Sanskrit number is labelled *instrument-unvalidated, benchmark-pedigreed*.
+
+## 6. Build deferral + reuse map
+
+- **Deferred by this spec** (shape-4 escape hatch of a shape-1 item): downloading the 62 MB archive, the instrument port, the dry run. Starter line for the future session (folds into part 04 rank 7): `Read C:\Users\COMPUTER\Documents\GitHub\Uprava\handoffs\H###-Sonnet_SanskritLexicography_dh2h3-latin-benchmark-fit_DD.MM.YY.md and execute it.`
+- **Reuse (in-estate):** the period-split instrument tables (VisualDCS-owned, per [GAPS §8](https://github.com/gasyoun/SanskritLexicography/blob/master/GAPS.md) ownership), `form_key` ([sanskrit-util](https://github.com/sanskrit-lexicon/sanskrit-util)), the E53 dating discipline for any Sanskrit-side period split. **Net-new:** the Zenodo archive (CC BY 4.0 — acquisition-safe), a thin runner script, nothing else.
+- **Statistics environment:** the corpus shelf already in-repo (*Corpus Linguistics and Statistics with R*, *Programming for Corpus Linguistics with Python* — [library](https://github.com/gasyoun/SanskritLexicography/tree/master/literature/md/Lexicography-Manuals)) covers the reference implementations of the correlation/permuted-null machinery the dry run needs.
+
+## 7. What this adds to the memo's answer ("что из ACL и интернета усилит")
+
+One concrete answer, executed: **the field's benchmark becomes our instrument's proving ground, and our homonym-identity scars become a documented contribution** (§4) to how graded-change benchmarks key polysemy. The broader external-asset shortlist that surfaced while verifying (all CC BY / open, none acquired here): DWUG LA + the four-language DWUG viewer (the future Sanskrit-gold shape), the post-eval scoring program (drop-in Spearman/F1 reference implementation), and the IMS ULSCD landing page as the canonical citation for the whole line.
+
+---
+
+_Provenance: analysis + spec authoring by GLM 5.3 Flash (`zai-coding-plan/glm-5.3-flash`), 17-12-2026, under `/acl-uplift` (one item: DH2-H3 benchmark fit). External facts live-verified this pass against aclanthology.org, zenodo.org and ims.uni-stuttgart.de: the task paper ID verified 16-12-2026; Zenodo records, IMS page, DWUG LA DOI, the KCL annotation page and the DWUG resource paper ID (2021.emnlp-main.567 — page fetched, authors/title/venue confirmed 17-12-2026) all fetched this pass. A first-pass memory-guessed DWUG ID (2021.emnlp-main.80) was caught and replaced by the live fetch — recorded as the skill's named defect class, caught by process. No benchmark data was downloaded; no system was run._
+
+_Dr. Mārcis Gasūns_
