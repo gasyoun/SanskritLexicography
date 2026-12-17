@@ -20,6 +20,6 @@ _Created: 16-12-2026 · Index: [README.md](https://github.com/gasyoun/SanskritLe
 
 ---
 
-_[Part 05 of 5 · Index](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/README.md)_
+_[Part 05 of 6 · Index](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/README.md)_
 
 _Dr. Mārcis Gasūns_

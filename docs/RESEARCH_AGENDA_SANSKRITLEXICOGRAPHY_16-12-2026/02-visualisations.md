@@ -39,6 +39,6 @@ windows│            ● MW
 
 ---
 
-_[Part 02 of 5 · Index](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/README.md) · [Part 03 — ACL crosswalk](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/03-acl-crosswalk.md)_
+_[Part 02 of 6 · Index](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/README.md) · [Part 03 — ACL crosswalk](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/03-acl-crosswalk.md)_
 
 _Dr. Mārcis Gasūns_

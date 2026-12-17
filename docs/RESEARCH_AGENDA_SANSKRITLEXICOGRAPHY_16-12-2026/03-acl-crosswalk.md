@@ -25,6 +25,6 @@ LaTeCH-CLfL 2027 (now "SIGHUM 2027 Workshop") at EACL 2027, Athens, 9–14 Mar 2
 
 ---
 
-_[Part 03 of 5 · Index](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/README.md) · [Part 04 — Sections + backlog](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/04-sections-and-backlog.md)_
+_[Part 03 of 6 · Index](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/README.md) · [Part 04 — Sections + backlog](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/04-sections-and-backlog.md)_
 
 _Dr. Mārcis Gasūns_

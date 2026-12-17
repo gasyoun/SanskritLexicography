@@ -118,6 +118,6 @@ Eight hypotheses, IDs `DH2-H1..H8` ("generation 2"). Every entry: claim · commi
 
 ---
 
-_[Part 01 of 5 · Index](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/README.md) · [Part 02 — Visualisations](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/02-visualisations.md)_
+_[Part 01 of 6 · Index](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/README.md) · [Part 02 — Visualisations](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/02-visualisations.md)_
 
 _Dr. Mārcis Gasūns_

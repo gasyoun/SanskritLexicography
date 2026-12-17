@@ -1,6 +1,6 @@
 # RESEARCH AGENDA — SanskritLexicography (generation 2, DH/ACL-anchored) · INDEX
 
-_Created: 16-12-2026 · Last updated: 16-12-2026_
+_Created: 16-12-2026 · Last updated: 17-12-2026 (addendum part 06, MG's 17-12 strengthening follow-up)_
 
 **What this is.** The second-generation `/dh-memo` for [SanskritLexicography](https://github.com/gasyoun/SanskritLexicography) (repo root, not the RussianTranslation subrepo). One session = one design memo: **no pipeline runs, no data mutation, no half-built pages** — every item ends in a falsifiable spec + a future `H###` starter line. It answers the owner's five standing questions: (1) new testable hypotheses beyond the existing registers; (2) visualisations to add or upgrade; (3) reuse of non-Cologne data toward best-DH standards; (4) new sections mining committed-but-unsurfaced layers; (5) what ACL-Anthology methods teach and how they fold in. Split into parts by the repo's [token-size gate](https://github.com/gasyoun/Uprava/blob/main/DANGER_FACTS.md) (20,000 B/file); this README is the entry point and holds the shared apparatus (prior art, Phase-0 corrections, executive summary, provenance).
 
@@ -13,6 +13,7 @@ _Created: 16-12-2026 · Last updated: 16-12-2026_
 | 03 | §4 ACL-Anthology method crosswalk | [03-acl-crosswalk.md](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/03-acl-crosswalk.md) |
 | 04 | §5 New sections + §6 prioritised build backlog | [04-sections-and-backlog.md](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/04-sections-and-backlog.md) |
 | 05 | §7 Deferred / out-of-scope + @DECIDE/@DO surfaced | [05-deferred-and-gtd.md](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/05-deferred-and-gtd.md) |
+| 06 | **ADDENDUM 17-12-2026** — lexicography-literature anchoring (A1–A9) + estate-layer upgrades (B1–B8) + learner §F | [06-addendum-literature.md](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/RESEARCH_AGENDA_SANSKRITLEXICOGRAPHY_16-12-2026/06-addendum-literature.md) |
 
 ## Prior art (checked first, per the /prior-art reflex — this memo deliberately does not reword either)
 
