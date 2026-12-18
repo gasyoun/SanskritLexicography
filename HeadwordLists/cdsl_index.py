@@ -214,10 +214,17 @@ def direct_records(path):
 def spot_check(name, n=20, seed=4408):
     """Compare n sidecar records against the direct whole-file parse."""
     import random
+    if n <= 0:
+        print('spot-check: sample size must be positive', file=sys.stderr)
+        return False
     src = source_path(name)
     idx = CdslIndex.open(src)
-    direct = direct_records(src)
     ids = idx.ids()
+    if not ids:
+        idx.close()
+        print('spot-check {}: no indexed records to compare'.format(name), file=sys.stderr)
+        return False
+    direct = direct_records(src)
     rng = random.Random(seed)
     sample = rng.sample(ids, min(n, len(ids)))
     bad = []
