@@ -18,7 +18,7 @@ Sidecar row = (l_id, key1, byte_offset, byte_len) where the byte span covers the
 `record_text()` reproduces a direct whole-file parse byte-for-byte (spot-check
 below proves it on the real pwg/mw sources).
 
-Staleness: the index stores the source's size+mtime_ns; `open_index()` rebuilds
+Staleness: the index stores the source path, size and mtime_ns; `open_index()` rebuilds
 automatically when either moved. csl-orig itself is NEVER written by this tool.
 
     python cdsl_index.py build pwg [--force]
@@ -60,19 +60,23 @@ def index_path(name):
 def build(source, idx=None, force=False):
     """ONE streaming pass over `source`; returns number of records indexed.
 
-    Skips when the sidecar is fresh (same source size+mtime) unless --force.
+    Skips when the sidecar is fresh (same absolute source path, size and mtime) unless --force.
     Duplicate L-ids: last occurrence wins, matching a direct-parse dict build.
     """
     if not os.path.exists(source):
         raise SystemExit('cdsl_index: source not found: {}'.format(source))
     idx = idx or index_path(os.path.splitext(os.path.basename(source))[0])
+    source = os.path.abspath(source)
     st = os.stat(source)
+    source_stat = f'{st.st_size:d}:{st.st_mtime_ns:d}'
     if not force and os.path.exists(idx):
         try:
             con = sqlite3.connect(idx)
-            row = con.execute("select v from meta where k='source_stat'").fetchone()
-            con.close()
-            if row and row[0] == f'{st.st_size:d}:{st.st_mtime_ns:d}':
+            try:
+                meta = dict(con.execute("select k, v from meta where k in ('source', 'source_stat')"))
+            finally:
+                con.close()
+            if meta.get('source') == source and meta.get('source_stat') == source_stat:
                 return -1                                   # fresh, skipped
         except sqlite3.Error:
             pass                                            # corrupt -> rebuild
@@ -119,8 +123,8 @@ def build(source, idx=None, force=False):
                 rec_start = None
             pos += len(raw)
     con.execute("insert into meta values('source_stat',?)",
-                (f'{st.st_size:d}:{st.st_mtime_ns:d}',))
-    con.execute("insert into meta values('source',?)", (os.path.abspath(source),))
+                (source_stat,))
+    con.execute("insert into meta values('source',?)", (source,))
     con.execute("insert into meta values('bom',?)", (bom.decode('latin1'),))
     con.commit()
     con.close()
