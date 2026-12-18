@@ -175,9 +175,12 @@ class CdslIndex:
             'select byte_offset, byte_len from records where l_id=?', (l_id,)).fetchone()
         if not row:
             return None
+        return self._read_record_text(*row)
+
+    def _read_record_text(self, byte_offset, byte_len):
         f = self._source_fh()
-        f.seek(row[0])
-        data = f.read(row[1])
+        f.seek(byte_offset)
+        data = f.read(byte_len)
         if data.endswith(b'\n'):
             data = data[:-1]
         return data.decode('utf-8', 'replace')
@@ -197,11 +200,9 @@ class CdslIndex:
         """Lazy iteration yielding the text AFTER '<L>' for each record (i.e. the
         split('<L>') chunks of a whole-file read, minus the <LEND> line) --
         drop-in fuel for consumers that regex per-chunk."""
-        for l_id, off, ln in self.con.execute(
-                'select l_id, byte_offset, byte_len from records order by byte_offset'):
-            text = self.record_text(l_id)
-            if text is None:
-                continue
+        for off, ln in self.con.execute(
+                'select byte_offset, byte_len from records order by byte_offset'):
+            text = self._read_record_text(off, ln)
             yield text[len('<L>'):] if text.startswith('<L>') else text
 
 
