@@ -329,7 +329,10 @@ def main():
     ap = argparse.ArgumentParser(description=(__doc__ or '').split('\n')[1])
     sub = ap.add_subparsers(dest='cmd', required=True)
     b = sub.add_parser('build')
-    b.add_argument('name', help="dict name ('pwg') or '--all' for every v02 dir")
+    target = b.add_mutually_exclusive_group(required=True)
+    target.add_argument('name', nargs='?', help="dict name (e.g. 'pwg')")
+    target.add_argument('--all', dest='all_dicts', action='store_true',
+                        help='build every v02 dictionary')
     b.add_argument('--force', action='store_true')
     sc = sub.add_parser('spot-check')
     sc.add_argument('name')
@@ -344,7 +347,7 @@ def main():
         sys.exit(0 if spot_check(args.name, args.n) else 1)
     if args.cmd == 'build':
         names = (sorted(os.listdir(DEFAULT_CSL_ORIG))
-                 if args.name == '--all' else [args.name])
+                 if args.all_dicts or args.name == '--all' else [args.name])
         for nm in names:
             src = source_path(nm)
             if not os.path.exists(src):
