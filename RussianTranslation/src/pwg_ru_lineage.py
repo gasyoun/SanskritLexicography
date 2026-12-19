@@ -1,47 +1,53 @@
 #!/usr/bin/env python
 """Offline, metadata-only print -> RU store -> assembled -> rendered lineage.
 
-Supply a pwg.ru_lineage.v1 UTF-8 JSON packet: scope_id, snapshots keyed by
-print/store/assembled/rendered, and dedup (a list, empty by default). Each
-snapshot carries its own capture_id, the same scope_id, and rows. The print
-rows define the bounded source scope; the other stages additionally declare
-complete_for as a list of exact source IDs actually inspected for presence
-or absence. Missing snapshots or coverage are not evidence of a loss.
+A v2 packet carries scope_id, release_id, build_id, snapshots, and dedup. A
+separate frozen-manifest file (pwg.ru_lineage_manifest.v1) and its trusted
+expected SHA-256 identify mode, the same cohort, all expected source IDs, and
+the per-stage capture bindings. Each available binding names a capture_id,
+producer_id, artifact_id, and sha256 of the JSON snapshot canonicalized
+with sorted keys, ASCII escapes, and separators (",", ":"). A manifest's
+digest must come from outside the packet; a digest does not authenticate
+who produced the manifest, snapshot or observed evidence.
 
-Every row carries IDENTITY; the assembly/render stages add a local anchor
-(scoped by key1), and the rendered stage adds independently observed visible.
-The print row identity includes both the internal homonym index and nullable
-printed homonym, plus MAIN/VN, a positive volume and column, a segment ID
-unique within the packet, kind, and nullable target (required for xref).
-Never reconstruct these from a headword, anchor or neighboring entry.
+A snapshot carries the same cohort and capture/producer/artifact IDs, rows,
+and (except print) complete_for: exactly the source IDs actually inspected
+for presence or absence. Rows carry IDENTITY, with anchor at assembly/render
+and visible at render. Renderer must bind an independent capture/producer/
+artifact, not clone assembly rows or derive visibility from populated keys.
 
-The optional assembler trace reports kept/collapsed/empty per input ID. The
-collector joins those observations back to the explicit source IDs; it must
-not use render visibility or store/print membership to infer another stage's
-coverage, nor copy every member of a declared alias into the rendered snapshot
-unless its lineage markers are actually evidenced there. A shared anchor
-requires an exact reversible member list (key1, anchor, source_ids) and an
-evidence_id from editorial review. The gate checks membership and comparable
-identity, not the meaning of a shared translation or the external authenticity
-of supplied captures. PASS means this observed bounded packet is consistent;
-it does not approve publication or verify a live card.
+Dedup needs an exact reversible membership map within one homonym/key1/
+section/kind/target; a free-text evidence_id cannot clear cross-homonym HOLD.
+The legacy assembly API is unchanged. The optional trace does not establish
+which markers the renderer preserves.
 
-CLI: python src/pwg_ru_lineage.py packet.json [--evidence local.evidence.json]
-Exit 0 / 1 / 2 respectively: pass / fail / not enough evidence. No write
-without --evidence; never give the gate actual dictionary bodies or secrets.
+CLI: python src/pwg_ru_lineage.py packet.json --manifest expected.json
+     --manifest-sha256 EXPECTED_SHA [--synthetic] [--evidence local.evidence.json]
+Pass (exit 0) means synthetic contract only, explicitly opted into at both
+CLI and manifest. Real cases stay HOLD (exit 2) without externally verified
+capture authenticity, which this offline tool does not provide. Diagnostics
+computed from real metadata are marked unverified; fail (exit 1) is a
+synthetic contract failure, not a verdict about a live endpoint. No data
+capture, serving, model, network operation, or default sidecar write.
 """
 from __future__ import annotations
 
 import argparse
 from collections import defaultdict
+from hashlib import sha256
 import json
+import re
 from pathlib import Path
 import sys
 
 from pilot.gate_evidence import GateEvidence
 
 
-SCHEMA = "pwg.ru_lineage.v1"
+SCHEMA = "pwg.ru_lineage.v2"
+MANIFEST_SCHEMA = "pwg.ru_lineage_manifest.v1"
+COHORT = ("scope_id", "release_id", "build_id")
+CAPTURE = ("capture_id", "producer_id", "artifact_id")
+DIGEST_RE = re.compile(r"[0-9a-f]{64}")
 GATE = "pwg_ru_lineage"
 STAGES = ("print", "store", "assembled", "rendered")
 IDENTITY = (
@@ -53,6 +59,10 @@ STAGE_FIELDS = {
     "print": set(), "store": set(), "assembled": {"anchor"},
     "rendered": {"anchor", "visible"},
 }
+
+
+class ProvenanceHold(ValueError):
+    """The evidence expected to support a verdict has not been bound."""
 
 
 class ContractError(ValueError):
@@ -98,14 +108,16 @@ def _identity(row, stage):
     return tuple(row[field] for field in IDENTITY)
 
 
-def _snapshot(doc, stage, scope, *, known=None):
+def _snapshot(doc, stage, cohort, *, known=None):
     if doc is None:
         return None, {}
-    fields = {"capture_id", "scope_id", "rows"}
+    fields = set(COHORT) | set(CAPTURE) | {"rows"}
     if stage != "print":
         fields.add("complete_for")
     _check(isinstance(doc, dict) and set(doc) == fields, f"{stage}: invalid snapshot fields")
-    _check(_token(doc["capture_id"]) and scope == doc["scope_id"], f"{stage}: scope/capture mismatch")
+    if tuple(doc[field] for field in COHORT) != cohort:
+        raise ProvenanceHold("COHORT_NOT_BOUND")
+    _check(all(_token(doc[field]) for field in CAPTURE), f"{stage}: invalid capture identifiers")
     _check(isinstance(doc["rows"], list), f"{stage}: rows must be a list")
     covered = None
     if stage != "print":
@@ -207,34 +219,96 @@ def _check_dedup(groups, snapshots):
     return findings, evaluated
 
 
-def _audit(doc):
-    _check(isinstance(doc, dict) and set(doc) == {"schema", "scope_id", "snapshots", "dedup"},
-           "invalid packet fields")
-    _check(doc["schema"] == SCHEMA and _token(doc["scope_id"]), "invalid packet schema/scope")
+def _canonical_bytes(snapshot):
+    return json.dumps(snapshot, ensure_ascii=True, sort_keys=True,
+                      separators=(",", ":"), allow_nan=False).encode("ascii")
+
+
+def _frozen_manifest(raw, digest, synthetic):
+    if raw is None or not isinstance(digest, str) or not DIGEST_RE.fullmatch(digest):
+        raise ProvenanceHold("FROZEN_MANIFEST_REQUIRED")
+    if sha256(raw).hexdigest() != digest:
+        raise ProvenanceHold("FROZEN_MANIFEST_DIGEST_MISMATCH")
+    doc = _load(raw)
+    _check(isinstance(doc, dict) and set(doc) == set(COHORT) | {
+        "schema", "mode", "source_ids", "captures",
+    }, "invalid frozen manifest fields")
+    _check(doc["schema"] == MANIFEST_SCHEMA, "invalid frozen manifest schema")
+    _check(doc["mode"] in ("synthetic", "real"), "invalid frozen manifest mode")
+    if synthetic != (doc["mode"] == "synthetic"):
+        raise ProvenanceHold("SYNTHETIC_MODE_NOT_BOUND")
+    cohort = tuple(doc[field] for field in COHORT)
+    _check(all(map(_token, cohort)), "invalid manifest cohort")
+    _check(_unique_tokens(doc["source_ids"]) and doc["source_ids"],
+           "frozen manifest must list unique nonempty expected source IDs")
+    captures = doc["captures"]
+    _check(isinstance(captures, dict) and set(captures) <= set(STAGES), "invalid manifest stages")
+    for binding in captures.values():
+        _check(isinstance(binding, dict) and set(binding) == set(CAPTURE) | {"sha256"},
+               "invalid capture binding")
+        _check(all(_token(binding[field]) for field in CAPTURE), "invalid manifest capture identifiers")
+        _check(isinstance(binding["sha256"], str) and DIGEST_RE.fullmatch(binding["sha256"]),
+               "invalid capture digest")
+    return cohort, set(doc["source_ids"]), captures
+
+
+def _bind_captures(raw, bindings):
+    for stage, snapshot in raw.items():
+        if snapshot is None:
+            continue
+        expected = bindings.get(stage)
+        if expected is None:
+            raise ProvenanceHold("CAPTURE_BINDING_REQUIRED")
+        if (any(snapshot[field] != expected[field] for field in CAPTURE)
+                or sha256(_canonical_bytes(snapshot)).hexdigest() != expected["sha256"]):
+            raise ProvenanceHold("CAPTURE_BINDING_MISMATCH")
+    captures = [item["capture_id"] for item in raw.values() if item is not None]
+    if len(set(captures)) != len(captures):
+        raise ProvenanceHold("CAPTURES_NOT_INDEPENDENT")
+    assembled, rendered = raw.get("assembled"), raw.get("rendered")
+    if assembled is not None and rendered is not None:
+        if any(assembled[field] == rendered[field] for field in ("producer_id", "artifact_id")):
+            raise ProvenanceHold("RENDER_CAPTURE_NOT_INDEPENDENT")
+
+
+def _audit(doc, manifest):
+    _check(isinstance(doc, dict) and set(doc) == set(COHORT) | {
+        "schema", "snapshots", "dedup",
+    }, "invalid packet fields")
+    _check(doc["schema"] == SCHEMA, "invalid packet schema")
+    cohort, expected, bindings = manifest
+    if tuple(doc[field] for field in COHORT) != cohort:
+        raise ProvenanceHold("COHORT_NOT_BOUND")
     raw = doc["snapshots"]
     _check(isinstance(raw, dict) and set(raw) <= set(STAGES), "invalid stage name")
-    snapshots = {"print": _snapshot(raw.get("print"), "print", doc["scope_id"])}
+    snapshots = {"print": _snapshot(raw.get("print"), "print", cohort)}
     source = snapshots["print"][1]
+    if snapshots["print"][0] is None:
+        return [_finding("HOLD", "PRINT_SCOPE_NOT_OBSERVED")], 0, 0, 0, 0
+    if set(source) != expected:
+        return [_finding("FAIL", "EXPECTED_SOURCE_INVENTORY_MISMATCH",
+                         detail={"missing": sorted(expected - set(source)),
+                                 "unexpected": sorted(set(source) - expected)})], len(source), 0, 0, 0
     for stage in STAGES[1:]:
-        snapshots[stage] = _snapshot(raw.get(stage), stage, doc["scope_id"],
-                                     known=set(source) if source else None)
-    captures = [row["capture_id"] for row in raw.values() if row is not None]
-    _check(len(set(captures)) == len(captures), "capture IDs must distinguish stage observations")
+        snapshots[stage] = _snapshot(raw.get(stage), stage, cohort, known=expected)
+    _bind_captures(raw, bindings)
     groups = _dedup(doc["dedup"])
-    if not source:
-        return [_finding("HOLD", "PRINT_SCOPE_NOT_OBSERVED")], 0, 0, 0
+    cross_homonym = []
     for key, ids in groups.items():
         _check(ids <= set(source), "dedup: unknown print source ID")
-        # One anchor may represent multiple print positions only within an entry,
-        # one source section, and one kind/target. It cannot hide a VN or xref.
+        # MAIN/VN and distinct xref targets must never be hidden by dedup.
         for field in ("key1", "section", "kind", "target"):
             _check(len({source[source_id][field] for source_id in ids}) == 1,
                    f"dedup: members disagree on {field}")
         _check(all(source[source_id]["key1"] == key[0] for source_id in ids),
                "dedup: anchor key1 mismatch")
+        homonyms = {(source[source_id]["hom_index"], source[source_id]["hom_printed"])
+                    for source_id in ids}
+        if len(homonyms) != 1:
+            cross_homonym.append(_finding("HOLD", "CROSS_HOMONYM_UNSUPPORTED", detail=list(key)))
     findings, edges, coverage = _trace(snapshots)
     dedup_findings, dedup_checks = _check_dedup(groups, snapshots)
-    return findings + dedup_findings, edges, coverage, dedup_checks
+    return findings + dedup_findings + cross_homonym, len(source), edges, coverage, dedup_checks
 
 
 def _load(payload):
@@ -246,20 +320,27 @@ def _load(payload):
     return json.loads(payload.decode("utf-8"), object_pairs_hook=unique_object)
 
 
-def audit_packet(payload: bytes) -> GateEvidence:
-    """Audit exact bytes without opening a store, a public page or a model."""
+def audit_packet(payload: bytes, *, manifest_payload: bytes | None = None,
+                 manifest_sha256: str | None = None, synthetic: bool = False) -> GateEvidence:
+    """Audit bounded metadata; real capture authenticity is out of scope."""
     evidence = GateEvidence(GATE, "Scoped print-to-rendered PWG lineage; offline metadata only")
-    edges = coverage = dedup_checks = rows = 0
+    edges = coverage = dedup_checks = rows = expected = 0
     try:
-        doc = _load(payload)
-        findings, edges, coverage, dedup_checks = _audit(doc)
-        observed = doc["snapshots"].get("print")
-        rows = len(observed["rows"]) if observed is not None else 0
+        manifest = _frozen_manifest(manifest_payload, manifest_sha256, synthetic)
+        expected = len(manifest[1])
+        findings, rows, edges, coverage, dedup_checks = _audit(_load(payload), manifest)
+    except ProvenanceHold as hold:
+        findings = [_finding("HOLD", str(hold))]
     except ValueError as error:
-        # Avoid echoing supplied content. Error messages above name fields, not values.
+        # Avoid echoing submitted content in errors.
         detail = str(error) if isinstance(error, ContractError) else "invalid UTF-8 JSON"
-        findings = [_finding("FAIL", "INVALID_PACKET", detail=detail)]
+        findings = [_finding("FAIL", "INVALID_PACKET_OR_MANIFEST", detail=detail)]
     evidence.add_input("packet", units=rows, content=payload)
+    evidence.add_input("external_frozen_manifest", units=expected, content=manifest_payload,
+                       exists=manifest_payload is not None)
+    evidence.add_predicate("expected_source_inventory", int(bool(expected)),
+                           sum(item["code"] == "EXPECTED_SOURCE_INVENTORY_MISMATCH"
+                               for item in findings))
     evidence.add_predicate("adjacent_scope_coverage", coverage,
                            sum(item["code"] == "COVERAGE_NOT_OBSERVED" for item in findings))
     evidence.add_predicate("adjacent_lineage", edges,
@@ -267,7 +348,13 @@ def audit_packet(payload: bytes) -> GateEvidence:
     evidence.add_predicate("reversible_anchor_membership", dedup_checks,
                            sum(item["code"].startswith(("UNDECLARED_SHARED", "DEDUP_MEMBERSHIP"))
                                for item in findings))
+    if not synthetic:
+        # Equality of hash strings is an integrity check, not a trust root.
+        # Do not present inferred losses from a real manifest as confirmed.
+        findings = [dict(item, status="UNVERIFIED") for item in findings]
+        findings.append(_finding("HOLD", "REAL_CAPTURE_AUTHENTICITY_NOT_VERIFIED"))
     evidence.note("findings", findings)
+    evidence.note("authority", "synthetic_contract_only" if synthetic else "real_unverified")
     statuses = {item["status"] for item in findings}
     evidence.set_verdict("fail" if "FAIL" in statuses else "inconclusive" if statuses else "pass")
     evidence.assert_nonvacuous()
@@ -277,8 +364,19 @@ def audit_packet(payload: bytes) -> GateEvidence:
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packet", type=Path, help="local UTF-8 snapshot packet")
+    parser.add_argument("--manifest", type=Path, help="separate frozen source-and-capture manifest")
+    parser.add_argument("--manifest-sha256", help="expected manifest SHA-256 from outside the packet")
+    parser.add_argument("--synthetic", action="store_true", help="allow contract verdict on synthetic inputs only")
     parser.add_argument("--evidence", type=Path, help="optional local GateEvidence sidecar")
     args = parser.parse_args(argv)
+    manifest_payload = None
+    if args.manifest is not None:
+        if args.manifest.resolve() == args.packet.resolve():
+            parser.error("frozen manifest must be separate from the packet")
+        try:
+            manifest_payload = args.manifest.read_bytes()
+        except OSError:
+            pass  # Unreadable manifest remains unverified (not a synthetic failure).
     try:
         payload = args.packet.read_bytes()
     except OSError:
@@ -288,12 +386,13 @@ def main(argv=None):
         evidence.set_verdict("inconclusive")
         evidence.assert_nonvacuous()
     else:
-        evidence = audit_packet(payload)
+        evidence = audit_packet(payload, manifest_payload=manifest_payload,
+                                manifest_sha256=args.manifest_sha256, synthetic=args.synthetic)
     if args.evidence:
-        if args.evidence.resolve() == args.packet.resolve():
-            parser.error("evidence must not overwrite the input packet")
+        if any(path is not None and args.evidence.resolve() == path.resolve()
+               for path in (args.packet, args.manifest)):
+            parser.error("evidence must not overwrite an input")
         evidence.emit(args.evidence)
-    # ASCII on stdout makes redirected JSON deterministic across consoles.
     print(json.dumps(evidence.to_dict(), ensure_ascii=True, sort_keys=True))
     return {"pass": 0, "fail": 1, "inconclusive": 2}[evidence.verdict]
 
