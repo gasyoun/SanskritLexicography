@@ -11,6 +11,7 @@ Static checks, no browser needed:
      it decides to hide an unresolvable label;
   3. every callout is assigned to exactly one callout beat (2 or 3) by the
      first-match-wins substring rule of scrolly_tours.json (the JS rule);
+     both beats must contain callouts;
   4. no-JS / print / reduced-motion fallbacks present; @page print sizing
      still generated; tour JSON beats 1-5 all present with non-empty text.
 """
@@ -243,6 +244,9 @@ def main():
             else:
                 failures.append(f"{page_name}: callout without a beat: "
                                 f"{c.attrs.get('data-target')}")
+        if not (n2 > 0 and n3 > 0):
+            failures.append(f"{page_name}: expected callouts in both beats 2 and 3 "
+                            f"(beat2={n2}, beat3={n3})")
         # 4. beats 1-5 texts present, injected sections carry the records
         for i, b in enumerate(tour["beats"], 1):
             if not (b.get("title") and b.get("text")):
