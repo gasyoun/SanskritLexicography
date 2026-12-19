@@ -117,6 +117,8 @@ LEGITIMATE_EMPTY = {
     ),
     # C3-1 — prompt-compiler golden reconstruction.
     'prompt_compiler_golden': (),  # goldens are written by the selftest itself; never empty
+    # Scoped lineage cannot pass without observed print records and adjacent edges.
+    'pwg_ru_lineage': (),
     # G9 (#1798) — released interop artifact validity.
     'interop_validity': (),        # a release with zero entries is never valid
 }
