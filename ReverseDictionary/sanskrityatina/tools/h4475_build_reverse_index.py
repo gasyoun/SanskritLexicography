@@ -75,7 +75,9 @@ def main() -> int:
         raise SystemExit(f"raw legend not found: {raw}\n"
                          "refetch: rclone copy 'yadisk:Sanskrityatina/04_Reverse/"
                          "187992 headwords.txt' raw/")
-    text = raw.read_text(encoding="ascii")            # ASCII, CRLF — decode is exact
+    raw_bytes = raw.read_bytes()
+    # Match read_text's strict ASCII and universal-newline semantics.
+    text = raw_bytes.decode("ascii").replace("\r\n", "\n").replace("\r", "\n")
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
 
     # -- parse class lines ---------------------------------------------------
@@ -137,11 +139,11 @@ def main() -> int:
                                 "cdsl_key", "exact_key", "sources", "rev_class",
                                 "source_page_ref")) + "\n")
 
-    sha = hashlib.sha256(raw.read_bytes()).hexdigest()
+    sha = hashlib.sha256(raw_bytes).hexdigest()
     prov = {
         "dataset": "sanskrityatina-reverse-index",
         "source_file": "yadisk:Sanskrityatina/04_Reverse/187992 headwords.txt",
-        "source_size_bytes": raw.stat().st_size,
+        "source_size_bytes": len(raw_bytes),
         "source_mtime_utc": "2017-05-16T06:59:05Z",    # rclone lsjson ModTime (UTC) at fetch time
         "source_sha256": sha,
         "source_encoding": "ASCII, CRLF line terminators",
