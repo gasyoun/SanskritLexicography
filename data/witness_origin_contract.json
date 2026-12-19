@@ -1,0 +1,231 @@
+{
+  "schema_version": "witness-origin.v1",
+  "legacy_dictionary_membership": {
+    "contract": "witness_corroboration_contract.json",
+    "policy": "P3",
+    "changed": false
+  },
+  "required": [
+    "witness_id",
+    "kind",
+    "origin_id",
+    "origin_status",
+    "claim",
+    "role",
+    "relation",
+    "claim_scope",
+    "match_status"
+  ],
+  "optional": [
+    "work_id",
+    "passage_id",
+    "edition_id",
+    "translator_id",
+    "parent_id",
+    "locator",
+    "carrier_id"
+  ],
+  "kinds": {
+    "lexicographic_tradition": {
+      "qualifies": [
+        "dictionary_membership",
+        "lexical_gloss",
+        "morphological_analysis"
+      ],
+      "group_by": "The work or inherited lexical source; a borrowing is grouped with its identifiable source for that gloss."
+    },
+    "root_tradition": {
+      "qualifies": [
+        "root_class",
+        "grammatical_form",
+        "lexical_gloss"
+      ],
+      "group_by": "Named source lineage or identified recension. Root-list membership is not textual attestation."
+    },
+    "primary_text": {
+      "qualifies": [
+        "textual_occurrence",
+        "reading",
+        "contextual_sense",
+        "chronology"
+      ],
+      "group_by": "For textual occurrence: work + canonical passage, independent of digitization. For reading: identified edition/recension plus its relation to prior editions."
+    },
+    "published_translation": {
+      "qualifies": [
+        "translation_equivalent",
+        "contextual_sense"
+      ],
+      "group_by": "Work + passage + translator + translation version/lineage; host or file change does not create a new translation."
+    },
+    "commentary": {
+      "qualifies": [
+        "interpretation",
+        "contextual_sense",
+        "lexical_gloss"
+      ],
+      "group_by": "Commentary work + passage plus explicit inheritance status. A repeated gloss inherits the source family; original analysis may be a separate interpretation."
+    },
+    "digital_derivative": {
+      "qualifies": [],
+      "group_by": "Parent artifact or source lineage. A scan with verified printed reading may route to that one print witness; unchecked OCR/model output adds none."
+    }
+  },
+  "origin_status": [
+    "verified",
+    "unresolved"
+  ],
+  "roles": [
+    "direct",
+    "advisory",
+    "inventory_only"
+  ],
+  "relations": [
+    "independent",
+    "inherits",
+    "reprint",
+    "mirror",
+    "transliteration",
+    "ocr",
+    "model_generated",
+    "unknown",
+    "translation_of",
+    "comment_on"
+  ],
+  "match_status": [
+    "exact",
+    "near",
+    "contextual",
+    "not_applicable",
+    "unresolved"
+  ],
+  "constraints": {
+    "unknown_origin": "An unresolved origin never increases an independence count.",
+    "different_claims": "Count only distinct verified origin IDs within the same claim and the same claim scope; never sum type-specific counts into one total.",
+    "roles": "Only direct evidence that qualifies for the claim can increase a count; near/contextual matching is not exact attestation of a requested locus.",
+    "copying": "A reprint or mirror cannot introduce an independence group; preserve source attribution and audited parent link.",
+    "chronology": "Chronology affiliations are assessed separately from textual attestations and readings. Keep legacy affiliation established by the P3 contract.",
+    "release": "Examples are synthetic. Keep any third-party raw text and sensitive evidence private; do not change the legacy dictionary count, existing final-card schema or production exports.",
+    "root": "Do not combine different homonyms or class/voice claims just because both report the same root spelling or numerical class.",
+    "count": "A token count is a derived measurement. Agreement across editions or tokenization policies cannot establish a reading or reproducibility.",
+    "cycle": "An unresolved or cyclic source lineage provides no independent corroboration.",
+    "translation_origin": "Edition or copyright holder alone is not enough; classify revisions as same line unless an independently produced translation is documented.",
+    "legacy": "The current dictionary P3/count interface is not a consumer of this extension. Callers must opt in to these claim-specific evidence semantics."
+  },
+  "claim_scope": {
+    "dictionary_membership": "dictionary + inventory version + canonical headword/record",
+    "lexical_gloss": "source lemma/homonym + sense or gloss identifier",
+    "root_class": "root spelling/homonym + tradition + explicit class/pada; never equate signatures only",
+    "grammatical_form": "form + identified lemma + feature/interpretation under review",
+    "textual_occurrence": "work + canonical passage + token/span (deduplicate digital carriers)",
+    "reading": "edition or recension + exact locus + passage claim",
+    "contextual_sense": "verified context and the contested sense, not just lemma presence",
+    "translation_equivalent": "source work and passage + source term + target language + claimed equivalent",
+    "interpretation": "named commentator/work + locus + attributed claim, not merely a copied quotation",
+    "chronology": "work/segment + dating claim + source method/lineage",
+    "token_count": "text version + coverage + algorithm/version + tokenization policy; reproducible QC, not an attestation count",
+    "morphological_analysis": "form + reconstruction/segment or root + feature claim + cited analyst's model"
+  },
+  "relationship_meanings": {
+    "independent": "Known independent origin for this claim.",
+    "inherits": "Borrowing or usable identification of same origin; cite original where verified.",
+    "reprint": "Same content lineage, may be a new physical carrier.",
+    "mirror": "Same published item on a different host.",
+    "transliteration": "A transformation of the same source.",
+    "ocr": "Unverified transcription is advisory.",
+    "model_generated": "Machine inference is advisory.",
+    "unknown": "Do not claim independence.",
+    "translation_of": "Links the target translation to the primary passage, without becoming an independent textual occurrence.",
+    "comment_on": "Links an original or inherited commentary claim to the cited passage; claim-level origin is still required."
+  },
+  "canaries": [
+    {
+      "id": "inventory-is-not-text",
+      "claim": "textual_occurrence",
+      "carrier_scenario": [
+        "one lexicographic listing",
+        "mirror of the same listing"
+      ],
+      "reject": [
+        "textual attestation",
+        "two origins"
+      ],
+      "reason": "SCOPE_MISMATCH"
+    },
+    {
+      "id": "root-class-needs-root-identity",
+      "claim": "root_class",
+      "carrier_scenario": [
+        "root X homonym 1 class VI",
+        "root X homonym 2 class VI"
+      ],
+      "reject": [
+        "two confirm class VI for homonym 1"
+      ],
+      "reason": "ROOT_ID_OR_EXPLICIT_CLASS_MISMATCH"
+    },
+    {
+      "id": "equal-count-not-same-edition",
+      "claim": "token_count",
+      "carrier_scenario": [
+        "edition A count 12 with fused sandhi",
+        "edition B count 12 with split sandhi and no heading"
+      ],
+      "reject": [
+        "reproduced computation on same scope",
+        "confirmation of an edition reading"
+      ],
+      "reason": "EDITION_OR_TOKEN_POLICY_MISMATCH"
+    },
+    {
+      "id": "translation-with-commentary-not-three",
+      "claim": "translation_equivalent",
+      "carrier_scenario": [
+        "translation A",
+        "reprint of translation A",
+        "commentary repeats A and also makes an original claim"
+      ],
+      "reject": [
+        "three origins for translation"
+      ],
+      "reason": "SHARED_TRANSLATION_ORIGIN"
+    },
+    {
+      "id": "unverified-ocr-loop",
+      "claim": "reading",
+      "carrier_scenario": [
+        "OCR",
+        "model-edited OCR",
+        "mirror of the model version"
+      ],
+      "reject": [
+        "any independent direct reading from these derivatives"
+      ],
+      "reason": "DERIVATIVE_ONLY_OR_ORIGIN_UNRESOLVED"
+    },
+    {
+      "id": "two-new-translators-one-token",
+      "claim": "textual_occurrence",
+      "carrier_scenario": [
+        "same Sanskrit verse",
+        "independent translation A",
+        "independent translation B"
+      ],
+      "reject": [
+        "three Sanskrit tokens"
+      ],
+      "reason": "CLAIM_SCOPE_ISOLATION"
+    },
+    {
+      "id": "near-is-not-exact",
+      "claim": "reading",
+      "carrier_scenario": [
+        "adjacent verse where the word appears, with no equality to the cited locus established"
+      ],
+      "reject": [
+        "exact verification for cited verse"
+      ],
+      "reason": "LOCUS_UNRESOLVED"
+    }
+  ]
+}
