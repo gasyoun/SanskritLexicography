@@ -551,6 +551,10 @@ def scored_rows(path: Path, *, replay=False):
                 raise ValueError(f"line {i}: missing or duplicate record {key}")
             seen.add(key)
             gold = gold.strip().lower()
+            if gold and gold not in CLASSES and not replay:
+                # Preserve the original --verify warning for unfinished worksheets.
+                print(f"WARN unknown gold label: {gold!r}", file=sys.stderr)
+                continue
             if stored not in CLASSES or (gold and gold not in CLASSES):
                 raise ValueError(f"line {i}: unknown class")
             yield stored, classify(excerpt)[0] if replay else stored, gold
