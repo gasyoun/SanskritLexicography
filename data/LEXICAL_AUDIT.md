@@ -75,3 +75,35 @@ Identical constant marginals give undefined κ (JSON null). Results describe thi
 stratified sample. Distinct IDs alone cannot establish reader independence.
 A third reader should resolve the returned keys against the source and retain both
 original readings alongside the rationale. No expert agreement is claimed here.
+
+## Exchange profile
+
+Run the [exporter](lexical_exchange.py) with Python 3.10+ at repository root.
+Use a new directory for each export. The last command is the release check and
+requires lxml and a locally saved official [TEI Lex-0](https://lex-0.org/) RNG schema.
+
+```sh
+python3 data/lexical_exchange.py /tmp/ws-sample
+python3 data/lexical_exchange.py --pool /tmp/ws-pool
+python3 data/lexical_exchange.py --rng /path/to/lex-0.rng /tmp/ws-validated
+```
+
+| Output | Meaning | Boundary |
+|---|---|---|
+| index.xml | [TEI Lex-0 entry](https://lex-0.org/entries.html) with explicit language, XML ID and lemma form containing the lookup key | A source index. No restoration of the printed spelling, inflectional analysis or sense numbering. |
+| index.nt | [OntoLex-Lemon](https://www.w3.org/2016/05/ontolex/) LexicalEntry → lexicalForm → Form → writtenRep in N-Triples | One resource per source row, even with identical keys. No cross-dictionary equality claims. |
+| dataset.jsonld | Schema.org Dataset, input URL, version, language, formats and SHA-256 per distribution | Local metadata. No new DOI, license or public distribution implied. |
+
+IDs combine dictionary code and literal L identifier, preserving decimals.
+The private-use language tag `sa-Latn-x-slp1` identifies the project convention.
+UUIDv5 names use the URL namespace and the pinned TSV URL plus a hash sign and
+the XML ID, with a further `-form` suffix for forms. These are snapshot-specific
+identifiers. Match back through the input and identifier, never by spelling alone.
+
+The [FAIR principles](https://www.go-fair.org/fair-principles/) guide the metadata.
+For reuse, cite the source snapshot and export revision. Confirm rights by edition
+before redistribution. Publish the validated package and metadata together in a
+persistent repository when cleared. This profile does not certify FAIR compliance.
+The [tests](test_typology_exchange.py) check record correspondence and hashes.
+Validate both exports against a recorded schema version and digest before claiming
+schema conformance. The optional validation stops before writing on failure.
