@@ -120,8 +120,6 @@ generated form indexes only. Serd independently parsed both N-Triples files.
 | Jing JAR | `ce1d326e483b1c0d4f58f957b596e79928b8913c42e167c4bfe43328329e74c6` |
 | 79-entry XML | `d8714edbe640184d7285affac6ae888d8d18d447bdc4c079d343df442da9779e` |
 | 2,100-entry XML | `78f2726b92b58a670e0daac48130afc90ae2ae7318b25ea6d7658f690970ea51` |
-Validate both exports against a recorded schema version and digest before claiming
-schema conformance. The optional validation stops before writing on failure.
 
 ## Reproduction checks
 
@@ -147,5 +145,4 @@ The census check reconciles archived aggregates. To repeat classification
 from dictionary bodies, use a separate output directory as in the [method](DEFINITION_TYPOLOGY_WS2_4_2026.md#method).
 Record the exact csl-orig commit, file digests, classifier revision and interpreter
 version. Compare counts per dictionary before interpreting any change in shares.
-Unverified source versions, missing reviewer decisions and schema validation
-remain separate research tasks. A successful offline check cannot settle them.
+Unverified upstream versions and missing reviewer decisions remain open. A successful offline check cannot settle them.
