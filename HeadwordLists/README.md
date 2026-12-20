@@ -13,6 +13,8 @@ while the [2014 BHS list](then-2014/BHS-unique-key2-17784.txt) contains Cologne 
 `am2s4a` (aṃśa). The final visarga in AP is a further difference after transcoding.
 A grammatical analysis is needed before identifying these forms. Keep raw keys intact.
 
+See the [inventory and counting policy](../data/LEXICAL_AUDIT.md) for all 26 archived lists.
+
 ## Naming scheme
 
 ```
