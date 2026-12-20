@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21306715.svg)](https://doi.org/10.5281/zenodo.21306715)
 
-_Created: 14-06-2026 · Last updated: 05-11-2026_
+_Created: 14-06-2026 · Last updated: 20-12-2026_
 
 A **data and research workspace** for Sanskrit digital lexicography — not a
 software project. Its focus is Cologne Digital Sanskrit Lexicon headword lists,
@@ -20,6 +20,10 @@ so the repo is hybrid in practice — but the content, not the code, is the poin
 For a capability inventory (what dictionaries, interfaces, datasets, and tools
 actually exist across the ecosystem, each with a stable ID and a real example),
 see [FEATURES_INDEX.md](https://github.com/gasyoun/SanskritLexicography/blob/master/FEATURES_INDEX.md).
+
+The [lexicographic data audit](data/LEXICAL_AUDIT.md) connects the historical
+headword inventories to reproducible counts, checks the published WS2.4 tables,
+and explains independent annotation and form-level TEI and OntoLex exports.
 
 ## Contents
 
