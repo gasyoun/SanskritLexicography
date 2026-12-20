@@ -1,6 +1,6 @@
 # GLOSSARY — canonical Sanskrit-data terminology
 
-_Created: 08-07-2026 · Last updated: 08-07-2026_
+_Created: 08-07-2026 · Last updated: 20-12-2026_
 
 **Epistemic sibling of [`FINDINGS.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md).** FINDINGS holds facts; this file holds the act it cannot: **defining** the terms those facts are stated in. **It aggregates, it does not supersede** (MG ruling, 08-07-2026): each entry gathers where a term is already used/defined and states the working definition, but existing in-context definitions stand — an entry's job is "here is what this means and everywhere it appears," not "this overrides all other definitions." One of the seven episteme registries minted under [H356](https://github.com/gasyoun/Uprava/blob/main/handoffs/archive/H356-Opus_csl-corrections_epistemic-sibling-registries_08.07.26.md); the full set is on the [episteme dashboard](https://gasyoun.github.io/SanskritLexicography/episteme/). Its infra twin is [`Uprava/GLOSSARY.md`](https://github.com/gasyoun/Uprava/blob/main/GLOSSARY.md).
 
@@ -14,9 +14,9 @@ _Created: 08-07-2026 · Last updated: 08-07-2026_
 *Terms for the machine keys that join Sanskrit strings across schemes — where most poison-the-data confusions live.*
 
 ### form_key
-🔴 **Means:** a length-preserving normalization key for Sanskrit strings, used to join across schemes without losing distinctions (`ā`≠`a`).
+🔴 **Means:** a comparison key for IAST forms that preserves vowel quantity. Transcode SLP1 first. Lossy folds such as final visarga removal make a match a candidate for review.
 **Not:** blanket NFD-decompose + strip-combining-marks — that destroys vowel length (`ā`→`a`) and retroflex (`ṣ`→`s`), and collides `ś`'s acute with the pitch mark (see [FINDINGS §36](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md#36-iast-unicode-collides-and-normalises-lossily); the abandoned path is [DEAD_ENDS §5](https://github.com/gasyoun/SanskritLexicography/blob/master/DEAD_ENDS.md)).
-**Examples:** `ā` stays ≠ `a` (length preserved) · `ś` kept distinct from `s` + acute accent · `agní` and `agni` don't collide.
+**Examples:** `ā` ≠ `a` and `ś` ≠ `ṣ`. Under [Unicode normalization](https://www.unicode.org/reports/tr15/), `ś` and `s` + U+0301 are canonically equivalent. Preserve the source string and its accent convention. An acute on the vowel of `agní` marks pitch, while the acute in `ś` belongs to the consonant.
 **Canonical in:** [`form_key` in sanskrit_util](https://github.com/sanskrit-lexicon/sanskrit-util/blob/main/py/sanskrit_util/__init__.py).
 ↔ Interlinks: [ASSUMPTIONS §2](https://github.com/gasyoun/SanskritLexicography/blob/master/ASSUMPTIONS.md) (one-scheme-keys-all premise) leans on this key existing · [DEAD_ENDS §5](https://github.com/gasyoun/SanskritLexicography/blob/master/DEAD_ENDS.md) is the NFD+strip anti-pattern this term is defined *against* · [RECIPES §2](https://github.com/gasyoun/SanskritLexicography/blob/master/RECIPES.md) is the transcode-then-join that uses it correctly.
 
@@ -40,9 +40,9 @@ _Created: 08-07-2026 · Last updated: 08-07-2026_
 *Terms for how a dictionary's records are laid out — what a walk over them will (and will not) reach.*
 
 ### headword vs lemma
-🔴 **Means:** a *headword* is a dictionary entry key (`<L>`/`<k1>` in a CDSL dict); a *lemma* is a corpus dictionary-form assigned by a lemmatizer (DCS `LemmaId`).
+🔴 **Means:** a *headword* is a dictionary heading. CDSL encodes a lookup form in `key1` and a source-oriented form in `key2`. A *lemma* groups corpus forms under a lexical analysis. A DCS lemma identifier and a CDSL record identifier belong to separate systems.
 **Not:** interchangeable — 18.6% of DCS lemmas have no CDSL headword at all (FINDINGS §12); they are keyed and populated independently (see [ASSUMPTIONS §1](https://github.com/gasyoun/SanskritLexicography/blob/master/ASSUMPTIONS.md)).
-**Examples:** headword `<L>agni</L>` (a CDSL entry) · lemma `agni` (DCS `LemmaId`) · a DCS lemma with no CDSL headword (one of the 18.6%).
+**Examples:** In the [archived PWG XML](HeadwordLists/then-2014/PWG-fehlerhaft-1661.txt), `<key1>aSvakandikA</key1>` gives the key and `<L>7038</L>` identifies the record within that dictionary snapshot.
 **Canonical in:** [FINDINGS §12](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md#12-a-fifth-of-dcs-lemmas-have-no-cdsl-headword) · [union_headwords.tsv](https://github.com/gasyoun/SanskritLexicography/blob/master/HeadwordLists/union/union_headwords.tsv).
 ↔ Interlinks: [ASSUMPTIONS §1](https://github.com/gasyoun/SanskritLexicography/blob/master/ASSUMPTIONS.md) is the join that blurs the two, measured 81.4% linked · [RECIPES §2](https://github.com/gasyoun/SanskritLexicography/blob/master/RECIPES.md) is the DCS↔CDSL crosswalk that keeps them distinct · [GAPS §4](https://github.com/gasyoun/SanskritLexicography/blob/master/GAPS.md) (homonym token freq) is the frontier the unlinked lemmas fall into.
 

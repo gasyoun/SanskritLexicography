@@ -1,12 +1,12 @@
 # Definition typology (WS2.4) — synonym / equivalent / encyclopedic
 
-_Created: 24-07-2026 · Last updated: 24-07-2026_
+_Created: 24-07-2026 · Last updated: 20-12-2026_
 
 **Handoff:** [H1483](https://github.com/gasyoun/Uprava/blob/main/handoffs/archive/H1483-Opus_SanskritLexicography_definition-typology-classifier-ws2-4_22.07.26.md) · **Executor:** Grok 4.5 (`grok-4.5`), Opus-lock override · **Scope:** classical microstructural axis flagged absent in [ROADMAP_ATLAS_FAIR_PUBLICATIONS_2026_2027.md](https://github.com/gasyoun/SanskritLexicography/blob/master/ROADMAP_ATLAS_FAIR_PUBLICATIONS_2026_2027.md) Part I and [ROADMAP_STATISTICS_ORG_CENSUS_2026_2027.md](https://github.com/gasyoun/SanskritLexicography/blob/master/ROADMAP_STATISTICS_ORG_CENSUS_2026_2027.md) L1 / WS2.4.
 
 ## What this is
 
-A **documented classification rubric** plus a **per-dictionary distribution** of definition types over **every csl-orig dictionary with a main `.txt`** (**44 dicts · 1,496,157** `<L>` records), with a **hand-adjudicated stratified sample** (n=79) for precision.
+A **documented classification rubric** plus a **per-dictionary distribution** of definition types over **every csl-orig dictionary with a main `.txt`** (**44 dicts · 1,496,157** `<L>` records), with a **hand-adjudicated stratified sample** (n=79) for an initial accuracy check.
 
 | Wave | Scope | Records |
 |---|---|--:|
@@ -99,11 +99,25 @@ Sorted by dictionary code. **Bold** = class share ≥ 70% for that dict.
 5. **High residual:** PWKVN 41.3%, INM 28.7%, LRV 17.2%, PW 14.1% — equations, empty sense crumbs, catalog pointers.
 6. **ACC (catalog, 49.8k)** is 71% equivalent — short work-title / locus bodies, not definitional prose; treat as a different macro-genre when interpreting typology.
 
-## Hand-verified sample precision
+## Sample accuracy
 
-- **Sample:** n=79 stratified gold ([`definition_typology_gold.tsv`](https://github.com/gasyoun/SanskritLexicography/blob/master/data/definition_typology_gold.tsv)).
-- **Accuracy after linear apparatus strip:** **55/79 = 69.6%** (residual 19/19; main confusion = equivalent ↔ synonym on short multi-gloss and equivalent → encyclopedic on borderline length).
-- Gold is single-pass, not independent double-key. ATLAS 300×7 pool remains the precision path for paper claims.
+The [single-pass sample](definition_typology_gold.tsv) covers 79 records in ten dictionaries.
+Run the [classifier](definition_typology_classifier.py) from the repository root.
+
+```sh
+python3 data/definition_typology_classifier.py --verify data/definition_typology_gold.tsv
+python3 data/definition_typology_classifier.py --replay data/definition_typology_gold.tsv
+```
+
+| Input | Correct | Accuracy | Correct among 14 reference synonym lists |
+|---|---:|---:|---:|
+| Stored predictions | 63/79 | 79.7% | 5/14 |
+| Reclassified excerpts | 55/79 | 69.6% | 1/14 |
+
+Fourteen predictions change. The second run uses the saved plain text (up to 240 characters).
+It bypasses source extraction and markup removal. Neither score estimates accuracy across
+all 44 dictionaries. The [larger review pool](DEFINITION_TYPOLOGY_POOL_300x7_2026.md)
+is a sampling frame. Independent decisions are needed to measure agreement.
 
 ## Open items
 
@@ -120,6 +134,6 @@ Sorted by dictionary code. **Bold** = class share ≥ 70% for that dict.
 | Model | Grok 4.5 (`grok-4.5`), Opus-lock override |
 | Date | 24-07-2026 |
 | Records | **1,496,157** across **44** dicts (`--all`) |
-| Gold precision | 55/79 = 69.6% |
+| Sample accuracy | Stored 63/79 · excerpt replay 55/79 |
 
 _Dr. Mārcis Gasūns_
