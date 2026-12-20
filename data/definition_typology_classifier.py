@@ -27,6 +27,7 @@ H1483. Run 24-07-2026 by Grok 4.5 (grok-4.5), Opus-lock override.
 from __future__ import annotations
 
 import argparse
+import csv
 import gzip
 import hashlib
 import random
@@ -534,35 +535,43 @@ def write_sample(path: Path, samples: list[tuple]):
             )
 
 
-def verify_sample(path: Path) -> None:
-    """Score a gold-filled sample TSV (gold column filled)."""
-    total = 0
-    correct = 0
-    by_pred: Counter[str] = Counter()
-    by_gold: Counter[str] = Counter()
-    conf: Counter[tuple[str, str]] = Counter()
-    missing = 0
-    with open(path, "r", encoding="utf-8") as fh:
-        header = fh.readline().rstrip("\n").split("\t")
-        # expected columns
-        for line in fh:
-            parts = line.rstrip("\n").split("\t")
-            if len(parts) < 7:
-                continue
-            pred = parts[3].strip()
-            gold = parts[6].strip().lower()
-            if not gold:
-                missing += 1
-                continue
-            if gold not in CLASSES:
-                print(f"WARN unknown gold label: {gold!r}", file=sys.stderr)
-                continue
-            total += 1
-            by_pred[pred] += 1
-            by_gold[gold] += 1
-            conf[(pred, gold)] += 1
-            if pred == gold:
-                correct += 1
+def scored_rows(path: Path, *, replay=False):
+    """Yield stored, evaluated and reference labels from a single TSV snapshot."""
+    seen = set()
+    with path.open(encoding="utf-8-sig", newline="") as fh:
+        rows = csv.reader(fh, delimiter="\t", quoting=csv.QUOTE_NONE)
+        if next(rows, []) != "dict l_id k1 predicted reason plain_excerpt gold notes".split():
+            raise ValueError("unexpected sample header")
+        for i, row in enumerate(rows, 2):
+            if len(row) != 8:
+                raise ValueError(f"line {i}: expected eight columns")
+            d, lid, _, stored, _, excerpt, gold, _ = row
+            key = d.strip(), lid.strip()
+            if not all(key) or key in seen:
+                raise ValueError(f"line {i}: missing or duplicate record {key}")
+            seen.add(key)
+            gold = gold.strip().lower()
+            if stored not in CLASSES or (gold and gold not in CLASSES):
+                raise ValueError(f"line {i}: unknown class")
+            yield stored, classify(excerpt)[0] if replay else stored, gold
+
+
+def verify_sample(path: Path, *, replay=False) -> None:
+    """Score saved predictions or rerun on excerpts, never on inferred full bodies."""
+    conf = Counter()
+    missing = changed = 0
+    for stored, pred, gold in scored_rows(path, replay=replay):
+        if not gold:
+            missing += 1
+            continue
+        changed += pred != stored
+        conf[pred, gold] += 1
+    total = sum(conf.values())
+    correct = sum(conf[c, c] for c in CLASSES)
+    if replay:
+        print(f"excerpt replay: {changed} changed predictions on labelled rows")
+    else:
+        print("stored predictions")
     print(f"gold-filled rows: {total} (unfilled: {missing})")
     if total == 0:
         print("No gold labels found — fill the 'gold' column and re-run --verify.")
@@ -608,15 +617,17 @@ def main():
         default=1483,
         help="RNG seed for stratified sample",
     )
-    ap.add_argument(
+    scoring = ap.add_mutually_exclusive_group()
+    scoring.add_argument("--replay", help="classify plain_excerpt again and score against gold")
+    scoring.add_argument(
         "--verify",
         default="",
-        help="path to gold-filled sample TSV; print precision and exit",
+        help="path to gold-filled sample TSV; score stored predictions and exit",
     )
     args = ap.parse_args()
 
-    if args.verify:
-        verify_sample(Path(args.verify))
+    if args.verify or args.replay:
+        verify_sample(Path(args.verify or args.replay), replay=bool(args.replay))
         return
 
     root = Path(args.csl_orig)

@@ -1,0 +1,1 @@
+- Separate stored scores from excerpt replay and correct CDSL and Unicode examples.
