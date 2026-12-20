@@ -7,7 +7,8 @@ Modes:
       adjudication.
   python data/semdom_ak_metrics.py metrics
       Requires the adjudicated semdom_ak_gold.tsv (eid, code). Reports bridge
-      top-1 precision / top-6 recall vs gold, coverage both directions, and
+      top-1 / top-6 vs all judged gold, top-1 precision among answers,
+      judged and corpus-wide coverage, and
       varga<->semdom-subtree structure agreement against the Level A
       crosswalk (semdom_varga_crosswalk.csv).
 """
@@ -70,6 +71,10 @@ def mode_kappa():
     print(f"disagreements written: {n} -> semdom_ak_disagreements.tsv")
 
 
+def percent(numerator, denominator):
+    return f"{numerator / denominator:.1%}" if denominator else "no data"
+
+
 def mode_metrics():
     gold = read_tsv("semdom_ak_gold.tsv")
     cand = {}
@@ -81,17 +86,23 @@ def mode_metrics():
 
     judged = {e: g["code"] for e, g in gold.items() if g["code"] != "NONE"}
     none_n = len(gold) - len(judged)
+    answered_n = sum(bool(cand[e][1]) for e in judged)
     top1 = sum(cand[e][1][:1] == [c] for e, c in judged.items())
     top6 = sum(c in cand[e][1] for e, c in judged.items())
     top1c = sum(bool(cand[e][1]) and coarse(cand[e][1][0]) == coarse(c)
                 for e, c in judged.items())
     top6c = sum(any(coarse(x) == coarse(c) for x in cand[e][1])
                 for e, c in judged.items())
-    print(f"gold n={len(gold)}, NONE={none_n}, judged={len(judged)}")
-    print(f"bridge top-1 exact:  {top1}/{len(judged)} = {top1/len(judged):.1%}")
-    print(f"bridge top-6 exact:  {top6}/{len(judged)} = {top6/len(judged):.1%}")
-    print(f"bridge top-1 coarse: {top1c}/{len(judged)} = {top1c/len(judged):.1%}")
-    print(f"bridge top-6 coarse: {top6c}/{len(judged)} = {top6c/len(judged):.1%}")
+    judged_n = len(judged)
+    print(f"gold n={len(gold)}, NONE={none_n}, judged={judged_n}")
+    print(f"bridge top-1 exact among answered: {top1}/{answered_n} = "
+          f"{percent(top1, answered_n)}")
+    print(f"bridge coverage (judged): {answered_n}/{judged_n} = "
+          f"{percent(answered_n, judged_n)}")
+    print(f"bridge top-1 exact:  {top1}/{judged_n} = {percent(top1, judged_n)}")
+    print(f"bridge top-6 exact:  {top6}/{judged_n} = {percent(top6, judged_n)}")
+    print(f"bridge top-1 coarse: {top1c}/{judged_n} = {percent(top1c, judged_n)}")
+    print(f"bridge top-6 coarse: {top6c}/{judged_n} = {percent(top6c, judged_n)}")
 
     # Coverage both directions (over ALL 5,590 synsets).
     with open(HERE / "semdom.json", encoding="utf-8") as f:
@@ -102,12 +113,12 @@ def mode_metrics():
         n_any += bool(codes)
         hit.update(codes)
     print(f"AK->semdom: {n_any}/{len(cand)} synsets with >=1 candidate "
-          f"({n_any/len(cand):.1%})")
+          f"({percent(n_any, len(cand))})")
     print(f"semdom<-AK: {len(hit)}/{len(all_codes)} domains receive >=1 AK "
-          f"candidate ({len(hit)/len(all_codes):.1%})")
+          f"candidate ({percent(len(hit), len(all_codes))})")
     gold_domains = set(judged.values())
     print(f"semdom<-AK (gold only): {len(gold_domains)} distinct domains in "
-          f"the 200-synset gold")
+          f"the {len(gold)}-synset gold")
 
     # Structure agreement: gold code's level-1/2 ancestor vs Level A row set.
     levelA = defaultdict(set)
@@ -122,7 +133,7 @@ def mode_metrics():
             a.startswith(c + ".") or c.startswith(a + ".") or a == c
             for a in levelA[varga]))
     print(f"structure agreement (gold domain within the varga's Level A "
-          f"subtree set): {agree}/{len(judged)} = {agree/len(judged):.1%}")
+          f"subtree set): {agree}/{judged_n} = {percent(agree, judged_n)}")
 
 
 if __name__ == "__main__":
