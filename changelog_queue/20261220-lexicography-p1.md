@@ -1,0 +1,1 @@
+- Distinguish source spellings, accent, record identity and raw headword overlap.

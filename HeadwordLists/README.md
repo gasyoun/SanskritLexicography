@@ -1,4 +1,4 @@
-_Created: 01-08-2026 · Last updated: 11-09-2026_
+_Created: 01-08-2026 · Last updated: 20-12-2026_
 
 # HeadwordLists
 
@@ -7,9 +7,13 @@ Exported and derived **headword lists** for Cologne Digital Sanskrit Lexicon
 headword per line, sorted, used for coverage analysis, deduplication, and
 joining dictionaries against one another.
 
-Encoding is **SLP1** in the `key1`/`key2` files (e.g. `aMSa`, `a/MSa`); the one
-exception is [21562-huet-velthius.txt](https://github.com/gasyoun/SanskritLexicography/blob/master/HeadwordLists/then-2014/21562-huet-velthius.txt), which is in
-**Velthuis** transliteration (e.g. `a.mza` = aṃśa). All files are UTF-8.
+Files use UTF-8. Identify the transliteration by dictionary, field and snapshot.
+The [2014 AP list](then-2014/AP-unique-key2-36704.txt) contains SLP1 `aMSaH` (aṃśaḥ),
+while the [2014 BHS list](then-2014/BHS-unique-key2-17784.txt) contains Cologne numeric
+`am2s4a` (aṃśa). The final visarga in AP is a further difference after transcoding.
+A grammatical analysis is needed before identifying these forms. Keep raw keys intact.
+
+See the [inventory and counting policy](../data/LEXICAL_AUDIT.md) for all 26 archived lists.
 
 ## Naming scheme
 
@@ -19,7 +23,7 @@ exception is [21562-huet-velthius.txt](https://github.com/gasyoun/SanskritLexico
 
 - `{DICT}` — CDSL dictionary code (see table below).
 - `key1` / `key2` — which headword key (see next section).
-- `{N}` — **entry count**. Note: `wc -l` usually reports `N − 1` because the
+- `{N}` — **historical row count**. AP key2 has 36,704 rows and 36,126 distinct strings. Note: `wc -l` usually reports `N − 1` because the
   last line has no trailing newline; the filename count is the true number of
   entries.
 
@@ -57,17 +61,15 @@ lists **605,813 → 733,617 (+21.1 %)** — a historical 9-list subset; the cano
 headline is **1,055,081 → 1,206,384 (+14.3 %) over 18 comparable lists** (A40/ch03; the
 conventions behind both figures are defined in
 [METHODS_HOW_WE_COUNT_A_TRADITION_2026.md](https://github.com/gasyoun/SanskritLexicography/blob/master/METHODS_HOW_WE_COUNT_A_TRADITION_2026.md) §2.5).
-The **key2** snapshots are in the *legacy Cologne
-numeric transliteration* (`am2s4a` = aṃśa) whereas csl-orig is now SLP1, so their raw diff
-is a format migration, not a headword change. PD is not in csl-orig.
+For **key2**, compare schemes before interpreting overlap. Low overlap alone cannot
+identify a transliteration. PD is outside csl-orig.
 
 The **current** regeneration of **both keys** lives in [`now-2026/`](now-2026/) (the
 `then-2014/` files are kept frozen for comparison); see
 [`now-2026/README.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/HeadwordLists/now-2026/README.md). **key1** (machine key) is directly
 set-comparable to the 2014 file; **key2** is re-extracted as clean **SLP1** — the
-print/citation form (keeps `/` accent, `-`/`—`, `(...)`) — since the 2014 key2 was legacy
-numeric, key2 then-vs-now is a format migration (not line-diffable) but the now-2026 key2
-is directly usable. Compare by set, not raw line-diff (now-2026/ uses Sanskrit collation).
+print/citation form (keeps `/` accent, `-`/`—`, `(...)`). Compare by set after checking conventions.
+Retain multiplicities separately when auditing duplicates.
 
 **Print-readiness:** [`PRINT_READINESS.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/HeadwordLists/PRINT_READINESS.md) consolidates whether the
 headword lists can go to a printed edition — MW/PWG are the stable print-ready spine; the

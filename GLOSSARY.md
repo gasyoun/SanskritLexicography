@@ -28,11 +28,11 @@ _Created: 08-07-2026 · Last updated: 20-12-2026_
 ↔ Interlinks: [ASSUMPTIONS §2](https://github.com/gasyoun/SanskritLexicography/blob/master/ASSUMPTIONS.md) is the premise that a single scheme keys all DCS files (false) · [DEAD_ENDS §5](https://github.com/gasyoun/SanskritLexicography/blob/master/DEAD_ENDS.md) is the lossy NFD bridge between the two · [RECIPES §2](https://github.com/gasyoun/SanskritLexicography/blob/master/RECIPES.md) transcodes one side before the DCS↔CDSL join.
 
 ### key1 vs key2
-🟠 **Means:** `key1` is a dictionary's computational/normalized headword key (join on this); `key2` is the printed form, carrying the udātta `/` accent mark in PWG (`agni/` = agní).
-**Not:** cross-dict-joinable via `key2` — the same lemma keys differently between dicts (MW bare stem `agni` vs Apte nominative `agniH`); always join on `key1` (FINDINGS §23).
-**Examples:** key1 `agni` (join on this) · key2 `agni/` (printed, udātta mark) · MW stem `agni` vs Apte nom. `agniH`.
+🟠 **Means:** `key1` is a computational headword key. `key2` is a source-oriented transcription which can carry accents, boundaries or editorial marks.
+**Not:** a unique record identifier or proof of identity across dictionaries. Check the snapshot, scheme, morphology and homonyms.
+**Examples:** PWG `agni/` (agní) retains accent information absent from `agni`. Compare [AP and BHS](HeadwordLists/README.md) for different conventions within a single snapshot year.
 **Canonical in:** [FINDINGS §23](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md#23-apte-is-three-dictionaries-keys-differ-stem-vs-nominative).
-↔ Interlinks: [ASSUMPTIONS §1](https://github.com/gasyoun/SanskritLexicography/blob/master/ASSUMPTIONS.md) (DCS lemma == CDSL headword) is a join that only holds on `key1` · [RECIPES §5](https://github.com/gasyoun/SanskritLexicography/blob/master/RECIPES.md) (union headword index) is built by folding every dict on `key1`, never `key2`.
+↔ Interlinks: [ASSUMPTIONS §1](https://github.com/gasyoun/SanskritLexicography/blob/master/ASSUMPTIONS.md) (DCS lemma == CDSL headword) is a join that uses `key1` to retrieve candidates · [RECIPES §5](https://github.com/gasyoun/SanskritLexicography/blob/master/RECIPES.md) (union headword index) is built by folding every dict on `key1`, never `key2`.
 
 ---
 
@@ -47,9 +47,9 @@ _Created: 08-07-2026 · Last updated: 20-12-2026_
 ↔ Interlinks: [ASSUMPTIONS §1](https://github.com/gasyoun/SanskritLexicography/blob/master/ASSUMPTIONS.md) is the join that blurs the two, measured 81.4% linked · [RECIPES §2](https://github.com/gasyoun/SanskritLexicography/blob/master/RECIPES.md) is the DCS↔CDSL crosswalk that keeps them distinct · [GAPS §4](https://github.com/gasyoun/SanskritLexicography/blob/master/GAPS.md) (homonym token freq) is the frontier the unlinked lemmas fall into.
 
 ### homonym index
-🔴 **Means:** the ordinal on repeated identical headwords (`1 √as`, `2 √as`); a dict's giant verb root frequently sits at a non-zero index.
-**Not:** guaranteed to be 0 for the "main" sense — 19 of the top-50 freq roots have a giant homonym at index > 0 (FINDINGS §16); iterate all records, never `bufs[0]` ([ASSUMPTIONS §3](https://github.com/gasyoun/SanskritLexicography/blob/master/ASSUMPTIONS.md)).
-**Examples:** `1 √as` (to be) vs `2 √as` (to throw) · `√i` giant record sitting at index 2 · never assume `bufs[0]` is the main sense.
+🔴 **Means:** distinguish a printed homonym number, a record’s position among equal keys in one ordered snapshot, and the senses within that record.
+**Not:** interchangeable identifiers. Preserve the dictionary, snapshot and record ID. Keep a missing printed number unknown.
+**Examples:** PWG sub-card suffix `~~h0` denotes the first record in the group. Its printed number can be 1 or absent. Reordering records can change positions. See the [PWG conventions](AGENTS.md).
 **Canonical in:** [FINDINGS §16](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md#16-giant-verb-roots-sit-at-non-zero-homonym-indexes).
 ↔ Interlinks: [ASSUMPTIONS §3](https://github.com/gasyoun/SanskritLexicography/blob/master/ASSUMPTIONS.md) is the `bufs[0]` premise this term refutes · [GAPS §4](https://github.com/gasyoun/SanskritLexicography/blob/master/GAPS.md) (homonym token frequency) is what stays unreachable while a walk mis-assumes index 0.
 

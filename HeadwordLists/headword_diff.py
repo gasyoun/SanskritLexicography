@@ -99,7 +99,7 @@ def main():
         overlap = 100 * kept / max(1, len(then))
         growth = 100 * (len(now) - len(then)) / max(1, len(then))
         verdict = ("comparable" if overlap >= 50
-                   else "format-migrated (legacy numeric → SLP1); raw diff not meaningful")
+                   else "low overlap (inspect scheme and source)")
         rows.append((f, len(then), len(now), len(added), len(removed), overlap, growth, verdict))
         base = f[:-4]
         for tag, s in (("added", added), ("removed", removed)):
@@ -129,13 +129,8 @@ def main():
           "full word-level diffs land in `_diff/`.",
           "",
           "- **growth** = (now − then) / then. **overlap** = share of the *then* keys still present now.",
-          "- **comparable** — the committed list and the live field share key format, so "
-          "`added`/`removed`/`growth` are genuine headword changes.",
-          "- **format-migrated** — the committed *2014* `<k2>` snapshot is in the *legacy "
-          "Cologne numeric transliteration* (`am2s4a` = aṃśa) while csl-orig is now SLP1; the raw "
-          "then-vs-now diff is ~100 % and **not** a real headword change. The current key2 has been "
-          "re-extracted as clean SLP1 into [`now-2026/`](now-2026/), so it is usable directly even "
-          "though it can't be line-diffed against the numeric 2014 file.",
+          "- **comparable** means at least 50% raw set overlap. This screening rule does not establish lexical identity or a common transliteration.",
+          "- **low overlap** means less than 50%. Check for scheme changes (BHS `am2s4a`), extraction differences and editorial revision before interpreting deltas. AP already has SLP1 `aMSaH` in 2014.",
           "- **PD** is not in csl-orig, but its headword export lives in the sibling "
           "[`alternateheadwords`](https://github.com/sanskrit-lexicon/alternateheadwords) repo "
           "(`data/PD/PDhw0.txt`, 107,620 entries, `pageid:headword:start,end` per line) — "
@@ -150,7 +145,7 @@ def main():
     md.append(f"| **TOTAL (comparable, {len(comp)} lists)** | **{tot_then}** | **{tot_now}** "
               f"| **{tot_add}** | **{tot_rm}** | — | **{tot_growth:+.1f}%** | — |")
     md.append("")
-    md.append(f"_Grand total of all {len(rows)} snapshots' *then* line counts: **{grand_then}**._")
+    md.append(f"_Grand total of all {len(rows)} snapshots' *then* distinct-key counts: **{grand_then}**._")
     md += ["",
            "## Use cases",
            "",
@@ -160,7 +155,7 @@ def main():
            "2. **`removed` = a data-loss / correction audit.** Headwords present *then* and "
            "gone *now* are merges, corrections, or accidental deletions — review the "
            "`_diff/<list>.removed.txt` lists to catch anything dropped by mistake.",
-           "3. **Print-ready key2.** The 2014 key2 files are legacy numeric transliteration; "
+           "3. **Print-ready key2.** The 2014 key2 schemes vary by dictionary. "
            "`now-2026/` carries the **current key2 as clean SLP1** (the print/citation form — "
            "keeps `/` accent, `-`, `(...)`), ready for a printed headword list.",
            "4. **Provenance / dictionary-growth tracking.** The then→now deltas record how "
@@ -168,7 +163,7 @@ def main():
            "deciding which `csl-orig` dictionaries have changed enough to re-run downstream "
            "analyses (e.g. the Catalan/Huet coverage studies).",
            "",
-           "## Genuine changes (comparable lists)",
+           "## Candidate changes (comparable lists)",
            "",
            "For the comparable lists, `removed` headwords (present then, gone now — merged, "
            "corrected, or deleted) are the sharpest QA signal; `added` are new/expanded keys. "
