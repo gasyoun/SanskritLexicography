@@ -80,12 +80,16 @@ original readings alongside the rationale. No expert agreement is claimed here.
 
 Run the [exporter](lexical_exchange.py) with Python 3.10+ at repository root.
 Use a new directory for each export. The last command is the release check and
-requires lxml and a locally saved official [TEI Lex-0](https://lex-0.org/) RNG schema.
+uses [Jing](https://github.com/relaxng/jing-trang) on PATH or an explicit
+[Jing JAR](https://github.com/TEIC/TEI/blob/dev/P5/Utilities/lib/jing.jar)
+and the official [TEI Lex-0 0.9.5 schema](https://github.com/BCDH/tei-lex-0/blob/gh-pages/releases/v0.9.5/schema/lex-0.rng).
+Save the raw RNG without changing its bytes.
 
 ```sh
 python3 data/lexical_exchange.py /tmp/ws-sample
 python3 data/lexical_exchange.py --pool /tmp/ws-pool
-python3 data/lexical_exchange.py --rng /path/to/lex-0.rng /tmp/ws-validated
+python3 data/lexical_exchange.py --rng /tmp/lex-0.rng --jing /tmp/jing.jar /tmp/ws-validated
+python3 data/lexical_exchange.py --pool --rng /tmp/lex-0.rng --jing /tmp/jing.jar /tmp/ws-pool-validated
 ```
 
 | Output | Meaning | Boundary |
@@ -105,5 +109,14 @@ For reuse, cite the source snapshot and export revision. Confirm rights by editi
 before redistribution. Publish the validated package and metadata together in a
 persistent repository when cleared. This profile does not certify FAIR compliance.
 The [tests](test_typology_exchange.py) check record correspondence and hashes.
-Validate both exports against a recorded schema version and digest before claiming
-schema conformance. The optional validation stops before writing on failure.
+Jing accepted both XML documents on 20 December 2026. Removing the required
+entry type failed validation. The exporter verifies the schema digest before
+invoking Jing and stops before writing on failure. These checks concern the
+generated form indexes only. Serd independently parsed both N-Triples files.
+
+| Validation input | SHA-256 |
+|---|---|
+| TEI Lex-0 0.9.5 RNG | `35e73fef48526634714bdf3d16b924f958fca078a903d0bdc2dd4d7d116d1aaa` |
+| Jing JAR | `ce1d326e483b1c0d4f58f957b596e79928b8913c42e167c4bfe43328329e74c6` |
+| 79-entry XML | `d8714edbe640184d7285affac6ae888d8d18d447bdc4c079d343df442da9779e` |
+| 2,100-entry XML | `78f2726b92b58a670e0daac48130afc90ae2ae7318b25ea6d7658f690970ea51` |

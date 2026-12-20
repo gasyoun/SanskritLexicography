@@ -12,6 +12,9 @@ class ExchangeTest(unittest.TestCase):
             product = render(source)
             self.assertEqual(product, render(source))
             root = ET.fromstring(product["index.xml"])
+            self.assertEqual(root.get("type"), "lex-0")
+            self.assertIsNotNone(root.find(f".//{{{TEI}}}listBibl"))
+            self.assertEqual(root.find(f".//{{{TEI}}}language").get("ident"), LANG)
             entries = root.findall(f".//{{{TEI}}}entry")
             expected = {f"e-{r['dict']}-{r['l_id']}": r["k1"] for r in table(source)}
             self.assertEqual(len(expected), n)
@@ -19,6 +22,7 @@ class ExchangeTest(unittest.TestCase):
             xml = "{http://www.w3.org/XML/1998/namespace}"
             tei = "{" + TEI + "}"
             for entry in entries:
+                self.assertEqual(entry.get("type"), "mainEntry")
                 self.assertEqual(entry.get(xml + "lang"), LANG)
                 self.assertEqual(entry.findtext(tei + "form/" + tei + "orth"),
                                  expected[entry.attrib[xml + "id"]])

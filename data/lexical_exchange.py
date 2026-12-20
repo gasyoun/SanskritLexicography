@@ -3,6 +3,8 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
+import tempfile
 import uuid
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -27,12 +29,16 @@ def render(source):
                     if r["path"] == "data/" + source.name)
     if fingerprint != expected:
         raise ValueError("unverified input snapshot")
-    root = ET.Element("TEI", xmlns=TEI)
+    root = ET.Element("TEI", xmlns=TEI, type="lex-0")
     sub = ET.SubElement
-    desc = sub(sub(root, "teiHeader"), "fileDesc")
+    header = sub(root, "teiHeader")
+    desc = sub(header, "fileDesc")
     sub(sub(desc, "titleStmt"), "title").text = TITLE
-    sub(sub(desc, "publicationStmt"), "p").text = "Research export. See source for rights."
-    sub(sub(desc, "sourceDesc"), "p").text = url
+    sub(sub(desc, "publicationStmt"), "authority").text = "SanskritLexicography"
+    sources = sub(sub(desc, "sourceDesc"), "listBibl", type="dictionaries")
+    sub(sources, "bibl").text = url
+    langs = sub(sub(header, "profileDesc"), "langUsage")
+    sub(langs, "language", ident=LANG, role="objectLanguage").text = "Sanskrit (SLP1)"
     body = sub(sub(root, "text"), "body")
     triples = []
     seen = set()
@@ -43,7 +49,7 @@ def render(source):
                 or not re.fullmatch("[a-zA-Z]+", key)):
             raise ValueError(f"unexpected key or duplicate ID {ident}")
         seen.add(ident)
-        entry = sub(body, "entry", {"xml:id": ident, "xml:lang": LANG})
+        entry = sub(body, "entry", {"xml:id": ident, "xml:lang": LANG, "type": "mainEntry"})
         sub(sub(entry, "form", type="lemma"), "orth").text = key
         eid = uuid.uuid5(uuid.NAMESPACE_URL, url + "#" + ident).urn
         fid = uuid.uuid5(uuid.NAMESPACE_URL, url + "#" + ident + "-form").urn
@@ -77,22 +83,29 @@ def render(source):
             "dataset.jsonld": (json.dumps(metadata, indent=2) + "\n").encode()}
 
 
-def validate_schema(xml, schema):
-    from lxml import etree
-    parser = etree.XMLParser(no_network=True, resolve_entities=False)
-    validator = etree.RelaxNG(etree.parse(str(schema), parser))
-    validator.assertValid(etree.fromstring(xml, parser))
+def validate_schema(xml, schema, jing):
+    digest = hashlib.sha256(schema.read_bytes()).hexdigest()
+    if digest != "35e73fef48526634714bdf3d16b924f958fca078a903d0bdc2dd4d7d116d1aaa":
+        raise ValueError("expected TEI Lex-0 v0.9.5 RNG")
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "index.xml"
+        path.write_bytes(xml)
+        command = ["java", "-jar", str(jing)] if jing else ["jing"]
+        subprocess.run([*command, str(schema.resolve()), str(path)], check=True, timeout=90)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="new directory")
     parser.add_argument("--pool", action="store_true")
-    parser.add_argument("--rng", type=Path, help="local TEI Lex-0 Relax NG file (requires lxml)")
+    parser.add_argument("--rng", type=Path, help="local TEI Lex-0 v0.9.5 RNG (requires Jing)")
+    parser.add_argument("--jing", type=Path, help="Jing JAR instead of jing on PATH")
     args = parser.parse_args()
+    if args.jing and not args.rng:
+        parser.error("--jing requires --rng")
     products = render(FRAME if args.pool else SAMPLE)
     if args.rng:
-        validate_schema(products["index.xml"], args.rng)
+        validate_schema(products["index.xml"], args.rng, args.jing)
     args.output.mkdir(parents=True, exist_ok=False)
     for name, data in products.items():
         (args.output / name).write_bytes(data)
