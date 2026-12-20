@@ -35,30 +35,38 @@ def err_label(w, r):
     return "spelling"
 
 def evidence(dictcode):
-    """wrong-key -> short entry-body evidence from <DICT>_triaged.txt."""
+    """(wrong, right) -> distinct entry-body witnesses from a dictionary."""
     p = os.path.join(SSC, dictcode, f"{dictcode}_triaged.txt")
     ev = {}
     if not os.path.exists(p): return ev
     lines = open(p, encoding="utf-8").read().splitlines()
     for i, ln in enumerate(lines):
-        m = re.match(r'^(\S+)\s+->\s+\S+\s+(\[[^\]]*\])', ln)
+        m = re.match(r'^(\S+)\s+->\s+(\S+)\s+(\[[^\]]*\])', ln)
         if m:
             body = lines[i + 1].strip() if i + 1 < len(lines) else ""
-            ev[m.group(1)] = (m.group(2), body[:160])
+            key = (m.group(1), m.group(2))
+            witness = (m.group(3), body[:160])
+            ev.setdefault(key, {}).setdefault(witness, None)
     return ev
 
 def read_dict(d):
     sf = os.path.join(SSC, d, f"{d}_file_first_sf.txt")
     if not os.path.exists(sf): return []
     ev = evidence(d); out = []
+    seen = set()
     for ln in open(sf, encoding="utf-8"):
         ln = ln.rstrip("\n")
         if ln.startswith(";") or not ln.strip(): continue
         parts = ln.split(":")
         if len(parts) != 4: continue
         dc, w, r, flag = parts
-        tag, body = ev.get(w, ("", ""))
-        out.append((dc, w, iast(w), r, iast(r), err_label(w, r), tag, body))
+        key = (dc, w, r)
+        if key in seen:
+            continue
+        seen.add(key)
+        # Evidence is scoped to the dictionary directory AND the correction.
+        witnesses = tuple(ev.get((w, r), ())) if dc == d else ()
+        out.append((dc, w, iast(w), r, iast(r), err_label(w, r), witnesses))
     return out
 
 def main():
@@ -88,8 +96,12 @@ def main():
          "Do **not** bulk-apply — these are individually confirmed.", "",
          "| dict | wrong (SLP1) | wrong (IAST) | → right (SLP1) | right (IAST) | error type | evidence |",
          "|---|---|---|---|---|---|---|"]
-    for dc, w, wi, r, ri, lab, tag, body in rows:
-        ev = (f"`{tag}` " if tag else "") + (body.replace("|", "\\|") if body else "")
+    for dc, w, wi, r, ri, lab, witnesses in rows:
+        cells = [
+            (f"`{tag}` " + body).strip().replace("|", "\\|")
+            for tag, body in witnesses
+        ]
+        ev = "<br>".join(cells)
         L.append(f"| {dc} | `{w}` | {wi} | `{r}` | {ri} | {lab} | {ev} |")
     L += ["", f"_Total {total} across {len(order)} dicts. Source-of-truth + filing workflow live in "
           "SanskritSpellCheck; this is the print-readiness (item A) consolidated view. The MW+PWG "
