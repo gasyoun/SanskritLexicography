@@ -88,18 +88,24 @@ def _load_classifier():
 def scan_dict_frames(mod, root: Path, code: str):
     """Run the classifier verbatim over one dictionary; return per-class
     (l_id, k1) frames plus the total record count. Order is file order, which
-    is deterministic for a given csl-orig checkout."""
+    is deterministic for a given csl-orig checkout. Identical repeats of a
+    source ID count once; conflicting repeats require source review."""
     path = root / code / f"{code}.txt"
     if not path.is_file():
         sys.exit(f"missing dictionary file: {path}")
     frames: dict[str, list[tuple[str, str]]] = {c: [] for c in mod.CLASSES}
-    n = 0
+    seen: dict[str, tuple[str, str]] = {}
     for lid, k1, body in mod.extract_records(path):
-        n += 1
+        record = (k1, body)
+        if lid in seen:
+            if seen[lid] == record:
+                continue
+            raise ValueError(f"{code}: conflicting records for source ID {lid!r}")
+        seen[lid] = record
         plain = mod.strip_markup(mod.body_after_pipe(body))
         label, _reason = mod.classify(plain)
         frames[label].append((lid, k1))
-    return frames, n
+    return frames, len(seen)
 
 
 def allocate_quotas(class_totals: dict[str, int], total: int,
@@ -319,6 +325,31 @@ def selftest() -> int:
         ap90 = {s["class"]: (s["class_total"], s["allocated"]) for s in strata
                 if s["dict"] == "ap90"}
         assert ap90["residual"] == (10, MIN_QUOTA_PER_CLASS), ap90
+        # A class of one supplies its only candidate, and a class of three
+        # supplies two.
+        q = allocate_quotas({"synonym": 1, "equivalent": 3}, 3, min_quota=2)
+        assert q == {"synonym": 1, "equivalent": 2}, q
+
+        # Exact duplicates leave the frame, quotas and seeded draw intact.
+        # The raw input fingerprint should still record changed input bytes.
+        d = root / "ap90" / "ap90.txt"
+        with d.open("a", encoding="utf-8") as fh:
+            fh.write("<L>ap90s00000<k1>syn0\n<p>जलम्, अम्बु, पाथः</p>\n")
+        dup_rows, dup_strata, dup_meta = draw_sample(root, seed=7, per_dict=300)
+        assert dup_rows == rows and dup_strata == strata, "duplicate affected draw"
+        assert len({(r["dict"], r["l_id"]) for r in dup_rows}) == len(dup_rows)
+        assert dup_meta["input_sha1_12"] != meta["input_sha1_12"]
+
+        # A different body requires review, even within the same class.
+        with d.open("a", encoding="utf-8") as fh:
+            fh.write("<L>ap90s00000<k1>syn0\n<p>जलम्, अम्बु, नीरम्</p>\n")
+        try:
+            draw_sample(root, seed=7, per_dict=300)
+        except ValueError as exc:
+            assert "ap90: conflicting records for source ID 'ap90s00000'" == str(exc)
+        else:
+            raise AssertionError("conflicting duplicate was accepted")
+
         # negative: allocator must refuse an undersized dictionary
         try:
             allocate_quotas({"synonym": 5, "equivalent": 5,
@@ -334,7 +365,7 @@ def selftest() -> int:
                              "encyclopedic": 100, "residual": 100}, 301)
         assert sum(q.values()) == 301, q
     print("selftest PASS: determinism, exact 300/dict, min-quota floors, "
-          "allocator refusals")
+          "duplicate controls, allocator refusals")
     return 0
 
 
@@ -351,7 +382,10 @@ def main() -> None:
     root = Path(args.csl_orig)
     if not root.is_dir():
         sys.exit(f"csl-orig/v02 not found at {root}")
-    rows, strata_rows, meta = draw_sample(root, args.seed)
+    try:
+        rows, strata_rows, meta = draw_sample(root, args.seed)
+    except ValueError as exc:
+        sys.exit(str(exc))
     write_outputs(Path(args.out_dir), rows, strata_rows, meta)
     print(f"seed={args.seed} dicts={','.join(meta['dicts'])} "
           f"total={meta['total_rows']}")
