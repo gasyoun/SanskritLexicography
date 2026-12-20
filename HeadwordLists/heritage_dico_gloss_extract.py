@@ -4,51 +4,48 @@ For each mw_key1 in mw_heritage_crosswalk.tsv that resolved to a DICO anchor
 (heritage_entry_anchor = "DICO/<file>.html#<key>"), extract the French gloss
 prose that follows that entry's <a class="navy" name="KEY"> anchor in the
 raw DICO HTML, up to the next GENUINE entry boundary — a navy anchor
-immediately preceded by a Deva headword span or a <p></p> break (see
-is_entry_boundary/true_boundary_start below). Navy anchors nested mid-prose
+immediately preceded by a supported DICO boundary (see boundary_start
+below). Navy anchors nested mid-prose
 (a capitalized proper noun mentioned inline, a dual-form aside) are NOT
-boundaries, so they don't truncate the entry they're embedded in. Reuses
-heritage_mw_crosswalk.py's key-normalisation conventions rather than
-re-parsing DICO's anchor scheme from scratch.
+boundaries, so they don't truncate the entry they're embedded in. Uses
+anchor keys from the Phase 2 crosswalk verbatim.
 
 Output: heritage_dico_gloss.tsv (mw_key1, heritage_entry_anchor, gloss_fr, cross_refs)
 """
 import sys, os, re, glob, csv, html
 sys.stdout.reconfigure(encoding='utf-8'); sys.stderr.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-import heritage_mw_crosswalk as hmc
 
 MIRROR = os.path.join(HERE, "heritage_mirror")
 CROSSWALK_TSV = os.path.join(HERE, "mw_heritage_crosswalk.tsv")
 OUT_TSV = os.path.join(HERE, "heritage_dico_gloss.tsv")
 
-# A genuine new-entry boundary: a navy anchor immediately preceded (modulo
-# whitespace/&#160; entities) by a tag close — either a Deva headword span
-# (</span>, a fresh top-level headword) or a paragraph break (<p></p>, a
-# compound/sub-entry sharing the previous headword's letter group). Navy
-# anchors preceded by plain running prose (e.g. a capitalized proper noun
-# or a "du."-tagged dual form mentioned inline within another entry's
-# gloss) are NOT boundaries — they're cross-reference targets embedded in
-# the surrounding entry's own definition and must not truncate it.
-STRIP_WS_RE = re.compile(r'(?:\s|&#160;|&#xA0;)+$')
+# Only a structural marker directly before an anchor may bound the
+# preceding gloss. A bare closing inline tag (e.g. </b>, </em> or
+# </span> for class=latin12) does not turn an embedded anchor into an entry.
+# The mirror also uses <br> and linked forms (</a>) as existing sub-entry
+# separators; retain those cases without searching backward for an unrelated
+# paragraph or headword.
+SEPARATORS = (
+    r'<span class="deva"(?:\s+[^>]*)?>[^<>]*</span>'
+    r'|<p>(?:\s*</p>)?|<br\s*/?>'
+)
+BOUNDARY_RE = re.compile(
+    rf'(?P<marker>{SEPARATORS}|</a>)(?:\s|&#160;|&#xA0;|&nbsp;)*$'
+)
 NAVY_OPEN_RE = re.compile(r'<a class="navy" name="([^"]*)"')
 
 
-def is_entry_boundary(text, anchor_start):
-    window = text[max(0, anchor_start - 80):anchor_start]
-    prefix = STRIP_WS_RE.sub('', window)
-    return prefix.endswith('>')
+def boundary_start(text, anchor_start):
+    """Return the next entry's own structural boundary, or None."""
+    window_start = max(0, anchor_start - 240)
+    marker = BOUNDARY_RE.search(text, window_start, anchor_start)
+    if marker is None:
+        return None
+    # The link itself belongs to the current text, not the next anchor.
+    return anchor_start if marker["marker"] == "</a>" else marker.start()
 
 
-def true_boundary_start(text, anchor_start):
-    """The previous entry's gloss must end BEFORE this boundary anchor's own
-    Deva headword span (or preceding <p>), not at the anchor itself — else
-    the next headword's Devanagari text leaks into the previous entry's gloss."""
-    win_start = max(0, anchor_start - 200)
-    window = text[win_start:anchor_start]
-    marker = max(window.rfind('<span class="deva"'), window.rfind('<p>'))
-    return win_start + marker if marker != -1 else anchor_start
 # blue = inline citation link within the gloss prose; green = trailing "see
 # also" synonym/derived-form link. Both point at other DICO entry anchors.
 CROSSREF_HREF_RE = re.compile(r'<a class="(?:blue|green)" href="[^#"]*#([^"]*)"')
@@ -65,14 +62,14 @@ def strip_html(fragment):
 def entry_spans(text):
     """Yield (key, start_of_gloss, end_of_gloss) for every navy anchor in file text.
 
-    end_of_gloss is the next GENUINE entry boundary (see is_entry_boundary),
+    end_of_gloss is the next GENUINE entry boundary (see boundary_start),
     not just the next navy anchor — so a proper-noun cross-reference or
     dual-form anchor nested mid-paragraph doesn't truncate the entry it's
     nested in.
     """
     navy_opens = list(NAVY_OPEN_RE.finditer(text))
-    boundary_starts = [true_boundary_start(text, m.start())
-                        for m in navy_opens if is_entry_boundary(text, m.start())]
+    boundary_starts = [start for m in navy_opens
+                       if (start := boundary_start(text, m.start())) is not None]
     boundary_starts.append(len(text))
     bi = 0
     for m in navy_opens:
