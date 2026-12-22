@@ -62,6 +62,14 @@ _Created: 08-07-2026 · Last updated: 20-12-2026_
 
 ---
 
+### Definition form and semantic relation
+
+🔴 **Means:** definition form describes the presentation of a gloss or group of glosses. Semantic relation describes what the source asserts about the headword and its explanation.
+**Not:** a comma between translations cannot establish synonymy of Sanskrit lexemes or a boundary between senses.
+**Examples:** MW *pratipad* has a list of English glosses. A reference to a second Sanskrit headword may instead express a cross-reference.
+**Canonical in:** [review protocol](data/LEXICAL_AUDIT.md#independent-review).
+↔ Interlinks: [definition typology](data/DEFINITION_TYPOLOGY_WS2_4_2026.md).
+
 ## C. Grammar & morphology
 *Terms naming grammatical or morphological categories — most need accent or catalogue data the corpus alone cannot supply.*
 

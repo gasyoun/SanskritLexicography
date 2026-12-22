@@ -17,6 +17,8 @@ This is **not** yet the ATLAS_FAIR review-pool design (300 entries × 7 dicts, d
 
 ## Rubric (operational)
 
+The legacy code `synonym` detects short lists and chains. Use the [independent axes](LEXICAL_AUDIT.md#independent-review) for semantic claims.
+
 Classical axis (Wiegand / Svensén / Landau): **synonym gloss** vs **translational equivalent** vs **encyclopedic description**. Operationalised for CDSL text after markup strip; body after `¦` when present.
 
 | Class | Code | Operational rule (priority) |
@@ -123,7 +125,7 @@ is a sampling frame. Independent decisions are needed to measure agreement.
 
 1. Sense-level split inside numbered multi-sense bodies (would raise synonym/equivalent recovery in PWG/PW).
 2. Genre flag for catalog/list dictionaries (ACC, PUI, …) vs true lexica.
-3. ATLAS_FAIR double-key pool (300 × 7).
+3. Collect independent readings for the existing 300 × 7 pool.
 4. Independent second annotator κ.
 
 ## Provenance
