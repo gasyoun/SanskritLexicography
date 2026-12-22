@@ -65,9 +65,9 @@ against it:
   - tools/handoff_auto_resume.py:208 (live code comment "H2970 / FINDINGS §176")
   - CHANGELOG.md:5609 + CHANGELOG_ARCHIVE.md:621 + handoffs/archive/H2819-...md:26 + H2970-...md:27 (historical)
   - tools_generic_domain_census.json:8972 (data-key)
-- §7363 ×6 — never existed; LOW-confidence re-point §736 (tgrep-context mismatch):
-  - reports/H6310_TGREP_GUARD_ACCEPTANCE_2026-10-11.md:7; reports/MATURITY_TGREP_2026-10-09.md:79/:89
-  - tools/test_tgrep_guard.py:4; tools/tgrep_stale_check.py:38/:333 (live code)
+- §7363 ×6 — never existed; LOW-confidence re-point §736 (grep-context mismatch):
+  - reports/H6310_grep_GUARD_ACCEPTANCE_2026-10-11.md:7; reports/MATURITY_grep_2026-10-09.md:79/:89
+  - tools/test_grep_guard.py:4; tools/grep_stale_check.py:38/:333 (live code)
 - §6297 ×1 — never existed; LOW-confidence re-point §629 (orphan-census/backlog semantics plausible):
   - reports/CENSUS_LIVENESS_REGISTRY_06-09-2026.md:22
 - §886 ×1 — never existed; historical: handoffs/REGISTRY_ARCHIVE.md
