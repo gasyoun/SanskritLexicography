@@ -33,13 +33,13 @@ Classical axis (Wiegand / Svensén / Landau): **synonym gloss** vs **translation
 ## Method
 
 ```text
-python data/definition_typology_classifier.py --all --csl-orig ../csl-orig/v02
+python data/definition_typology_classifier.py --all --csl-orig ../csl-orig/v02 --out-dir /tmp/ws-census
 python data/definition_typology_classifier.py --verify data/definition_typology_gold.tsv
 ```
 
 - **Input:** local [csl-orig/v02](https://github.com/sanskrit-lexicon/csl-orig/tree/main/v02) (sibling; never committed).
 - **Script:** [`definition_typology_classifier.py`](https://github.com/gasyoun/SanskritLexicography/blob/master/data/definition_typology_classifier.py) (`--all` discovers every `<code>/<code>.txt`).
-- **Outputs:** `definition_typology_per_dict.tsv`, `definition_typology_sample.tsv`, `definition_typology_gold.tsv`, `definition_typology_run_meta.tsv`.
+- **Outputs** include the [per-dictionary distribution](definition_typology_per_dict.tsv), an unlabelled sample and run metadata. The [annotated sample](definition_typology_gold.tsv) is a separate input. See the [reproduction checks](LEXICAL_AUDIT.md#reproduction-checks).
 
 ## Full distribution — all 44 dictionaries (n = 1,496,157)
 
@@ -88,7 +88,7 @@ Sorted by dictionary code. **Bold** = class share ≥ 70% for that dict.
 | snp | 453 | 6.2 | 13.7 | **70.4** | 9.7 |
 | stc | 24,574 | 27.6 | 68.9 | 2.9 | 0.6 |
 | vcp | 50,135 | 2.4 | 48.9 | 45.2 | 3.5 |
-| vei | 3,834 | 0.5 | 1.0 | **93.4** | 5.1 |
+| vei | 3,834 | 0.5 | 1.0 | **93.4** | 5.0 |
 | wil | 44,577 | 12.5 | **86.4** | 0.3 | 0.7 |
 | yat | 45,206 | 1.1 | **98.4** | 0.4 | 0.2 |
 
@@ -97,7 +97,7 @@ Sorted by dictionary code. **Bold** = class share ≥ 70% for that dict.
 1. **Most large bilingual dictionaries land as equivalent-dominant** after citation strip (MW 89.6%, CAE 95.9%, WIL 86.4%, YAT 98.4%, SCH 80.9%). Short gloss + trailing `<ls>`/siglum is the house style once apparatus is peeled.
 2. **Encyclopedic outliers:** VEI 93.4%, PGN 97.1%, KRM 79.8%, IEG 61.2%, AP90 46.6%, SKD 56.0%, VCP 45.2% — descriptive / multi-sense / specialized prose.
 3. **Petersburg still denser than MW:** PWG 30% encyclopedic vs MW 0.6%; PW 18% encyclopedic — multi-sense microstructure survives apparatus strip.
-4. **Synonym peaks (still modest at full scale):** MCI 38%, FRI 37%, GRA 34%, ABCH 33%, BEN 30% — short multi-gloss house styles.
+4. **Highest legacy list-class shares** — MCI 38.3%, FRI 37.1%, ACPH 33.7%, GRA 33.6%, BEN 30.3% — short multi-gloss house styles.
 5. **High residual:** PWKVN 41.3%, INM 28.7%, LRV 17.2%, PW 14.1% — equations, empty sense crumbs, catalog pointers.
 6. **ACC (catalog, 49.8k)** is 71% equivalent — short work-title / locus bodies, not definitional prose; treat as a different macro-genre when interpreting typology.
 
