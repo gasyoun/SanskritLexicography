@@ -131,3 +131,57 @@ def test_priority_limit_is_unique_and_reproducible():
     assert man2['manifest_sha256'] == manifest['manifest_sha256']
     assert excluded
     assert manifest['universe_index_rows'] == P.EXPECTED_INDEX_ROWS
+
+
+# --- #1987: the publication gate sees placeholders at any depth ---------------
+def _with_nested_placeholder(row):
+    bad = json.loads(json.dumps(row))
+    bad['source_publication']['payload'] = {'senses': [{'notes': ['ok', 'см. {T3}']}]}
+    return bad
+
+
+def test_nested_placeholder_turns_reconciliation_red_unless_fenced():
+    pubs = _pubs()
+    pubs[0]['payload'] = {'senses': [{'notes': ['ok', 'см. {T3}']}]}
+    wrapped = [C.migrate_publication(p, generated_at='1970-01-01T00:00:00Z') for p in pubs]
+    bad_id = pubs[0]['tm_record_id']
+
+    red = C.reconcile(pubs, wrapped, fenced_ids=())
+    assert red['lost_field_records'] == 0, 'the wrap itself is lossless'
+    assert not red['ok']
+    assert red['unfenced_token_ids'] == [bad_id]
+    assert red['publishable_count'] == 1
+
+    fenced = C.reconcile(pubs, wrapped, fenced_ids=[bad_id])
+    assert fenced['ok']
+    assert fenced['unresolved_token_rows'] == 1
+    assert fenced['publishable_count'] == 1
+
+
+def test_committed_receipt_matches_the_recorded_fence():
+    receipt = C.load_json(os.path.join(C.DEFAULT_OUT_DIR, 'reconciliation.v1.json'))
+    fenced = C.fenced_tm_record_ids()
+    assert receipt['ok'] and receipt['unfenced_token_ids'] == []
+    assert receipt['unresolved_token_rows'] == len(fenced) == 79
+    assert receipt['publishable_count'] == receipt['out_count'] - len(fenced)
+
+
+def test_exports_and_release_drop_unpublishable_rows(tmp_path):
+    import pwg_tm_export_core as X
+    import pwg_tm_release as R
+    good, other = [C.migrate_publication(p, generated_at='1970-01-01T00:00:00Z')
+                   for p in _pubs()]
+    bad = _with_nested_placeholder(other)
+    src = str(tmp_path / 'canonical.v1.jsonl')
+    C.write_jsonl(src, [good, bad])
+    assert [r['record_id'] for r in X.load_canonical(src)] == [good['record_id']]
+
+    out = tmp_path / 'release'
+    manifest, report = R.build(str(out), src)
+    assert report['ok'] and manifest['record_count'] == 1
+    assert manifest['excluded_unresolved_tokens'] == [bad['tm_record_id']]
+    assert manifest['release_id'] not in manifest['supersedes']
+    for name in ('canonical.v1.jsonl', 'pwg_tm.de-ru.tmx',
+                 'pwg_tm.tei.lex0.xml', 'pwg_tm.ontolex.ttl'):
+        text = (out / name).read_text(encoding='utf-8')
+        assert '{T3}' not in text and bad['record_id'] not in text, name

@@ -30,12 +30,17 @@ from rt_io import (
     write_json,
     write_jsonl,
 )
+from pwg_pipeline import validation as V
 
 ROOT = os.path.normpath(os.path.join(HERE, '..'))
 SCHEMA_PATH = os.path.join(ROOT, 'schemas', 'pwg_tm_canonical.schema.json')
 DEFAULT_PUBLICATION = os.path.join(
     ROOT, 'release', 'translation_memory', 'translation_memory.ru.publication.jsonl')
 DEFAULT_OUT_DIR = os.path.join(ROOT, 'release', 'pwg_tm_canonical')
+# H3714 recorded the legacy rows that carry nested {Tn} residue. They stay in the
+# canonical store unrepaired, but are never exported (#1987).
+PUBLICATION_FENCE = os.path.join(
+    ROOT, 'docs', 'evidence', 'H3714_validation_fence.json')
 
 SCHEMA = 'pwg.tm.canonical.v1'
 SCHEMA_VERSION = '1.0.0'
@@ -421,7 +426,27 @@ def validate_jsonschema(row, schema=None):
     return True, ''
 
 
-def reconcile(source_rows, wrapped_rows):
+def fenced_tm_record_ids(path=PUBLICATION_FENCE):
+    """tm_record_ids of the known defective rows. A missing fence file raises."""
+    return frozenset(load_json(path)['fence']['identities'])
+
+
+def unresolved_tokens(row):
+    """Every {Tn} placeholder or registered sentinel in any nested string."""
+    return [finding['token'] for finding in V.scan_value(row)]
+
+
+def is_publishable(row):
+    return not unresolved_tokens(row)
+
+
+def reconcile(source_rows, wrapped_rows, fenced_ids=None):
+    """Losslessness receipt plus the publication gate.
+
+    ``ok`` requires a lossless wrap AND that every row with unresolved tokens is
+    already in the recorded fence, so a new defective row turns the gate red.
+    """
+    fenced_ids = fenced_tm_record_ids() if fenced_ids is None else frozenset(fenced_ids)
     receipt = {
         'schema': 'pwg.tm.canonical.reconciliation.v1',
         'in_count': len(source_rows),
@@ -436,6 +461,10 @@ def reconcile(source_rows, wrapped_rows):
         'lost_field_samples': [],
         'invalid': [],
         'unresolved_sense_alignment': 0,
+        'unresolved_token_rows': 0,
+        'unresolved_token_occurrences': 0,
+        'unfenced_token_ids': [],
+        'publishable_count': 0,
         'ok': False,
     }
     src_ids = [r.get('tm_record_id') for r in source_rows]
@@ -465,6 +494,14 @@ def reconcile(source_rows, wrapped_rows):
                     })
         if wrapped.get('sense_alignment') == 'unresolved':
             receipt['unresolved_sense_alignment'] += 1
+        tokens = unresolved_tokens(wrapped)
+        if tokens:
+            receipt['unresolved_token_rows'] += 1
+            receipt['unresolved_token_occurrences'] += len(tokens)
+            if wrapped.get('tm_record_id') not in fenced_ids:
+                receipt['unfenced_token_ids'].append(wrapped.get('tm_record_id'))
+        else:
+            receipt['publishable_count'] += 1
     receipt['ok'] = (
         receipt['in_count'] == receipt['out_count']
         and not receipt['orphan_source_ids']
@@ -473,5 +510,6 @@ def reconcile(source_rows, wrapped_rows):
         and not receipt['duplicate_tm_record_ids']
         and receipt['lost_field_records'] == 0
         and not receipt['invalid']
+        and not receipt['unfenced_token_ids']
     )
     return receipt

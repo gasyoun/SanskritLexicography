@@ -1,0 +1,1 @@
+- PWG translation memory: reconciliation now scans every nested string for unresolved `{Tn}` tokens, goes red on any row outside the recorded fence, and exports and releases exclude such rows (79 of 2,392; #1987).

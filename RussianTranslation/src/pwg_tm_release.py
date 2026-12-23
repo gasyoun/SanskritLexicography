@@ -10,8 +10,8 @@ import argparse
 import hashlib
 import json
 import os
-import shutil
 import sys
+from collections import Counter
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
@@ -24,8 +24,11 @@ import pwg_tm_canonical as C  # noqa: E402
 import pwg_tm_export_core as X  # noqa: E402
 import pwg_tm_export_loss as L  # noqa: E402
 
-CREATED = '2026-08-14T12:00:00Z'
-RELEASE_ID = 'pwg-tm-canonical-v1.0.0'
+# v1.0.0 (14-08-2026) shipped the 79 rows with unresolved {Tn} tokens. Its id is
+# frozen; anything built from here on excludes them and is a new version (#1987).
+CREATED = '2026-12-23T12:00:00Z'
+RELEASE_ID = 'pwg-tm-canonical-v1.0.1'
+SUPERSEDES = ['pwg-tm-canonical-v1.0.0']
 WAVE1_RECEIPT = os.path.join(
     C.DEFAULT_OUT_DIR, 'wave1_b_receipt', 'quality_report.json')
 WAVE1_RECON = os.path.join(
@@ -41,12 +44,32 @@ def sha256_file(path):
     return h.hexdigest()
 
 
-def coverage_block():
+def write_publishable(canonical, dest):
+    """Copy canonical rows verbatim, minus the unpublishable ones; returns their ids."""
+    excluded = []
+    kept = []
+    with open(canonical, encoding='utf-8') as src:
+        for line in src:
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if C.is_publishable(row):
+                kept.append(line.rstrip('\n') + '\n')
+            else:
+                excluded.append(row.get('tm_record_id'))
+    with open(dest, 'w', encoding='utf-8', newline='\n') as out:
+        out.writelines(kept)
+    return sorted(excluded)
+
+
+def coverage_block(rows, excluded):
+    types = Counter(X.get_path(r, 'structural_markup.record_type') for r in rows)
     cov = {
         'publication_green': {
-            'records': C.EXPECTED_PUBLICATION_COUNT,
-            'exact_card': C.EXPECTED_EXACT_CARD,
-            'exact_fragment': C.EXPECTED_EXACT_FRAGMENT,
+            'records': len(rows),
+            'exact_card': types['exact_card'],
+            'exact_fragment': types['exact_fragment'],
+            'excluded_unresolved_tokens': len(excluded),
             'quality': 'canonical_migrated_lossless',
             'independent_gate': 'not_applicable_legacy_publication',
         },
@@ -106,8 +129,7 @@ def build(out_dir, canonical, limit=None):
     tei = os.path.join(out_dir, 'pwg_tm.tei.lex0.xml')
     ttl = os.path.join(out_dir, 'pwg_tm.ontolex.ttl')
     jsonl = os.path.join(out_dir, 'canonical.v1.jsonl')
-    if os.path.abspath(canonical) != os.path.abspath(jsonl):
-        shutil.copyfile(canonical, jsonl)
+    excluded = write_publishable(canonical, jsonl)
     X.write_text(tmx, X.build_tmx(rows, canonical, stamp))
     X.write_text(tei, X.build_tei(rows, stamp, canonical))
     X.write_text(ttl, X.build_ontolex(rows, stamp))
@@ -130,7 +152,7 @@ def build(out_dir, canonical, limit=None):
             f.write('%s  %s\n' % (checksums[name], name))
     checksums['SHA256SUMS'] = sha256_file(sums_path)
 
-    cov = coverage_block()
+    cov = coverage_block(rows, excluded)
     C.write_json(os.path.join(out_dir, 'coverage.json'), cov)
     checksums['coverage.json'] = sha256_file(os.path.join(out_dir, 'coverage.json'))
 
@@ -141,7 +163,8 @@ def build(out_dir, canonical, limit=None):
         'pipeline_version': X.PIPELINE_VERSION,
         'canonical_schema': C.SCHEMA,
         'record_count': len(rows),
-        'expected_publication_count': C.EXPECTED_PUBLICATION_COUNT,
+        'canonical_count': C.EXPECTED_PUBLICATION_COUNT,
+        'excluded_unresolved_tokens': excluded,
         'limit': limit,
         'formats': ['jsonl', 'tmx-1.4b', 'tei-lex0', 'ontolex-lemon'],
         'loss_ok': report['ok'],
@@ -155,7 +178,7 @@ def build(out_dir, canonical, limit=None):
             'note': 'Zenodo mint when credentials permit; hashes frozen first.',
         },
         'github_release': 'pending',
-        'supersedes': [],
+        'supersedes': SUPERSEDES,
     }
     C.write_json(os.path.join(out_dir, 'manifest.json'), manifest)
     return manifest, report
