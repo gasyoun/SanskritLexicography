@@ -107,6 +107,7 @@ def get_path(obj, path):
 
 
 def load_canonical(path, limit=None):
+    """Publishable publication rows; rows with unresolved {Tn} tokens are dropped."""
     rows = []
     with open(path, encoding='utf-8') as f:
         for line in f:
@@ -114,7 +115,7 @@ def load_canonical(path, limit=None):
             if not line:
                 continue
             row = json.loads(line)
-            if row.get('record_kind') != 'publication':
+            if row.get('record_kind') != 'publication' or not C.is_publishable(row):
                 continue
             rows.append(row)
             if limit is not None and len(rows) >= limit:

@@ -3,6 +3,7 @@
 
   python src/pwg_tm_migrate_v1.py
   python src/pwg_tm_migrate_v1.py --verify
+  python src/pwg_tm_migrate_v1.py --receipt-only   # re-check, never rewrite rows
   python src/pwg_tm_migrate_v1.py --publication PATH --out-dir DIR
 """
 from __future__ import annotations
@@ -25,16 +26,29 @@ import pwg_tm_canonical as C
 def migrate_path(publication, out_dir, generated_at=None):
     rows = C.read_jsonl(publication)
     wrapped = [C.migrate_publication(row, generated_at=generated_at) for row in rows]
+    out_jsonl = os.path.join(out_dir, 'canonical.v1.jsonl')
+    C.write_jsonl(out_jsonl, wrapped)
+    receipt = write_receipt(publication, rows, wrapped, out_dir, out_jsonl)
+    return wrapped, receipt, out_jsonl
+
+
+def recheck_path(publication, out_dir):
+    """Reconcile the canonical file as it stands; only the receipt is written."""
+    out_jsonl = os.path.join(out_dir, 'canonical.v1.jsonl')
+    rows, wrapped = C.read_jsonl(publication), C.read_jsonl(out_jsonl)
+    receipt = write_receipt(publication, rows, wrapped, out_dir, out_jsonl)
+    return wrapped, receipt, out_jsonl
+
+
+def write_receipt(publication, rows, wrapped, out_dir, out_jsonl):
     receipt = C.reconcile(rows, wrapped)
     receipt['source_path'] = os.path.relpath(publication, C.ROOT).replace('\\', '/')
     receipt['source_sha256'] = C.sha256_file(publication)
-    out_jsonl = os.path.join(out_dir, 'canonical.v1.jsonl')
-    C.write_jsonl(out_jsonl, wrapped)
     receipt['artifact'] = os.path.relpath(out_jsonl, C.ROOT).replace('\\', '/')
     receipt['artifact_sha256'] = C.sha256_file(out_jsonl)
     receipt['expected_count'] = C.EXPECTED_PUBLICATION_COUNT
     C.write_json(os.path.join(out_dir, 'reconciliation.v1.json'), receipt)
-    return wrapped, receipt, out_jsonl
+    return receipt
 
 
 def fixture_path():
@@ -85,6 +99,7 @@ def verify_live(publication):
             k: receipt[k] for k in (
                 'in_count', 'out_count', 'orphan_source_ids', 'orphan_canonical_ids',
                 'duplicate_record_ids', 'lost_field_records', 'invalid',
+                'unfenced_token_ids',
             )
         }
     schema = C.load_schema()
@@ -92,7 +107,9 @@ def verify_live(publication):
         ok, why = C.validate_jsonschema(row, schema)
         if not ok:
             return False, 'live schema: ' + why
-    return True, 'live-ok %d/%d' % (receipt['out_count'], receipt['in_count'])
+    return True, 'live-ok %d/%d, publishable %d (%d fenced for unresolved tokens)' % (
+        receipt['out_count'], receipt['in_count'],
+        receipt['publishable_count'], receipt['unresolved_token_rows'])
 
 
 def main(argv=None):
@@ -100,6 +117,8 @@ def main(argv=None):
     ap.add_argument('--publication', default=C.DEFAULT_PUBLICATION)
     ap.add_argument('--out-dir', default=C.DEFAULT_OUT_DIR)
     ap.add_argument('--verify', action='store_true')
+    ap.add_argument('--receipt-only', action='store_true',
+                    help='re-reconcile the existing canonical file without rewriting it')
     args = ap.parse_args(argv)
     if args.verify:
         ok_f, msg_f = verify_fixture()
@@ -109,8 +128,9 @@ def main(argv=None):
         if not (ok_f and ok_l):
             return 1
         return 0
-    wrapped, receipt, out_jsonl = migrate_path(args.publication, args.out_dir)
-    print('migrated %d -> %s ok=%s' % (len(wrapped), out_jsonl, receipt['ok']))
+    step = recheck_path if args.receipt_only else migrate_path
+    wrapped, receipt, out_jsonl = step(args.publication, args.out_dir)
+    print(('rechecked' if args.receipt_only else 'migrated') + ' %d -> %s ok=%s' % (len(wrapped), out_jsonl, receipt['ok']))
     if not receipt['ok']:
         return 1
     if receipt['in_count'] != C.EXPECTED_PUBLICATION_COUNT:

@@ -1,4 +1,4 @@
-_Created: 14-08-2026 · Last updated: 05-09-2026_
+_Created: 14-08-2026 · Last updated: 23-12-2026_
 
 # PWG TM canonical v1 — four-format FAIR pack (H2685)
 
@@ -9,6 +9,11 @@ translation-memory records (2,175 exact cards + 217 exact fragments). Canonical
 JSONL is the source; TMX 1.4b, TEI Lex-0 and OntoLex-Lemon/vartrans/PROV-O are
 derived. Rebuild with
 [`src/pwg_tm_release.py`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/pwg_tm_release.py).
+
+> **Known defect in v1.0.0 (#1987).** 79 of the 2,392 records contain unresolved
+> `{T<n>}` placeholder tokens (609 in total) inside nested fields. Skip any record
+> matching `\{T[0-9]+\}`. The next build, v1.0.1, excludes them and has 2,313 records;
+> it has not been released yet.
 
 ## Formats
 
