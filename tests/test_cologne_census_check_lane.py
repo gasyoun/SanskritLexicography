@@ -22,6 +22,7 @@ import gzip
 import hashlib
 import json
 import os
+import shlex
 from pathlib import Path
 
 import pytest
@@ -139,7 +140,7 @@ def _stub_alert(tmp_path: Path, rc: int = 0) -> tuple[Path, Path]:
     script = tmp_path / "fake_alert.sh"
     script.write_text(
         "#!/bin/bash\n"
-        f"printf '%s\\n' \"$1\" >> {capture}\n"
+        f"printf '%s\\n' \"$1\" >> {shlex.quote(capture.as_posix())}\n"
         f"exit {rc}\n",
         encoding="utf-8",
     )
@@ -400,3 +401,17 @@ def test_byte_identity_is_the_verdict_and_drift_is_named_not_swallowed():
         "describe the shipped artifact — it must not gate the tick by itself")
     # ...but it is still RECORDED verbatim in the receipt
     assert '"all_pass": parsed["invariants_all_pass"]' in source
+
+
+def test_lock_is_exclusive_readable_and_released(lane, tmp_path):
+    from cologne_census_check.lake import lock
+
+    held = lock(tmp_path, "run")
+    assert held is not None
+    assert lock(tmp_path, "run") is None, "a second holder must be refused"
+    owner = (tmp_path / "_state" / "run.lock").read_text(encoding="utf-8")
+    assert owner.split()[0] == str(os.getpid())
+    held.close()
+    again = lock(tmp_path, "run")
+    assert again is not None, "closing the handle releases the lock"
+    again.close()

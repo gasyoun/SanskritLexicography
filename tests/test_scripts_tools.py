@@ -209,6 +209,7 @@ def _git(repo: Path, *args: str) -> None:
 def _git_repo(path: Path, files: dict[str, bytes]) -> Path:
     path.mkdir(parents=True, exist_ok=True)
     _git(path, "init", "-q")
+    _git(path, "config", "core.autocrlf", "false")  # blobs must keep the bytes under test
     _git(path, "config", "user.email", "pin@example.invalid")
     _git(path, "config", "user.name", "pin")
     for name, payload in files.items():

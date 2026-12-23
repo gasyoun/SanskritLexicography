@@ -53,23 +53,45 @@ for _var in _EXTERNAL_ENV:
     os.environ[_var] = NOWHERE
 
 
-def _resolve_sanskrit_util() -> None:
-    """Make ``sanskrit_util`` importable: pip-installed first, sibling checkout second."""
+def _main_checkout() -> Path:
+    """The primary clone behind a linked worktree (worktrees live outside GitHub/)."""
+    dot_git = REPO / ".git"
+    if dot_git.is_file():
+        gitdir = Path(dot_git.read_text(encoding="utf-8").split(":", 1)[1].strip())
+        return gitdir.parents[2]
+    return REPO
+
+
+def _import_our_sanskrit_util() -> bool:
+    """True when ``sanskrit_util`` is ours. PyPI's unrelated ``sanskrit-util`` 0.1.2
+    owns the same import name but has no transliteration API; it is unloaded."""
     try:
-        importlib.import_module("sanskrit_util")
-        return
+        if hasattr(importlib.import_module("sanskrit_util"), "to_slp1"):
+            return True
     except ImportError:
         pass
+    for name in [m for m in sys.modules if m.split(".")[0] == "sanskrit_util"]:
+        del sys.modules[name]
+    return False
+
+
+def _resolve_sanskrit_util() -> None:
+    """Make ``sanskrit_util`` importable: pip-installed first, sibling checkout second."""
+    if _import_our_sanskrit_util():
+        return
     candidates = [os.environ.get("SANSKRIT_UTIL_PY"),
-                  str(REPO.parent / "sanskrit-util" / "py")]
+                  str(REPO.parent / "sanskrit-util" / "py"),
+                  str(_main_checkout().parent / "sanskrit-util" / "py")]
     for cand in candidates:
         if cand and Path(cand, "sanskrit_util").is_dir():
             sys.path.insert(0, cand)
             os.environ["SANSKRIT_UTIL_PY"] = cand
-            importlib.import_module("sanskrit_util")
-            return
-    pytest.exit("sanskrit_util is not importable: pip install "
-                "'sanskrit-util @ git+https://github.com/sanskrit-lexicon/sanskrit-util"
+            importlib.invalidate_caches()
+            if _import_our_sanskrit_util():
+                return
+    pytest.exit("the sanskrit-lexicon sanskrit_util is not importable (PyPI's "
+                "'sanskrit-util' is a different project): pip install "
+                "'cdsl-sanskrit-util @ git+https://github.com/sanskrit-lexicon/sanskrit-util"
                 "#subdirectory=py' or set SANSKRIT_UTIL_PY", returncode=3)
 
 

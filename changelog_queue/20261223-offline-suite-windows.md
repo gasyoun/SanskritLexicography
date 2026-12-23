@@ -1,0 +1,1 @@
+- Run the offline contract suite on Windows: portable census lock, and PyPI's unrelated `sanskrit-util` no longer shadows ours; CI now tests the version pinned in `requirements.txt`.

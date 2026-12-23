@@ -110,7 +110,7 @@ jobs:
           python-version: "3.11"
           cache: 'pip'
           cache-dependency-path: requirements.txt
-      - run: pip install pytest "sanskrit-util @ git+https://github.com/sanskrit-lexicon/sanskrit-util@e977c66ae422c0e7369e1b71cfa734b180578aa2#subdirectory=py"
+      - run: pip install pytest "cdsl-sanskrit-util @ git+https://github.com/sanskrit-lexicon/sanskrit-util@bf33074fa32ecf9cead5cdde9db6981533a3429f#subdirectory=py"
       - run: python tests/run_offline_suite.py
 
   russian-translation-gates:

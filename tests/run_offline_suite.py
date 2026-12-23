@@ -20,7 +20,7 @@ Usage::
     python tests/run_offline_suite.py -k union   # any pytest args pass through
 
 Exit code is pytest's. Needs ``pytest`` and ``sanskrit-util``
-(``pip install "sanskrit-util @ git+https://github.com/sanskrit-lexicon/sanskrit-util#subdirectory=py"``).
+(``pip install "cdsl-sanskrit-util @ git+https://github.com/sanskrit-lexicon/sanskrit-util#subdirectory=py"``).
 """
 from __future__ import annotations
 
