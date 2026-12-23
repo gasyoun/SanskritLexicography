@@ -1,0 +1,26 @@
+{
+  "schema": "pwg.tm.placeholder_restore.v1",
+  "publication_before_sha256": "02a24c1eb8b1e1fb73a6991fca49b8350b0e470283c4c12c68a119ce15e16dc6",
+  "store_sha256": "00c31c17574d7718fb51a4e3bbe5510875f09cd07ae8797eb88a776970bb081e",
+  "rows": 79,
+  "fields": 530,
+  "by_evidence": {
+    "fragment_mask": 15,
+    "printed_source": 4,
+    "store_exact_raw": 511
+  },
+  "parts": [
+    "entries-01.jsonl",
+    "entries-02.jsonl",
+    "entries-03.jsonl",
+    "entries-04.jsonl",
+    "entries-05.jsonl",
+    "entries-06.jsonl",
+    "entries-07.jsonl",
+    "entries-08.jsonl",
+    "entries-09.jsonl",
+    "entries-10.jsonl",
+    "entries-11.jsonl",
+    "entries-12.jsonl"
+  ]
+}

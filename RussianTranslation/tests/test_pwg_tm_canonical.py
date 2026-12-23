@@ -158,12 +158,37 @@ def test_nested_placeholder_turns_reconciliation_red_unless_fenced():
     assert fenced['publishable_count'] == 1
 
 
-def test_committed_receipt_matches_the_recorded_fence():
+def test_committed_store_has_every_placeholder_restored():
+    import pwg_tm_restore_placeholders as RP
     receipt = C.load_json(os.path.join(C.DEFAULT_OUT_DIR, 'reconciliation.v1.json'))
-    fenced = C.fenced_tm_record_ids()
-    assert receipt['ok'] and receipt['unfenced_token_ids'] == []
-    assert receipt['unresolved_token_rows'] == len(fenced) == 79
-    assert receipt['publishable_count'] == receipt['out_count'] - len(fenced)
+    assert receipt['ok'] and receipt['unresolved_token_rows'] == 0
+    assert receipt['publishable_count'] == receipt['out_count'] == 2392
+    ledger = RP.read_ledger(RP.LEDGER)
+    fence = C.load_json(os.path.join(C.ROOT, 'docs', 'evidence', 'H3714_validation_fence.json'))
+    assert {e['tm_record_id'] for e in ledger['entries']} == set(fence['fence']['identities'])
+    for entry in ledger['entries']:
+        assert RP._template(entry['before']).fullmatch(entry['after']), entry['path']
+    assert RP.check(C.DEFAULT_PUBLICATION, ledger) == []
+
+
+def test_restore_refuses_a_row_the_ledger_does_not_cover():
+    import pwg_tm_restore_placeholders as RP
+    pub = _pubs()[0]
+    pub['payload'] = {'senses': [{'german': 'mit <ab>Acc.</ab>', 'government': 'с {T1}'}]}
+    with pytest.raises(RP.RestoreRefusal):
+        RP.restore_rows([pub], {'entries': []})
+    entry = {'tm_record_id': pub['tm_record_id'], 'path': 'senses[0].government',
+             'before': 'с {T1}', 'after': 'с <ab>Acc.</ab>'}
+    fixed = RP.restore_rows([pub], {'entries': [entry]})[0]
+    assert fixed['payload']['senses'][0]['government'] == 'с <ab>Acc.</ab>'
+    assert pub['payload']['senses'][0]['government'] == 'с {T1}', 'input is not mutated'
+
+
+def test_layout_tag_is_not_a_homonym_label():
+    card = {'payload': {'card': {'records': [{'h': '<div n="p">', 'senses': []}]}}}
+    assert C.homonym_of(card) is None
+    card['payload']['card']['records'][0]['h'] = '1. {#gam#}'
+    assert C.homonym_of(card) == '1. {#gam#}'
 
 
 def test_exports_and_release_drop_unpublishable_rows(tmp_path):
