@@ -1,6 +1,6 @@
 # RESEARCH AGENDA — SanskritLexicography (generation 2, DH/ACL-anchored) · INDEX
 
-_Created: 16-12-2026 · Last updated: 17-12-2026 (addendum part 06, MG's 17-12 strengthening follow-up)_
+_Created: 16-12-2026 · Last updated: 23-12-2026 (DH2-H6 measured REFUTED as specified → FINDINGS §658; DH2-H5 join blocked, 1/79 overlap — labeling @DO minted)_
 
 **What this is.** The second-generation `/dh-memo` for [SanskritLexicography](https://github.com/gasyoun/SanskritLexicography) (repo root, not the RussianTranslation subrepo). One session = one design memo: **no pipeline runs, no data mutation, no half-built pages** — every item ends in a falsifiable spec + a future `H###` starter line. It answers the owner's five standing questions: (1) new testable hypotheses beyond the existing registers; (2) visualisations to add or upgrade; (3) reuse of non-Cologne data toward best-DH standards; (4) new sections mining committed-but-unsurfaced layers; (5) what ACL-Anthology methods teach and how they fold in. Split into parts by the repo's [token-size gate](https://github.com/gasyoun/Uprava/blob/main/DANGER_FACTS.md) (20,000 B/file); this README is the entry point and holds the shared apparatus (prior art, Phase-0 corrections, executive summary, provenance).
 

@@ -167,4 +167,8 @@ python data/semdom_ak_metrics.py metrics       # bridge/coverage/structure vs go
 python data/semdom_ak_annex_table.py           # grammatical-annex parallel table
 ```
 
+## Measured 17-12-2026, graduated to FINDINGS §658 on 23-12-2026 — DH2-H6 rank fusion REFUTED as specified
+
+The pre-registered fusion test ([`semdom_ak_fusion_eval.py`](https://github.com/gasyoun/SanskritLexicography/blob/master/data/semdom_ak_fusion_eval.py), report [`SEMDOM_AK_FUSION_EVAL_17-12-2026.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/data/SEMDOM_AK_FUSION_EVAL_17-12-2026.md)) returned REFUTED on the frozen 200-synset gold: baseline, annex-first and RRF all P@1 **17.5 %** (35/200 — exactly the H742 record), in-top-6 **45.0 %** ceiling. Cause measured, not guessed: **0 of 2,592 annex-varga rows** shortlist a candidate inside the four documented counterpart subtrees (264 carry 9.x candidates in other Grammar branches, 71 the bare `9`) — the WordNet-noun-gloss bridge is structurally blind to the H774 counterpart branches. Stratified: `agreed` 23.0–23.9 % vs `adjudicated-A` 3.2–6.9 %, `adjudicated-B` 0 %. The candidate list stays a shortlist, never labels (unchanged); the named next step for the annex lane is a Grammar-branch-aware generator (function-word/POS evidence). The lemma-coverage crosswalk (`ak_lemma_cdsl_crosswalk.tsv`) is confirmed non-domain-bearing and serves as a report stratum only.
+
 _Dr. Mārcis Gasūns_
