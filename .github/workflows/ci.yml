@@ -6,9 +6,9 @@ name: CI
 
 on:
   push:
-    branches: [master, main]
+    branches: [main, main]
   pull_request:
-    branches: [master, main]
+    branches: [main, main]
   workflow_dispatch:
 
 permissions:
@@ -176,7 +176,7 @@ jobs:
         # (test_nws_ls_markup.py, test_rv_spine.py) transitively import csl_pyutil --
         # so with the install still downstream, `pytest tests -q` died at COLLECTION
         # with ModuleNotFoundError and the job exited 2 before reaching this step.
-        # CI was red at master HEAD for this reason. It is the H2252 defect class in
+        # CI was red at main HEAD for this reason. It is the H2252 defect class in
         # its ordering form: a step that runs the whole suite has to be preceded by
         # every dependency the named steps install piecemeal, and nothing enforced
         # that. Keep this install ABOVE the truth gate.
@@ -212,7 +212,7 @@ jobs:
           python src/store_path.py --selftest
           python src/refresh_tm_mirror.py --selftest
           # H3751 / #1801: `~~h<N>` is an enumerate index, never a printed homonym number.
-          # Multi-homograph fixture pins, verified RED against pre-fix master 7435178e0 --
+          # Multi-homograph fixture pins, verified RED against pre-fix main 7435178e0 --
           # replay that proof locally with `python src/h3751_redpin_prefix_proof.py`, which
           # is NOT run here because this job's checkout is shallow and has no such rev.
           python src/pwg_page_index.py --selftest
