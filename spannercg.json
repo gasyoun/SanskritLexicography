@@ -1,0 +1,6 @@
+{
+  "exclude": [
+    "**/fixtures/"
+  ],
+  "repoId": "gasyoun/SanskritLexicography"
+}
