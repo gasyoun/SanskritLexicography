@@ -1,0 +1,229 @@
+{
+ "baseline": {
+  "n": 200,
+  "p1": 17.5,
+  "in_top3": 34.0,
+  "in_top6": 45.0,
+  "p1_hits": 35,
+  "per_stratum": {
+   "semantic|adjudicated-A|depth_high": {
+    "p1": 6.9,
+    "n": 29
+   },
+   "semantic|adjudicated-A|depth_low": {
+    "p1": 3.23,
+    "n": 31
+   },
+   "semantic|adjudicated-B|depth_high": {
+    "p1": 0.0,
+    "n": 2
+   },
+   "semantic|adjudicated-B|depth_low": {
+    "p1": 0.0,
+    "n": 2
+   },
+   "semantic|agreed|depth_high": {
+    "p1": 23.94,
+    "n": 71
+   },
+   "semantic|agreed|depth_low": {
+    "p1": 23.08,
+    "n": 65
+   }
+  }
+ },
+ "annexfirst": {
+  "n": 200,
+  "p1": 17.5,
+  "in_top3": 34.0,
+  "in_top6": 45.0,
+  "p1_hits": 35,
+  "per_stratum": {
+   "semantic|adjudicated-A|depth_high": {
+    "p1": 6.9,
+    "n": 29
+   },
+   "semantic|adjudicated-A|depth_low": {
+    "p1": 3.23,
+    "n": 31
+   },
+   "semantic|adjudicated-B|depth_high": {
+    "p1": 0.0,
+    "n": 2
+   },
+   "semantic|adjudicated-B|depth_low": {
+    "p1": 0.0,
+    "n": 2
+   },
+   "semantic|agreed|depth_high": {
+    "p1": 23.94,
+    "n": 71
+   },
+   "semantic|agreed|depth_low": {
+    "p1": 23.08,
+    "n": 65
+   }
+  }
+ },
+ "rrf": {
+  "n": 200,
+  "p1": 17.5,
+  "in_top3": 34.0,
+  "in_top6": 45.0,
+  "p1_hits": 35,
+  "per_stratum": {
+   "semantic|adjudicated-A|depth_high": {
+    "p1": 6.9,
+    "n": 29
+   },
+   "semantic|adjudicated-A|depth_low": {
+    "p1": 3.23,
+    "n": 31
+   },
+   "semantic|adjudicated-B|depth_high": {
+    "p1": 0.0,
+    "n": 2
+   },
+   "semantic|adjudicated-B|depth_low": {
+    "p1": 0.0,
+    "n": 2
+   },
+   "semantic|agreed|depth_high": {
+    "p1": 23.94,
+    "n": 71
+   },
+   "semantic|agreed|depth_low": {
+    "p1": 23.08,
+    "n": 65
+   }
+  }
+ },
+ "posthoc_coarse9x_annexfirst": {
+  "n": 200,
+  "p1": 17.5,
+  "in_top3": 34.0,
+  "in_top6": 45.0,
+  "p1_hits": 35,
+  "per_stratum": {
+   "semantic|adjudicated-A|depth_high": {
+    "p1": 6.9,
+    "n": 29
+   },
+   "semantic|adjudicated-A|depth_low": {
+    "p1": 3.23,
+    "n": 31
+   },
+   "semantic|adjudicated-B|depth_high": {
+    "p1": 0.0,
+    "n": 2
+   },
+   "semantic|adjudicated-B|depth_low": {
+    "p1": 0.0,
+    "n": 2
+   },
+   "semantic|agreed|depth_high": {
+    "p1": 23.94,
+    "n": 71
+   },
+   "semantic|agreed|depth_low": {
+    "p1": 23.08,
+    "n": 65
+   }
+  }
+ },
+ "posthoc_coarse9x_rrf": {
+  "n": 200,
+  "p1": 17.5,
+  "in_top3": 34.0,
+  "in_top6": 45.0,
+  "p1_hits": 35,
+  "per_stratum": {
+   "semantic|adjudicated-A|depth_high": {
+    "p1": 6.9,
+    "n": 29
+   },
+   "semantic|adjudicated-A|depth_low": {
+    "p1": 3.23,
+    "n": 31
+   },
+   "semantic|adjudicated-B|depth_high": {
+    "p1": 0.0,
+    "n": 2
+   },
+   "semantic|adjudicated-B|depth_low": {
+    "p1": 0.0,
+    "n": 2
+   },
+   "semantic|agreed|depth_high": {
+    "p1": 23.94,
+    "n": 71
+   },
+   "semantic|agreed|depth_low": {
+    "p1": 23.08,
+    "n": 65
+   }
+  }
+ },
+ "posthoc_note": "posthoc_coarse9x_* are EXPLORATORY (hypothesis-generating), added after the pre-registered verdict was read; they do not flip the verdict.",
+ "posthoc_fired_coarse": 264,
+ "bootstrap": {
+  "annexfirst_vs_baseline": {
+   "mean_pp": 0.0,
+   "ci95_pp": [
+    0.0,
+    0.0
+   ]
+  },
+  "rrf_vs_baseline": {
+   "mean_pp": 0.0,
+   "ci95_pp": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meta": {
+  "s2_fired_synsets": 0,
+  "annex_pairs": {
+   "AK-3.1": [
+    "9.1.4",
+    "9.2.1"
+   ],
+   "AK-3.2": [],
+   "AK-3.3": [],
+   "AK-3.4": [
+    "9.2.2",
+    "9.2.5",
+    "9.2.6",
+    "9.2.7"
+   ]
+  },
+  "no_counterpart": {
+   "AK-3.2": "no counterpart: a miscellany tail, not a category",
+   "AK-3.3": "no counterpart: semdom handles polysemy by multiple listing, not a bucket"
+  },
+  "rrf_k": 60,
+  "record_bridge_p1": 17.5,
+  "verdict_rule": "PASS if any fusion P@1 > baseline P@1 (record 17.5%) at in_top6 >= baseline"
+ },
+ "structural_diagnosis": {
+  "annex_rows": 2592,
+  "annex_rows_with_any_9x_candidate": 264,
+  "annex_rows_with_bare_top_level_9": 71,
+  "annex_rows_with_candidate_in_documented_counterpart_subtrees": 0,
+  "reading": "The bridge DOES propose Grammar-branch (9.x) domains for annex-varga synsets, but never inside the four H774-documented counterpart subtrees — so the counterpart prior is structurally inapplicable to this candidate generator, not miswired."
+ },
+ "verdict": {
+  "annexfirst": {
+   "p1_lift_pp": 0.0,
+   "coverage_kept": true,
+   "beats_record_175": false
+  },
+  "rrf": {
+   "p1_lift_pp": 0.0,
+   "coverage_kept": true,
+   "beats_record_175": false
+  },
+  "overall": "REFUTED"
+ }
+}
