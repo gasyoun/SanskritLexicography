@@ -1,12 +1,27 @@
 """H8772 — the receipt lake: paths, keep-N rotation, newest-receipt lookup, lock."""
 from __future__ import annotations
 
-import fcntl
 import json
 import os
 from pathlib import Path
 
 from cologne_census_check.util import iso, utc_now
+
+if os.name == "nt":
+    import msvcrt
+
+    # msvcrt locks are mandatory byte ranges: lock one byte far past the end of
+    # the file so the owner line at the start stays readable to other processes.
+    _LOCK_OFFSET = 1 << 30
+
+    def _lock_nb(fh) -> None:
+        os.lseek(fh.fileno(), _LOCK_OFFSET, os.SEEK_SET)
+        msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+else:
+    import fcntl
+
+    def _lock_nb(fh) -> None:
+        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
 
 def receipt_paths(lake: Path, stamp: str) -> tuple[Path, Path]:
@@ -42,7 +57,7 @@ def lock(lake: Path, name: str):
     lock_path.parent.mkdir(parents=True, exist_ok=True)
     fh = lock_path.open("a+")
     try:
-        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        _lock_nb(fh)
     except OSError:
         fh.close()
         return None
