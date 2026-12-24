@@ -1,6 +1,6 @@
 # PWG DE edition graph — OntoLex-Lemon + TEI Lex-0 sidecars
 
-_Created: 16-08-2026 · Last updated: 16-08-2026_
+_Created: 16-08-2026 · Last updated: 24-12-2026_
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21961709.svg)](https://doi.org/10.5281/zenodo.21961709)
 
@@ -11,6 +11,11 @@ structural layers it carries were built by H1624 G1–G6.
 **This dataset carries no translation, no review score and no evidence grade.**
 The project's Russian translation store is excluded by a hard field allowlist at
 read time and a post-serialization byte fence — see [Rights and scope](#rights-and-scope).
+
+> **Licence correction, 24-12-2026.** v1.0.0 is labelled CC BY-SA 4.0. The German text comes from Cologne's
+> digital files, whose headers state CC BY-NC-SA 3.0 (PWKVN: CC BY 4.0), so treat the pack as CC BY-NC-SA 3.0.
+> The 432 NWS senses come from the Halle *Nachtragswörterbuch*, with no licence statement on file: do not reuse
+> them. A corrected version is not published yet. Evidence: [FINDINGS §659](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md).
 
 ## What is in the deposit
 

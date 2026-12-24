@@ -311,7 +311,7 @@ def _ttl_vocab(f, R, args):
     f.write('  rdfs:label "PWG German edition graph (PWG/PW/SCH/PWKVN/NWS)"@en ;\n')
     f.write('  dct:language "de" ; lime:language "de" ;\n')
     f.write('  dct:source <https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/> ;\n')
-    f.write('  dct:license <https://creativecommons.org/publicdomain/mark/1.0/> ;\n')
+    f.write('  dct:license <https://creativecommons.org/licenses/by-nc-sa/3.0/> ;\n')
     f.write('  prov:wasGeneratedBy %s ;\n' % R('prov/export-de-edition'))
     f.write('  dct:created "%s"^^xsd:date .\n\n' % EL.esc(args.generated_at))
     f.write('%s a prov:Activity ;\n' % R('prov/export-de-edition'))
@@ -596,8 +596,8 @@ def emit_tei(entries, args) -> str:
            '      <titleStmt><title>PWG German edition graph (PWG/PW/SCH/PWKVN/NWS)</title></titleStmt>',
            '      <publicationStmt>',
            '        <availability status="free"><licence '
-           'target="https://creativecommons.org/publicdomain/mark/1.0/">'
-           'Public Domain Mark 1.0 (19th-c. German editions)</licence></availability>',
+           'target="https://creativecommons.org/licenses/by-nc-sa/3.0/">'
+           'CC BY-NC-SA 3.0, the terms of the Cologne digital edition</licence></availability>',
            '        <date when="%s"/>' % xesc(args.generated_at),
            '      </publicationStmt>',
            '      <sourceDesc>',

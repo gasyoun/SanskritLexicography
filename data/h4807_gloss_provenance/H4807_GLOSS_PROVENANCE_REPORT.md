@@ -84,9 +84,9 @@ python3 tools/h4807_msi_extract.py        # on the scrape box, read-only over th
 
 ## License note
 
-wisdomlib CC BY 4.0 × csl-orig MW/AP90 CC BY-SA 4.0 ⇒ the committed AP90 gloss
+wisdomlib CC BY 4.0 × csl-orig MW/AP90 CC BY-NC-SA 3.0 (their header files) ⇒ the committed AP90 gloss
 TM (`tools/h4807_ap90_glosses.json`) and any shipped join inherit the stricter
-share-alike term: **CC BY-SA 4.0** with wisdomlib + Cologne provenance, per
+term: **CC BY-NC-SA 3.0** (corrected 24-12-2026 from CC BY-SA 4.0) with wisdomlib + Cologne provenance, per
 H4733's LICENSE-DATA norm.
 
 ## Risks / limits

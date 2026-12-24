@@ -23,7 +23,7 @@ as L.-only; this script's not-text-attested count should land near that.
 
 Output (beside this script): ``mw_non_textattested_slp1.txt`` — one SLP1 key per
 line, the headwords MW does NOT text-attest. Committed so the re-audit is
-reproducible WITHOUT the (large, external, CC-BY-SA) csl-orig checkout: the flag
+reproducible WITHOUT the (large, external, CC BY-NC-SA) csl-orig checkout: the flag
 per headword is a derived fact, no source prose is carried.
 
 Usage:

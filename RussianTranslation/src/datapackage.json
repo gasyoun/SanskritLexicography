@@ -6,9 +6,9 @@
   "created": "2026-06-29",
   "licenses": [
     {
-      "name": "CC-BY-SA-4.0",
-      "title": "Creative Commons Attribution-ShareAlike 4.0 International",
-      "path": "https://creativecommons.org/licenses/by-sa/4.0/"
+      "name": "CC-BY-NC-SA-3.0",
+      "title": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported",
+      "path": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
     }
   ],
   "contributors": [

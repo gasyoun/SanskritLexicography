@@ -1,14 +1,15 @@
 {
   "schema": "pwg.release_bundles.manifest.v1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "built_at_source": "build_release_bundles.py",
   "public_full": {
     "jsonl": "release/corpus_tm/public_full.jsonl",
     "tmx": "release/corpus_tm/public_full.tmx",
-    "record_count": 2392,
-    "sha256_jsonl": "4e4df77b691e345c5949374db93de6c57d28c50a7279601a0e842a44b548e933",
-    "sha256_tmx": "ebf44a5063a5329198f23108eb99b8182171e7ae76f1d520a66f178dee6bafd9",
-    "rights": "own_translation_of_public_domain_source (PWG)"
+    "record_count": 2376,
+    "sha256_jsonl": "8721642e014a4eb5eedf4c8f9619134237b324a8b1608a1aca1cfa371cffd18a",
+    "sha256_tmx": "585b3534c9c60c9426945f94d996d4fb59478e61e701bba364f602d134c50468",
+    "rights": "own_translation_of_cologne_digital_edition (PWG)",
+    "license": "CC-BY-NC-SA-3.0"
   },
   "derived_only": {
     "jsonl": "release/corpus_tm/derived_only.jsonl (gitignored -- regenerable, not a deliverable)",

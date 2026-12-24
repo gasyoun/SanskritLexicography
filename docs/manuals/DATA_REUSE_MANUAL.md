@@ -1,6 +1,6 @@
 # Data-Reuse Manual — SanskritLexicography
 
-_Created: 10-07-2026 · Last updated: 11-11-2026_
+_Created: 10-07-2026 · Last updated: 24-12-2026_
 
 For the **programmer / data engineer / NLP researcher** who wants to *consume*
 the data here in scripts. This manual is about the committed, reusable datasets —
@@ -108,7 +108,7 @@ These are committed and reusable (the *translation text* is not). Details in
 | Headword index | 98,639 headwords: homonym no. · lexical category · accented form · inflection index · stem class · compound segmentation · irregularities | [src/headword_index.tsv](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/headword_index.tsv) |
 | Reverse paradigm index | Zaliznyak-style index token → every headword in that paradigm | [src/reverse_paradigm_index.json](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/reverse_paradigm_index.json) |
 | Paradigm statistics | stem-class / index-token distribution across the lexicon | [src/paradigm_stats.tsv](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/paradigm_stats.tsv) |
-| Frictionless descriptor | data-package metadata for the grammar dataset (CC-BY-SA-4.0) | [src/datapackage.json](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/datapackage.json) |
+| Frictionless descriptor | data-package metadata for the grammar dataset (CC-BY-NC-SA-3.0) | [src/datapackage.json](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/datapackage.json) |
 | Addenda-relationship rollup | 14-row subtype table (counts sum **6,326** as of 04-10-2026; the older 5,603 figure was the H180 classification total before later layer-type splits) | [pwg_ru/relationships_rollup.tsv](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/pwg_ru/relationships_rollup.tsv) |
 
 The Sa→Ru **translation memory** (1.09M verse-aligned pairs + a 10,132-pair

@@ -162,7 +162,7 @@ def test_committed_store_has_every_placeholder_restored():
     import pwg_tm_restore_placeholders as RP
     receipt = C.load_json(os.path.join(C.DEFAULT_OUT_DIR, 'reconciliation.v1.json'))
     assert receipt['ok'] and receipt['unresolved_token_rows'] == 0
-    assert receipt['out_count'] == 2392 and receipt['rights_blocked_rows'] == 16
+    assert receipt['out_count'] == 2376 and receipt['rights_blocked_rows'] == 0
     assert receipt['publishable_count'] == 2376
     ledger = RP.read_ledger(RP.LEDGER)
     fence = C.load_json(os.path.join(C.ROOT, 'docs', 'evidence', 'H3714_validation_fence.json'))
@@ -191,7 +191,32 @@ def test_rights_follow_the_source_dictionary():
 def test_committed_store_rights_match_the_generator():
     rows = C.read_jsonl(os.path.join(C.DEFAULT_OUT_DIR, 'canonical.v1.jsonl'))
     assert all(r['rights'] == C.rights_for(r['source_locator']['src_key']) for r in rows)
-    assert sum(C.rights_blocked(r) for r in rows) == 16
+    assert sum(C.rights_blocked(r) for r in rows) == 0
+
+
+def test_withheld_halle_rows_are_in_no_public_file():
+    ledger = C.load_json(C.WITHHELD_PATH)
+    ids = C.withheld_ids()
+    assert len(ids) == 16 and len(set(ids)) == 16
+    release = os.path.join(C.ROOT, 'release')
+    for rel in ('translation_memory/translation_memory.ru.publication.jsonl',
+                'pwg_tm_canonical/canonical.v1.jsonl', 'corpus_tm/public_full.jsonl',
+                'corpus_tm/public_full.tmx', 'sa_ru_terminology/sa_ru_terminology.ru.jsonl',
+                'fixture/pwg_ru_lod.ttl'):
+        with open(os.path.join(release, rel), encoding='utf-8') as fh:
+            text = fh.read()
+        assert not [i for i in ids if i in text], rel
+        assert 'zz_nws' not in text and 'zz_x5f_nws' not in text, rel
+    assert all('de' not in r and 'ru' not in r for r in ledger['rows']), 'ids only, no text'
+
+
+def test_a_halle_row_is_recognised_as_withheld():
+    # The builders' own selftests check that each of them drops or refuses such a row.
+    pub = json.loads(json.dumps(_pubs()[0]))
+    key = C.src_key_of(pub)
+    assert not C.is_withheld(pub)
+    halle = json.loads(json.dumps(pub).replace(key, 'vraj~~h0_zz_nws00'))
+    assert C.src_key_of(halle) == 'vraj~~h0_zz_nws00' and C.is_withheld(halle)
 
 
 def test_release_leaves_out_halle_rows_and_names_one_licence(tmp_path):

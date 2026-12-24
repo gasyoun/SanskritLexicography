@@ -1,6 +1,6 @@
 # Chapter 5 — The Block Economy of *Monier-Williams 1899*: a data-grounded microstructure framework, triangulated against three metalexicographic traditions
 
-_Created: 09-07-2026 · Last updated: 09-11-2026_
+_Created: 09-07-2026 · Last updated: 24-12-2026_
 
 > **Provenance.** This chapter is the book-form version of the article *The block economy
 > of Monier-Williams 1899: a data-grounded microstructure framework, triangulated against
@@ -311,7 +311,7 @@ bucket (38,414, 13.4%; the full lex-hedged property covers 39,962 records, 13.9%
 are shown alongside the primary types for scale, though types and properties are not
 mutually exclusive — an entry can belong to more than one tile's category, so sizes are
 membership counts, not an exclusive partition. Source: CDSL `mw.txt` 2026-05-23 ·
-CC-BY-SA-4.0.*
+CC-BY-NC-SA-3.0.*
 
 ### 5.2 The 3 orthogonal properties
 
@@ -385,7 +385,7 @@ botanical in botanical, F15 biographical in biographical, F13 hedge in lexicogra
 each 100%); the informative off-diagonals are F13 at 71% in botanical and 65% in
 biographical, revealing the koshic basis of MW's plant and proper-name vocabulary — the
 same pattern the profile table above states numerically. Source: CDSL `mw.txt`
-2026-05-23 · CC-BY-SA-4.0.*
+2026-05-23 · CC-BY-NC-SA-3.0.*
 
 The **3 orthogonal properties** appear as columns/conditions rather than rows:
 
@@ -598,14 +598,14 @@ from
 
 *Figure 4. Source-citation density (`<ls>` tags per record). Multi-volume PWG (4.63) is
 ~4× denser than single-volume MW (1.09); Benfey 2.84; AP 0.69; PWK 0.51; WIL, Cappeller,
-SKD and VCP carry almost no `<ls>` apparatus. Source: CDSL 2026-05-24 · CC-BY-SA-4.0.*
+SKD and VCP carry almost no `<ls>` apparatus. Source: CDSL 2026-05-24 · CC-BY-NC-SA-3.0.*
 
 ![Common-block population across nine CDSL dictionaries](https://raw.githubusercontent.com/sanskrit-lexicon/MWS/docs-pass/papers/microanalysis/figures/cross-dict-blocks-en.svg)
 
 *Figure 5. Common-block population (% of entries) for nine format-robust blocks × nine
 dictionaries. The `L. hedge` and `info` (digitisation) rows are lit for MW alone;
 citation is near-universal in PWG; the Sanskrit-Sanskrit lexica SKD/VCP show only head +
-body, marking their different genre. Source: CDSL 2026-05-24 · CC-BY-SA-4.0.*
+body, marking their different genre. Source: CDSL 2026-05-24 · CC-BY-NC-SA-3.0.*
 
 ## 9. Methodological limitations
 
@@ -930,7 +930,7 @@ named kosha labels (H. Hemacandra 17,337 cites, AK. Amarakośa 14,473, MED. Medi
 Abhidhānaratnamālā 5,114) all collapse into MW's single `<ls>L.</ls>` node (40,212
 citations). This is the central visual evidence for the Provenienz-Komment argument: MW
 replaced PWG's named-kosha attributions with one generic lexicographer-only tag. Source:
-CDSL `pwg.txt` and `mw.txt` 2026-05-23 · CC-BY-SA-4.0.*
+CDSL `pwg.txt` and `mw.txt` 2026-05-23 · CC-BY-NC-SA-3.0.*
 
 **The convention has a three-stage lineage**: a 2026 preface-and-body read of the four
 candidate predecessors (Supplement,

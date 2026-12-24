@@ -1,6 +1,6 @@
 # ROADMAP_ACC_NCC.meta.md — metadoc for `ROADMAP_ACC_NCC.md`
 
-_Created: 18-07-2026 · Last updated: 18-07-2026_
+_Created: 18-07-2026 · Last updated: 24-12-2026_
 
 This is a **metadoc** — a document *about* a document. Its subject is
 [ROADMAP_ACC_NCC.md](https://github.com/gasyoun/SanskritLexicography/blob/master/ROADMAP_ACC_NCC.md).
@@ -35,7 +35,7 @@ standing "one metadoc per important document" convention (`~/.claude/CLAUDE.md`)
 - The doc's own Tier-A/B exact+nasal-fold match counts (8,413 / +2,041/+2,047) are frozen at
   the 03–06-07-2026 measurement; re-verify before citing in a paper if NCC/ACC source files
   change upstream in csl-orig or VisualDCS.
-- Rights section states NCC = CC BY-NC 4.0 and ACC = CC BY-SA 4.0, dual-licensed per field —
+- Rights section states NCC = CC BY-NC 4.0 and ACC = CC BY-NC-SA 3.0, dual-licensed per field —
   any consumer must preserve this split, never flatten to one license.
 - The whole downstream chain (P3 kosha consumption, P4 surfaces, P5 release) is inert until
   the P2 human vote lands; treat "queued" status literally, not as "in progress."

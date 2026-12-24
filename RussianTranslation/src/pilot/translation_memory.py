@@ -1517,6 +1517,11 @@ def export_publication(lang, out_dir, tm=None, frag_tm=None, suggest_tm=None,
         for row in suggestions[key]:
             records.append(_publication_suggestion_record(row))
 
+    # Halle NWS cards have no licence statement on file, so they are never published.
+    from pwg_tm_canonical import is_withheld, LICENSE_ID
+    n_all = len(records)
+    records = [r for r in records if not is_withheld(r)]
+
     store_path = store or DEFAULT_STORE
     if store_path and os.path.exists(store_path):
         source_files['store'] = {'path': os.path.relpath(store_path, REPO),
@@ -1536,6 +1541,8 @@ def export_publication(lang, out_dir, tm=None, frag_tm=None, suggest_tm=None,
         'built_at': built_at,
         'artifact': os.path.basename(out_jsonl),
         'artifact_sha256': _sha256_file(out_jsonl),
+        'license': LICENSE_ID,
+        'withheld_no_licence': n_all - len(records),
         'record_count': len(records),
         'record_counts': dict(counts),
         'trust_counts': dict(trust),
@@ -1552,12 +1559,15 @@ def export_publication(lang, out_dir, tm=None, frag_tm=None, suggest_tm=None,
         f.write('- Records: %d\n' % len(records))
         f.write('- Record counts: `%s`\n' % json.dumps(dict(counts), ensure_ascii=False, sort_keys=True))
         f.write('- Trust counts: `%s`\n' % json.dumps(dict(trust), ensure_ascii=False, sort_keys=True))
+        f.write('- Licence: %s (the terms in the Cologne dictionary headers)\n' % LICENSE_ID)
+        f.write('- Withheld, no licence stated: %d\n' % (n_all - len(records)))
         f.write('- Artifact SHA-256: `%s`\n\n' % manifest['artifact_sha256'])
         f.write('Fuzzy suggestions are advisory evidence only; exact-card and exact-fragment rows carry reuse policy and gate status.\n')
     return out_jsonl, manifest_path, datasheet_path, manifest
 
 
 def export_terminology(lang, out_dir, suggest_tm=None):
+    from pwg_tm_canonical import LICENSE_ID, LICENSE_URL
     os.makedirs(out_dir, exist_ok=True)
     built_at = _utc_now()
     suggest_path = suggest_tm_path(lang, suggest_tm)
@@ -1607,7 +1617,7 @@ def export_terminology(lang, out_dir, suggest_tm=None):
         'profile': 'data-package',
         'name': 'pwg-sa-ru-terminology',
         'title': 'Curated Sanskrit-to-Russian Terminology for PWG Translation Memory',
-        'licenses': [{'name': 'CC-BY-SA-4.0'}],
+        'licenses': [{'name': LICENSE_ID, 'path': LICENSE_URL}],
         'resources': [{
             'name': 'sa_ru_terminology',
             'path': os.path.basename(terms_path),
@@ -2165,6 +2175,11 @@ def _publication_selftest():
                            'raw_sha256': 'BAD', 'trust_level': TRUST_MACHINE,
                            'gate_status': 'defect', 'review_status': 'rejected',
                            'reuse_policy': 'defect'},
+                'ru:NWS': {'id': 'ru:NWS', 'card': {'records': [{'senses': [{'russian': 'n'}]}]},
+                           'src_key': 'vraj~~h0_zz_nws00',
+                           'raw_sha256': 'NWS', 'trust_level': TRUST_MACHINE,
+                           'gate_status': 'human_reviewed', 'review_status': 'approved',
+                           'reuse_policy': 'auto_exact'},
             }}, f, ensure_ascii=False)
         with open(frag, 'w', encoding='utf-8') as f:
             f.write(json.dumps({'schema': FRAG_SCHEMA, 'lang': 'ru', 'fsha': 'FFF',
@@ -2186,12 +2201,14 @@ def _publication_selftest():
             'ru', outdir, tm=card, frag_tm=frag, suggest_tm=suggest, store=None)
         assert os.path.exists(pub) and os.path.exists(manifest_path) and os.path.exists(datasheet_path)
         assert manifest['record_counts']['exact_card'] == 2, manifest
+        assert manifest['withheld_no_licence'] == 1, manifest
+        assert '_zz_nws' not in open(pub, encoding='utf-8').read(), 'Halle card published'
         assert manifest['record_counts']['exact_fragment'] == 1, manifest
         assert manifest['record_counts']['suggestion'] == 1, manifest
         ok, stats = validate_tm_file('ru', pub, kind='publication')
         assert ok == 4 and validation_ok(stats), stats
         reusable_cache = load_tm('ru', card)
-        assert set(reusable_cache) == {'ru:AAA'}, reusable_cache
+        assert set(reusable_cache) == {'ru:AAA', 'ru:NWS'}, reusable_cache  # local reuse unchanged
         terms_path, term_manifest = export_terminology('ru', os.path.join(d, 'terms'),
                                                        suggest_tm=suggest)
         assert os.path.exists(terms_path) and term_manifest['term_count'] == 1, term_manifest

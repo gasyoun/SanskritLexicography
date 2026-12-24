@@ -20,7 +20,7 @@
 <https://w3id.org/sanskrit-lexicon/repwg/lexicon/pwg-grammar> a lime:Lexicon ;
   rdfs:label "PWG grammar layer (Whitney root + nominal concordance)"@en ;
   dct:source <https://github.com/gasyoun/WhitneyRoots> ;
-  dct:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+  dct:license <https://creativecommons.org/licenses/by-nc-sa/3.0/> ;
   prov:wasGeneratedBy <https://w3id.org/sanskrit-lexicon/repwg/prov/export-lod-grammar> ;
   dct:created "2026-07-08"^^xsd:date .
 

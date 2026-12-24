@@ -138,6 +138,10 @@ def build(out_dir, canonical, limit=None):
     ttl = os.path.join(out_dir, 'pwg_tm.ontolex.ttl')
     jsonl = os.path.join(out_dir, 'canonical.v1.jsonl')
     excluded, blocked = write_publishable(canonical, jsonl)
+    # The committed store no longer holds the Halle rows; the manifest still names them.
+    withheld = [] if os.path.abspath(canonical) != os.path.abspath(X.DEFAULT_CANONICAL) \
+        else C.withheld_ids()
+    blocked = sorted(set(blocked) | set(withheld))
     X.write_text(tmx, X.build_tmx(rows, canonical, stamp))
     X.write_text(tei, X.build_tei(rows, stamp, canonical))
     X.write_text(ttl, X.build_ontolex(rows, stamp))
@@ -171,7 +175,7 @@ def build(out_dir, canonical, limit=None):
         'pipeline_version': X.PIPELINE_VERSION,
         'canonical_schema': C.SCHEMA,
         'record_count': len(rows),
-        'canonical_count': C.EXPECTED_PUBLICATION_COUNT,
+        'canonical_count': C.EXPECTED_PUBLICATION_COUNT + len(withheld),
         'excluded_unresolved_tokens': excluded,
         'excluded_rights': blocked,
         'limit': limit,

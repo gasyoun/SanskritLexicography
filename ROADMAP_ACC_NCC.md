@@ -1,6 +1,6 @@
 # ROADMAP_ACC_NCC — Catalogue-of-Works asset (Aufrecht × New Catalogus Catalogorum)
 
-_Created: 03-07-2026 · Last updated: 05-09-2026_
+_Created: 03-07-2026 · Last updated: 24-12-2026_
 
 > **Truth-pass 27-08-2026** (Grok 4.6 `grok-4.6`). Closed references checked against the combined registry. Kept in place ([FINDINGS §475](https://github.com/gasyoun/Uprava/blob/main/FINDINGS.md) clause 3). Not archived.
 
@@ -26,7 +26,7 @@ Opus 4.8, `claude-opus-4-8`). Home = SanskritLexicography per MG 03-07-2026
 | **The Su-→Ha gap** | **NCC is final** — no further volumes will be printed. `ha-` and the late `sa-` tail are **permanently ACC-only**, flagged `ncc_coverage: none`. MG will re-verify the local NCC file is not merely stale before the build is frozen. |
 | **Scope (in kosha)** | **Both** — a bibliographic works module AND title-lemmas exposed in kosha's main search index. |
 | **Home repo** | **SanskritLexicography** (this repo) owns the derived asset; kosha consumes it. |
-| **Rights** | ✅ Resolved — see §5. NCC = CC BY-NC 4.0; ACC = CC BY-SA 4.0; the asset is **dual-licensed**. |
+| **Rights** | ✅ Resolved — see §5. NCC = CC BY-NC 4.0; ACC = CC BY-NC-SA 3.0; the asset is **dual-licensed**. |
 
 ## 1. Where things stand — measured 03-07-2026
 
@@ -167,7 +167,7 @@ migration, including every one of the 3,711 candidate rows the repair removed:
 - **Title-lemmas:** work-titles in the main search index, cross-linked to dictionary lemmas by normalized SLP1 key (reuse the range-seek prefix fix in kosha).
 
 ### P5 — Provenance, rights, release
-- `/publish-safety-check` before public exposure. Rights are resolved (§5); ship **dual-licensed** (ACC BY-SA / NCC BY-NC), per-field license tags. `/data-release` + DOI.
+- `/publish-safety-check` before public exposure. Rights are resolved (§5); ship **dual-licensed** (ACC BY-NC-SA 3.0 / NCC BY-NC 4.0), per-field license tags. `/data-release` + DOI.
 
 ## 4. The permanent Su-→Ha gap
 
@@ -186,12 +186,13 @@ as CDSL" meant attribution style, not the license.** Operative terms:
 
 - **NCC = CC BY-NC 4.0** (non-commercial, **no share-alike**), CDSL-style dual
   attribution to the NCC source **and** Gluckman.
-- **ACC = CC BY-SA 4.0** (Cologne/CDSL).
+- **ACC = CC BY-NC-SA 3.0**, as stated in Cologne's ACC header file. Corrected
+  24-12-2026; this said CC BY-SA 4.0 before ([FINDINGS §659](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md)).
 
 The crosswalk asset is therefore **dual-licensed**: ACC spine + ACC-only entries
-stay CC BY-SA 4.0; NCC bodies/overlay carry CC BY-NC 4.0, tagged per-field (or
-NCC shipped as its own BY-NC asset). NCC is never relabeled BY-SA and BY-SA data
-is never restricted to NC — ordinary dual-license packaging, not a merge conflict.
+stay CC BY-NC-SA 3.0; NCC bodies/overlay carry CC BY-NC 4.0, tagged per-field (or
+NCC shipped as its own BY-NC asset). Neither part is relabelled with the
+other's licence — ordinary dual-license packaging, not a merge conflict.
 
 ## 6. Diplomacy
 

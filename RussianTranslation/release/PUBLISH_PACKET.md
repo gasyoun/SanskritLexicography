@@ -28,26 +28,22 @@ autonomy contract and is not overridable by this document.
 
 ## 1. What is ready to publish now (no further clearance needed)
 
-> **Note, 24-12-2026: the rights column and licence below are out of date.** The German text comes from
-> Cologne's digital files, whose PWG header states CC BY-NC-SA 3.0. The 2,392 records also include 16 cards
-> from the Halle *Nachtragswörterbuch*, for which no licence statement is on file. The separate
-> [PWG TM pack v1.0.2](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm/README.md) is corrected; the bundles in this table are not,
-> and need a human decision. Evidence: [FINDINGS §659](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md).
+> **Corrected 24-12-2026.** The German text comes from Cologne's digital files, whose PWG header states
+> CC BY-NC-SA 3.0, so the bundles below follow it. The 16 cards from the Halle *Nachtragswörterbuch*, for
+> which no licence statement is on file, are no longer in them (2,392 → 2,376 records, 2,175 → 2,159 terms).
+> Evidence: [FINDINGS §659](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md).
 
 | Artifact | Path | Records | Rights |
 |---|---|---:|---|
-| PWG translation memory (public) | [`release/translation_memory/`](https://github.com/gasyoun/SanskritLexicography/tree/master/RussianTranslation/release/translation_memory) | 2,392 | own translation of public-domain PWG — cleared |
-| Corpus-TM public_full bundle | [`release/corpus_tm/public_full.jsonl`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/corpus_tm/public_full.jsonl) / `.tmx` | 2,392 | same PWG source as above (re-derived TMX form) — cleared |
+| PWG translation memory (public) | [`release/translation_memory/`](https://github.com/gasyoun/SanskritLexicography/tree/master/RussianTranslation/release/translation_memory) | 2,376 | own translation of the Cologne PWG text — CC BY-NC-SA 3.0 |
+| Corpus-TM public_full bundle | [`release/corpus_tm/public_full.jsonl`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/corpus_tm/public_full.jsonl) / `.tmx` | 2,376 | same PWG source as above (re-derived TMX form) — CC BY-NC-SA 3.0 |
 | Corpus-TM derived_only bundle | [`release/corpus_tm/derived_only.sample.jsonl`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/corpus_tm/derived_only.sample.jsonl) (sample; full 1,093,391-row file regenerable, gitignored) | 1,093,391 | structure only — NO Russian surface text, verified by `--audit-rights` |
-| Curated Sa→Ru terminology (D13) | [`release/sa_ru_terminology/`](https://github.com/gasyoun/SanskritLexicography/tree/master/RussianTranslation/release/sa_ru_terminology) | 2,175 terms | own translation of public-domain PWG — cleared |
+| Curated Sa→Ru terminology (D13) | [`release/sa_ru_terminology/`](https://github.com/gasyoun/SanskritLexicography/tree/master/RussianTranslation/release/sa_ru_terminology) | 2,159 terms | own translation of the Cologne PWG text — CC BY-NC-SA 3.0 |
 | Datasheet (Bender/Friedman + Gebru) | [`TRANSLATION_MEMORY_DATASHEET.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/TRANSLATION_MEMORY_DATASHEET.md) | — | documentation |
 
-**License for the above:** CC-BY-SA-4.0, per
-[`DATA_LICENSE.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/DATA_LICENSE.md)
-(own-work scope) — its enumerated file list should be extended to name
-`release/translation_memory/`, `release/corpus_tm/public_full.*`, and
-`release/sa_ru_terminology/` explicitly (currently implicit under "the pwg_ru edition");
-a one-line addition, human sign-off recommended before the DOI mint.
+**License for the above:** CC BY-NC-SA 3.0, per
+[`DATA_LICENSE.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/DATA_LICENSE.md),
+which names the three release paths.
 
 ## 2. What is NOT ready — per-source clearance checklist
 

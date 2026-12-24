@@ -1,14 +1,15 @@
 {
   "schema": "pwg.sa_ru_terminology.manifest.v1",
   "lang": "ru",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "artifact": "sa_ru_terminology.ru.jsonl",
-  "artifact_sha256": "1acd428ad172193d696e2428e922edb2cf250cbd53c65512d7777f1134f88747",
-  "term_count": 2175,
+  "artifact_sha256": "0441dec77dd5531ff4bd32ccf5742e66459c329de37dba511922f0b2f4cbfee9",
+  "term_count": 2159,
   "source_tm": "release/translation_memory/translation_memory.ru.publication.jsonl",
-  "source_tm_sha256": "e469c7b3a86ae63c61e73465229ea7f2e8fbfd02f67ed84cbd7e571912253f41",
+  "source_tm_sha256": "85d0685a27ba25377d839ff4bd49181bf32b198ad4841acae319b7d4ce2a7ce6",
   "doi_status": "reserved",
-  "rights": "own_translation_of_public_domain_source (PWG, Boehtlingk-Roth, 19th c.)",
+  "rights": "own_translation_of_cologne_digital_edition (PWG, Boehtlingk-Roth)",
+  "license": "CC-BY-NC-SA-3.0",
   "known_limitations": [
     "written/PWG-derived terms only -- Track B (oral) term feeds not yet folded in",
     "one term per headword (primary sense only) -- not exhaustive per-sense coverage"

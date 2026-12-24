@@ -1,4 +1,4 @@
-_Created: 01-08-2026 · Last updated: 05-09-2026_
+_Created: 01-08-2026 · Last updated: 24-12-2026_
 
 # DOI Plan
 
@@ -14,7 +14,7 @@ Before DOI registration:
 ## Structured grammar dataset — a separately archivable FAIR package
 
 The nominal grammar layer ships its own Frictionless descriptor
-[`src/datapackage.json`](src/datapackage.json) (CC-BY-SA-4.0) over `headword_index.tsv`,
+[`src/datapackage.json`](src/datapackage.json) (CC-BY-NC-SA-3.0) over `headword_index.tsv`,
 `reverse_paradigm_index.json`, `paradigm_stats.tsv`, `mw_compounds.json`, `whitney_grammar.json`.
 It is **independent of the translation edition** (the A/B kept grammar out of translation), so it
 can be archived/DOI-registered on its own track — rebuild deterministically with

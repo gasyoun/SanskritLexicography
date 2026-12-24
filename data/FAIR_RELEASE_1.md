@@ -57,7 +57,7 @@ token exists).
 |---|---|--:|--:|---|---|
 | Markup-tag frequency census (E39) | [`data/markup_tag_census.tsv`](markup_tag_census.tsv) | 671 data rows (96 tags × ~7 dicts, per-dict per-tag counts) | 18.5 KB | this repo | CC-BY-4.0 |
 | Pairwise headword-overlap matrix (E40) | [`data/headword_overlap_matrix.tsv`](headword_overlap_matrix.tsv) | 105 dictionary pairs + header | 2.9 KB | this repo | CC-BY-4.0 |
-| `<ls>` citation-frequency graph (E38) | [`data/citations/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/citations) (`ls_citation_edges.tsv`, `ls_citation_nodes.tsv`) | 828,505 citations → 912 texts | — | [csl-atlas](https://github.com/sanskrit-lexicon/csl-atlas) | CC-BY-SA-4.0 (csl-atlas's own license) |
+| `<ls>` citation-frequency graph (E38) | [`data/citations/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/citations) (`ls_citation_edges.tsv`, `ls_citation_nodes.tsv`) | 828,505 citations → 912 texts | — | [csl-atlas](https://github.com/sanskrit-lexicon/csl-atlas) | CC-BY-NC-SA-3.0 (csl-atlas's own license, from the dictionary headers) |
 
 E38 is **not duplicated** into this repo — it is cross-referenced by DOI/URL
 once minted. This release therefore mints **one concept DOI covering two
