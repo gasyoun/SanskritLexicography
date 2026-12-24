@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
+import pipeline_version
 from promote_final_cards import (
     ClaimBusy,
     PromoteClaim,
@@ -502,11 +503,38 @@ def selftest():
     assert open(bstore, 'rb').read() == unjournaled_before
     batch_journal = os.path.join(bd, 'batch.journal.json')
     batch_report = os.path.join(bd, 'batch.report.json')
-    rep = batch_promote(
-        batch, bstore, 'ai_translated', SELFTEST_MODEL_VERSION,
-        journal_path=batch_journal, promotion_id='batch-selftest',
-        report_path=batch_report)
+    # 24-12-2026: ONE pipeline stamp per transaction. It used to be taken per subcard
+    # (two git spawns + a component hash each), so a promotion paid it once per row
+    # group and rows could diverge inside one promotion. Count the calls on the module
+    # the promote path reads the function from.
+    real_stamp = pipeline_version.stamp
+    stamp_calls = [0]
+
+    def _counting_stamp(*args, **kwargs):
+        stamp_calls[0] += 1
+        return real_stamp(*args, **kwargs)
+
+    pipeline_version.stamp = _counting_stamp
+    try:
+        rep = batch_promote(
+            batch, bstore, 'ai_translated', SELFTEST_MODEL_VERSION,
+            journal_path=batch_journal, promotion_id='batch-selftest',
+            report_path=batch_report)
+    finally:
+        pipeline_version.stamp = real_stamp
+    assert stamp_calls[0] == 1, (
+        'batch_promote must take exactly one pipeline stamp per transaction, took %d'
+        % stamp_calls[0])
     assert rep['leases']['L1']['subcards'] == 1 and rep['leases']['L2']['subcards'] == 1
+    # ... and that one stamp is exactly what the per-subcard stamp would have written:
+    # every promoted row carries the identical block, equal to an independent stamp
+    # taken now (nothing in the tree changes in between).
+    fresh = real_stamp(model_version=SELFTEST_MODEL_VERSION)
+    stamped = [row['provenance']['pipeline']
+               for row in (json.loads(line) for line in open(bstore, encoding='utf-8')
+                           if line.strip())
+               if 'pipeline' in (row.get('provenance') or {})]
+    assert stamped and all(block == fresh for block in stamped), stamped
     # H1386 D3: PER-LEASE delta figures, not the bundle-wide before/after stamped N times.
     for lid in ('L1', 'L2'):
         row = rep['leases'][lid]
