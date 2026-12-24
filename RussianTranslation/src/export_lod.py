@@ -50,6 +50,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
+import pwg_tm_canonical as C  # noqa: E402
 from rt_io import iter_jsonl
 
 ROOT = os.path.normpath(os.path.join(HERE, '..'))
@@ -190,6 +191,9 @@ def load_translations(path, limit_keys=None):
         k = r.get('key1')
         if limit_keys is not None and k not in limit_keys:
             continue
+        # A row with no licence stated for its source (Halle NWS) is never exported.
+        if C.rights_for(r.get('subcard'))['block_class']:
+            continue
         if r.get('ru'):
             out.setdefault(k, []).append(r)
     return out
@@ -240,7 +244,7 @@ def emit_vocab_and_lexicon(f, R, args):
     f.write('  dct:language "sa" ;\n')
     f.write('  dct:source <https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/> ;\n')
     f.write('  lime:language "sa" ; lime:language "ru" ;\n')
-    f.write('  dct:license <https://creativecommons.org/licenses/by-sa/4.0/> ;\n')
+    f.write('  dct:license <{}> ;\n'.format(C.LICENSE_URL))
     f.write('  prov:wasGeneratedBy {} ;\n'.format(R('prov/export-lod')))
     f.write('  dct:created "{}"^^xsd:date .\n\n'.format(esc(args.generated_at)))
     f.write('{} a prov:Activity ;\n'.format(R('prov/export-lod')))
@@ -546,7 +550,7 @@ def emit_de_vocab(f, R, args):
     f.write('  rdfs:label "PWG German lexicon (Petersburg Dictionary, enriched)"@en ;\n')
     f.write('  dct:language "de" ; lime:language "de" ;\n')
     f.write('  dct:source <https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/> ;\n')
-    f.write('  dct:license <https://creativecommons.org/publicdomain/mark/1.0/> ;\n')
+    f.write('  dct:license <{}> ;\n'.format(C.LICENSE_URL))
     f.write('  prov:wasGeneratedBy {} ;\n'.format(R('prov/export-lod-de')))
     f.write('  dct:created "{}"^^xsd:date .\n\n'.format(esc(args.generated_at)))
     f.write('{} a prov:Activity ;\n'.format(R('prov/export-lod-de')))
@@ -722,7 +726,7 @@ def emit_grammar_vocab(f, R, args):
     f.write('{} a lime:Lexicon ;\n'.format(R('lexicon/pwg-grammar')))
     f.write('  rdfs:label "PWG grammar layer (Whitney root + nominal concordance)"@en ;\n')
     f.write('  dct:source <https://github.com/gasyoun/WhitneyRoots> ;\n')
-    f.write('  dct:license <https://creativecommons.org/licenses/by-sa/4.0/> ;\n')
+    f.write('  dct:license <{}> ;\n'.format(C.LICENSE_URL))
     f.write('  prov:wasGeneratedBy {} ;\n'.format(R('prov/export-lod-grammar')))
     f.write('  dct:created "{}"^^xsd:date .\n\n'.format(esc(args.generated_at)))
     f.write('{} a prov:Activity ;\n'.format(R('prov/export-lod-grammar')))

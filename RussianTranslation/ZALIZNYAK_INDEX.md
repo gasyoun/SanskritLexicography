@@ -1,4 +1,4 @@
-_Created: 01-08-2026 · Last updated: 05-09-2026_
+_Created: 01-08-2026 · Last updated: 24-12-2026_
 
 # A Sanskrit inflection-index code — the Zaliznyak scheme for the nominal layer
 
@@ -155,7 +155,7 @@ Top paradigms: `m·1+2` 12,681 · `m·1` 11,496 · `mfn·1` 8,346 · `n·1+2` 6,
   `nominal_grammar._STEM_SECTIONS`) to keep it compact.
 - `src/reverse_paradigm_index.json` — `{token: [headword#hom, …]}` (1.1 MB)
 - `src/paradigm_stats.tsv` — `index_token · count`, descending (335 rows)
-- `src/datapackage.json` — **Frictionless Data Package** descriptor (field schemas, CC-BY-SA-4.0,
+- `src/datapackage.json` — **Frictionless Data Package** descriptor (field schemas, CC-BY-NC-SA-3.0,
   sources PWG/MW/Whitney/WhitneyRoots/vidyut, provenance) over the five grammar resources above
   (incl. `mw_compounds.json`, `whitney_grammar.json`). Makes the layer a citable, archivable dataset.
 

@@ -1,0 +1,74 @@
+{
+  "schema": "pwg.tm.canonical.withheld.v1",
+  "reason": "no_licence_stated",
+  "facts": [
+    "The German text is from the Nachtragswoerterbuch des Sanskrit (Halle, 2013-2016).",
+    "No licence is stated for it, so the row is withheld from every public file."
+  ],
+  "rows": [
+    {
+      "tm_record_id": "exact-card:ru:0cd83cc7f1223fbb7b2f087bb1e5a02eb21de8e6be2f14312be0f3b1b668b72c",
+      "src_key": "si_d~~h0_zz_nws01"
+    },
+    {
+      "tm_record_id": "exact-card:ru:30a5c38cf295b8ea12d3657b6e0e06126a7789470709c6a5af7071d26148d82b",
+      "src_key": "_cid~~h0_zz_nws00"
+    },
+    {
+      "tm_record_id": "exact-card:ru:3ed1e23d925e5363f7b61189c8be25e5d809ad84a7539efaa84ad4663190c641",
+      "src_key": "g_a~~h0_zz_nws01"
+    },
+    {
+      "tm_record_id": "exact-card:ru:458a963238fd4b6d0bcbe9bc7dabfd20d81ea98e74c940bb477f6c26d733fd44",
+      "src_key": "ji~~h0_zz_nws00"
+    },
+    {
+      "tm_record_id": "exact-card:ru:46e15981fc957318c16966605f690355cce75ab9082c95b075b9a1b06293629f",
+      "src_key": "rakz~~h0_zz_nws00"
+    },
+    {
+      "tm_record_id": "exact-card:ru:5009e0e1318f582bee2eafe8a041382aa1dedcb0d00d1f016c5078d650ba0b46",
+      "src_key": "g_a~~h0_zz_nws00"
+    },
+    {
+      "tm_record_id": "exact-card:ru:669e9ba0d2cfdb285e2871ccf380b53d2cf13e60ab347777044440bd705ab8f8",
+      "src_key": "j_iv~~h0_zz_nws00"
+    },
+    {
+      "tm_record_id": "exact-card:ru:6b78398734e68f9c2bc1ef4cc3154699efa8d2d79293f3e65d23c67fb3527ef5",
+      "src_key": "vraj~~h0_zz_nws00"
+    },
+    {
+      "tm_record_id": "exact-card:ru:72eb3f8657c644623b994093a520b71a1d1fa23d026985dc8b1f9c5f3f57498b",
+      "src_key": "na_s~~h0_zz_nws01"
+    },
+    {
+      "tm_record_id": "exact-card:ru:7e9cb3dd7d96c2e73131cc71398e01ed5d42ae0c114bd1c1ef2be3c3143c7a54",
+      "src_key": "si_d~~h0_zz_nws00"
+    },
+    {
+      "tm_record_id": "exact-card:ru:8d3e738fb74e3741a6e8c7e97f054f677ab3e6669fc445810c07851195a5951a",
+      "src_key": "yaj~~h0_zz_nws00"
+    },
+    {
+      "tm_record_id": "exact-card:ru:8e902b328371ba81bd2331df21657bbb961126c64e6888ca2545d4169389da87",
+      "src_key": "na_s~~h0_zz_nws00"
+    },
+    {
+      "tm_record_id": "exact-card:ru:962bc3c50ba68da7f26b3e35bb597bdeeb971eb81b224c3cdcf54335610277eb",
+      "src_key": "br_u~~h0_zz_nws00"
+    },
+    {
+      "tm_record_id": "exact-card:ru:bf79ffe0267662b187ac2e68eb53c7a88fc0f1aa3472b83a89fe84e2d8c045b3",
+      "src_key": "yat~~h0_zz_nws01"
+    },
+    {
+      "tm_record_id": "exact-card:ru:da0bae351790603a826ea95ab3112a4841ca0cfe817c3ba3697961ed1fed1bdb",
+      "src_key": "yat~~h0_zz_nws00"
+    },
+    {
+      "tm_record_id": "exact-card:ru:e3c1f67716d3e21ebf892e05973026fe0838fbbe6cf0a0b0f06a4c5b73eb1a04",
+      "src_key": "_sam~~h0_zz_nws00"
+    }
+  ]
+}

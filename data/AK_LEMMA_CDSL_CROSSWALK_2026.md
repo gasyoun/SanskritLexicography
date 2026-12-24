@@ -1,6 +1,6 @@
 # Amarakosha lemma × CDSL union crosswalk — H4746
 
-_Created: 14-09-2026 · Last updated: 14-09-2026_
+_Created: 14-09-2026 · Last updated: 24-12-2026_
 
 README of record for the lemma-level Amarakosha ↔ CDSL crosswalk (sibling
 census B10, [H4700 census](https://github.com/gasyoun/Uprava/blob/main/docs/CROSSWALK_CANDIDATES_PENDING_MAPPINGS_14-09-2026.md)
@@ -56,8 +56,10 @@ dicts), `svarga`, `nara` (12 dicts) eyeballed exact.
 
 ## License / reuse
 
-Lemma strings + ID pairs only, **CC BY-SA 4.0** — same basis as the union
-index (Zenodo DOI 10.5281/zenodo.22102090) and A58. No AK prose is copied.
+Lemma strings + ID pairs only, **CC BY-NC-SA 3.0**: the headwords come from
+Cologne files, whose headers state it. Corrected 24-12-2026; this said CC BY-SA 4.0,
+the label of the published union index (Zenodo DOI 10.5281/zenodo.22102090).
+No AK prose is copied.
 Consumers: crosswalk family (sense-corpus joins, coverage routing), any
 future AK↔DCS lane.
 

@@ -21,7 +21,7 @@
   rdfs:label "PWG German lexicon (Petersburg Dictionary, enriched)"@en ;
   dct:language "de" ; lime:language "de" ;
   dct:source <https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/> ;
-  dct:license <https://creativecommons.org/publicdomain/mark/1.0/> ;
+  dct:license <https://creativecommons.org/licenses/by-nc-sa/3.0/> ;
   prov:wasGeneratedBy <https://w3id.org/sanskrit-lexicon/repwg/prov/export-lod-de> ;
   dct:created "2026-07-20"^^xsd:date .
 

@@ -28,8 +28,8 @@ Selftest (--selftest): seeded 30-lemma sample re-verified through an
 INDEPENDENT code path (linear re-scan of the union TSV + re-parse of
 amar.txt); exits 1 on any discrepancy. This is the H4746 "Prove with".
 
-License: lemma strings + ID pairs only, CC BY-SA 4.0 (same basis as the
-union index and A58; no AK prose).
+License: lemma strings + ID pairs only, CC BY-NC-SA 3.0 (the headwords come
+from Cologne files, whose headers state it; no AK prose).
 
 H4746 (14-09-2026, OxAlpha (opencode/z-ai/glm-5.3-flash)).
 """

@@ -1,6 +1,6 @@
 # Diagram - how PWG translation works (PWG→RU pipeline)
 
-_Created: 22-08-2026 · Last updated: 22-08-2026_
+_Created: 22-08-2026 · Last updated: 24-12-2026_
 
 Rendered from the audited state in
 [FULL_DH_STANDARDS_AUDIT_PWG_RU_22-08-2026.md](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/FULL_DH_STANDARDS_AUDIT_PWG_RU_22-08-2026.md)
@@ -62,7 +62,7 @@ flowchart TD
 
     %% ============ PUBLISH ============
     subgraph PUB["7 · Publish (DH surfaces)"]
-        CANON["canonical.v1.jsonl<br/>2,392 publication records<br/>(green pack only)"]
+        CANON["canonical.v1.jsonl<br/>2,376 publication records<br/>(green pack only)"]
         FMT["4 interchange formats<br/>JSONL · TMX 1.4b · TEI Lex-0 ·<br/>OntoLex-Lemon/vartrans/PROV-O<br/>loss ledger: 0 lost fields"]
         REL["GitHub release pwg-tm-canonical-v1.0.2<br/>== Zenodo DOI 10.5281/zenodo.25591163<br/>(2,376 records, CC BY-NC-SA 3.0)"]
         HUMAN["human gates (blocked):<br/>G5 review 5/11,163<br/>G6 gold 0/320 built-not-voted<br/>G7 double-review · G10 edition cut"]

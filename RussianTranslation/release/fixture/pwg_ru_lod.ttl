@@ -22,7 +22,7 @@
   dct:language "sa" ;
   dct:source <https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/> ;
   lime:language "sa" ; lime:language "ru" ;
-  dct:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+  dct:license <https://creativecommons.org/licenses/by-nc-sa/3.0/> ;
   prov:wasGeneratedBy <https://w3id.org/sanskrit-lexicon/repwg/prov/export-lod> ;
   dct:created "2026-07-08"^^xsd:date .
 
@@ -178,7 +178,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   rdfs:label "rakṣ"@sa-Latn ;
   dct:isPartOf <https://w3id.org/sanskrit-lexicon/repwg/lexicon/pwg-ru> ;
   ontolex:canonicalForm <https://w3id.org/sanskrit-lexicon/repwg/lemma/rakz> ;
-  ontolex:sense <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/dict/koch/1>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/dict/kna/2>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_00_x5f_pwg00/1>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_01_x5f_sec_x5f_1/caus_x2e_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_02_x5f_sec_x5f_2/desid_x2e_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_03_x5f_sec_x5f_3/intens_x2e_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_04_x5f_a_x5f_di/adhi_x2b_rak_xe1__xb9__xa3_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_05_x5f_anu/anu_x2b_rak_xe1__xb9__xa3_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_06_x5f_a_x5f_bi/abhi_x2b_rak_xe1__xb9__xa3_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_07_x5f_ava/ava_x2b_rak_xe1__xb9__xa3_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_08_x5f__x5f_a/_xc4__x81__x2b_rak_xe1__xb9__xa3__x20__xe2__x80__x94__x20__xd0__xbe__xd1__x81__xd0__xbd__xd0__xbe__xd0__xb2__xd0__xbd__xd0__xb0__xd1__x8f__x20__xd1__x84__xd0__xbe__xd1__x80__xd0__xbc__xd0__xb0_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_08_x5f__x5f_a/_xc4__x81__x2b_rak_xe1__xb9__xa3__x20__xe2__x80__x94__x20_Nachtrag>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_09_x5f_upa/upa_x2b_rak_xe1__xb9__xa3_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_10_x5f_pari/pari_x2b_rak_xe1__xb9__xa3__x20__xe2__x80__x94__x20__xd0__xbe__xd1__x81__xd0__xbd__xd0__xbe__xd0__xb2__xd0__xbd__xd0__xb0__xd1__x8f__x20__xd1__x84__xd0__xbe__xd1__x80__xd0__xbc__xd0__xb0_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_10_x5f_pari/pari_x2b_rak_xe1__xb9__xa3__x20__xe2__x80__x94__x20_Nachtrag>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_11_x5f_sa_x5f_mpari/saMpari>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_12_x5f_pra/pra_x20__x28_1_x29_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_12_x5f_pra/pra_x20__x28_2_x29_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_13_x5f_prati/1>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_13_x5f_prati/2>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_14_x5f_vi/vi>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_15_x5f_sam/sam_x20__x28_1_x29_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_15_x5f_sam/sam_x20__x28_2_x29_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_1>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_2>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_3>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_4>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_5>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_6>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_7>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_8>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_9>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_10>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_11>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_12>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_1_xe3__x80__x89_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_2_xe3__x80__x89_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_3_xe3__x80__x89_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_4_xe3__x80__x89_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_5_xe3__x80__x89_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_anu>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_desid>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_intens>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_abhi>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_anu2>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_sam>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_vi>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_prati_x20_corr>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_sampari>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_samanu>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_pra>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_sam2_x20_1_xe3__x80__x89_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_sam2_x20_2_xe3__x80__x89_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_pari>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_pra2>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_prati>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_vi2>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_sam3>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_hom2>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_hom3>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_hom4_x20_Nachtrag>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pwkvn/samanu>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_sch/samanu>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h1_x5f_00_x5f_pwg00/head>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h2_x5f_00_x5f_pwg00/head>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h3_x5f_00_x5f_pwg00/crit>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h3_x5f_00_x5f_pwg00/sch_xc3__xbc_tzen_x20_vor>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h3_x5f_00_x5f_pwg00/bewahren_x20_beh_xc3__xbc_ten_x20_besch_xc3__xbc_tzen>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h3_x5f_00_x5f_pwg00/cross_x2d_ref> .
+  ontolex:sense <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/dict/koch/1>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/dict/kna/2>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_00_x5f_pwg00/1>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_01_x5f_sec_x5f_1/caus_x2e_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_02_x5f_sec_x5f_2/desid_x2e_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_03_x5f_sec_x5f_3/intens_x2e_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_04_x5f_a_x5f_di/adhi_x2b_rak_xe1__xb9__xa3_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_05_x5f_anu/anu_x2b_rak_xe1__xb9__xa3_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_06_x5f_a_x5f_bi/abhi_x2b_rak_xe1__xb9__xa3_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_07_x5f_ava/ava_x2b_rak_xe1__xb9__xa3_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_08_x5f__x5f_a/_xc4__x81__x2b_rak_xe1__xb9__xa3__x20__xe2__x80__x94__x20__xd0__xbe__xd1__x81__xd0__xbd__xd0__xbe__xd0__xb2__xd0__xbd__xd0__xb0__xd1__x8f__x20__xd1__x84__xd0__xbe__xd1__x80__xd0__xbc__xd0__xb0_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_08_x5f__x5f_a/_xc4__x81__x2b_rak_xe1__xb9__xa3__x20__xe2__x80__x94__x20_Nachtrag>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_09_x5f_upa/upa_x2b_rak_xe1__xb9__xa3_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_10_x5f_pari/pari_x2b_rak_xe1__xb9__xa3__x20__xe2__x80__x94__x20__xd0__xbe__xd1__x81__xd0__xbd__xd0__xbe__xd0__xb2__xd0__xbd__xd0__xb0__xd1__x8f__x20__xd1__x84__xd0__xbe__xd1__x80__xd0__xbc__xd0__xb0_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_10_x5f_pari/pari_x2b_rak_xe1__xb9__xa3__x20__xe2__x80__x94__x20_Nachtrag>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_11_x5f_sa_x5f_mpari/saMpari>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_12_x5f_pra/pra_x20__x28_1_x29_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_12_x5f_pra/pra_x20__x28_2_x29_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_13_x5f_prati/1>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_13_x5f_prati/2>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_14_x5f_vi/vi>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_15_x5f_sam/sam_x20__x28_1_x29_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_15_x5f_sam/sam_x20__x28_2_x29_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_1_xe3__x80__x89_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_2_xe3__x80__x89_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_3_xe3__x80__x89_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_4_xe3__x80__x89_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_5_xe3__x80__x89_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_anu>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_desid>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_intens>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_abhi>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_anu2>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_sam>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_vi>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_prati_x20_corr>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_sampari>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_samanu>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_pra>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_sam2_x20_1_xe3__x80__x89_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_sam2_x20_2_xe3__x80__x89_>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_pari>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_pra2>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_prati>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_vi2>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_sam3>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_hom2>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_hom3>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_hom4_x20_Nachtrag>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pwkvn/samanu>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_sch/samanu>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h1_x5f_00_x5f_pwg00/head>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h2_x5f_00_x5f_pwg00/head>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h3_x5f_00_x5f_pwg00/crit>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h3_x5f_00_x5f_pwg00/sch_xc3__xbc_tzen_x20_vor>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h3_x5f_00_x5f_pwg00/bewahren_x20_beh_xc3__xbc_ten_x20_besch_xc3__xbc_tzen>, <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h3_x5f_00_x5f_pwg00/cross_x2d_ref> .
 <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/dict/koch/1> a ontolex:LexicalSense ;
   skos:definition "रक्ष् /rakṣ/ (P. pr. /rakṣati/ — I- fut. /rakṣi-ṣyati/- pf. /rarākṣa/- aor. /arakṣīt/- pp. /rakṣita/) 1) охранять, сторожить 2) защищать"@ru ;
   pwglex:evidenceGrade gr:dict-attested ;
@@ -451,154 +451,6 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:evidenceGrade gr:machine-preview ;
   pwglex:model "claude-sonnet-5" ;
   prov:generatedAtTime "2026-06-30T05:05:13Z"^^xsd:dateTime ;
-  prov:wasAttributedTo <https://w3id.org/sanskrit-lexicon/repwg/prov/export-lod> .
-<https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_1> a ontolex:LexicalSense ;
-  skos:definition "{#rakṣ#} [Gen , unsp] ( rákṣati I P ) хранить (тайну). Kathās . щадить, считаться с (чужими чувствами). Mālav . остерегаться, отражать, удалять, предотвращать, расстраивать, причинять вред. AV v, 1 . скрываться, бояться (?). ṚV x, 68, 1"@ru ;
-  pwglex:sourceGloss "{#rakṣ#} [Gen , unsp] ( rákṣati I P ) to keep (a secret). Kathās . to spare, have regard to (another's feelings). Mālav . to guard against, ward off, keep away, prevent, frustrate, injure. AV v, 1 . to conceal one's self, be afraid (?). ṚV x, 68, 1"@de ;
-  pwglex:senseTag "NWS-1" ;
-  pwglex:homonym "h0" ;
-  pwglex:equivalenceType "explanatory" ;
-  pwglex:sourceType "attested" ;
-  pwglex:differentia "[NWS: MW : 859]"@ru ;
-  pwglex:evidenceGrade gr:machine-preview ;
-  pwglex:model "claude-sonnet-5" ;
-  prov:generatedAtTime "2026-06-30T05:05:13Z"^^xsd:dateTime ;
-  prov:wasAttributedTo <https://w3id.org/sanskrit-lexicon/repwg/prov/export-lod> .
-<https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_2> a ontolex:LexicalSense ;
-  skos:definition "{#rakṣ (=pw rakṣ 1)#} [Gen , unsp] защищать. Renou 1997, S. 69 . лишать, причинять ущерб. Renou 1997, S. 69"@ru ;
-  pwglex:sourceGloss "{#rakṣ (=pw rakṣ 1)#} [Gen , unsp] protéger. Renou 1997, S. 69 . priver, endommager. Renou 1997, S. 69"@de ;
-  pwglex:senseTag "NWS-2" ;
-  pwglex:homonym "h0" ;
-  pwglex:equivalenceType "equivalent" ;
-  pwglex:sourceType "attested" ;
-  pwglex:differentia "[NWS: Renou 1997 : 1011]"@ru ;
-  pwglex:evidenceGrade gr:machine-preview ;
-  pwglex:model "claude-sonnet-5" ;
-  prov:generatedAtTime "2026-06-30T05:05:13Z"^^xsd:dateTime ;
-  prov:wasAttributedTo <https://w3id.org/sanskrit-lexicon/repwg/prov/export-lod> .
-<https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_3> a ontolex:LexicalSense ;
-  skos:definition "[Ved , unsp] защищать, оберегать кого-л. (Acc.). беречь, охранять, хранить что-л. (Acc.), поддерживать в его существовании. хранить, охранять божественные установления или законы (чтобы они не нарушались). [ о богах. ] оберегать кого-л. (Acc.) от (Abl). med: внимательно наблюдать за (Acc., Loc.). быть бдительным (на страже). Int: усердно хранить. Направительные слова ánu , abhí , ā́ , pári привносят к вышеуказанным значениям лишь едва уловимые оттенки"@ru ;
-  pwglex:sourceGloss "[Ved , unsp] jemand (Akk) beschützen, behüten. etwas (Akk) behüten, bewachen, bewahren, in seinem Bestehen erhalten. die göttlichen Ordnungen oder Gesetze bewahren, bewachen (dass sie nicht verletzt werden). [ von Göttern. ] jemand (Akk) behüten vor (Abl). med: aufmerkend achten auf (Akk, Lok). wachsam sein (in der Hut). Int: fleissig hüten. Die Richtungswörter ánu , abhí , ā́ , pári fügen den oben angeführten Begriffen nur leise und leicht erkennbare Schattirungen bei"@de ;
-  pwglex:senseTag "NWS-3" ;
-  pwglex:homonym "h0" ;
-  pwglex:equivalenceType "explanatory" ;
-  pwglex:sourceType "attested" ;
-  pwglex:differentia "[NWS: Graßmann 1873 (1996) : 1129]"@ru ;
-  pwglex:evidenceGrade gr:machine-preview ;
-  pwglex:model "claude-sonnet-5" ;
-  prov:generatedAtTime "2026-06-30T05:05:13Z"^^xsd:dateTime ;
-  prov:wasAttributedTo <https://w3id.org/sanskrit-lexicon/repwg/prov/export-lod> .
-<https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_4> a ontolex:LexicalSense ;
-  skos:definition "[Ved , unsp] ( I ) защищать, хранить, бдеть над"@ru ;
-  pwglex:sourceGloss "[Ved , unsp] ( I ) schützen, bewahren, wachen über"@de ;
-  pwglex:senseTag "NWS-4" ;
-  pwglex:homonym "h0" ;
-  pwglex:equivalenceType "equivalent" ;
-  pwglex:sourceType "attested" ;
-  pwglex:differentia "[NWS: Windisch 1883 : 147]"@ru ;
-  pwglex:evidenceGrade gr:machine-preview ;
-  pwglex:model "claude-sonnet-5" ;
-  prov:generatedAtTime "2026-06-30T05:05:13Z"^^xsd:dateTime ;
-  prov:wasAttributedTo <https://w3id.org/sanskrit-lexicon/repwg/prov/export-lod> .
-<https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_5> a ontolex:LexicalSense ;
-  skos:definition "[Ved , unsp] ( I U ) охранять; беречь, стеречь, защищать. <ls n=\"ṚV. 4,33,4\">ṚV 4,33,4</ls> , <ls n=\"ṚV. 4,50,2\">ṚV 4,50,2</ls>"@ru ;
-  pwglex:sourceGloss "[Ved , unsp] ( I U ) hüten; behüten, bewachen, schützen. ṚV 4,33,4 , ṚV 4,50,2"@de ;
-  pwglex:senseTag "NWS-5" ;
-  pwglex:homonym "h0" ;
-  pwglex:equivalenceType "equivalent" ;
-  pwglex:sourceType "attested" ;
-  pwglex:differentia "[NWS: Geldner 1907 : 145]"@ru ;
-  pwglex:evidenceGrade gr:machine-preview ;
-  pwglex:model "claude-sonnet-5" ;
-  prov:generatedAtTime "2026-06-30T05:05:13Z"^^xsd:dateTime ;
-  dct:references <https://w3id.org/sanskrit-lexicon/repwg/citation/_xe1__xb9__x9a_V_x2e__x2d_4_x2c_33_x2c_4_x2d__xe1__xb9__x9a_V_x2d_4_x2c_33_x2c_4>, <https://w3id.org/sanskrit-lexicon/repwg/citation/_xe1__xb9__x9a_V_x2e__x2d_4_x2c_50_x2c_2_x2d__xe1__xb9__x9a_V_x2d_4_x2c_50_x2c_2> ;
-  prov:wasAttributedTo <https://w3id.org/sanskrit-lexicon/repwg/prov/export-lod> .
-<https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_6> a ontolex:LexicalSense ;
-  skos:definition "[Ved , unsp] быть настороже, нести стражу. <ls n=\"ṚV. 10,68,1\">ṚV 10,68,1</ls>"@ru ;
-  pwglex:sourceGloss "[Ved , unsp] auf der Hut sein, Wache halten. ṚV 10,68,1"@de ;
-  pwglex:senseTag "NWS-6" ;
-  pwglex:homonym "h0" ;
-  pwglex:equivalenceType "equivalent" ;
-  pwglex:sourceType "attested" ;
-  pwglex:differentia "[NWS: Geldner 1907 (N) : 235]"@ru ;
-  pwglex:evidenceGrade gr:machine-preview ;
-  pwglex:model "claude-sonnet-5" ;
-  prov:generatedAtTime "2026-06-30T05:05:13Z"^^xsd:dateTime ;
-  dct:references <https://w3id.org/sanskrit-lexicon/repwg/citation/_xe1__xb9__x9a_V_x2e__x2d_10_x2c_68_x2c_1_x2d__xe1__xb9__x9a_V_x2d_10_x2c_68_x2c_1> ;
-  prov:wasAttributedTo <https://w3id.org/sanskrit-lexicon/repwg/prov/export-lod> .
-<https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_7> a ontolex:LexicalSense ;
-  skos:definition "[Śā , Soc] ( I P, X P ) держать надзор над, остерегаться. KA 1.16.35"@ru ;
-  pwglex:sourceGloss "[Śā , Soc] ( I P, X P ) to keep a watch over, to guard against. KA 1.16.35"@de ;
-  pwglex:senseTag "NWS-7" ;
-  pwglex:homonym "h0" ;
-  pwglex:equivalenceType "equivalent" ;
-  pwglex:sourceType "attested" ;
-  pwglex:differentia "[NWS: Kangle 1969 : 329]"@ru ;
-  pwglex:evidenceGrade gr:machine-preview ;
-  pwglex:model "claude-sonnet-5" ;
-  prov:generatedAtTime "2026-06-30T05:05:13Z"^^xsd:dateTime ;
-  prov:wasAttributedTo <https://w3id.org/sanskrit-lexicon/repwg/prov/export-lod> .
-<https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_8> a ontolex:LexicalSense ;
-  skos:definition "[Jin, unsp] (1349 A.D. , Delhi) Kaus: велеть сохранить. Rajaśekharasuri 1935, S. 119, Z. 12"@ru ;
-  pwglex:sourceGloss "[Jin, unsp] (1349 A.D. , Delhi) Kaus: to cause to be preserved. Rajaśekharasuri 1935, S. 119, Z. 12"@de ;
-  pwglex:senseTag "NWS-8" ;
-  pwglex:homonym "h0" ;
-  pwglex:equivalenceType "equivalent" ;
-  pwglex:sourceType "attested" ;
-  pwglex:differentia "[NWS: SJS 3 : 86]"@ru ;
-  pwglex:evidenceGrade gr:machine-preview ;
-  pwglex:model "claude-sonnet-5" ;
-  prov:generatedAtTime "2026-06-30T05:05:13Z"^^xsd:dateTime ;
-  prov:wasAttributedTo <https://w3id.org/sanskrit-lexicon/repwg/prov/export-lod> .
-<https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_9> a ontolex:LexicalSense ;
-  skos:definition "[Jin , unsp] расстраивать (замыслы), препятствовать. PPS, S. 101, Z. 32"@ru ;
-  pwglex:sourceGloss "[Jin , unsp] to thwart. PPS, S. 101, Z. 32"@de ;
-  pwglex:senseTag "NWS-9" ;
-  pwglex:homonym "h0" ;
-  pwglex:equivalenceType "equivalent" ;
-  pwglex:sourceType "attested" ;
-  pwglex:differentia "[NWS: SJS 12 : 237]"@ru ;
-  pwglex:evidenceGrade gr:machine-preview ;
-  pwglex:model "claude-sonnet-5" ;
-  prov:generatedAtTime "2026-06-30T05:05:13Z"^^xsd:dateTime ;
-  prov:wasAttributedTo <https://w3id.org/sanskrit-lexicon/repwg/prov/export-lod> .
-<https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_10> a ontolex:LexicalSense ;
-  skos:definition "{#+ Abl: bewahren vor, erretten vor. <ls n=\"ṚV. 8,48,5\">ṚV 8,48,5</ls> .#} [Ved , unsp] + abhi : брать под защиту, под опеку. <ls n=\"ṚV. 1,163,5\">ṚV 1,163,5</ls> . Ved , unsp"@ru ;
-  pwglex:sourceGloss "{#+ Abl: bewahren vor, erretten vor. ṚV 8,48,5 .#} [Ved , unsp] + abhi : in Obhut -, Schutz nehmen. ṚV 1,163,5 . Ved , unsp"@de ;
-  pwglex:senseTag "NWS-10" ;
-  pwglex:homonym "h0" ;
-  pwglex:equivalenceType "equivalent" ;
-  pwglex:sourceType "attested" ;
-  pwglex:differentia "[NWS: Geldner 1907 : 145]"@ru ;
-  pwglex:evidenceGrade gr:machine-preview ;
-  pwglex:model "claude-sonnet-5" ;
-  prov:generatedAtTime "2026-06-30T05:05:13Z"^^xsd:dateTime ;
-  dct:references <https://w3id.org/sanskrit-lexicon/repwg/citation/_xe1__xb9__x9a_V_x2e__x2d_1_x2c_163_x2c_5_x2d__xe1__xb9__x9a_V_x2d_1_x2c_163_x2c_5>, <https://w3id.org/sanskrit-lexicon/repwg/citation/_xe1__xb9__x9a_V_x2e__x2d_8_x2c_48_x2c_5_x2d__xe1__xb9__x9a_V_x2d_8_x2c_48_x2c_5> ;
-  prov:wasAttributedTo <https://w3id.org/sanskrit-lexicon/repwg/prov/export-lod> .
-<https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_11> a ontolex:LexicalSense ;
-  skos:definition "{#+ upa ( uparakṣita ): „kept in custody“. EI X, S. 213-224 (Index) .#} [Epigr , unsp (s.v. uparakṣita )] + pari ( parirakṣita ): хорошо охраняемый, сохраненный, содержимый. Mbh , Kāvya(MW) . Gen , unsp ; MW : 599 (s.v. parirakṣ )"@ru ;
-  pwglex:sourceGloss "{#+ upa ( uparakṣita ): „kept in custody“. EI X, S. 213-224 (Index) .#} [Epigr , unsp (s.v. uparakṣita )] + pari ( parirakṣita ): well guarded or preserved or kept. Mbh , Kāvya(MW) . Gen , unsp ; MW : 599 (s.v. parirakṣ )"@de ;
-  pwglex:senseTag "NWS-11" ;
-  pwglex:homonym "h0" ;
-  pwglex:equivalenceType "equivalent" ;
-  pwglex:sourceType "attested" ;
-  pwglex:differentia "[NWS: MW : 599 (s.v. parirakṣ)]"@ru ;
-  pwglex:evidenceGrade gr:machine-preview ;
-  pwglex:model "claude-sonnet-5" ;
-  prov:generatedAtTime "2026-06-30T05:05:13Z"^^xsd:dateTime ;
-  prov:wasAttributedTo <https://w3id.org/sanskrit-lexicon/repwg/prov/export-lod> .
-<https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_12> a ontolex:LexicalSense ;
-  skos:definition "{#+ vratám : schützen, wachen über, überwachen, e. wachsames Auge haben auf, beobachten, einhalten. <ls n=\"ṚV. 1,62,10\">ṚV 1,62,10</ls> .#} [Ved , unsp] Śā , Ling > [ rirakṣa -, Des] AiGr, I, S. 279 . * rirakṣiṣā ; ṣi опущено в результате гаплологии"@ru ;
-  pwglex:sourceGloss "{#+ vratám : schützen, wachen über, überwachen, e. wachsames Auge haben auf, beobachten, einhalten. ṚV 1,62,10 .#} [Ved , unsp] Śā , Ling > [ rirakṣa -, Des] AiGr, I, S. 279 . * rirakṣiṣā ; ṣi dropped by haplology"@de ;
-  pwglex:senseTag "NWS-12" ;
-  pwglex:homonym "h0" ;
-  pwglex:equivalenceType "explanatory" ;
-  pwglex:sourceType "lexicographic" ;
-  pwglex:differentia "[NWS: Kanta 1953 : 221 (s.v. rirakṣa -)]"@ru ;
-  pwglex:evidenceGrade gr:machine-preview ;
-  pwglex:model "claude-sonnet-5" ;
-  prov:generatedAtTime "2026-06-30T05:05:13Z"^^xsd:dateTime ;
-  dct:references <https://w3id.org/sanskrit-lexicon/repwg/citation/_xe1__xb9__x9a_V_x2e__x2d_1_x2c_62_x2c_10_x2d__xe1__xb9__x9a_V_x2d_1_x2c_62_x2c_10> ;
   prov:wasAttributedTo <https://w3id.org/sanskrit-lexicon/repwg/prov/export-lod> .
 <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_1_xe3__x80__x89_> a ontolex:LexicalSense ;
   skos:definition "<hom>1.</hom> √{#rakz#}¦ {#ra/kzati, ˚te#} ({#rakzye#} <ab>Fut.</ab> <ls n=\"Chr.\">89,28</ls>)\n<div n=\"1\">— 1〉 {%стеречь, нести стражу, сохранять, защищать, охранять%} (в т.ч. скот), {%оберегать, блюсти, щадить, содержать, спасать, servare, — от%} (<ab>Abl.</ab>), {%хранить; тщательно следить за%} (<ab>Acc.</ab>, в виде исключения <ab>Loc.</ab>), {%соблюдать%} (закон <ab>u. s. w.</ab>). Страну —, царство {%защищать,%} т.е. <ab>v. a.</ab> {%управлять%}. {#ra/kzamARa#} <ls>AV. 13,4,70</ls>. с пассивным <ab>Bed.</ab> или ошибочно вм. {#rakzya/mARa#} {#rakzita/#} {%охраняемый%} <ab>u. s. w.</ab> {#rakzitam#} <lex>Adv.</lex> {%надежно сохраненный%}."@ru ;
@@ -2740,36 +2592,6 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:sourceSigla "MBH." ;
   pwglex:locus "13,3080." ;
   pwglex:lsRaw "MBH. 13,3080." .
-<https://w3id.org/sanskrit-lexicon/repwg/citation/_xe1__xb9__x9a_V_x2e__x2d_4_x2c_33_x2c_4_x2d__xe1__xb9__x9a_V_x2d_4_x2c_33_x2c_4> a pwglex:Citation, prov:Entity ;
-  rdfs:label "ṚV. 4,33,4 ṚV 4,33,4" ;
-  pwglex:sourceSigla "ṚV. 4,33,4" ;
-  pwglex:locus "ṚV 4,33,4" ;
-  pwglex:lsRaw "ṚV. 4,33,4 ṚV 4,33,4" .
-<https://w3id.org/sanskrit-lexicon/repwg/citation/_xe1__xb9__x9a_V_x2e__x2d_4_x2c_50_x2c_2_x2d__xe1__xb9__x9a_V_x2d_4_x2c_50_x2c_2> a pwglex:Citation, prov:Entity ;
-  rdfs:label "ṚV. 4,50,2 ṚV 4,50,2" ;
-  pwglex:sourceSigla "ṚV. 4,50,2" ;
-  pwglex:locus "ṚV 4,50,2" ;
-  pwglex:lsRaw "ṚV. 4,50,2 ṚV 4,50,2" .
-<https://w3id.org/sanskrit-lexicon/repwg/citation/_xe1__xb9__x9a_V_x2e__x2d_10_x2c_68_x2c_1_x2d__xe1__xb9__x9a_V_x2d_10_x2c_68_x2c_1> a pwglex:Citation, prov:Entity ;
-  rdfs:label "ṚV. 10,68,1 ṚV 10,68,1" ;
-  pwglex:sourceSigla "ṚV. 10,68,1" ;
-  pwglex:locus "ṚV 10,68,1" ;
-  pwglex:lsRaw "ṚV. 10,68,1 ṚV 10,68,1" .
-<https://w3id.org/sanskrit-lexicon/repwg/citation/_xe1__xb9__x9a_V_x2e__x2d_8_x2c_48_x2c_5_x2d__xe1__xb9__x9a_V_x2d_8_x2c_48_x2c_5> a pwglex:Citation, prov:Entity ;
-  rdfs:label "ṚV. 8,48,5 ṚV 8,48,5" ;
-  pwglex:sourceSigla "ṚV. 8,48,5" ;
-  pwglex:locus "ṚV 8,48,5" ;
-  pwglex:lsRaw "ṚV. 8,48,5 ṚV 8,48,5" .
-<https://w3id.org/sanskrit-lexicon/repwg/citation/_xe1__xb9__x9a_V_x2e__x2d_1_x2c_163_x2c_5_x2d__xe1__xb9__x9a_V_x2d_1_x2c_163_x2c_5> a pwglex:Citation, prov:Entity ;
-  rdfs:label "ṚV. 1,163,5 ṚV 1,163,5" ;
-  pwglex:sourceSigla "ṚV. 1,163,5" ;
-  pwglex:locus "ṚV 1,163,5" ;
-  pwglex:lsRaw "ṚV. 1,163,5 ṚV 1,163,5" .
-<https://w3id.org/sanskrit-lexicon/repwg/citation/_xe1__xb9__x9a_V_x2e__x2d_1_x2c_62_x2c_10_x2d__xe1__xb9__x9a_V_x2d_1_x2c_62_x2c_10> a pwglex:Citation, prov:Entity ;
-  rdfs:label "ṚV. 1,62,10 ṚV 1,62,10" ;
-  pwglex:sourceSigla "ṚV. 1,62,10" ;
-  pwglex:locus "ṚV 1,62,10" ;
-  pwglex:lsRaw "ṚV. 1,62,10 ṚV 1,62,10" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/Chr_x2e__x2d_89_x2c_28> a pwglex:Citation, prov:Entity ;
   rdfs:label "Chr. 89,28" ;
   pwglex:sourceSigla "Chr." ;
@@ -2873,151 +2695,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PWG-internal correction (nachtrag); sense_tag='pari+rakṣ — Nachtrag'" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/NWS_x2d_1/3> a vartrans:SenseRelation ;
-  vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_1> ;
-  vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
-  vartrans:category "add/additive" ;
-  pwglex:relOp "add" ;
-  pwglex:relDirection "additive" ;
-  pwglex:relSubtype "foreign_fragment" ;
-  pwglex:layer "nws" ;
-  pwglex:targetHomonym "h0" ;
-  pwglex:targetSenseTag "*new" ;
-  pwglex:confidence "llm" ;
-  rdfs:comment "NWS fragment in EN (heuristic); sense_tag='NWS-1'" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/NWS_x2d_2/4> a vartrans:SenseRelation ;
-  vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_2> ;
-  vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
-  vartrans:category "add/additive" ;
-  pwglex:relOp "add" ;
-  pwglex:relDirection "additive" ;
-  pwglex:relSubtype "nws_at_sense_unplaced" ;
-  pwglex:layer "nws" ;
-  pwglex:targetHomonym "h0" ;
-  pwglex:targetSenseTag "*new" ;
-  pwglex:confidence "llm" ;
-  rdfs:comment "NWS additive, no PWG sense named; sense_tag='NWS-2'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/NWS_x2d_3/5> a vartrans:SenseRelation ;
-  vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_3> ;
-  vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
-  vartrans:category "add/additive" ;
-  pwglex:relOp "add" ;
-  pwglex:relDirection "additive" ;
-  pwglex:relSubtype "nws_at_sense_unplaced" ;
-  pwglex:layer "nws" ;
-  pwglex:targetHomonym "h0" ;
-  pwglex:targetSenseTag "*new" ;
-  pwglex:confidence "llm" ;
-  rdfs:comment "NWS additive, no PWG sense named; sense_tag='NWS-3'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/NWS_x2d_4/6> a vartrans:SenseRelation ;
-  vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_4> ;
-  vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
-  vartrans:category "add/additive" ;
-  pwglex:relOp "add" ;
-  pwglex:relDirection "additive" ;
-  pwglex:relSubtype "nws_at_sense_unplaced" ;
-  pwglex:layer "nws" ;
-  pwglex:targetHomonym "h0" ;
-  pwglex:targetSenseTag "*new" ;
-  pwglex:confidence "llm" ;
-  rdfs:comment "NWS additive, no PWG sense named; sense_tag='NWS-4'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/NWS_x2d_5/7> a vartrans:SenseRelation ;
-  vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_5> ;
-  vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
-  vartrans:category "add/additive" ;
-  pwglex:relOp "add" ;
-  pwglex:relDirection "additive" ;
-  pwglex:relSubtype "nws_at_sense_unplaced" ;
-  pwglex:layer "nws" ;
-  pwglex:targetHomonym "h0" ;
-  pwglex:targetSenseTag "*new" ;
-  pwglex:confidence "llm" ;
-  rdfs:comment "NWS additive, no PWG sense named; sense_tag='NWS-5'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/NWS_x2d_6/8> a vartrans:SenseRelation ;
-  vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_6> ;
-  vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
-  vartrans:category "add/additive" ;
-  pwglex:relOp "add" ;
-  pwglex:relDirection "additive" ;
-  pwglex:relSubtype "nws_at_sense_unplaced" ;
-  pwglex:layer "nws" ;
-  pwglex:targetHomonym "h0" ;
-  pwglex:targetSenseTag "*new" ;
-  pwglex:confidence "llm" ;
-  rdfs:comment "NWS additive, no PWG sense named; sense_tag='NWS-6'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/NWS_x2d_7/9> a vartrans:SenseRelation ;
-  vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_7> ;
-  vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
-  vartrans:category "add/additive" ;
-  pwglex:relOp "add" ;
-  pwglex:relDirection "additive" ;
-  pwglex:relSubtype "foreign_fragment" ;
-  pwglex:layer "nws" ;
-  pwglex:targetHomonym "h0" ;
-  pwglex:targetSenseTag "*new" ;
-  pwglex:confidence "llm" ;
-  rdfs:comment "NWS fragment in EN (heuristic); sense_tag='NWS-7'" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/NWS_x2d_8/10> a vartrans:SenseRelation ;
-  vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_8> ;
-  vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
-  vartrans:category "add/additive" ;
-  pwglex:relOp "add" ;
-  pwglex:relDirection "additive" ;
-  pwglex:relSubtype "foreign_fragment" ;
-  pwglex:layer "nws" ;
-  pwglex:targetHomonym "h0" ;
-  pwglex:targetSenseTag "*new" ;
-  pwglex:confidence "llm" ;
-  rdfs:comment "NWS fragment in EN (heuristic); sense_tag='NWS-8'" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/NWS_x2d_9/11> a vartrans:SenseRelation ;
-  vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_9> ;
-  vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
-  vartrans:category "add/additive" ;
-  pwglex:relOp "add" ;
-  pwglex:relDirection "additive" ;
-  pwglex:relSubtype "nws_at_sense_unplaced" ;
-  pwglex:layer "nws" ;
-  pwglex:targetHomonym "h0" ;
-  pwglex:targetSenseTag "*new" ;
-  pwglex:confidence "llm" ;
-  rdfs:comment "NWS additive, no PWG sense named; sense_tag='NWS-9'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/NWS_x2d_10/12> a vartrans:SenseRelation ;
-  vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_10> ;
-  vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
-  vartrans:category "add/additive" ;
-  pwglex:relOp "add" ;
-  pwglex:relDirection "additive" ;
-  pwglex:relSubtype "nws_at_sense_unplaced" ;
-  pwglex:layer "nws" ;
-  pwglex:targetHomonym "h0" ;
-  pwglex:targetSenseTag "*new" ;
-  pwglex:confidence "llm" ;
-  rdfs:comment "NWS additive, no PWG sense named; sense_tag='NWS-10'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/NWS_x2d_11/13> a vartrans:SenseRelation ;
-  vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_11> ;
-  vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
-  vartrans:category "add/additive" ;
-  pwglex:relOp "add" ;
-  pwglex:relDirection "additive" ;
-  pwglex:relSubtype "nws_at_sense_unplaced" ;
-  pwglex:layer "nws" ;
-  pwglex:targetHomonym "h0" ;
-  pwglex:targetSenseTag "*new" ;
-  pwglex:confidence "llm" ;
-  rdfs:comment "NWS additive, no PWG sense named; sense_tag='NWS-11'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/NWS_x2d_12/14> a vartrans:SenseRelation ;
-  vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_nws00/NWS_x2d_12> ;
-  vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
-  vartrans:category "add/additive" ;
-  pwglex:relOp "add" ;
-  pwglex:relDirection "additive" ;
-  pwglex:relSubtype "nws_at_sense_unplaced" ;
-  pwglex:layer "nws" ;
-  pwglex:targetHomonym "h0" ;
-  pwglex:targetSenseTag "*new" ;
-  pwglex:confidence "llm" ;
-  rdfs:comment "NWS additive, no PWG sense named; sense_tag='NWS-12'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_1_xe3__x80__x89_/15> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_1_xe3__x80__x89_/3> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_1_xe3__x80__x89_> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3029,7 +2707,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW 1〉'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_2_xe3__x80__x89_/16> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_2_xe3__x80__x89_/4> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_2_xe3__x80__x89_> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3041,7 +2719,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW 2〉'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_3_xe3__x80__x89_/17> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_3_xe3__x80__x89_/5> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_3_xe3__x80__x89_> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3053,7 +2731,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW 3〉'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_4_xe3__x80__x89_/18> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_4_xe3__x80__x89_/6> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_4_xe3__x80__x89_> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3065,7 +2743,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW 4〉'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_5_xe3__x80__x89_/19> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_5_xe3__x80__x89_/7> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_5_xe3__x80__x89_> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3077,7 +2755,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW 5〉'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_anu/20> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_anu/8> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_anu> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3089,7 +2767,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW mit anu'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_desid/21> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_desid/9> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_desid> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3101,7 +2779,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW desid'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_intens/22> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_intens/10> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_intens> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3113,7 +2791,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW intens'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_abhi/23> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_abhi/11> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_abhi> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3125,7 +2803,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW mit abhi'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_anu2/24> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_anu2/12> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_anu2> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3137,7 +2815,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW mit anu2'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_sam/25> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_sam/13> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_sam> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3149,7 +2827,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW mit sam'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_vi/26> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_vi/14> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_vi> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3161,7 +2839,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW mit vi'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_prati_x20_corr/27> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_prati_x20_corr/15> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_prati_x20_corr> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3173,7 +2851,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW mit prati corr'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_sampari/28> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_sampari/16> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_sampari> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3185,7 +2863,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW mit sampari'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_samanu/29> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_samanu/17> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_samanu> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3197,7 +2875,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW mit samanu'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_pra/30> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_pra/18> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_pra> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3209,7 +2887,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW mit pra'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_sam2_x20_1_xe3__x80__x89_/31> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_sam2_x20_1_xe3__x80__x89_/19> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_sam2_x20_1_xe3__x80__x89_> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3221,7 +2899,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW sam2 1〉'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_sam2_x20_2_xe3__x80__x89_/32> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_sam2_x20_2_xe3__x80__x89_/20> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_sam2_x20_2_xe3__x80__x89_> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3233,7 +2911,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW sam2 2〉'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_pari/33> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_pari/21> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_pari> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3245,7 +2923,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW mit pari'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_pra2/34> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_pra2/22> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_pra2> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3257,7 +2935,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW mit pra2'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_prati/35> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_prati/23> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_prati> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3269,7 +2947,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW mit prati'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_vi2/36> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_vi2/24> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_vi2> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3281,7 +2959,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW mit vi2'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_sam3/37> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_mit_x20_sam3/25> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_mit_x20_sam3> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3293,7 +2971,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW mit sam3'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_hom2/38> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_hom2/26> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_hom2> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3305,7 +2983,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW hom2'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_hom3/39> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_hom3/27> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_hom3> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3317,7 +2995,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW hom3'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_hom4_x20_Nachtrag/40> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/PW_x20_hom4_x20_Nachtrag/28> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pw/PW_x20_hom4_x20_Nachtrag> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "restate/abridging" ;
@@ -3329,7 +3007,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PW abridging restatement; sense_tag='PW hom4 Nachtrag'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/samanu/41> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/samanu/29> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_pwkvn/samanu> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "relocate/additive" ;
@@ -3341,7 +3019,7 @@ gr:corpus a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repw
   pwglex:targetSenseTag "*new" ;
   pwglex:confidence "llm" ;
   rdfs:comment "PWKVN Nachtraege-to-Nachtraege (a2a); sense_tag='samanu'; no identified PWG target (no_target_marker)" .
-<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/samanu/42> a vartrans:SenseRelation ;
+<https://w3id.org/sanskrit-lexicon/repwg/rel/rakz/samanu/30> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/entry/rakz/tr/rakz_x7e__x7e_h0_x5f_zz_x5f_sch/samanu> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz> ;
   vartrans:category "add/additive" ;

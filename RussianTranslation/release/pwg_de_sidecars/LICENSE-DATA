@@ -54,3 +54,8 @@ evidence grade. The project's Russian translation store is a separate work under
 separate terms and is not redistributed here. Its absence is enforced
 mechanically, not by convention: a field allowlist at read time and a
 post-serialization byte fence, either of which fails the build.
+
+Correction, 24-12-2026: the label above is that of v1.0.0 as deposited and is wrong.
+The German text comes from Cologne's digital files, whose headers state CC BY-NC-SA 3.0
+(PWKVN: CC BY 4.0). Treat this pack as CC BY-NC-SA 3.0. The 432 NWS senses come from the
+Halle Nachtragswörterbuch, with no licence statement on file: do not reuse them.

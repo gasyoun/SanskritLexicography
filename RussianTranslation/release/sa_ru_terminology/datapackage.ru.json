@@ -2,9 +2,11 @@
   "profile": "data-package",
   "name": "pwg-sa-ru-terminology",
   "title": "Curated Sanskrit-to-Russian Terminology for PWG Translation Memory",
+  "version": "1.1.0",
   "licenses": [
     {
-      "name": "CC-BY-SA-4.0"
+      "name": "CC-BY-NC-SA-3.0",
+      "path": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
     }
   ],
   "resources": [

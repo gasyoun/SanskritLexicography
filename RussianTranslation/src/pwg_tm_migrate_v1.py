@@ -5,11 +5,13 @@
   python src/pwg_tm_migrate_v1.py --verify
   python src/pwg_tm_migrate_v1.py --receipt-only   # re-check, never rewrite rows
   python src/pwg_tm_migrate_v1.py --refresh-rights # rewrite only the rights block
+  python src/pwg_tm_migrate_v1.py --withhold       # drop rows with no licence stated
   python src/pwg_tm_migrate_v1.py --publication PATH --out-dir DIR
 """
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 import tempfile
@@ -48,6 +50,35 @@ def refresh_rights(publication, out_dir):
     for row in rows:
         row['rights'] = C.rights_for(row['source_locator']['src_key'])
     C.write_jsonl(out_jsonl, rows)
+    return recheck_path(publication, out_dir)
+
+
+def withhold(publication, out_dir):
+    """Drop rows with no licence stated from both files, byte for byte otherwise.
+
+    Their ids and card keys (never their text) go to withheld.v1.json. A second run
+    finds nothing to drop and changes nothing.
+    """
+    out_jsonl = os.path.join(out_dir, 'canonical.v1.jsonl')
+    dropped = [r for r in C.read_jsonl(publication) if C.is_withheld(r)]
+    if dropped:
+        ids = {r['tm_record_id'] for r in dropped}
+        for path in (publication, out_jsonl):
+            with open(path, encoding='utf-8', newline='') as f:
+                lines = f.readlines()
+            kept = [ln for ln in lines if json.loads(ln)['tm_record_id'] not in ids]
+            if len(lines) - len(kept) != len(ids):
+                raise SystemExit('%s: expected %d rows to drop, found %d' % (
+                    path, len(ids), len(lines) - len(kept)))
+            with open(path, 'w', encoding='utf-8', newline='') as f:
+                f.writelines(kept)
+        C.write_json(os.path.join(out_dir, 'withheld.v1.json'), {
+            'schema': 'pwg.tm.canonical.withheld.v1',
+            'reason': 'no_licence_stated',
+            'facts': list(C.NWS_FACTS),
+            'rows': [{'tm_record_id': r['tm_record_id'], 'src_key': C.src_key_of(r)}
+                     for r in sorted(dropped, key=lambda r: r['tm_record_id'])],
+        })
     return recheck_path(publication, out_dir)
 
 
@@ -133,6 +164,8 @@ def main(argv=None):
                     help='re-reconcile the existing canonical file without rewriting it')
     ap.add_argument('--refresh-rights', action='store_true',
                     help='rewrite only the rights block of the existing canonical file')
+    ap.add_argument('--withhold', action='store_true',
+                    help='drop rows with no licence stated from publication and canonical')
     args = ap.parse_args(argv)
     if args.verify:
         ok_f, msg_f = verify_fixture()
@@ -142,7 +175,7 @@ def main(argv=None):
         if not (ok_f and ok_l):
             return 1
         return 0
-    step = (refresh_rights if args.refresh_rights
+    step = (withhold if args.withhold else refresh_rights if args.refresh_rights
             else recheck_path if args.receipt_only else migrate_path)
     wrapped, receipt, out_jsonl = step(args.publication, args.out_dir)
     print(step.__name__ + ' %d -> %s ok=%s' % (len(wrapped), out_jsonl, receipt['ok']))

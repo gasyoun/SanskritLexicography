@@ -1,6 +1,6 @@
 # Datasheet — PWG DE edition graph sidecars
 
-_Created: 16-08-2026 · Last updated: 16-08-2026_
+_Created: 16-08-2026 · Last updated: 24-12-2026_
 
 Structured after Gebru et al., *Datasheets for Datasets*, and Bender & Friedman,
 *Data Statements for NLP*. The companion datasheet for the Russian translation
@@ -109,6 +109,13 @@ release; the bytes are hash-identical, verifiable against `SHA256SUMS`.
 **Licence.** Source editions PWG/PW/SCH/PWKVN are public domain. NWS (432
 senses, 3.7%) is the Cologne Nachtragswörterbuch working layer. The derived
 structure is the authors' own work, released CC-BY-SA-4.0.
+
+**Correction, 24-12-2026.** The paragraph above describes v1.0.0 as deposited, and its
+label is wrong. The public-domain status is that of the print. The digital text is
+Cologne's, whose headers state CC BY-NC-SA 3.0 for PWG, PW and SCH and CC BY 4.0 for
+PWKVN. The NWS senses come from the Halle *Nachtragswörterbuch*, with no licence
+statement on file. Treat this pack as CC BY-NC-SA 3.0 and do not reuse the NWS layer.
+A corrected version is not published yet. Evidence: [FINDINGS §659](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md).
 
 ## Maintenance
 

@@ -1,6 +1,6 @@
 # RussianTranslation deep manual — the mw_ru and pwg_ru pipelines
 
-_Created: 11-07-2026 · Last updated: 04-10-2026_
+_Created: 11-07-2026 · Last updated: 24-12-2026_
 
 **LAST_VERIFIED:** 01-08-2026 · Grok 4.5 (`grok-4.5`) · [H2071](https://github.com/gasyoun/Uprava/blob/main/handoffs/archive/H2071-Grok_SanskritLexicography_rt-deep-manual-manifest-v2-steps-rewrite_01.08.26.md) — census residual “steps 4–7 still narrate historical Workflow” **closed**: §5 steps 4–9 document headless CLI + manifest v2 only; Workflow is forensics / historical note only (see §0 line 1 and step 4 historical note).
 
@@ -658,7 +658,7 @@ verdict.
 | `corpus_lexicon.jsonl` (**1,093,391** pairs, post-H309 build; 1,091,528 was the 2026-06-26 recompute — [CONTRADICTIONS §13](https://github.com/gasyoun/SanskritLexicography/blob/master/CONTRADICTIONS.md) ✅) + `mined` tier (10,132 pairs, 97%-precision-gated) + SPECIALIST glossaries (663 entries) | gitignored | mined tier quarantined — never merged into the clean lexicon |
 | TM sidecars `translation_memory.*` | gitignored | rebuild after every promotion; regenerable |
 | TMX 1.4b export + A/B/C grades (`build_tmx.py`, `tm_grade.py`) | gitignored `release/corpus_tm/` | **NO public release** — per-translator rights clearance (H215 Slice 5) is the blocker |
-| Grammar layer (Whitney roots, Zaliznyak-style index, vidyut paradigms) | tracked (`datapackage.json`, CC-BY-SA-4.0) | structured data, deliberately NOT in translation prompts (A/B: no gain) |
+| Grammar layer (Whitney roots, Zaliznyak-style index, vidyut paradigms) | tracked (`datapackage.json`, CC-BY-NC-SA-3.0) | structured data, deliberately NOT in translation prompts (A/B: no gain) |
 | Article site (roots/senses grow with promotions) | published at [gasyoun.github.io/SanskritLexicography](https://gasyoun.github.io/SanskritLexicography/) | render-time presentation layer (§4); recount via site build, not this manual |
 | Review sheets (`review/*.html`) — **most** gitignored, **two tracked** | mixed — see below | bulk sheets embed unpublished RU and stay local; the tracked pair carries only sample-sized excerpts (D7 ruling, [H1404](https://github.com/gasyoun/Uprava/blob/main/handoffs/H1404-Fable_SanskritLexicography_deep-manual-review-gold-voting-wave1_20.07.26.md)); all registered in [REVIEW_SHEETS_INDEX](https://github.com/gasyoun/Uprava/blob/main/REVIEW_SHEETS_INDEX.md) |
 | Sheet binding locks (`review/locks/*.lock.json`) | tracked | metadata-only (sheet_id, content_hash, card ids — no RU): the durable anchor that binds every `decisions.json` to its exact sheet generation ([REVIEW_GOLD_VOTING_DEEP_MANUAL](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/manuals/REVIEW_GOLD_VOTING_DEEP_MANUAL.md)) |

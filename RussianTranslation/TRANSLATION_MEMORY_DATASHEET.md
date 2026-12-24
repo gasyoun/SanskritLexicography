@@ -34,11 +34,12 @@ per-source rights table (§Composition) before reusing either one.
   kürzerer Fassung*, 1879–1889) headword card or fragment: Sanskrit key (`key1`/`iast`), the
   original German entry, and its Russian translation, sense-by-sense, with citation/example text
   (`<ls>`, `<ab>`) preserved untouched.
-- **How many instances?** 2,392 records (2,175 exact-card + 217 exact-fragment) —
+- **How many instances?** 2,376 records (2,159 exact-card + 217 exact-fragment) —
   `release/translation_memory/manifest.ru.json`, `artifact_sha256` pinned.
-- **Rights.** PWG itself is public domain (19th-century German dictionary, author deceased >100
-  years). The Russian translation is our own machine translation of that public-domain text — no
-  third party holds rights over it. **Cleared for public release as-is.**
+- **Rights.** The printed PWG is in the public domain. The German text here is that of the Cologne
+  digital edition, whose PWG header states CC BY-NC-SA 3.0, so this dataset is **CC BY-NC-SA 3.0**.
+  The Russian is our own machine translation. The 16 cards from the Halle *Nachtragswörterbuch*, for
+  which no licence statement is on file, were taken out on 24-12-2026.
 - **Is any information missing / is the dataset a sample?** This is a growing subset of the full
   pwg_ru production store (~5,580 headwords remain untranslated as of H1339); this datasheet
   covers only the promoted, gated, publication-tracked slice.
@@ -80,9 +81,9 @@ per-source rights table (§Composition) before reusing either one.
   gloss span(s) from that headword's first sense carrying one, extracted from the same own/PD
   PWG translation memory as B1 (`terminology_build.py`) — not from MW English (sidesteps the D9
   restriction by not touching MW at all this wave).
-- **How many instances?** 2,175 terms (one per distinct PWG `key1` with a gloss span) —
+- **How many instances?** 2,159 terms (one per distinct PWG `key1` with a gloss span) —
   `release/sa_ru_terminology/manifest.ru.json`.
-- **Rights.** Same as B1 — own translation of public-domain PWG. Cleared.
+- **Rights.** Same as B1: CC BY-NC-SA 3.0.
 - **Known limitation.** Written/PWG-derived terms only; Track B (oral) term-level feeds are not
   folded in yet (H290 is still blocked on an MG-supplied calibration sample as of 22-07-2026) —
   rerun `terminology_build.py` once B4 lands graded oral units.
@@ -92,7 +93,7 @@ per-source rights table (§Composition) before reusing either one.
 - **How was the data associated with each instance acquired?** B1/B3: Claude Sonnet models
   translate PWG headword-by-headword against the printed German, gated by deterministic
   window/audit scripts (`window_selftest.py` et al.), promoted to the publication JSONL by
-  `build_tmx.py`'s legacy promotion path (2392 records carry `gate_status: legacy_promoted`).
+  `build_tmx.py`'s legacy promotion path (all 2,376 records carry `gate_status: legacy_promoted`).
   B2: DeepSeek aligns each Sanskrit content word in a verse to its counterpart in the existing
   (human-translated) SamudraManthanam parallel corpus — no new translation is produced, only
   alignment over pre-existing text.
@@ -125,12 +126,12 @@ per-source rights table (§Composition) before reusing either one.
   `doi_status: reserved`, not minted), and the rights-partitioned bundles are **preparation only**.
   Publication requires a human `/publish-safety-check` pass with per-source clearance evidence
   (the H215/H1458 fence — no auto-publish, no DOI mint, no visibility flip by an agent).
-- **License (once cleared):** CC-BY-SA-4.0 for the own/PD-derived artifacts (B1, B3; see
+- **License:** CC BY-NC-SA 3.0 for the PWG-derived artifacts (B1, B3; see
   `release/sa_ru_terminology/datapackage.ru.json`); B2's public_full status is contingent on
   future per-translator clearance and may never apply to any of the 131 current sources.
-- **Licence note, 24-12-2026:** the CC-BY-SA-4.0 label for the PWG-derived artifacts is in question. Cologne's
-  PWG header states CC BY-NC-SA 3.0, and the [PWG TM pack v1.0.2](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm/README.md)
-  now follows it. The labels here wait for a human decision. Evidence: [FINDINGS §659](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md).
+- **Licence note, 24-12-2026:** this file said CC-BY-SA-4.0 before. Cologne's PWG header states
+  CC BY-NC-SA 3.0, and these artifacts now follow it, as the
+  [PWG TM pack v1.0.2](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm/README.md) does. Evidence: [FINDINGS §659](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md).
 
 ## G. Maintenance (Gebru §7)
 

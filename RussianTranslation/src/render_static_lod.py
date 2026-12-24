@@ -173,8 +173,8 @@ def render_html(doc, generated):
                     for r in s['refs'])) if s['refs'] else ''))
         parts.append('</dl>')
     parts.append('<p style="color:#666;font-size:.9em">PWG→RU LOD graph, generated %s. '
-                 'License: <a href="https://creativecommons.org/licenses/by-sa/4.0/">'
-                 'CC BY-SA 4.0</a> (see dataset landing page for third-party credits).'
+                 'License: <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">'
+                 'CC BY-NC-SA 3.0</a> (see dataset landing page for third-party credits).'
                  '</p>' % esc(generated))
     parts.append('</body></html>')
     return '\n'.join(parts)
@@ -280,8 +280,8 @@ after human sense approvals. Do not cite the translations.</div>
 </ul>
 <p>Example resource: <a href="https://w3id.org/sanskrit-lexicon/repwg/entry/rakz">
 https://w3id.org/sanskrit-lexicon/repwg/entry/rakz</a></p>
-<p>License: CC BY-SA 4.0 for the project's own work; PWG (Böhtlingk–Roth) is public
-domain; DCS frequency data is CC BY 4.0 (Hellwig, <em>Digital Corpus of Sanskrit</em>,
+<p>License: CC BY-NC-SA 3.0, the terms of the Cologne digital edition of PWG
+(Böhtlingk–Roth) that these texts come from; the printed dictionary is public domain; DCS frequency data is CC BY 4.0 (Hellwig, <em>Digital Corpus of Sanskrit</em>,
 2010–2024); Kochergina/Frisch/Smirnov gloss layers are used under recorded copyright
 approvals with per-sense attribution (<code>dct:source</code>).</p>
 <p style="color:#666">Generated %s · %d resource documents · a

@@ -4,9 +4,9 @@
 Two source pools, two very different rights postures:
 
   1. `release/translation_memory/translation_memory.ru.publication.jsonl`
-     (2,392 PWG exact-card/fragment records) -- OUR OWN Sonnet translation of
-     PWG (Boehtlingk-Roth), a public-domain 19th-c. German dictionary. Own/PD:
-     safe for `public_full`.
+     (2,376 PWG exact-card/fragment records) -- OUR OWN Sonnet translation of
+     PWG (Boehtlingk-Roth). The German text is Cologne's, so `public_full` has the
+     licence in Cologne's headers. A row with no licence stated stops the build.
 
   2. `corpus_lexicon.jsonl` (gitignored, 1.09M word-aligned Sa<->Ru pairs,
      mined by build_corpus_lexicon.py from the SamudraManthanam parallel
@@ -19,7 +19,7 @@ Two source pools, two very different rights postures:
      gitignored `corpus_lexicon.jsonl`.
 
 Emits, under `release/corpus_tm/` (tracked file allowlist, see .gitignore):
-  public_full.jsonl / public_full.tmx     -- own/PD/cleared, full RU text (~11 MB, tracked)
+  public_full.jsonl / public_full.tmx     -- CC BY-NC-SA 3.0, full RU text (~11 MB, tracked)
   derived_only.jsonl                      -- ALL 1.09M rows, structure only, NO `ru`
                                               field (~350 MB -- regenerable, gitignored,
                                               same "full run is not a deliverable" policy
@@ -29,6 +29,7 @@ Emits, under `release/corpus_tm/` (tracked file allowlist, see .gitignore):
   manifest.json                           -- counts + sha256 + rights summary
 
   python build_release_bundles.py build [--corpus-lexicon PATH] [--rights-table PATH]
+  python build_release_bundles.py build-public   # public_full.* only
   python build_release_bundles.py --audit-rights [--dir release/corpus_tm]
   python build_release_bundles.py selftest
 """
@@ -45,6 +46,9 @@ sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import pwg_tm_canonical as C  # noqa: E402
+
 ROOT = os.path.normpath(os.path.join(HERE, '..'))
 REPO_ROOT = os.path.normpath(os.path.join(ROOT, '..'))
 OUT_DIR = os.path.join(ROOT, 'release', 'corpus_tm')
@@ -61,8 +65,9 @@ _RIGHTS_CANDIDATES = [
 DEFAULT_RIGHTS_TABLE = os.environ.get('RIGHTS_TABLE_PATH') or next(
     (p for p in _RIGHTS_CANDIDATES if os.path.exists(p)), _RIGHTS_CANDIDATES[0])
 
-VERSION = '1.0.0'
+VERSION = '1.1.0'
 CYR = re.compile('[Ѐ-ӿԀ-ԯⷠ-ⷿꙀ-ꚟ]')
+PUBLIC_RIGHTS_BASIS = 'own_translation_of_cologne_digital_edition'
 CLEARED_MARKERS = ('public domain', 'own translation', 'cleared', 'cc-by', 'cc0')
 
 
@@ -116,7 +121,7 @@ def classify_work(work, rights_table):
 
 
 # ---------------------------------------------------------------------------
-# public_full -- own/PD PWG translation memory
+# public_full -- PWG translation memory, under the Cologne header licence
 # ---------------------------------------------------------------------------
 
 def iter_pwg_tm(pwg_tm_path):
@@ -133,12 +138,16 @@ def tmx_escape_attr(s):
 
 def write_public_full(pwg_tm_path, out_dir):
     rows = list(iter_pwg_tm(pwg_tm_path))
+    withheld = [r.get('tm_record_id') for r in rows if C.is_withheld(r)]
+    if withheld:
+        sys.exit('no licence stated for %d rows: %s' % (len(withheld), withheld[:3]))
     jsonl_out = os.path.join(out_dir, 'public_full.jsonl')
     with open(jsonl_out, 'w', encoding='utf-8', newline='\n') as f:
         for r in rows:
             out = dict(r)
             out['rights_status'] = 'cleared'
-            out['rights_basis'] = 'own_translation_of_public_domain_source'
+            out['rights_basis'] = PUBLIC_RIGHTS_BASIS
+            out['license'] = C.LICENSE_ID
             f.write(json.dumps(out, ensure_ascii=False) + '\n')
 
     tmx_out = os.path.join(out_dir, 'public_full.tmx')
@@ -165,11 +174,13 @@ def write_public_full(pwg_tm_path, out_dir):
                 ' <header creationtool="build_release_bundles.py" creationtoolversion=%s '
                 'segtype="phrase" o-tmf="pwg_ru" adminlang="en" srclang="de" '
                 'datatype="plaintext" creationdate=%s o-encoding="UTF-8">\n'
-                '  <prop type="rights">own_translation_of_public_domain_source (PWG)</prop>\n'
+                '  <prop type="rights">%s (PWG)</prop>\n'
+                '  <prop type="license">%s</prop>\n'
                 '  <prop type="unit-count">%d</prop>\n'
                 ' </header>\n <body>\n'
                 % (tmx_escape_attr(VERSION),
-                   tmx_escape_attr(time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())), len(tus)))
+                   tmx_escape_attr(time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())),
+                   PUBLIC_RIGHTS_BASIS, C.LICENSE_URL, len(tus)))
         for tuid, key1, de, ru in tus:
             f.write('  <tu tuid={}>\n   <prop type="sa-key1">{}</prop>\n'
                     '   <tuv xml:lang="de"><seg>{}</seg></tuv>\n'
@@ -221,6 +232,30 @@ def write_derived_only(corpus_lexicon_path, rights_table, out_dir):
 # build / audit
 # ---------------------------------------------------------------------------
 
+def public_full_block(pwg_tm_path, out_dir):
+    """Write the public_full pair and return its manifest block."""
+    jsonl, tmx, n = write_public_full(pwg_tm_path, out_dir)
+    return {
+        'jsonl': os.path.relpath(jsonl, ROOT).replace('\\', '/'),
+        'tmx': os.path.relpath(tmx, ROOT).replace('\\', '/'),
+        'record_count': n,
+        'sha256_jsonl': sha256_file(jsonl),
+        'sha256_tmx': sha256_file(tmx),
+        'rights': PUBLIC_RIGHTS_BASIS + ' (PWG)',
+        'license': C.LICENSE_ID,
+    }
+
+
+def build_public_only(pwg_tm_path=DEFAULT_PWG_TM, out_dir=OUT_DIR):
+    """Rebuild public_full.* alone; derived_only needs a local corpus file."""
+    path = os.path.join(out_dir, 'manifest.json')
+    manifest = C.load_json(path)
+    manifest['version'] = VERSION
+    manifest['public_full'] = public_full_block(pwg_tm_path, out_dir)
+    C.write_json(path, manifest)
+    print('public_full: %d records' % manifest['public_full']['record_count'])
+
+
 RU_SURFACE_KEYS = ('ru', 'russian', 'russian_text', 'target_text')
 
 
@@ -231,7 +266,7 @@ def build(pwg_tm_path=DEFAULT_PWG_TM, corpus_lexicon_path=DEFAULT_CORPUS_LEXICON
     os.makedirs(out_dir, exist_ok=True)
     rights_table = load_rights_table(rights_table_path)
 
-    public_jsonl, public_tmx, n_public = write_public_full(pwg_tm_path, out_dir)
+    public_full = public_full_block(pwg_tm_path, out_dir)
     derived_jsonl, derived_sample, n_derived, n_lexicon_in = write_derived_only(
         corpus_lexicon_path, rights_table, out_dir)
 
@@ -239,14 +274,7 @@ def build(pwg_tm_path=DEFAULT_PWG_TM, corpus_lexicon_path=DEFAULT_CORPUS_LEXICON
         'schema': 'pwg.release_bundles.manifest.v1',
         'version': VERSION,
         'built_at_source': 'build_release_bundles.py',
-        'public_full': {
-            'jsonl': os.path.relpath(public_jsonl, ROOT).replace('\\', '/'),
-            'tmx': os.path.relpath(public_tmx, ROOT).replace('\\', '/'),
-            'record_count': n_public,
-            'sha256_jsonl': sha256_file(public_jsonl),
-            'sha256_tmx': sha256_file(public_tmx),
-            'rights': 'own_translation_of_public_domain_source (PWG)',
-        },
+        'public_full': public_full,
         'derived_only': {
             'jsonl': os.path.relpath(derived_jsonl, ROOT).replace('\\', '/') + ' (gitignored -- regenerable, not a deliverable)',
             'sample_jsonl': os.path.relpath(derived_sample, ROOT).replace('\\', '/') + ' (tracked -- reviewable slice)',
@@ -262,10 +290,8 @@ def build(pwg_tm_path=DEFAULT_PWG_TM, corpus_lexicon_path=DEFAULT_CORPUS_LEXICON
         'rights_table_rows_loaded': len(rights_table),
         'grey_fulltext_note': 'corpus_lexicon.jsonl RU surface text stays local + gitignored; never bundled here.',
     }
-    with open(os.path.join(out_dir, 'manifest.json'), 'w', encoding='utf-8', newline='\n') as f:
-        json.dump(manifest, f, ensure_ascii=False, indent=2)
-        f.write('\n')
-    print(f'public_full: {n_public:d} records -> {public_jsonl} / {public_tmx}')
+    C.write_json(os.path.join(out_dir, 'manifest.json'), manifest)
+    print('public_full: %d records' % public_full['record_count'])
     print('derived_only: %d records (of %d corpus_lexicon rows) -> %s (+ %d-row sample -> %s)'
           % (n_derived, n_lexicon_in, derived_jsonl, min(n_derived, SAMPLE_SIZE), derived_sample))
     return manifest
@@ -344,6 +370,18 @@ def selftest():
         assert manifest['public_full']['record_count'] == 1
         assert manifest['derived_only']['record_count'] == 2
 
+        public = [json.loads(l) for l in open(os.path.join(out, 'public_full.jsonl'), encoding='utf-8')]
+        assert [r['license'] for r in public] == [C.LICENSE_ID]
+        halle = os.path.join(d, 'halle.jsonl')
+        C.write_jsonl(halle, [{'tm_record_id': 'nws', 'payload': {},
+                               'evidence': [{'src_key': 'vraj~~h0_zz_nws00'}]}])
+        try:
+            write_public_full(halle, out)
+        except SystemExit:
+            pass
+        else:
+            raise AssertionError('unlicensed card published')
+
         derived_rows = [json.loads(l) for l in open(os.path.join(out, 'derived_only.jsonl'), encoding='utf-8')]
         assert all('ru' not in r for r in derived_rows), 'derived_only leaked an ru field'
         assert derived_rows[0]['rights_status'] == 'needs_review'
@@ -372,6 +410,8 @@ if __name__ == '__main__':
     args = ap.parse_args()
     if args.cmd == 'selftest':
         selftest()
+    elif args.cmd == 'build-public':
+        build_public_only(args.pwg_tm, args.dir)
     elif args.audit_rights:
         sys.exit(1 if audit_rights(args.dir) else 0)
     else:

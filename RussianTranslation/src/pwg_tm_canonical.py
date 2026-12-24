@@ -37,12 +37,14 @@ SCHEMA_PATH = os.path.join(ROOT, 'schemas', 'pwg_tm_canonical.schema.json')
 DEFAULT_PUBLICATION = os.path.join(
     ROOT, 'release', 'translation_memory', 'translation_memory.ru.publication.jsonl')
 DEFAULT_OUT_DIR = os.path.join(ROOT, 'release', 'pwg_tm_canonical')
+# Ids (never text) of the rows left out because no licence is stated for them.
+WITHHELD_PATH = os.path.join(DEFAULT_OUT_DIR, 'withheld.v1.json')
 
 SCHEMA = 'pwg.tm.canonical.v1'
 SCHEMA_VERSION = '1.0.0'
 PIPELINE_VERSION = 'pwg_tm_canonical.v1'
-EXPECTED_PUBLICATION_COUNT = 2392
-EXPECTED_EXACT_CARD = 2175
+EXPECTED_PUBLICATION_COUNT = 2376
+EXPECTED_EXACT_CARD = 2159
 EXPECTED_EXACT_FRAGMENT = 217
 
 FRAGMENT_CLASSES = (
@@ -85,7 +87,7 @@ RIGHTS_FACTS = (
 )
 NWS_FACTS = (
     'The German text is from the Nachtragswoerterbuch des Sanskrit (Halle, 2013-2016).',
-    'No licence is stated for it, so the row is kept for audit and never released.',
+    'No licence is stated for it, so the row is withheld from every public file.',
 )
 
 
@@ -257,6 +259,17 @@ def rights_for(src_key):
         'license': None if blocked else LICENSE_ID,
         'facts': list(NWS_FACTS if blocked else RIGHTS_FACTS),
     }
+
+
+def is_withheld(pub):
+    """True for a publication row whose source states no licence (Halle NWS)."""
+    return rights_for(src_key_of(pub))['block_class'] is not None
+
+
+def withheld_ids():
+    if not os.path.exists(WITHHELD_PATH):
+        return []
+    return sorted(r['tm_record_id'] for r in load_json(WITHHELD_PATH)['rows'])
 
 
 def wrap_provenance(pub, generated_at):

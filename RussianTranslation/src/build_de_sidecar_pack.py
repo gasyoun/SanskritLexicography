@@ -59,7 +59,9 @@ ARTIFACTS = ('pwg_de_edition.ttl',
 PROSE = ('README.md', 'DATASHEET.md', 'LICENSE-DATA', 'CITATION.cff')
 GENERATED = ('SHA256SUMS', 'manifest.json', '.zenodo.json')
 
-DATA_LICENSE = 'cc-by-sa-4.0'
+# The German text is Cologne's, so the pack follows the licence in its headers.
+# v1.0.0 was deposited as cc-by-sa-4.0; the next version carries this one.
+DATA_LICENSE = 'cc-by-nc-sa-3.0'
 #: Matches release/pwg_tm/CITATION.cff — do not retype the ORCID from memory.
 CREATOR = {'name': 'Gasūns, Mārcis',
            'affiliation': 'Институт лингвистических исследований РАН (ИЛИ РАН)',
@@ -108,9 +110,10 @@ def zenodo_metadata(manifest: dict, version: str | None) -> dict:
         'post-serialization byte fence exclude the project\'s Russian '
         'translation store from the export.</p>'
         '<p>Source editions PWG (1855&ndash;1875), PW (1879&ndash;1889), SCH '
-        '(1928) and PWKVN are in the public domain. The NWS layer (%d senses) '
-        'is the Cologne Nachtragsw&ouml;rterbuch working layer. The derived '
-        'structure is the authors\' own work, released CC-BY-SA-4.0. See '
+        '(1928) and PWKVN are in the public domain as print; the digital text is '
+        'the Cologne edition (CC BY-NC-SA 3.0; PWKVN CC BY 4.0). The NWS layer '
+        '(%d senses) is from the Halle Nachtragsw&ouml;rterbuch, which states no '
+        'licence. The pack is released under CC BY-NC-SA 3.0. See '
         'DATASHEET.md in the deposit.</p>'
         % (manifest.get('entries', 0), manifest.get('exported_rows', 0),
            ', '.join(sorted(rows)), counts.get('government', 0),

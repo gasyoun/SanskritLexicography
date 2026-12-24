@@ -34,7 +34,7 @@ Coverage joins the top-N canon (five cuts N=50/100/250/500/1000 + cumulative
 curve) against DCS 288, PD 164 adjudicated sigla, the PWG lsextract citation
 inventory (occurrence-weighted, full alphabet) and ACC k1/crosswalk.
 
-Rights: NCC CC BY-NC 4.0 (permission on record), ACC CC BY-SA 4.0.  No
+Rights: NCC CC BY-NC 4.0 (permission on record), ACC CC BY-NC-SA 3.0.  No
 combined public dump is produced; the TSV carries per-work provenance counts.
 
 Modules (split for the token-size gate, estate tool Uprava PR #5383):

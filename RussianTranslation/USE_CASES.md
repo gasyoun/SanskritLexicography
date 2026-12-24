@@ -1,6 +1,6 @@
 # RussianTranslation Use Cases
 
-_Created: 28-06-2026 · Last updated: 24-07-2026_
+_Created: 28-06-2026 · Last updated: 24-12-2026_
 
 Operational scenarios for the PWG -> Russian production pipeline. The canonical
 runbook remains [src/pilot/RUN_FREQ_MAX.md](src/pilot/RUN_FREQ_MAX.md); this
@@ -186,7 +186,7 @@ python src\reverse_index.py --build              # index + per-word headword_ind
 ```
 
 Outputs are the resources described by [src/datapackage.json](src/datapackage.json)
-(Frictionless, CC-BY-SA-4.0). The **portraits are never touched** by these builds, so the
+(Frictionless, CC-BY-NC-SA-3.0). The **portraits are never touched** by these builds, so the
 translation harness cannot inline grammar; nominal windows run grammar **OFF**.
 
 ## 13. Get Accented RV Forms for the Accent Axis (VedaWeb)

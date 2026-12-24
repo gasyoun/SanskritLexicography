@@ -1,6 +1,6 @@
 # Sanskrit Heritage (INRIA) reuse roadmap
 
-_Created: 03-07-2026 · Last updated: 01-09-2026_
+_Created: 03-07-2026 · Last updated: 24-12-2026_
 
 > **Consumer-status correction 01-09-2026** ([H3781 (Opus 5) — Heritage 928k surplus-forms
 > ingest, closed DUPLICATE-SHIPPED](https://github.com/gasyoun/Uprava/blob/main/handoffs/archive/H3781-Opus_kosha_heritage-928k-surplus-forms-ingest_31.08.26.md)).
@@ -57,7 +57,9 @@ gloss layer was delivered on 03-07-2026 (H106). Rulings by MG 03-07-2026
   our CC BY-SA derived-data rule needs an explicit ruling (Phase 0 @DECIDE).
   **✅ RESOLVED 03-07-2026: Gérard Huet approved the LGPLLR × BY-SA composition**
   in reply to the [outreach email](https://github.com/gasyoun/Uprava/blob/main/handoffs/archive/H121-Opus_SanskritLexicography_OUTREACH_2026-07-03_gerard_huet_heritage_03.07.26.md)
-  (sent same day) — derived crosswalks/frequency joins embedding Heritage
+  (sent same day; **changed fact, 24-12-2026:** the Cologne side is CC BY-NC-SA 3.0 per
+  its header files, not the CC BY-SA the approval was asked for, so the approval does not
+  clearly cover it) — derived crosswalks/frequency joins embedding Heritage
   keys/anchors may ship alongside CC BY-SA Cologne-derived data. Exact wording of
   Huet's reply (attribution phrasing, any conditions) not transcribed into this
   repo yet — add verbatim when available. **Unblocks Phases 4–5 vendoring**, not
