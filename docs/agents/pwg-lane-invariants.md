@@ -1,8 +1,19 @@
-_Created: 13-09-2026 · Last updated: 13-09-2026_
+_Created: 13-09-2026 · Last updated: 24-12-2026_
 
 # pwg_ru lane invariants — full detail (H3948 / H3748 / H3751 / H4349 / H3959)
 
 > On-demand companion extracted from [`CLAUDE.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/CLAUDE.md) (H4580 slim). One-line invariants stay in CLAUDE.md; this file carries the full rules verbatim. Read it before touching any pwg_ru gate, key, or builder.
+
+## Licence of anything derived from Cologne files (24-12-2026)
+
+- Read the licence in **that dictionary's** header, `csl-orig/v02/<code>/<code>header.xml`. PWG, PW and SCH
+  state CC BY-NC-SA 3.0; PWKVN states CC BY 4.0. The root `LICENSE` only points to the headers.
+- The printed PWG being in the public domain does not settle the terms of Cologne's digital text.
+- Cards with `_zz_nws` in the key hold Halle *Nachtragswörterbuch* text. No licence statement is on file, so
+  leave them out of public packs.
+- In code, take the rights value from `rights_for()` in
+  [`pwg_tm_canonical.py`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/pwg_tm_canonical.py); do not type a label by hand.
+- Evidence: [FINDINGS §659](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md).
 
 ## Control plane (H3714)
 

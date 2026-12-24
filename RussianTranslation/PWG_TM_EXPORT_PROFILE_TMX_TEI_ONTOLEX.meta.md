@@ -1,11 +1,12 @@
 # Metadoc — PWG_TM_EXPORT_PROFILE_TMX_TEI_ONTOLEX.md
 
-_Created: 14-08-2026 · Last updated: 14-08-2026_
+_Created: 14-08-2026 · Last updated: 24-12-2026_
 
 - **Purpose.** Field-by-field mapping for the H2685 four-format exporters so a
   later session does not re-derive the loss ledger.
 - **Audience.** Agents extending TMX/TEI/OntoLex; humans citing the pack.
 - **Provenance.** H2685 (Grok 4.6, `grok-4.6`), 14-08-2026.
+- **Revision, 24-12-2026** (Opus 5.6, `claude-opus-5-6`): added where the licence is stored in each format.
 - **Ranked backlog.**
   1. Register the `w3id.org/sanskrit-lexicon/repwg/tm/` PURL.
   2. Add jing to CI when a Windows-friendly binary is pinned.

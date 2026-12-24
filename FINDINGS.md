@@ -1699,6 +1699,10 @@ a time.** **CDSL has a unified `/simple/` cross-dict search** (scope undocumente
 **csl-orig's LICENSE is CC BY-SA 4.0** — Attribution-ShareAlike, commercial use *permitted*;
 "Cologne is non-commercial" is a misconception (verified in the LICENSE file itself).
 
+> **Correction, 24-12-2026: the licence claim above, and "must ship BY-SA" below, are wrong.** Cologne licenses
+> each dictionary in its own header file, and 35 of 45 headers state CC BY-NC-SA 3.0. The BY-SA root LICENSE was in
+> place only from 18-06-2026 to 04-12-2026. See §659.
+
 Implication: cite platform capabilities only from the dated survey, not from reputation;
 integrate Heritage via the UoHyd mirror; treat kosha's differentiation as the composite
 (collapse + morphology + corpus evidence + trilingual + open API + versioned citability),
@@ -9841,6 +9845,10 @@ Eval script: [`data/semdom_ak_fusion_eval.py`](https://github.com/gasyoun/Sanskr
 
 — SanskritLexicography · measured 17-12-2026, graduated 23-12-2026 · GLM 5.3 Flash (`zai-coding-plan/glm-5.3-flash`)
 
-§659 takes the next number.
+🟡 **§659. Cologne licenses each dictionary in its own header file, not in the csl-orig root LICENSE; 35 of 45 headers state CC BY-NC-SA 3.0, including PWG, PW and SCH.** Evidence: Read from csl-orig `6fc1ae9` on 24-12-2026: 34 headers state CC BY-NC-SA 3.0 only, one names both CC BY-NC-SA 3.0 and CC BY 4.0, one (PWKVN) states CC BY 4.0, and in 9 a text search finds no Creative Commons licence. The root LICENSE was GPL-3.0 from 28-05-2026, CC BY-SA 4.0 from 18-06-2026 (`79b29bc`), and since 04-12-2026 (`3286b9e`) only points to the headers. Several of our documents that call csl-orig CC BY-SA 4.0 cite that root file, read while the BY-SA text was in place. The PWG translation-memory pack was released as CC BY 4.0 on the argument that the printed dictionary is in the public domain; v1.0.2 corrects it to CC BY-NC-SA 3.0. Implication: Before publishing anything taken from a Cologne file, read `v02/<code>/<code>header.xml` for that dictionary. The print being in the public domain does not settle the terms of the digital text. Existing CC BY-SA 4.0 or CC BY 4.0 labels on Cologne-derived data need re-checking; changing them needs a human decision. Places to re-check: `RussianTranslation/release/translation_memory/`, `release/corpus_tm/public_full.*` (both also publish 16 Halle cards with no licence statement on file), `release/sa_ru_terminology/` and the DE sidecar pack here; `LICENSE-DATA.md` and its dataset rows in kosha; `docs/DATASET_LICENCE_MATRIX.md` in csl-atlas; `tasks/ssb_rights_facts.md` in Uprava.
+
+> Source: [csl-orig LICENSE](https://github.com/sanskrit-lexicon/csl-orig/blob/3286b9e/LICENSE) · [PWG header](https://github.com/sanskrit-lexicon/csl-orig/blob/6fc1ae9/v02/pwg/pwgheader.xml) · [PWG TM pack v1.0.2](https://github.com/gasyoun/SanskritLexicography/releases/tag/pwg-tm-canonical-v1.0.2) · Opus 5.6 (`claude-opus-5-6`) -- SanskritLexicography -- 24-12-2026
+
+§660 takes the next number.
 
 _Dr. Mārcis Gasūns_

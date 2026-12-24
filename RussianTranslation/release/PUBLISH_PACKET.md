@@ -1,4 +1,4 @@
-_Created: 01-08-2026 · Last updated: 05-09-2026_
+_Created: 01-08-2026 · Last updated: 24-12-2026_
 
 # Publish Packet — Publication-Grade Sa→Ru TM + Curated Terminology (D13)
 
@@ -27,6 +27,12 @@ flips visibility, or pushes copyrighted text public — that fence is load-beari
 autonomy contract and is not overridable by this document.
 
 ## 1. What is ready to publish now (no further clearance needed)
+
+> **Note, 24-12-2026: the rights column and licence below are out of date.** The German text comes from
+> Cologne's digital files, whose PWG header states CC BY-NC-SA 3.0. The 2,392 records also include 16 cards
+> from the Halle *Nachtragswörterbuch*, for which no licence statement is on file. The separate
+> [PWG TM pack v1.0.2](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm/README.md) is corrected; the bundles in this table are not,
+> and need a human decision. Evidence: [FINDINGS §659](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md).
 
 | Artifact | Path | Records | Rights |
 |---|---|---:|---|

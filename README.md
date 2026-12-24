@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21306715.svg)](https://doi.org/10.5281/zenodo.21306715)
 
-_Created: 14-06-2026 · Last updated: 05-11-2026_
+_Created: 14-06-2026 · Last updated: 24-12-2026_
 
 A **data and research workspace** for Sanskrit digital lexicography — not a
 software project. Its focus is Cologne Digital Sanskrit Lexicon headword lists,
@@ -223,11 +223,16 @@ which carries the concept DOI for the same reason.
 
 A **derived dataset** released from this repository carries its own DOI, separate
 from the repository's — see
-[data/FAIR_RELEASE_1.md](https://github.com/gasyoun/SanskritLexicography/blob/master/data/FAIR_RELEASE_1.md).
+[data/FAIR_RELEASE_1.md](https://github.com/gasyoun/SanskritLexicography/blob/master/data/FAIR_RELEASE_1.md)
+and the [PWG translation-memory pack](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm/README.md)
+(2,376 German–Russian records, CC BY-NC-SA 3.0, [10.5281/zenodo.21932900](https://doi.org/10.5281/zenodo.21932900)).
 
 ## License
 
 Distributed under the MIT License. See
 [LICENSE](https://github.com/gasyoun/SanskritLexicography/blob/master/LICENSE).
+
+Datasets carry their own licences, stated in each dataset's README. Text taken from the Cologne
+dictionaries follows the licence in that dictionary's header file, often CC BY-NC-SA 3.0.
 
 _Dr. Mārcis Gasūns_

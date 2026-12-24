@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-_Created: 06-08-2026 · Last updated: 14-11-2026 (YE4 SLA refresh — offline pins re-collected 269/13 files; scorecard-weekly named; claims re-verified)_
+_Created: 06-08-2026 · Last updated: 24-12-2026 (YE4 SLA refresh — offline pins re-collected 269/13 files; scorecard-weekly named; claims re-verified)_
 
 This file guides Claude Code in this repository.
 
@@ -164,7 +164,7 @@ Independent effort: PWG (Böhtlingk-Roth) → Russian (primary) + English
 - **Full lane invariants (H3948 / H3748 / H3751 / H4349 / H3959):** one-line
   forms here, full detail in
   [`docs/agents/pwg-lane-invariants.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/docs/agents/pwg-lane-invariants.md) — read it before touching any
-  pwg_ru gate, key, or builder. Enumeration tiers are **FOUR, not two** —
+  pwg_ru gate, key, builder, or data licence. Enumeration tiers are **FOUR, not two** —
   [`microstructure.py`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/microstructure.py) is the only sanctioned
   reading; a print-ambiguous tier stays unsplit, never guessed; tier-rule
   change re-runs the four-tier selftest + store-impact re-measure same PR.
