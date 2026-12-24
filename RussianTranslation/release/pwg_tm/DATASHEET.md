@@ -6,9 +6,9 @@ _Created: 14-08-2026 · Last updated: 14-08-2026 (DOI minted)_
 
 Filled from the
 [csl-observatory DATASHEET_TEMPLATE](https://github.com/sanskrit-lexicon/csl-observatory/blob/main/docs/DATASHEET_TEMPLATE.md)
-for release `pwg-tm-canonical-v1.0.1`. Sibling of
+for release `pwg-tm-canonical-v1.0.2`. Sibling of
 [TRANSLATION_MEMORY_DATASHEET.md](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/TRANSLATION_MEMORY_DATASHEET.md)
-(H215 Sa→Ru corpus TM). This sheet covers **only** the 2,392-record PWG
+(H215 Sa→Ru corpus TM). This sheet covers **only** the 2,376-record PWG
 German→Russian publication TM.
 
 ## Motivation
@@ -26,13 +26,16 @@ German→Russian publication TM.
 - **Instances.** One publication record = one PWG headword card or exact
   fragment: German source string, Russian rendering, stable IDs, provenance,
   rights, supersession.
-- **Count.** 2,392 (2,175 exact-card + 217 exact-fragment). 948 TEI/OntoLex
+- **Count.** 2,376 (2,159 exact-card + 217 exact-fragment): 2,089 from PWG, 211
+  from PW, 39 from SCH, 37 from PWKVN. 948 TEI/OntoLex
   entries after grouping by `entry_id`.
 - **Encoding.** SLP1 + IAST locators; German and Russian as UTF-8 with PWG
   markup (`<ls>`, `{#…#}`, `{%…%}`) preserved.
 - **Is this a sample?** Yes of PWG as a dictionary (2.2% of 98,639 indexed
-  headwords). No of the current publication TM (100% of 2,392).
-- **Missing / withheld.** Wave-1 655,332 promoted fragments are withheld from
+  headwords). The current publication TM has
+  2,392 records; 16 are left out here (next point).
+- **Missing / withheld.** 16 cards with German text from the Halle
+  *Nachtragswörterbuch* (NWS), for which no licence statement is on file. Wave-1 655,332 promoted fragments are withheld from
   this green pack because the independent 400-row gate failed the serious-error
   floor (2.5% > 1%). Coverage is in [coverage.json](coverage.json).
 - **Sensitive data.** None. No reviewer names, emails, or student records.
@@ -40,7 +43,10 @@ German→Russian publication TM.
 ## Collection process
 
 - **Source edition.** Böhtlingk–Roth, *Sanskrit-Wörterbuch* (PWG), St.
-  Petersburg 1855–1875, via Cologne `csl-orig` (read-only).
+  Petersburg 1855–1875, and the supplements PW, SCH and PWKVN, all in the digital
+  edition of the Cologne Digital Sanskrit Dictionaries ([csl-orig](https://github.com/sanskrit-lexicon/csl-orig/tree/master/v02),
+  read-only). Checked 24-12-2026: 9,611 of the 9,798 German fragments of 12 or more
+  characters match the same headword in the Cologne file.
 - **How obtained.** Existing publication JSONL
   (`release/translation_memory/translation_memory.ru.publication.jsonl`)
   wrapped by
@@ -48,10 +54,11 @@ German→Russian publication TM.
   without changing source/Russian strings or hashes.
 - **Who collected.** Project pipeline; no crowd annotators on this pack.
 - **Timeframe.** Publication TM harvested 2026; canonical wrap 13-08-2026;
-  interchange export 14-08-2026 (v1.0.0) and 24-12-2026 (v1.0.1).
+  interchange export 14-08-2026 (v1.0.0) and 24-12-2026 (v1.0.1, v1.0.2).
 
 ## Preprocessing / known gaps
 
+- v1.0.0 and v1.0.1 were labelled CC BY 4.0. That label was wrong; see Distribution.
 - v1.0.0 had 609 unresolved `{T<n>}` placeholders in 79 records. v1.0.1 restores
   them from the repaired store, the fragments' own German text and the PWG source
   line, without a model call
@@ -59,11 +66,11 @@ German→Russian publication TM.
 - The Russian text is the publication export of 04-07-2026. Some senses have newer
   wording in the project store: 279 of the 938 senses in the 69 cards compared on
   23-12-2026.
-- 1,153 records have `sense_alignment=unresolved` (multi-sense cards). That
+- 1,138 records have `sense_alignment=unresolved` (multi-sense cards). That
   is preserved, not invented.
 - Some Russian targets equal the German (e.g. `<ab>dass.</ab>`). That is
   attested identity, not a drop.
-- Label quality of the 2,392 is `legacy_promoted` / `machine_exact`, not a
+- Label quality of the 2,376 is `legacy_promoted` / `machine_exact`, not a
   human gold cut.
 
 ## Uses
@@ -76,13 +83,16 @@ German→Russian publication TM.
 
 ## Distribution
 
-- **Licence.** CC BY 4.0 for the pack; PWG source Public Domain Mark 1.0.
+- **Licence.** [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/), following the headers of the Cologne
+  files (PWG, PW, SCH: CC BY-NC-SA 3.0; PWKVN: CC BY 4.0). Commercial reuse is not
+  covered.
   See [LICENSE-DATA](LICENSE-DATA).
-- **How to get it.** GitHub Release `pwg-tm-canonical-v1.0.1` on
+- **How to get it.** GitHub Release `pwg-tm-canonical-v1.0.2` on
   [gasyoun/SanskritLexicography](https://github.com/gasyoun/SanskritLexicography).
   Rebuild locally with `python src/pwg_tm_release.py`.
 - **DOI.** Concept [10.5281/zenodo.21932900](https://doi.org/10.5281/zenodo.21932900)
-  (cite this). Version 1.0.1
+  (cite this). Version 1.0.2
+  [10.5281/zenodo.25591163](https://doi.org/10.5281/zenodo.25591163). Version 1.0.1
   [10.5281/zenodo.25588797](https://doi.org/10.5281/zenodo.25588797). Version 1.0.0
   [10.5281/zenodo.21932901](https://doi.org/10.5281/zenodo.21932901).
   Verified 14-08-2026 for v1.0.0: concept and version DOI resolve to that pack (title + 12 files, including

@@ -3,9 +3,10 @@ message: "If you use the PWG German–Russian translation-memory pack, please ci
 title: "PWG TM canonical v1: German–Russian translation memory (JSONL, TMX 1.4b, TEI Lex-0, OntoLex)"
 type: dataset
 abstract: >-
-  2,392 publication-grade PWG (Böhtlingk–Roth) German→Russian translation-memory
-  records in one canonical JSONL and three derived interchange formats (TMX 1.4b,
+  2,376 publication-grade German→Russian translation-memory records from the
+  Petersburg dictionary (PWG, Böhtlingk–Roth) and its supplements, in one canonical JSONL and three derived interchange formats (TMX 1.4b,
   TEI Lex-0, OntoLex-Lemon/vartrans/PROV-O), with a zero-loss scholarly-field ledger.
+  The German text is that of the Cologne Digital Sanskrit Dictionaries.
 authors:
   - family-names: "Gasūns"
     given-names: "Mārcis"
@@ -14,9 +15,9 @@ authors:
     email: "gasyoun@ya.ru"
     affiliation: "Институт лингвистических исследований РАН (ИЛИ РАН)"
 repository-code: "https://github.com/gasyoun/SanskritLexicography"
-url: "https://github.com/gasyoun/SanskritLexicography/releases/tag/pwg-tm-canonical-v1.0.1"
-license: "CC-BY-4.0"
-version: 1.0.1
+url: "https://github.com/gasyoun/SanskritLexicography/releases/tag/pwg-tm-canonical-v1.0.2"
+license: "CC-BY-NC-SA-3.0"
+version: 1.0.2
 date-released: 2026-12-24
 doi: 10.5281/zenodo.21932900
 identifiers:
@@ -28,9 +29,12 @@ identifiers:
     description: "Zenodo version DOI for 1.0.0 (superseded)"
   - type: doi
     value: "10.5281/zenodo.25588797"
-    description: "Zenodo version DOI for 1.0.1"
+    description: "Zenodo version DOI for 1.0.1 (superseded)"
+  - type: doi
+    value: "10.5281/zenodo.25591163"
+    description: "Zenodo version DOI for 1.0.2"
   - type: other
-    value: "pwg-tm-canonical-v1.0.1"
+    value: "pwg-tm-canonical-v1.0.2"
     description: "GitHub release tag; the four interchange files are identical on Zenodo"
 keywords:
   - sanskrit
@@ -50,4 +54,4 @@ preferred-citation:
       given-names: "Otto"
     - family-names: "Roth"
       given-names: "Rudolph"
-  notes: "The German source dictionary (PWG), public domain."
+  notes: "The German source dictionary (PWG), used in the digital edition of the Cologne Digital Sanskrit Dictionaries (csl-orig), CC BY-NC-SA 3.0."

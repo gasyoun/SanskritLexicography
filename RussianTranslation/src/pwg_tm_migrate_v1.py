@@ -4,6 +4,7 @@
   python src/pwg_tm_migrate_v1.py
   python src/pwg_tm_migrate_v1.py --verify
   python src/pwg_tm_migrate_v1.py --receipt-only   # re-check, never rewrite rows
+  python src/pwg_tm_migrate_v1.py --refresh-rights # rewrite only the rights block
   python src/pwg_tm_migrate_v1.py --publication PATH --out-dir DIR
 """
 from __future__ import annotations
@@ -38,6 +39,16 @@ def recheck_path(publication, out_dir):
     rows, wrapped = C.read_jsonl(publication), C.read_jsonl(out_jsonl)
     receipt = write_receipt(publication, rows, wrapped, out_dir, out_jsonl)
     return wrapped, receipt, out_jsonl
+
+
+def refresh_rights(publication, out_dir):
+    """Rewrite each stored row's rights block and nothing else."""
+    out_jsonl = os.path.join(out_dir, 'canonical.v1.jsonl')
+    rows = C.read_jsonl(out_jsonl)
+    for row in rows:
+        row['rights'] = C.rights_for(row['source_locator']['src_key'])
+    C.write_jsonl(out_jsonl, rows)
+    return recheck_path(publication, out_dir)
 
 
 def write_receipt(publication, rows, wrapped, out_dir, out_jsonl):
@@ -107,9 +118,10 @@ def verify_live(publication):
         ok, why = C.validate_jsonschema(row, schema)
         if not ok:
             return False, 'live schema: ' + why
-    return True, 'live-ok %d/%d, publishable %d (%d fenced for unresolved tokens)' % (
+    return True, 'live-ok %d/%d, publishable %d (%d fenced for unresolved tokens, %d for rights)' % (
         receipt['out_count'], receipt['in_count'],
-        receipt['publishable_count'], receipt['unresolved_token_rows'])
+        receipt['publishable_count'], receipt['unresolved_token_rows'],
+        receipt['rights_blocked_rows'])
 
 
 def main(argv=None):
@@ -119,6 +131,8 @@ def main(argv=None):
     ap.add_argument('--verify', action='store_true')
     ap.add_argument('--receipt-only', action='store_true',
                     help='re-reconcile the existing canonical file without rewriting it')
+    ap.add_argument('--refresh-rights', action='store_true',
+                    help='rewrite only the rights block of the existing canonical file')
     args = ap.parse_args(argv)
     if args.verify:
         ok_f, msg_f = verify_fixture()
@@ -128,9 +142,10 @@ def main(argv=None):
         if not (ok_f and ok_l):
             return 1
         return 0
-    step = recheck_path if args.receipt_only else migrate_path
+    step = (refresh_rights if args.refresh_rights
+            else recheck_path if args.receipt_only else migrate_path)
     wrapped, receipt, out_jsonl = step(args.publication, args.out_dir)
-    print(('rechecked' if args.receipt_only else 'migrated') + ' %d -> %s ok=%s' % (len(wrapped), out_jsonl, receipt['ok']))
+    print(step.__name__ + ' %d -> %s ok=%s' % (len(wrapped), out_jsonl, receipt['ok']))
     if not receipt['ok']:
         return 1
     if receipt['in_count'] != C.EXPECTED_PUBLICATION_COUNT:

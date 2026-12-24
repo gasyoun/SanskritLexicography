@@ -107,7 +107,7 @@ def get_path(obj, path):
 
 
 def load_canonical(path, limit=None):
-    """Publishable publication rows; rows with unresolved {Tn} tokens are dropped."""
+    """Publishable publication rows; {Tn} tokens or a rights block drop a row."""
     rows = []
     with open(path, encoding='utf-8') as f:
         for line in f:
@@ -264,12 +264,14 @@ def tmx_header(count, srcfile, created):
         '   creationdate=%s\n'
         '   o-encoding="UTF-8">\n'
         '  <prop type="tm-layer">canonical scholarly JSONL v1 (H2685)</prop>\n'
+        '  <prop type="licence">%s</prop>\n'
         '  <prop type="pipeline">%s</prop>\n'
         '  <prop type="unit-count">%d</prop>\n'
         ' </header>\n'
         ' <body>\n'
         % (quoteattr(PIPELINE_VERSION), quoteattr(os.path.basename(srcfile)),
            quoteattr(TMX_SRCLANG), quoteattr(created),
+           xml_esc(C.LICENSE_NAME + ' ' + C.LICENSE_URL),
            xml_esc(PIPELINE_VERSION), count)
     )
 
@@ -357,16 +359,16 @@ def build_tei(rows, created, srcfile):
             xml_esc(PIPELINE_VERSION)),
         '      <publicationStmt>',
         '        <publisher>Sanskrit Lexicon project</publisher>',
-        '        <availability status="free">',
-        '          <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 '
-        '(Russian renderings); PWG source Public Domain Mark 1.0</licence>',
+        '        <availability status="restricted">',
+        '          <licence target="%s">%s</licence>' % (C.LICENSE_URL, C.LICENSE_NAME),
         '        </availability>',
         '        <date when="%s"/>' % xml_esc(created),
         '        <idno type="pipeline">%s</idno>' % xml_esc(PIPELINE_VERSION),
         '      </publicationStmt>',
         '      <sourceDesc>',
         '        <bibl>Böhtlingk, Otto; Roth, Rudolph. Sanskrit-Wörterbuch. '
-        'St. Petersburg, 1855–1875 (PWG). Public domain.</bibl>',
+        'St. Petersburg, 1855–1875 (PWG). Digital edition: Cologne Digital Sanskrit '
+        'Dictionaries. Copyright © 2014 The Sanskrit Library and Thomas Malten.</bibl>',
         '        <p>Derived from %s. Canonical JSONL remains the source of truth.</p>' % (
             xml_esc(os.path.basename(srcfile))),
         '      </sourceDesc>',
@@ -504,7 +506,7 @@ def build_ontolex(rows, created):
     buf.append('  rdfs:label %s ;\n' % ttl_lit(
         'PWG German–Russian translation memory (canonical v1)'))
     buf.append('  dct:created %s ;\n' % ttl_lit(created, dtype='xsd:dateTime'))
-    buf.append('  dct:license <https://creativecommons.org/licenses/by/4.0/> ;\n')
+    buf.append('  dct:license <%s> ;\n' % C.LICENSE_URL)
     buf.append('  pwglex:pipelineVersion %s ;\n' % ttl_lit(PIPELINE_VERSION))
     buf.append('  ontolex:entry %s .\n\n' % ' , '.join(
         entry_iri(eid) for eid in by_entry))

@@ -65,10 +65,27 @@ CONFIDENCE_OF = {
     'suggestion': 'suggestion',
 }
 
+# The German text is Cologne's transcription (csl-orig), so the terms are the ones in
+# each dictionary's own header, v02/<code>/<code>header.xml (read 24-12-2026).
+LICENSE_ID = 'CC-BY-NC-SA-3.0'
+LICENSE_NAME = 'CC BY-NC-SA 3.0'
+LICENSE_URL = 'https://creativecommons.org/licenses/by-nc-sa/3.0/'
+SOURCE_LICENSES = {
+    'pwg': 'CC-BY-NC-SA-3.0',
+    'pw': 'CC-BY-NC-SA-3.0',
+    'sch': 'CC-BY-NC-SA-3.0',
+    'pwkvn': 'CC-BY-4.0',
+    'nws': None,
+}
 RIGHTS_FACTS = (
-    'PWG (Bohtlingk-Roth) is a 19th-century public-domain German dictionary.',
-    'Target rendering is this project\'s own machine translation of that PD source.',
-    'Rights uncertainty is recorded, not a release stop (R5/R20).',
+    'The printed dictionaries (PWG, PW, Schmidt, PW supplement) are in the public domain.',
+    'The German text is the Cologne digital edition of them (csl-orig), used under the '
+    'licence in each dictionary header.',
+    'Target rendering is this project\'s own machine translation.',
+)
+NWS_FACTS = (
+    'The German text is from the Nachtragswoerterbuch des Sanskrit (Halle, 2013-2016).',
+    'No licence is stated for it, so the row is kept for audit and never released.',
 )
 
 
@@ -220,13 +237,25 @@ def confidence_tier(trust_level):
     return CONFIDENCE_OF.get(trust_level, 'uncertain')
 
 
-def default_rights():
+def source_layer(src_key):
+    """Dictionary a card was made from; overlay cards carry a `_zz_<code>` segment."""
+    m = re.search(r'_zz_(pwkvn|nws|sch|pw)', src_key or '')
+    return m.group(1) if m else 'pwg'
+
+
+def rights_for(src_key):
+    layer = source_layer(src_key)
+    blocked = layer == 'nws'
     return {
-        'source_status': 'public_domain',
-        'translation_status': 'own_machine_translation_of_pd_source',
-        'block_class': None,
-        'uncertainty': 'none_recorded',
-        'facts': list(RIGHTS_FACTS),
+        'source_status': 'third_party_no_licence_stated' if blocked
+        else 'public_domain_text_licensed_digital_edition',
+        'translation_status': 'own_machine_translation',
+        'block_class': 'no_licence_stated' if blocked else None,
+        'uncertainty': 'licence_unknown' if blocked else 'none_recorded',
+        'source_layer': layer,
+        'source_license': SOURCE_LICENSES[layer],
+        'license': None if blocked else LICENSE_ID,
+        'facts': list(NWS_FACTS if blocked else RIGHTS_FACTS),
     }
 
 
@@ -319,7 +348,7 @@ def migrate_publication(pub, generated_at=None):
         'source_hashes': copy.deepcopy(pub.get('source_hashes') or {}),
         'provenance': wrap_provenance(pub, generated_at),
         'evidence': copy.deepcopy(pub.get('evidence') or []),
-        'rights': default_rights(),
+        'rights': rights_for(src_key),
         'supersedes': list(pub.get('supersedes') or []),
         'superseded_by': [],
         'source_publication': original,
@@ -428,8 +457,12 @@ def unresolved_tokens(row):
     return [finding['token'] for finding in V.scan_value(row)]
 
 
+def rights_blocked(row):
+    return bool((row.get('rights') or {}).get('block_class'))
+
+
 def is_publishable(row):
-    return not unresolved_tokens(row)
+    return not rights_blocked(row) and not unresolved_tokens(row)
 
 
 def reconcile(source_rows, wrapped_rows, fenced_ids=()):
@@ -457,6 +490,7 @@ def reconcile(source_rows, wrapped_rows, fenced_ids=()):
         'unresolved_token_rows': 0,
         'unresolved_token_occurrences': 0,
         'unfenced_token_ids': [],
+        'rights_blocked_rows': 0,
         'publishable_count': 0,
         'ok': False,
     }
@@ -488,12 +522,14 @@ def reconcile(source_rows, wrapped_rows, fenced_ids=()):
         if wrapped.get('sense_alignment') == 'unresolved':
             receipt['unresolved_sense_alignment'] += 1
         tokens = unresolved_tokens(wrapped)
+        blocked = rights_blocked(wrapped)
+        receipt['rights_blocked_rows'] += blocked
         if tokens:
             receipt['unresolved_token_rows'] += 1
             receipt['unresolved_token_occurrences'] += len(tokens)
             if wrapped.get('tm_record_id') not in fenced_ids:
                 receipt['unfenced_token_ids'].append(wrapped.get('tm_record_id'))
-        else:
+        elif not blocked:
             receipt['publishable_count'] += 1
     receipt['ok'] = (
         receipt['in_count'] == receipt['out_count']

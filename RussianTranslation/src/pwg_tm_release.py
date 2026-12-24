@@ -25,13 +25,14 @@ import pwg_tm_export_core as X  # noqa: E402
 import pwg_tm_export_loss as L  # noqa: E402
 
 # v1.0.0 (14-08-2026) shipped 79 rows with unresolved {Tn} tokens. v1.0.1 has them
-# restored (#1987). A row that still has a token is never exported.
-CREATED = '2026-12-24T12:00:00Z'
-RELEASE_ID = 'pwg-tm-canonical-v1.0.1'
-SUPERSEDES = ['pwg-tm-canonical-v1.0.0']
+# restored (#1987). v1.0.2 carries the licence of the Cologne source text and leaves
+# out the 16 Halle NWS cards. C.is_publishable refuses a token or a rights block.
+CREATED = '2026-12-24T06:45:00Z'
+RELEASE_ID = 'pwg-tm-canonical-v1.0.2'
+SUPERSEDES = ['pwg-tm-canonical-v1.0.1', 'pwg-tm-canonical-v1.0.0']
 RELEASE_URL = 'https://github.com/gasyoun/SanskritLexicography/releases/tag/' + RELEASE_ID
 CONCEPT_DOI = '10.5281/zenodo.21932900'
-VERSION_DOI = '10.5281/zenodo.25588797'
+VERSION_DOI = '10.5281/zenodo.25591163'
 WAVE1_RECEIPT = os.path.join(
     C.DEFAULT_OUT_DIR, 'wave1_b_receipt', 'quality_report.json')
 WAVE1_RECON = os.path.join(
@@ -48,8 +49,11 @@ def sha256_file(path):
 
 
 def write_publishable(canonical, dest):
-    """Copy canonical rows verbatim, minus the unpublishable ones; returns their ids."""
-    excluded = []
+    """Copy canonical rows verbatim, minus the unpublishable ones.
+
+    Returns the dropped ids as (unresolved tokens, rights block).
+    """
+    tokens, rights = [], []
     kept = []
     with open(canonical, encoding='utf-8') as src:
         for line in src:
@@ -59,13 +63,13 @@ def write_publishable(canonical, dest):
             if C.is_publishable(row):
                 kept.append(line.rstrip('\n') + '\n')
             else:
-                excluded.append(row.get('tm_record_id'))
+                (rights if C.rights_blocked(row) else tokens).append(row.get('tm_record_id'))
     with open(dest, 'w', encoding='utf-8', newline='\n') as out:
         out.writelines(kept)
-    return sorted(excluded)
+    return sorted(tokens), sorted(rights)
 
 
-def coverage_block(rows, excluded):
+def coverage_block(rows, excluded, blocked):
     types = Counter(X.get_path(r, 'structural_markup.record_type') for r in rows)
     cov = {
         'publication_green': {
@@ -73,6 +77,7 @@ def coverage_block(rows, excluded):
             'exact_card': types['exact_card'],
             'exact_fragment': types['exact_fragment'],
             'excluded_unresolved_tokens': len(excluded),
+            'excluded_rights': len(blocked),
             'quality': 'canonical_migrated_lossless',
             'independent_gate': 'not_applicable_legacy_publication',
         },
@@ -112,12 +117,12 @@ def coverage_block(rows, excluded):
 def rights_facts():
     return {
         'policy': 'STANDING_POLICY_RIGHTS_UNCERTAINTY_IS_NOT_A_STOP_2026',
-        'source_status': 'public_domain',
-        'translation_status': 'own_machine_translation_of_pd_source',
+        'source_status': 'public_domain_text_licensed_digital_edition',
+        'translation_status': 'own_machine_translation',
         'block_class': None,
         'facts': list(C.RIGHTS_FACTS),
-        'license_data': 'CC-BY-4.0',
-        'license_source_pwg': 'Public Domain Mark 1.0',
+        'license_data': C.LICENSE_ID,
+        'license_source': {k: v for k, v in C.SOURCE_LICENSES.items() if v},
         'secrets_private_data': False,
         'restricted_designation': False,
         'publish_safety': 'GO',
@@ -132,7 +137,7 @@ def build(out_dir, canonical, limit=None):
     tei = os.path.join(out_dir, 'pwg_tm.tei.lex0.xml')
     ttl = os.path.join(out_dir, 'pwg_tm.ontolex.ttl')
     jsonl = os.path.join(out_dir, 'canonical.v1.jsonl')
-    excluded = write_publishable(canonical, jsonl)
+    excluded, blocked = write_publishable(canonical, jsonl)
     X.write_text(tmx, X.build_tmx(rows, canonical, stamp))
     X.write_text(tei, X.build_tei(rows, stamp, canonical))
     X.write_text(ttl, X.build_ontolex(rows, stamp))
@@ -155,7 +160,7 @@ def build(out_dir, canonical, limit=None):
             f.write('%s  %s\n' % (checksums[name], name))
     checksums['SHA256SUMS'] = sha256_file(sums_path)
 
-    cov = coverage_block(rows, excluded)
+    cov = coverage_block(rows, excluded, blocked)
     C.write_json(os.path.join(out_dir, 'coverage.json'), cov)
     checksums['coverage.json'] = sha256_file(os.path.join(out_dir, 'coverage.json'))
 
@@ -168,6 +173,7 @@ def build(out_dir, canonical, limit=None):
         'record_count': len(rows),
         'canonical_count': C.EXPECTED_PUBLICATION_COUNT,
         'excluded_unresolved_tokens': excluded,
+        'excluded_rights': blocked,
         'limit': limit,
         'formats': ['jsonl', 'tmx-1.4b', 'tei-lex0', 'ontolex-lemon'],
         'loss_ok': report['ok'],
