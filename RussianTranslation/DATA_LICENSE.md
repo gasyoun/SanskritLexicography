@@ -1,4 +1,4 @@
-_Created: 01-08-2026 · Last updated: 05-09-2026_
+_Created: 01-08-2026 · Last updated: 24-12-2026_
 
 # pwg_ru data & edition licence
 
@@ -22,8 +22,10 @@ same terms.
 This licence covers **only the pwg_ru project's own work**. It does **not**
 relicense third-party material:
 
-- **The source dictionary PWG** (Böhtlingk–Roth) is in the public domain; we
-  credit it, we do not own it.
+- **The source dictionary PWG** (Böhtlingk–Roth) is in the public domain as a
+  printed book; we credit it, we do not own it. The German text used here is that of
+  the Cologne digital edition, whose [header files](https://github.com/sanskrit-lexicon/csl-orig/tree/master/v02) state their own terms:
+  CC BY-NC-SA 3.0 for PWG, PW and SCH, and CC BY 4.0 for PWKVN (read 24-12-2026).
 - **Modern Sanskrit–Russian reference dictionaries** (Kochergina, Smirnov,
   Frisch) remain third-party works, but the project has copyright approvals for
   extensive use in the publishable `pwg_ru` edition. They are therefore **not**
@@ -41,22 +43,26 @@ relicense third-party material:
   This is a separate copy/rights posture from the Elizarenkova text inside the
   `SamudraManthanam` corpus (grey-rights, not redistributed here or anywhere public).
 
-## Released TM pack — distinct licence (CC BY 4.0)
+## Released TM pack — distinct licence (CC BY-NC-SA 3.0)
 
 The four-format translation-memory pack released as
 [`release/pwg_tm/`](https://github.com/gasyoun/SanskritLexicography/tree/master/RussianTranslation/release/pwg_tm)
-(GitHub release [`pwg-tm-canonical-v1.0.1`](https://github.com/gasyoun/SanskritLexicography/releases/tag/pwg-tm-canonical-v1.0.1),
+(GitHub release [`pwg-tm-canonical-v1.0.2`](https://github.com/gasyoun/SanskritLexicography/releases/tag/pwg-tm-canonical-v1.0.2),
 Zenodo DOI [10.5281/zenodo.21932900](https://doi.org/10.5281/zenodo.21932900)) is
-licensed **CC BY 4.0**, not this file's CC BY-SA 4.0 — its own
+licensed **[CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)**, not this file's CC BY-SA 4.0. Its own
 [LICENSE-DATA](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm/LICENSE-DATA)
 and [CITATION.cff](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm/CITATION.cff)
-declare it. The duality is deliberate: the pack contains only
-own-machine-translation-of-public-domain-source rows, so no share-alike
-obligation from third-party-approved material attaches to it. The same CC BY 4.0
-governs the sibling public surfaces enumerated in
+declare it. It contains the Cologne German text, so it follows the terms in the
+Cologne headers. Versions 1.0.0 and 1.0.1 were labelled CC BY 4.0 on the reasoning
+that the source is public domain; that is true of the print, not of the digital text.
+
+**Open:** the sibling files listed in
 [PUBLISH_PACKET.md](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/PUBLISH_PACKET.md)
-§1: `release/translation_memory/`, `release/corpus_tm/public_full.*`, and
-`release/sa_ru_terminology/`.
+§1 (`release/translation_memory/`, `release/corpus_tm/public_full.*`,
+`release/sa_ru_terminology/`) were put under CC BY 4.0 here on the same reasoning.
+The first two hold the same German text, including 16 cards from the Halle
+*Nachtragswörterbuch* with no licence statement on file. Their label has not been
+corrected yet; do not rely on it.
 
 The **code** in this repository is licensed separately; see the repository's
 top-level `LICENSE`.

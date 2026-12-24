@@ -162,13 +162,54 @@ def test_committed_store_has_every_placeholder_restored():
     import pwg_tm_restore_placeholders as RP
     receipt = C.load_json(os.path.join(C.DEFAULT_OUT_DIR, 'reconciliation.v1.json'))
     assert receipt['ok'] and receipt['unresolved_token_rows'] == 0
-    assert receipt['publishable_count'] == receipt['out_count'] == 2392
+    assert receipt['out_count'] == 2392 and receipt['rights_blocked_rows'] == 16
+    assert receipt['publishable_count'] == 2376
     ledger = RP.read_ledger(RP.LEDGER)
     fence = C.load_json(os.path.join(C.ROOT, 'docs', 'evidence', 'H3714_validation_fence.json'))
     assert {e['tm_record_id'] for e in ledger['entries']} == set(fence['fence']['identities'])
     for entry in ledger['entries']:
         assert RP._template(entry['before']).fullmatch(entry['after']), entry['path']
     assert RP.check(C.DEFAULT_PUBLICATION, ledger) == []
+
+
+def test_rights_follow_the_source_dictionary():
+    expected = {
+        'vraj~~h0_12_up_a': ('pwg', 'CC-BY-NC-SA-3.0'),
+        'jan~~h0_zz_pw00': ('pw', 'CC-BY-NC-SA-3.0'),
+        'vas~~h0_zz_pwkvn': ('pwkvn', 'CC-BY-4.0'),
+        'x~~h0_zz_sch00': ('sch', 'CC-BY-NC-SA-3.0'),
+    }
+    for key, (layer, licence) in expected.items():
+        rights = C.rights_for(key)
+        assert (rights['source_layer'], rights['source_license']) == (layer, licence)
+        assert rights['license'] == 'CC-BY-NC-SA-3.0' and rights['block_class'] is None
+    halle = C.rights_for('vraj~~h0_zz_nws00')
+    assert halle['block_class'] and halle['license'] is None
+    assert not C.is_publishable({'rights': halle})
+
+
+def test_committed_store_rights_match_the_generator():
+    rows = C.read_jsonl(os.path.join(C.DEFAULT_OUT_DIR, 'canonical.v1.jsonl'))
+    assert all(r['rights'] == C.rights_for(r['source_locator']['src_key']) for r in rows)
+    assert sum(C.rights_blocked(r) for r in rows) == 16
+
+
+def test_release_leaves_out_halle_rows_and_names_one_licence(tmp_path):
+    import pwg_tm_release as R
+    good, halle = [C.migrate_publication(p, generated_at='1970-01-01T00:00:00Z')
+                   for p in _pubs()]
+    halle['rights'] = C.rights_for('vraj~~h0_zz_nws00')
+    src = str(tmp_path / 'canonical.v1.jsonl')
+    C.write_jsonl(src, [good, halle])
+    out = tmp_path / 'release'
+    manifest, report = R.build(str(out), src)
+    assert report['ok'] and manifest['record_count'] == 1
+    assert manifest['excluded_rights'] == [halle['tm_record_id']]
+    assert manifest['excluded_unresolved_tokens'] == []
+    for name in ('pwg_tm.de-ru.tmx', 'pwg_tm.tei.lex0.xml', 'pwg_tm.ontolex.ttl'):
+        text = (out / name).read_text(encoding='utf-8')
+        assert halle['record_id'] not in text, name
+        assert C.LICENSE_URL in text and 'licenses/by/4.0' not in text, name
 
 
 def test_restore_refuses_a_row_the_ledger_does_not_cover():

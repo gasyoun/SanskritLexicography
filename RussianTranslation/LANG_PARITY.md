@@ -2246,11 +2246,11 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "note": "H2685 Track C is German to Russian publication TM interchange. The corpus Sa to Ru build_tmx.py build command is unchanged; build-canonical is a second input path (srclang=de). An EN pack would need its own canonical rows and is not a silent port. H8040 (11-11-2026, MiMo-V2.6-Flash): re-derived, INTENTIONAL-DIVERGENCE stands. The drift is build_tmx.py's H8040 missing-input message (restore recipe + size/sha256 receipt replacing the withdrawn \"build it first with build_corpus_lexicon.py\" advice) plus the selftest regression pin that keeps that phrasing out; no exporter behaviour, tu/tuid construction, srclang, grade stamping or EN surface changed, and the corpus build path itself is untouched. #1987 (23-12-2026, Opus 5.6 `claude-opus-5-6`): re-derived, INTENTIONAL-DIVERGENCE stands. load_canonical() and the release builder now drop rows holding unresolved {Tn} tokens or registered sentinels, and the next pack is v1.0.1. The filter scans every string of a row, reads no language field and adds no RU/EN branch; the pack is still German to Russian only and an EN pack still needs its own canonical rows. v1.0.1 (24-12-2026, Opus 5.6 `claude-opus-5-6`): re-checked, INTENTIONAL-DIVERGENCE stands; only the build date, the release URL, the DOIs and a manifest note changed.",
     "tracking": "H2685",
     "verified_sha256": {
-      "src/pwg_tm_export_core.py": "1bea0f00d7eed3971682e7525bc11cec2aedb9dd5f95e5921868a3c96b1496c1",
+      "src/pwg_tm_export_core.py": "17cd767fec425b0b9695b9bda939871100c1a72fb3b27ebabf4f8c69974686db",
       "src/export_pwg_tm_tei.py": "d7536d1b5a21ccd760a80b799b6875382d71f9f60144661b815256fe9249f863",
       "src/export_pwg_tm_ontolex.py": "2c73ca205cf5bc714a58ea3f410c21323a2283bb76c48e9f2305582823259ddc",
       "src/pwg_tm_export_loss.py": "b2c447b46caa84f12856efcac8c1b8922b561e2c899777391dd561e0fa87f057",
-      "src/pwg_tm_release.py": "1f7c5eaf1bae398a54b30732d255a18f49fcfde1bcfc12cc896ac6e03e2b883d",
+      "src/pwg_tm_release.py": "5c86be555a9c9e10b17fadd00592d4be2c43bfa58fb65c874d110526015f8c2a",
       "src/build_tmx.py": "9d1fe416645de0a46367d9299f3d0cea515f9a19633d99b48d257c1e078beaf3"
     }
   },

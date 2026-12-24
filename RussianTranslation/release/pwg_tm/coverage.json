@@ -1,9 +1,10 @@
 {
   "publication_green": {
-    "records": 2392,
-    "exact_card": 2175,
+    "records": 2376,
+    "exact_card": 2159,
     "exact_fragment": 217,
     "excluded_unresolved_tokens": 0,
+    "excluded_rights": 16,
     "quality": "canonical_migrated_lossless",
     "independent_gate": "not_applicable_legacy_publication"
   },
