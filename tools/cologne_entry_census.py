@@ -35,10 +35,13 @@ import bisect
 import collections
 from concurrent.futures import ThreadPoolExecutor
 import gzip
+import itertools
+import operator
 import random
 import re
 import subprocess
 import sys
+import zlib
 from pathlib import Path
 
 CORE_DICTS = ("mw", "mw72", "ap90", "pw", "pwg", "bhs")
@@ -74,18 +77,37 @@ SEP = "\x01"
 LEND = "<LEND>"
 
 
-def read_out(path: Path) -> str:
+def tsv_chunks(rows, size=50_000):
+    """The TSV as a stream of text blocks, so it never exists as one string."""
+    yield "dc_year\tdict\tL\theadword\tkind\tissue\tcommit\tcommit_date\n"
+    for base in range(0, len(rows), size):
+        yield "".join("\t".join(r) + "\n" for r in rows[base:base + size])
+
+
+def open_out(path: Path, mode: str):
     if path.suffix == ".gz":
-        return gzip.decompress(path.read_bytes()).decode("utf-8")
-    return path.read_text(encoding="utf-8")
+        return gzip.open(path, mode + "t", encoding="utf-8", newline="")
+    return path.open(mode, encoding="utf-8")
 
 
-def write_out(path: Path, content: str) -> None:
+def same_content(path: Path, chunks) -> bool:
+    with open_out(path, "r") as fh:
+        return all(fh.read(len(c)) == c for c in chunks) and not fh.read(1)
+
+
+def write_out(path: Path, chunks) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    if path.suffix == ".gz":
-        path.write_bytes(gzip.compress(content.encode("utf-8"), 9, mtime=0))
-    else:
-        path.write_text(content, encoding="utf-8")
+    if path.suffix != ".gz":
+        with open_out(path, "w") as fh:
+            fh.writelines(chunks)
+        return
+    # wbits=31 matches gzip.compress(..., 9, mtime=0), which wrote the pinned
+    # artifact; gzip.GzipFile would emit a different header.
+    comp = zlib.compressobj(9, zlib.DEFLATED, 31)
+    with path.open("wb") as fh:
+        for c in chunks:
+            fh.write(comp.compress(c.encode("utf-8")))
+        fh.write(comp.flush())
 
 
 def dc_year_of(subject: str, commit_year: str) -> str:
@@ -249,6 +271,8 @@ def attribute(added_seq, records_by_path, sha, dictname, year, issue, date,
             if key in seen:
                 continue
             seen.add(key)
+            # one string per distinct id/headword across all commits
+            lid, headword = sys.intern(lid), sys.intern(headword)
             kind = "add" if ln == start else "mod"
             rows.append((year, dictname, lid, headword, kind, issue, sha, date))
             stats[f"entries_{kind}"] += 1
@@ -263,30 +287,40 @@ def census(clone: Path, limit=None, progress=True):
     stats["commits"] = len(commits)
     order = list(added)
 
-    def fetch_recs(key):
+    def fetch_recs(key, paths):
         dictname, sha = key
-        return grep_records(clone, sha, [p for p, _ in added[key]])
+        return grep_records(clone, sha, paths)
 
     # grep_records is subprocess-bound (git grep + output parse dominates the
-    # profile), so prefetch it on threads in bounded chunks; attribution stays
-    # sequential in diff order, keeping rows, stats and progress identical.
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        for base in range(0, len(order), 32):
-            chunk = order[base:base + 32]
-            for n, (key, recs) in enumerate(zip(chunk, pool.map(fetch_recs, chunk)), base + 1):
-                dictname, sha = key
-                year, issue, date = commits[sha]
-                seq = added[key]
-                stats[f"files:{dictname}"] += len(seq)
-                # Dedup scope is this one (dict, commit) group: the seen key
-                # embeds both sha and dictname, so a record legitimately cannot
-                # recur in another group, and a fresh set bounds the state to
-                # one commit's records.
-                seen = set()
-                attribute(seq, recs, sha, dictname, year, issue, date, rows, seen, stats, nonentry)
-                if progress and n % 100 == 0:
-                    print(f"  [{n}/{len(order)}] commits-{dictname} rows={len(rows)}",
-                          file=sys.stderr, flush=True)
+    # profile), so prefetch it on threads; attribution stays sequential in diff
+    # order. Only ``workers`` results are ever in flight: one record list of a
+    # large dictionary is big, and finished ones pile up otherwise.
+    workers = 8
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        def submit(key):
+            return key, pool.submit(fetch_recs, key, [p for p, _ in added[key]])
+
+        todo = iter(order)
+        pending = collections.deque(map(submit, itertools.islice(todo, workers)))
+        n = 0
+        while pending:
+            key, future = pending.popleft()
+            pending.extend(map(submit, itertools.islice(todo, 1)))
+            recs = future.result()
+            del future
+            n += 1
+            dictname, sha = key
+            year, issue, date = commits[sha]
+            seq = added.pop(key)
+            stats[f"files:{dictname}"] += len(seq)
+            # Dedup scope is this one (dict, commit) group: the seen key
+            # embeds both sha and dictname, so a record legitimately cannot
+            # recur in another group, and a fresh set bounds the state to
+            # one commit's records.
+            attribute(seq, recs, sha, dictname, year, issue, date, rows, set(), stats, nonentry)
+            if progress and n % 100 == 0:
+                print(f"  [{n}/{len(order)}] commits-{dictname} rows={len(rows)}",
+                      file=sys.stderr, flush=True)
     stats["nonentry_files"] = len(nonentry)
     for path, cnt in nonentry.most_common(8):
         print(f"  nonentry {cnt:>7}  {path}", file=sys.stderr)
@@ -349,7 +383,11 @@ def residual_line(stats):
 
 def invariants(rows, stats):
     """Four independent checks; the canary never compares the parser with itself."""
-    pairs = len({(r[1], r[2]) for r in rows})
+    lids_by_dict = collections.defaultdict(set)
+    for r in rows:
+        lids_by_dict[r[1]].add(r[2])
+    pairs = sum(map(len, lids_by_dict.values()))
+    del lids_by_dict
     add_2019 = sum(1 for r in rows if r[0] == "2019" and r[4] == "add")
     commits_by_year = collections.defaultdict(set)
     for r in rows:
@@ -413,22 +451,23 @@ def main():
         return
 
     rows, stats = census(args.clone, limit=args.limit)
-    rows.sort(key=lambda r: (r[0], r[1], r[2], r[7], r[6]))
+    # Stable passes, least significant first: same order as one composite key
+    # (year, dict, L, date, sha) without allocating a tuple per row.
+    for column in (6, 7, 2, 1, 0):
+        rows.sort(key=operator.itemgetter(column))
     out = args.out
     if out is None:
         out = Path(__file__).resolve().parents[1] / "reports" / "cologne_entry_census.tsv"
-    content = "dc_year\tdict\tL\theadword\tkind\tissue\tcommit\tcommit_date\n" + "".join(
-        "\t".join(r) + "\n" for r in rows
-    )
     if args.check:
         print_report(rows, stats, args.limit)
-        old = read_out(out)
-        if old != content:
+        if not same_content(out, tsv_chunks(rows)):
+            with open_out(out, "r") as fh:
+                old_lines = sum(1 for _ in fh)
             sys.exit(f"CHECK FAIL: {out} differs from a fresh re-run "
-                     f"({len(old.splitlines())} vs {len(content.splitlines())} lines)")
+                     f"({old_lines} vs {len(rows) + 1} lines)")
         print(f"check PASS: {out} byte-identical on re-run ({len(rows)} rows)")
         return
-    write_out(out, content)
+    write_out(out, tsv_chunks(rows))
     print_report(rows, stats, args.limit)
     print(f"wrote {out} ({len(rows)} rows)")
 
