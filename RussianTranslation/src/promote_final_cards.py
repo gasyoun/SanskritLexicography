@@ -404,7 +404,12 @@ def model_tier(model_version):
     return MODEL
 
 
-def provenance(entry, subkey, model_version):
+def provenance(entry, subkey, model_version, pipeline=None):
+    """Build one subcard's provenance block.
+
+    ``pipeline`` is the promotion transaction's ``pipeline_version.stamp()``,
+    computed once by ``batch_promote``. ``None`` keeps a fresh per-call stamp
+    for the one-off callers (single-mode CLI, selftests)."""
     meta = entry['meta']
     hashes = (meta.get('input_hashes') or {}).get(subkey) or {}
     card = entry.get('card') or {}
@@ -433,7 +438,16 @@ def provenance(entry, subkey, model_version):
         'promoted_by': 'promote_final_cards.py',
         # semver of OUR tooling at promotion time — orthogonal to model_version;
         # lets a later bugfix flag which rows need re-translation (see pipeline_version.py).
-        'pipeline': pipeline_version.stamp(model_version=model_version),
+        # Transaction-scoped (24-12-2026): a batch passes ONE stamp per
+        # batch_promote call, so a promotion carries a single pipeline identity
+        # and pays the git spawns + component hashing once, not once per subcard
+        # (measured: 20 stamps = 7.0 s of a profiled 19.7 s promotion, 85% of it
+        # 40 git spawns). The stamp is a value passed down and re-taken at every
+        # transaction -- never a module-global memo (H1811 S3 / H1957: a
+        # pattern-keyed memo served stale hashes to a long-lived process). A
+        # shallow copy per row keeps rows from aliasing one dict.
+        'pipeline': (dict(pipeline) if pipeline is not None
+                     else pipeline_version.stamp(model_version=model_version)),
     }
     # A partial card is USABLE but INCOMPLETE — record that on every row it yields, or a
     # store consumer cannot distinguish it from a complete card (audit_coverage only flags
@@ -797,7 +811,7 @@ def tn_residue(card, rec, sense):
     return found
 
 
-def rows_for(subkey, entry, review_status, model_version):
+def rows_for(subkey, entry, review_status, model_version, pipeline=None):
     card = entry['card']
     meta = entry['meta']
     if meta.get('nominal'):
@@ -805,7 +819,7 @@ def rows_for(subkey, entry, review_status, model_version):
         key1 = keymap.get(subkey) or keymap.get(card.get('key1')) or card.get('key1') or subkey.split('~~', 1)[0]
     else:
         key1 = meta.get('root')                    # the join key into assembled_cards.jsonl
-    prov = provenance(entry, subkey, model_version)
+    prov = provenance(entry, subkey, model_version, pipeline)
     # Explicit source LAYER (pwg/pw/sch/pwkvn/nws) parsed from the sub-card key. Until now
     # the layer was ONLY encoded in the key suffix; making it a first-class field lets the
     # deferred addenda re-glue / typology (H180) group rows by layer without re-parsing keys.
@@ -869,7 +883,7 @@ def rows_for(subkey, entry, review_status, model_version):
             }
 
 
-def collect_and_validate(paths, review_status, gen_model_version):
+def collect_and_validate(paths, review_status, gen_model_version, pipeline=None):
     """Collect + fully validate one promotion source set -> (best, rows, per_root).
 
     Factored out of main() so the batched multi-lease transaction (H1339 Phase 3) runs the
@@ -888,7 +902,8 @@ def collect_and_validate(paths, review_status, gen_model_version):
                 '%s: --gen-model-version %r does not match the manifest '
                 'execution.model_identifier %r' % (subkey, gen_model_version, exec_model))
         n = 0
-        for row in rows_for(subkey, entry, review_status, gen_model_version):
+        for row in rows_for(subkey, entry, review_status, gen_model_version,
+                            pipeline):
             rows.append(row)
             n += 1
         if n == 0:
@@ -938,6 +953,11 @@ def batch_promote(batch, store, review_status, gen_model_version,
         raise PromotionContractError(
             'journaled batch promotion requires a recovery backup')
     validate_store_target(store)
+    # ONE pipeline stamp per transaction (24-12-2026): fresh component bytes and
+    # git state are read HERE, at the start of this call, and carried to every row
+    # it writes; see provenance(). The journal replay calls batch_promote again
+    # and takes its own stamp.
+    pipeline = pipeline_version.stamp(model_version=gen_model_version)
     lease_best, lease_rows, lease_nulls, lease_paths = {}, {}, {}, {}
     all_rows, seen_subs = [], {}
     for item in batch:
@@ -950,7 +970,7 @@ def batch_promote(batch, store, review_status, gen_model_version,
             raise PromotionContractError('%s: no clean output matched %r'
                                          % (lease_id, item['glob']))
         best, rows, nulls, _per_root = collect_and_validate(
-            paths, review_status, gen_model_version)
+            paths, review_status, gen_model_version, pipeline)
         expected = sorted(item.get('expected_subcards') or [])
         # H1386 P3g: an entry with no expected_subcards made the subcard-set gate a silent
         # no-op (the coordinator always supplies it; only a hand-written manifest can omit
