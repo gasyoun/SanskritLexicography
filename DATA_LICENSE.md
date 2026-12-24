@@ -22,7 +22,7 @@ This CC-BY-4.0 grant covers **only** the two named derived TSV files above —
 not the whole repository. FAIR Release #1 is a curated, manually-deposited
 dataset release of the two files named above plus a cross-link to the
 citation-graph dataset owned by
-[csl-atlas](https://github.com/sanskrit-lexicon/csl-atlas) (its own CC-BY-SA-4.0
+[csl-atlas](https://github.com/sanskrit-lexicon/csl-atlas) (its own CC-BY-NC-SA-3.0
 license applies there).
 
 **Superseded 07-09-2026 ([CONTRADICTIONS §17](https://github.com/gasyoun/SanskritLexicography/blob/master/CONTRADICTIONS.md), ruled via
