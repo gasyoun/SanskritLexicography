@@ -31,6 +31,7 @@ RELEASE_ID = 'pwg-tm-canonical-v1.0.1'
 SUPERSEDES = ['pwg-tm-canonical-v1.0.0']
 RELEASE_URL = 'https://github.com/gasyoun/SanskritLexicography/releases/tag/' + RELEASE_ID
 CONCEPT_DOI = '10.5281/zenodo.21932900'
+VERSION_DOI = '10.5281/zenodo.25588797'
 WAVE1_RECEIPT = os.path.join(
     C.DEFAULT_OUT_DIR, 'wave1_b_receipt', 'quality_report.json')
 WAVE1_RECON = os.path.join(
@@ -176,8 +177,8 @@ def build(out_dir, canonical, limit=None):
         'rights': rights_facts(),
         'doi': {
             'concept': CONCEPT_DOI,
-            'version': 'pending',
-            'note': 'v1.0.1 is not on Zenodo yet; the concept DOI resolves to v1.0.0.',
+            'version': VERSION_DOI,
+            'note': 'Dataset DOI, distinct from repo software concept 10.5281/zenodo.21306715.',
         },
         'github_release': RELEASE_URL,
         'supersedes': SUPERSEDES,

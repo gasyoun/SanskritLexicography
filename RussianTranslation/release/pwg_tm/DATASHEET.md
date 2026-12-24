@@ -55,7 +55,7 @@ German→Russian publication TM.
 - v1.0.0 had 609 unresolved `{T<n>}` placeholders in 79 records. v1.0.1 restores
   them from the repaired store, the fragments' own German text and the PWG source
   line, without a model call
-  ([ledger](../../docs/evidence/PWG_TM_PLACEHOLDER_RESTORE_2026-12-23/ledger.json)).
+  ([ledger](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/docs/evidence/PWG_TM_PLACEHOLDER_RESTORE_2026-12-23/ledger.json)).
 - The Russian text is the publication export of 04-07-2026. Some senses have newer
   wording in the project store: 279 of the 938 senses in the 69 cards compared on
   23-12-2026.
@@ -82,10 +82,10 @@ German→Russian publication TM.
   [gasyoun/SanskritLexicography](https://github.com/gasyoun/SanskritLexicography).
   Rebuild locally with `python src/pwg_tm_release.py`.
 - **DOI.** Concept [10.5281/zenodo.21932900](https://doi.org/10.5281/zenodo.21932900)
-  (cite this). Version 1.0.0
+  (cite this). Version 1.0.1
+  [10.5281/zenodo.25588797](https://doi.org/10.5281/zenodo.25588797). Version 1.0.0
   [10.5281/zenodo.21932901](https://doi.org/10.5281/zenodo.21932901).
-  v1.0.1 is not on Zenodo yet, so both resolve to v1.0.0.
-  Verified 14-08-2026: both resolve to that pack (title + 12 files, including
+  Verified 14-08-2026 for v1.0.0: concept and version DOI resolve to that pack (title + 12 files, including
   the four interchange files at the frozen byte sizes). Distinct from the
   repository software DOI [10.5281/zenodo.21306715](https://doi.org/10.5281/zenodo.21306715).
 - **Maintenance.** RussianTranslation pipeline; issues on the repo.

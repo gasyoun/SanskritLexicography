@@ -14,8 +14,8 @@ derived. Rebuild with
 > unresolved `{T<n>}` placeholders (609 in total) inside nested fields. v1.0.1
 > (24-12-2026) has them all restored; the text of the other 2,313 records is
 > unchanged. Evidence per field:
-> [ledger](../../docs/evidence/PWG_TM_PLACEHOLDER_RESTORE_2026-12-23/ledger.json).
-> v1.0.1 is on GitHub only: the Zenodo record still holds v1.0.0.
+> [ledger](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/docs/evidence/PWG_TM_PLACEHOLDER_RESTORE_2026-12-23/ledger.json).
+> The Zenodo version DOI of v1.0.0 still leads to the old files.
 
 ## Formats
 
@@ -55,13 +55,15 @@ in the H2684 receipt as evidence, not as a published interchange.
   secrets. Rights uncertainty is recorded, not a stop.
 - Data licence: CC BY 4.0. See [LICENSE-DATA](LICENSE-DATA).
 
-DOI (verified 14-08-2026 against the live record, title and file sizes match):
+DOI:
 **concept** [10.5281/zenodo.21932900](https://doi.org/10.5281/zenodo.21932900)
-(cite this) · **version 1.0.0**
+(cite this) · **version 1.0.1**
+[10.5281/zenodo.25588797](https://doi.org/10.5281/zenodo.25588797) ·
+version 1.0.0
 [10.5281/zenodo.21932901](https://doi.org/10.5281/zenodo.21932901).
 This is a **dataset** DOI, not the repository software concept
 [10.5281/zenodo.21306715](https://doi.org/10.5281/zenodo.21306715).
-The Zenodo record holds the v1.0.0 files; v1.0.1 has no version DOI yet.
+The four interchange files are identical on GitHub and Zenodo.
 
 ## Prove
 
