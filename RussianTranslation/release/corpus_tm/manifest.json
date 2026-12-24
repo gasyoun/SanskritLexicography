@@ -6,8 +6,8 @@
     "jsonl": "release/corpus_tm/public_full.jsonl",
     "tmx": "release/corpus_tm/public_full.tmx",
     "record_count": 2392,
-    "sha256_jsonl": "abbc2c1320ef4faff95be64ca550c901203efe04801dc013666d1c35c6f154db",
-    "sha256_tmx": "9131a892e65b365b0d1a3f2cfb5256d93442b41f8d12ac35cd4fa3acbc919902",
+    "sha256_jsonl": "4e4df77b691e345c5949374db93de6c57d28c50a7279601a0e842a44b548e933",
+    "sha256_tmx": "ebf44a5063a5329198f23108eb99b8182171e7ae76f1d520a66f178dee6bafd9",
     "rights": "own_translation_of_public_domain_source (PWG)"
   },
   "derived_only": {

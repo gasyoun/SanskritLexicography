@@ -12,8 +12,9 @@ derived. Rebuild with
 
 > **Known defect in v1.0.0 (#1987).** 79 of the 2,392 records contain unresolved
 > `{T<n>}` placeholder tokens (609 in total) inside nested fields. Skip any record
-> matching `\{T[0-9]+\}`. The next build, v1.0.1, excludes them and has 2,313 records;
-> it has not been released yet.
+> matching `\{T[0-9]+\}`. They were restored in this repository on 23-12-2026
+> ([evidence](../../docs/evidence/PWG_TM_PLACEHOLDER_RESTORE_2026-12-23/ledger.json)), so the
+> next build, v1.0.1, has all 2,392 records. It has not been released yet.
 
 ## Formats
 

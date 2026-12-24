@@ -3,7 +3,12 @@
   "lang": "ru",
   "built_at": "2026-07-04T12:23:46Z",
   "artifact": "translation_memory.ru.publication.jsonl",
-  "artifact_sha256": "02a24c1eb8b1e1fb73a6991fca49b8350b0e470283c4c12c68a119ce15e16dc6",
+  "artifact_sha256": "bf77efa7197a8f87a3b62307acbed73c14333a41611ceda76980e989500539d4",
+  "placeholder_restore": {
+    "ledger": "docs/evidence/PWG_TM_PLACEHOLDER_RESTORE_2026-12-23/ledger.json",
+    "previous_artifact_sha256": "02a24c1eb8b1e1fb73a6991fca49b8350b0e470283c4c12c68a119ce15e16dc6",
+    "rows": 79
+  },
   "record_count": 2392,
   "record_counts": {
     "exact_card": 2175,
