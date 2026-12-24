@@ -14,10 +14,10 @@ authors:
     email: "gasyoun@ya.ru"
     affiliation: "Институт лингвистических исследований РАН (ИЛИ РАН)"
 repository-code: "https://github.com/gasyoun/SanskritLexicography"
-url: "https://github.com/gasyoun/SanskritLexicography/releases/tag/pwg-tm-canonical-v1.0.0"
+url: "https://github.com/gasyoun/SanskritLexicography/releases/tag/pwg-tm-canonical-v1.0.1"
 license: "CC-BY-4.0"
-version: 1.0.0
-date-released: 2026-08-14
+version: 1.0.1
+date-released: 2026-12-24
 doi: 10.5281/zenodo.21932900
 identifiers:
   - type: doi
@@ -25,10 +25,10 @@ identifiers:
     description: "Zenodo concept DOI (cite this)"
   - type: doi
     value: "10.5281/zenodo.21932901"
-    description: "Zenodo version DOI for 1.0.0"
+    description: "Zenodo version DOI for 1.0.0 (superseded; 1.0.1 has no version DOI yet)"
   - type: other
-    value: "pwg-tm-canonical-v1.0.0"
-    description: "GitHub release tag; bytes hash-identical to the Zenodo version"
+    value: "pwg-tm-canonical-v1.0.1"
+    description: "GitHub release tag"
 keywords:
   - sanskrit
   - russian

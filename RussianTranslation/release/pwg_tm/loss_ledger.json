@@ -77,9 +77,9 @@
     "tmx": "release/pwg_tm/pwg_tm.de-ru.tmx",
     "tei": "release/pwg_tm/pwg_tm.tei.lex0.xml",
     "ttl": "release/pwg_tm/pwg_tm.ontolex.ttl",
-    "canonical_sha256": "b9ad8e9ff99d561de72029e9af40664e9cf7bfabe1575faf7858d88b757bbe82",
-    "tmx_sha256": "aecc76d0f4423067061da5b22da205179860333eb59df92b8a92dba076f3853a",
-    "tei_sha256": "e4741f69ade8810e8cf76920896d416635c2b4fc523fdffc9510c5efbab653e7",
-    "ttl_sha256": "5a89ebf6c0e7eff680072200b52ce06428a156e5a23b247cf28e0e321179c398"
+    "canonical_sha256": "5a80da1b397fa9daae7bd767352d958ec74159eb620f1ecc80e10400535e304a",
+    "tmx_sha256": "77a69e82794d199d36c4a74136c222b99a1d71af043216c16b240587a9a7b238",
+    "tei_sha256": "346a6efc0907c2eff708cea1f7f4fd7aade5284aea09d9c65b652f10903e4d6d",
+    "ttl_sha256": "0fb39329e9665df682931af3313c88c2940c4950371a151e73014633817077f3"
   }
 }

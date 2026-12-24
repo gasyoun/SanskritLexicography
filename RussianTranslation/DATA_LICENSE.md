@@ -45,7 +45,7 @@ relicense third-party material:
 
 The four-format translation-memory pack released as
 [`release/pwg_tm/`](https://github.com/gasyoun/SanskritLexicography/tree/master/RussianTranslation/release/pwg_tm)
-(GitHub release [`pwg-tm-canonical-v1.0.0`](https://github.com/gasyoun/SanskritLexicography/releases/tag/pwg-tm-canonical-v1.0.0),
+(GitHub release [`pwg-tm-canonical-v1.0.1`](https://github.com/gasyoun/SanskritLexicography/releases/tag/pwg-tm-canonical-v1.0.1),
 Zenodo DOI [10.5281/zenodo.21932900](https://doi.org/10.5281/zenodo.21932900)) is
 licensed **CC BY 4.0**, not this file's CC BY-SA 4.0 — its own
 [LICENSE-DATA](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm/LICENSE-DATA)

@@ -1,4 +1,4 @@
-_Created: 14-08-2026 · Last updated: 23-12-2026_
+_Created: 14-08-2026 · Last updated: 24-12-2026_
 
 # PWG TM canonical v1 — four-format FAIR pack (H2685)
 
@@ -10,23 +10,24 @@ JSONL is the source; TMX 1.4b, TEI Lex-0 and OntoLex-Lemon/vartrans/PROV-O are
 derived. Rebuild with
 [`src/pwg_tm_release.py`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/pwg_tm_release.py).
 
-> **Known defect in v1.0.0 (#1987).** 79 of the 2,392 records contain unresolved
-> `{T<n>}` placeholder tokens (609 in total) inside nested fields. Skip any record
-> matching `\{T[0-9]+\}`. They were restored in this repository on 23-12-2026
-> ([evidence](../../docs/evidence/PWG_TM_PLACEHOLDER_RESTORE_2026-12-23/ledger.json)), so the
-> next build, v1.0.1, has all 2,392 records. It has not been released yet.
+> **Use v1.0.1, not v1.0.0 (#1987).** In v1.0.0, 79 of the 2,392 records contain
+> unresolved `{T<n>}` placeholders (609 in total) inside nested fields. v1.0.1
+> (24-12-2026) has them all restored; the text of the other 2,313 records is
+> unchanged. Evidence per field:
+> [ledger](../../docs/evidence/PWG_TM_PLACEHOLDER_RESTORE_2026-12-23/ledger.json).
+> v1.0.1 is on GitHub only: the Zenodo record still holds v1.0.0.
 
 ## Formats
 
 | File | Role | SHA-256 (see [SHA256SUMS](SHA256SUMS)) |
 |---|---|---|
-| `canonical.v1.jsonl` | lossless store | `b9ad8e9ff99d561de72029e9af40664e9cf7bfabe1575faf7858d88b757bbe82` |
-| `pwg_tm.de-ru.tmx` | TMX 1.4b | `aecc76d0f4423067061da5b22da205179860333eb59df92b8a92dba076f3853a` |
-| `pwg_tm.tei.lex0.xml` | TEI Lex-0 | `e4741f69ade8810e8cf76920896d416635c2b4fc523fdffc9510c5efbab653e7` |
-| `pwg_tm.ontolex.ttl` | OntoLex + vartrans + PROV-O | `5a89ebf6c0e7eff680072200b52ce06428a156e5a23b247cf28e0e321179c398` |
+| `canonical.v1.jsonl` | lossless store | `5a80da1b397fa9daae7bd767352d958ec74159eb620f1ecc80e10400535e304a` |
+| `pwg_tm.de-ru.tmx` | TMX 1.4b | `77a69e82794d199d36c4a74136c222b99a1d71af043216c16b240587a9a7b238` |
+| `pwg_tm.tei.lex0.xml` | TEI Lex-0 | `346a6efc0907c2eff708cea1f7f4fd7aade5284aea09d9c65b652f10903e4d6d` |
+| `pwg_tm.ontolex.ttl` | OntoLex + vartrans + PROV-O | `0fb39329e9665df682931af3313c88c2940c4950371a151e73014633817077f3` |
 
 The four binaries are gitignored (regenerable). GitHub Release
-`pwg-tm-canonical-v1.0.0` carries the bytes. Tracked here:
+[`pwg-tm-canonical-v1.0.1`](https://github.com/gasyoun/SanskritLexicography/releases/tag/pwg-tm-canonical-v1.0.1) carries the bytes. Tracked here:
 [manifest.json](manifest.json), [coverage.json](coverage.json),
 [loss_ledger.json](loss_ledger.json), [SHA256SUMS](SHA256SUMS),
 [DATASHEET.md](DATASHEET.md), [CITATION.cff](CITATION.cff),
@@ -60,7 +61,7 @@ DOI (verified 14-08-2026 against the live record, title and file sizes match):
 [10.5281/zenodo.21932901](https://doi.org/10.5281/zenodo.21932901).
 This is a **dataset** DOI, not the repository software concept
 [10.5281/zenodo.21306715](https://doi.org/10.5281/zenodo.21306715).
-The four interchange files were not rewritten.
+The Zenodo record holds the v1.0.0 files; v1.0.1 has no version DOI yet.
 
 ## Prove
 
@@ -69,10 +70,13 @@ python src/pwg_tm_migrate_v1.py --verify
 python src/build_tmx.py validate release/pwg_tm/pwg_tm.de-ru.tmx
 python src/export_pwg_tm_tei.py --validate
 python src/export_pwg_tm_ontolex.py --validate-shacl
-python src/pwg_tm_export_loss.py --all-formats
+python src/pwg_tm_export_loss.py --all-formats --canonical release/pwg_tm/canonical.v1.jsonl
 ```
 
-14-08-2026 (Grok 4.6 `grok-4.6`): 2,392 TMX units; 953 TEI entries / 2,392
+24-12-2026 (Opus 5.6 `claude-opus-5-6`), v1.0.1: 2,392 TMX units; 948 TEI entries /
+2,392 senses; **0** unaccounted scholarly fields (153,088 checks); 0 placeholders.
+
+14-08-2026 (Grok 4.6 `grok-4.6`), v1.0.0: 2,392 TMX units; 953 TEI entries / 2,392
 senses; SHACL pass; **0** unaccounted scholarly fields (153,088 checks).
 
 _Dr. Mārcis Gasūns_
