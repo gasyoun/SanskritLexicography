@@ -25,10 +25,13 @@ identifiers:
     description: "Zenodo concept DOI (cite this)"
   - type: doi
     value: "10.5281/zenodo.21932901"
-    description: "Zenodo version DOI for 1.0.0 (superseded; 1.0.1 has no version DOI yet)"
+    description: "Zenodo version DOI for 1.0.0 (superseded)"
+  - type: doi
+    value: "10.5281/zenodo.25588797"
+    description: "Zenodo version DOI for 1.0.1"
   - type: other
     value: "pwg-tm-canonical-v1.0.1"
-    description: "GitHub release tag"
+    description: "GitHub release tag; the four interchange files are identical on Zenodo"
 keywords:
   - sanskrit
   - russian

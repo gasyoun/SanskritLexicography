@@ -91,8 +91,8 @@
   },
   "doi": {
     "concept": "10.5281/zenodo.21932900",
-    "version": "pending",
-    "note": "v1.0.1 is not on Zenodo yet; the concept DOI resolves to v1.0.0."
+    "version": "10.5281/zenodo.25588797",
+    "note": "Dataset DOI, distinct from repo software concept 10.5281/zenodo.21306715."
   },
   "github_release": "https://github.com/gasyoun/SanskritLexicography/releases/tag/pwg-tm-canonical-v1.0.1",
   "supersedes": [
