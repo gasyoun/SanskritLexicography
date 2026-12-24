@@ -1,6 +1,6 @@
 # RussianTranslation — Sanskrit dictionaries into Russian, at scale
 
-_Created: 28-06-2026 · Last updated: 30-08-2026_
+_Created: 28-06-2026 · Last updated: 24-12-2026_
 
 This directory holds two independent machine-translation efforts that bring the
 great 19th-century Sanskrit dictionaries to Russian readers, plus the
@@ -63,6 +63,7 @@ silent post-editing.
 | Reverse paradigm index | Zaliznyak-style index token → every headword in that paradigm | [`src/reverse_paradigm_index.json`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/reverse_paradigm_index.json) |
 | Paradigm statistics | Distribution of stem classes / index tokens across the lexicon | [`src/paradigm_stats.tsv`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/paradigm_stats.tsv) |
 | Frictionless descriptor | Data-package metadata for the grammar dataset (CC-BY-SA-4.0) | [`src/datapackage.json`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/datapackage.json) |
+| PWG translation-memory pack v1.0.2 | 2,376 German–Russian records in JSONL, TMX, TEI Lex-0 and OntoLex; machine translation, no human review; CC BY-NC-SA 3.0; DOI [10.5281/zenodo.21932900](https://doi.org/10.5281/zenodo.21932900) | [`release/pwg_tm/`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm/README.md) |
 | Addenda-relationship rollup | 5,603 supplement-layer senses classified by relationship to the PWG base | [`pwg_ru/relationships_rollup.tsv`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/pwg_ru/relationships_rollup.tsv) |
 | Arm-A/B synthesis scores | Re-glue vs synthesize-first bake-off metrics (10 words) | [`pwg_ru/reglue/synth_outputs/ARMB_SCORES.tsv`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/pwg_ru/reglue/synth_outputs/ARMB_SCORES.tsv) |
 

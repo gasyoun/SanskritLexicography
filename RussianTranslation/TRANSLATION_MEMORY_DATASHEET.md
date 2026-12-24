@@ -1,4 +1,4 @@
-_Created: 01-08-2026 · Last updated: 05-09-2026_
+_Created: 01-08-2026 · Last updated: 24-12-2026_
 
 # Publication-Grade Sa→Ru Translation Memory — Data Statement / Datasheet
 
@@ -128,6 +128,9 @@ per-source rights table (§Composition) before reusing either one.
 - **License (once cleared):** CC-BY-SA-4.0 for the own/PD-derived artifacts (B1, B3; see
   `release/sa_ru_terminology/datapackage.ru.json`); B2's public_full status is contingent on
   future per-translator clearance and may never apply to any of the 131 current sources.
+- **Licence note, 24-12-2026:** the CC-BY-SA-4.0 label for the PWG-derived artifacts is in question. Cologne's
+  PWG header states CC BY-NC-SA 3.0, and the [PWG TM pack v1.0.2](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm/README.md)
+  now follows it. The labels here wait for a human decision. Evidence: [FINDINGS §659](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md).
 
 ## G. Maintenance (Gebru §7)
 

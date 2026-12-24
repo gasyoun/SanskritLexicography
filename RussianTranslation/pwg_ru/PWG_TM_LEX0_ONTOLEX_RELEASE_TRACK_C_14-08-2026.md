@@ -50,6 +50,9 @@ independent n=400 serious error 2.5% (floor ≤1%). See H2684 receipt
 
 ## Publish-safety
 
+> **Superseded, 24-12-2026.** This record covers v1.0.0. The rights reasoning below was wrong: the digital
+> text is under CC BY-NC-SA 3.0. Where they disagree, the [v1.0.2 README](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm/README.md) wins.
+
 **GO.** PWG PD + own machine translation of that PD source. No secrets, no
 privacy, no restricted designation. Uncertainty recorded in
 `rights.facts`. Large binaries are gitignored and ride only the named GitHub

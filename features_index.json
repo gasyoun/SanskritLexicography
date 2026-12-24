@@ -49,6 +49,13 @@
     "repo": "gasyoun/SanskritLexicography"
   },
   {
+    "id": "A8",
+    "section": "I. Data assets — query it, someone already spent the compute",
+    "title": "PWG translation-memory pack v1.0.2",
+    "url": "https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm/README.md",
+    "repo": "gasyoun/SanskritLexicography"
+  },
+  {
     "id": "B5",
     "section": "I. Data assets — query it, someone already spent the compute",
     "title": "mw_roots.tsv",

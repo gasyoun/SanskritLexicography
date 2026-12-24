@@ -1,6 +1,6 @@
 # PWG TM export profile — TMX 1.4b + TEI Lex-0 + OntoLex
 
-_Created: 14-08-2026 · Last updated: 14-08-2026_
+_Created: 14-08-2026 · Last updated: 24-12-2026_
 
 Field mapping for the H2685 Track C exporters. Canonical store:
 [`schemas/pwg_tm_canonical.schema.json`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/schemas/pwg_tm_canonical.schema.json).
@@ -11,6 +11,10 @@ Generators:
 [`src/export_pwg_tm_tei.py`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/export_pwg_tm_tei.py),
 [`src/export_pwg_tm_ontolex.py`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/export_pwg_tm_ontolex.py),
 [`src/pwg_tm_export_loss.py`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/pwg_tm_export_loss.py).
+
+**Licence in every format (since v1.0.2).** The rights value comes from `rights_for()` in
+[`src/pwg_tm_canonical.py`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/pwg_tm_canonical.py)
+and is written into the TMX, TEI and OntoLex files as well as the JSONL.
 
 This is **not** a replacement for the DE-only edition graph
 ([DE_EDITION_EXPORT_PROFILE_ONTOLEX_TEI.md](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/DE_EDITION_EXPORT_PROFILE_ONTOLEX_TEI.md))

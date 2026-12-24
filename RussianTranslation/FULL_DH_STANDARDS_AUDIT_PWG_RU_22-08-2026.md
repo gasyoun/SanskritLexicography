@@ -71,6 +71,9 @@ Mitigation: `fill_stats.drafted = 0` (deterministic 158,807 · source-reuse 3,13
 | Reusable | CC BY 4.0 consistently declared (LICENSE-DATA, CITATION.cff, Zenodo); PD source marked; rebuild command in record ✅ |
 | Honesty | Machine-translation disclosure present in DATASHEET + Zenodo description; wave-1 withholding rationale stated; sample-vs-population denominators separated ✅ |
 
+> **Superseded, 24-12-2026.** The "Reusable" row audited v1.0.0. Its CC BY 4.0 label was wrong; [v1.0.2](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm/README.md)
+> carries CC BY-NC-SA 3.0, as Cologne's PWG header does.
+
 One defect found (fixed in this PR):
 
 - **D-C2** [DATA_LICENSE.md](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/DATA_LICENSE.md) never names the released pack paths; PUBLISH_PACKET §1 flagged exactly this ("one-line addition"). Licence duality (pack CC BY 4.0 vs repo own-work CC BY-SA 4.0) is deliberate but was implicit.

@@ -1,8 +1,23 @@
 # RussianTranslation — results log
 
-_Created: 09-07-2026 · Last updated: 15-09-2026_
+_Created: 09-07-2026 · Last updated: 24-12-2026_
 
 Append-only, reverse-chronological. Each entry: date, context, model tier, table.
+
+## 24-12-2026 - PWG translation-memory pack v1.0.2 released (Opus 5.6, `claude-opus-5-6`)
+
+Licence corrected and 16 Halle cards left out; no translation was regenerated. Release:
+[pwg-tm-canonical-v1.0.2](https://github.com/gasyoun/SanskritLexicography/releases/tag/pwg-tm-canonical-v1.0.2).
+No separate reviewer checked it.
+
+| Check | Result |
+|---|---|
+| Records, v1.0.1 → v1.0.2 | 2,392 → 2,376 (16 Halle cards removed) |
+| Remaining records against v1.0.1, outside `rights` | identical |
+| Loss ledger | 152,064 checks, 0 lost |
+| Built-in TMX, TEI and OntoLex validators | pass |
+| `jing`, `pyshacl` | not run (not installed) |
+| GitHub and Zenodo copies, 12 files each | checksums match |
 
 ## 06-09-2026 - H4270 (OxAlpha GLM 5.3 Flash) - gloss-wrapper prompt hardening + one `_apta` c1 re-test: funded defect fixed, new single-sense defect named, audit requeue (no ship)
 
