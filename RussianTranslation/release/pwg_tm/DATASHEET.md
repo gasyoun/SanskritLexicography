@@ -1,4 +1,4 @@
-_Created: 14-08-2026 · Last updated: 05-09-2026_
+_Created: 14-08-2026 · Last updated: 24-12-2026_
 
 # Datasheet — PWG TM canonical v1 four-format pack
 
@@ -6,7 +6,7 @@ _Created: 14-08-2026 · Last updated: 14-08-2026 (DOI minted)_
 
 Filled from the
 [csl-observatory DATASHEET_TEMPLATE](https://github.com/sanskrit-lexicon/csl-observatory/blob/main/docs/DATASHEET_TEMPLATE.md)
-for release `pwg-tm-canonical-v1.0.0`. Sibling of
+for release `pwg-tm-canonical-v1.0.1`. Sibling of
 [TRANSLATION_MEMORY_DATASHEET.md](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/TRANSLATION_MEMORY_DATASHEET.md)
 (H215 Sa→Ru corpus TM). This sheet covers **only** the 2,392-record PWG
 German→Russian publication TM.
@@ -26,7 +26,7 @@ German→Russian publication TM.
 - **Instances.** One publication record = one PWG headword card or exact
   fragment: German source string, Russian rendering, stable IDs, provenance,
   rights, supersession.
-- **Count.** 2,392 (2,175 exact-card + 217 exact-fragment). 953 TEI/OntoLex
+- **Count.** 2,392 (2,175 exact-card + 217 exact-fragment). 948 TEI/OntoLex
   entries after grouping by `entry_id`.
 - **Encoding.** SLP1 + IAST locators; German and Russian as UTF-8 with PWG
   markup (`<ls>`, `{#…#}`, `{%…%}`) preserved.
@@ -48,10 +48,17 @@ German→Russian publication TM.
   without changing source/Russian strings or hashes.
 - **Who collected.** Project pipeline; no crowd annotators on this pack.
 - **Timeframe.** Publication TM harvested 2026; canonical wrap 13-08-2026;
-  interchange export 14-08-2026.
+  interchange export 14-08-2026 (v1.0.0) and 24-12-2026 (v1.0.1).
 
 ## Preprocessing / known gaps
 
+- v1.0.0 had 609 unresolved `{T<n>}` placeholders in 79 records. v1.0.1 restores
+  them from the repaired store, the fragments' own German text and the PWG source
+  line, without a model call
+  ([ledger](../../docs/evidence/PWG_TM_PLACEHOLDER_RESTORE_2026-12-23/ledger.json)).
+- The Russian text is the publication export of 04-07-2026. Some senses have newer
+  wording in the project store: 279 of the 938 senses in the 69 cards compared on
+  23-12-2026.
 - 1,153 records have `sense_alignment=unresolved` (multi-sense cards). That
   is preserved, not invented.
 - Some Russian targets equal the German (e.g. `<ab>dass.</ab>`). That is
@@ -71,13 +78,14 @@ German→Russian publication TM.
 
 - **Licence.** CC BY 4.0 for the pack; PWG source Public Domain Mark 1.0.
   See [LICENSE-DATA](LICENSE-DATA).
-- **How to get it.** GitHub Release `pwg-tm-canonical-v1.0.0` on
+- **How to get it.** GitHub Release `pwg-tm-canonical-v1.0.1` on
   [gasyoun/SanskritLexicography](https://github.com/gasyoun/SanskritLexicography).
   Rebuild locally with `python src/pwg_tm_release.py`.
 - **DOI.** Concept [10.5281/zenodo.21932900](https://doi.org/10.5281/zenodo.21932900)
   (cite this). Version 1.0.0
   [10.5281/zenodo.21932901](https://doi.org/10.5281/zenodo.21932901).
-  Verified 14-08-2026: both resolve to this pack (title + 12 files, including
+  v1.0.1 is not on Zenodo yet, so both resolve to v1.0.0.
+  Verified 14-08-2026: both resolve to that pack (title + 12 files, including
   the four interchange files at the frozen byte sizes). Distinct from the
   repository software DOI [10.5281/zenodo.21306715](https://doi.org/10.5281/zenodo.21306715).
 - **Maintenance.** RussianTranslation pipeline; issues on the repo.

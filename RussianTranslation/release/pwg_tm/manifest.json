@@ -1,11 +1,12 @@
 {
   "schema": "pwg.tm.release.v1",
-  "release_id": "pwg-tm-canonical-v1.0.0",
-  "created": "2026-08-14T12:00:00Z",
+  "release_id": "pwg-tm-canonical-v1.0.1",
+  "created": "2026-12-24T12:00:00Z",
   "pipeline_version": "pwg_tm_export.v1",
   "canonical_schema": "pwg.tm.canonical.v1",
   "record_count": 2392,
-  "expected_publication_count": 2392,
+  "canonical_count": 2392,
+  "excluded_unresolved_tokens": [],
   "limit": null,
   "formats": [
     "jsonl",
@@ -16,19 +17,20 @@
   "loss_ok": true,
   "lost_count": 0,
   "checksums_sha256": {
-    "canonical.v1.jsonl": "b9ad8e9ff99d561de72029e9af40664e9cf7bfabe1575faf7858d88b757bbe82",
-    "pwg_tm.de-ru.tmx": "aecc76d0f4423067061da5b22da205179860333eb59df92b8a92dba076f3853a",
-    "pwg_tm.tei.lex0.xml": "e4741f69ade8810e8cf76920896d416635c2b4fc523fdffc9510c5efbab653e7",
-    "pwg_tm.ontolex.ttl": "5a89ebf6c0e7eff680072200b52ce06428a156e5a23b247cf28e0e321179c398",
-    "loss_ledger.json": "4859967cb385deb71512436add4d3880f39549e8b49467ac6e32af398c10d9ca",
-    "SHA256SUMS": "a8ecabf4f92c3c86fea20bafad0719bfa28fbc6ccd08764620886c9627a40531",
-    "coverage.json": "6e7a2c2cf0de93806317d48e03c5fd62bd39023b82e570549cac032d94eb435d"
+    "canonical.v1.jsonl": "5a80da1b397fa9daae7bd767352d958ec74159eb620f1ecc80e10400535e304a",
+    "pwg_tm.de-ru.tmx": "77a69e82794d199d36c4a74136c222b99a1d71af043216c16b240587a9a7b238",
+    "pwg_tm.tei.lex0.xml": "346a6efc0907c2eff708cea1f7f4fd7aade5284aea09d9c65b652f10903e4d6d",
+    "pwg_tm.ontolex.ttl": "0fb39329e9665df682931af3313c88c2940c4950371a151e73014633817077f3",
+    "loss_ledger.json": "b75a7b4cf0547df3dad9233a3e2874360c669632c2696db92e679139e49954ce",
+    "SHA256SUMS": "8bae6a35c1d0d5ce3b0f109cb0ef7db463743b7332d1e6bbeebd3477d98583a7",
+    "coverage.json": "3c12beccbbb8a8a79b715292304a2ec6d9a4cef1e89e22453bdb9d54f46d70b2"
   },
   "coverage": {
     "publication_green": {
       "records": 2392,
       "exact_card": 2175,
       "exact_fragment": 217,
+      "excluded_unresolved_tokens": 0,
       "quality": "canonical_migrated_lossless",
       "independent_gate": "not_applicable_legacy_publication"
     },
@@ -89,11 +91,11 @@
   },
   "doi": {
     "concept": "10.5281/zenodo.21932900",
-    "version": "10.5281/zenodo.21932901",
-    "record_html": "https://zenodo.org/records/21932901",
-    "verified": "2026-08-14T10:43:12Z",
-    "note": "Dataset DOI, distinct from repo software concept 10.5281/zenodo.21306715. Four interchange file hashes unchanged."
+    "version": "pending",
+    "note": "v1.0.1 is not on Zenodo yet; the concept DOI resolves to v1.0.0."
   },
-  "github_release": "https://github.com/gasyoun/SanskritLexicography/releases/tag/pwg-tm-canonical-v1.0.0",
-  "supersedes": []
+  "github_release": "https://github.com/gasyoun/SanskritLexicography/releases/tag/pwg-tm-canonical-v1.0.1",
+  "supersedes": [
+    "pwg-tm-canonical-v1.0.0"
+  ]
 }

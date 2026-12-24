@@ -3,6 +3,7 @@
     "records": 2392,
     "exact_card": 2175,
     "exact_fragment": 217,
+    "excluded_unresolved_tokens": 0,
     "quality": "canonical_migrated_lossless",
     "independent_gate": "not_applicable_legacy_publication"
   },

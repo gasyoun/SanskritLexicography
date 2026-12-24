@@ -24,11 +24,13 @@ import pwg_tm_canonical as C  # noqa: E402
 import pwg_tm_export_core as X  # noqa: E402
 import pwg_tm_export_loss as L  # noqa: E402
 
-# v1.0.0 (14-08-2026) shipped the 79 rows with unresolved {Tn} tokens. Its id is
-# frozen; anything built from here on excludes them and is a new version (#1987).
-CREATED = '2026-12-23T12:00:00Z'
+# v1.0.0 (14-08-2026) shipped 79 rows with unresolved {Tn} tokens. v1.0.1 has them
+# restored (#1987). A row that still has a token is never exported.
+CREATED = '2026-12-24T12:00:00Z'
 RELEASE_ID = 'pwg-tm-canonical-v1.0.1'
 SUPERSEDES = ['pwg-tm-canonical-v1.0.0']
+RELEASE_URL = 'https://github.com/gasyoun/SanskritLexicography/releases/tag/' + RELEASE_ID
+CONCEPT_DOI = '10.5281/zenodo.21932900'
 WAVE1_RECEIPT = os.path.join(
     C.DEFAULT_OUT_DIR, 'wave1_b_receipt', 'quality_report.json')
 WAVE1_RECON = os.path.join(
@@ -173,11 +175,11 @@ def build(out_dir, canonical, limit=None):
         'coverage': cov,
         'rights': rights_facts(),
         'doi': {
-            'concept': 'pending',
+            'concept': CONCEPT_DOI,
             'version': 'pending',
-            'note': 'Zenodo mint when credentials permit; hashes frozen first.',
+            'note': 'v1.0.1 is not on Zenodo yet; the concept DOI resolves to v1.0.0.',
         },
-        'github_release': 'pending',
+        'github_release': RELEASE_URL,
         'supersedes': SUPERSEDES,
     }
     C.write_json(os.path.join(out_dir, 'manifest.json'), manifest)
