@@ -1,4 +1,4 @@
-_Created: 01-08-2026 · Last updated: 05-09-2026_
+_Created: 01-08-2026 · Last updated: 25-12-2026_
 
 # Human Review Minimization
 
@@ -147,7 +147,8 @@ of record (ratified R1–R5):
   ≤4 rows per lemma, seeded; sheet stamped + locked per the H1404 standard.
 - Instrument: the six-label DE→RU vocabulary (frame §5) — approve/reject/defer
   sheet with reject-label-first-word notes, G6-style.
-- Agreement: **no second reviewer (ruling R3, through 2027)** — the
+- Agreement: **R3 amended 25-12-2026 — a second reviewer is named (handle `ML`), consent
+  pending**; inter-annotator κ is reported only once both people's labels exist. Until then the
   reliability figure is MG intra-rater test–retest on 80 stratified rows
   ≥14 days later; report templates carry no inter-annotator cell.
 - Done when: 400/400 labels ingested to `gold/store_gold_labels.jsonl`, the

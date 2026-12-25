@@ -67,6 +67,14 @@ def majority(labels):
     return top, 'split'
 
 
+def panel_vote_rows(iid, judges, label_map):
+    """Attributed LLM gloss votes for one item; 'unsure' is not a gold label, so skipped."""
+    return [{'id': iid, 'panel_label': label_map[votes[iid]['gloss_verdict']],
+             'judge': f'llm:{name}'}
+            for name, votes in judges.items()
+            if iid in votes and votes[iid]['gloss_verdict'] in label_map]
+
+
 def main():
     sample = {r['id']: r for r in load_jsonl(SAMPLE)}
     label_files = sorted(glob.glob(os.path.join(GOLD, 'saru_gloss_labels_*.jsonl')))
@@ -253,18 +261,17 @@ def main():
                 'lemma_votes': r['lemma_votes'], 'gloss_votes': r['gloss_votes'],
             }, ensure_ascii=False) + '\n')
 
-    # ---- double-review adapter for the existing gold_agreement.py -----------
-    # One {id, human_label} row per judge per item (gloss axis), mapped into the
-    # gold_agreement label vocab, so `python gold_agreement.py <this file>` runs
-    # kappa without its "no double-reviewed item" hard-fail (W2 acceptance).
+    # ---- per-judge panel votes (gloss axis) ---------------------------------
+    # One row per judge per item, in the gold label vocabulary. These are LLM votes:
+    # they carry `panel_label` + `judge: llm:<name>` and never `human_label`, and
+    # gold_agreement.py refuses them. Until 25-12-2026 they were written as
+    # `human_label` with no reviewer, so model agreement could pass as human kappa.
     dr_map = {'correct': 'correct', 'partial': 'partial', 'wrong': 'wrong-sense'}
     DR = os.path.join(GOLD, 'saru_gloss_double_review.jsonl')
     with open(DR, 'w', encoding='utf-8', newline='\n') as f:
         for r in items:
-            for v in r['gloss_votes']:
-                if v in dr_map:                    # skip 'unsure' (not a gold label)
-                    f.write(json.dumps({'id': r['id'], 'human_label': dr_map[v]},
-                                       ensure_ascii=False) + '\n')
+            for row in panel_vote_rows(r['id'], judges, dr_map):
+                f.write(json.dumps(row, ensure_ascii=False) + '\n')
 
     print(f'report -> {os.path.basename(REPORT)}; gold_set {len(items)} rows; '
           f'{len(disagreements)} disagreements', file=sys.stderr)

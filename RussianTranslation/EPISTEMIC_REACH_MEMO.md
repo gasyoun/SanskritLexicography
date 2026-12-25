@@ -142,7 +142,7 @@ Ranked by leverage. Build handoffs are *not* minted here except the umbrella [H3
 
 ## 8. Deferred / out-of-scope appendix
 
-- **Second annotator** for E3/E6 gold work — no candidate through 2026 per the standing deferral; E3 (WSD) is gated on it and stays last regardless of technical readiness.
+- **Second annotator** for E3/E6 gold work — no candidate through 2026 per the standing deferral (25-12-2026: one named for the DE→RU store cut only, consent pending; E3/E6 not assigned); E3 (WSD) is gated on it and stays last regardless of technical readiness.
 - **KEWA/EWA etymology layer** — parked future add ([`REUSE_MAP.md` §5](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/REUSE_MAP.md)); would extend E5 to etymological drift; not scoped here.
 - **OntoLex/LOD ownership** — belongs to `csl-standards`, not this repo (boundary contract); backlog #1 is a routing spec.
 - **Library-science taxonomy choice** — ✅ **RESOLVED 08-07-2026 (MG): use all three** — УДК/UDC (Russian libraries), LCSH (WorldCat/LOD), and a bespoke indigenous spine on the New Catalogus Catalogorum *viṣaya* arrangement (which absorbs the coarse traditional lane as the authoritative indigenous taxonomy). See E6 and exec-summary move 4. Remaining sub-question is the NCC ingest rights/availability (build-time, routed to `/license-gated-ingest`), not the taxonomy set.

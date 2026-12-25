@@ -102,8 +102,8 @@ every figure with its channel:
    ([EVALUATION_PROTOCOL.md](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/pwg_ru/EVALUATION_PROTOCOL.md));
    (b) the store gold cut — stratified n=400 from the machine-clean pool,
    typed six-label annotation, **intra-rater test–retest as the reliability
-   figure** (ruling R3, 26-07-2026: no second reviewer through 2027; no
-   inter-annotator cell exists in the design) — *design ratified R1–R5,
+   figure** (ruling R3, 26-07-2026; amended 25-12-2026: a second reviewer is
+   named, consent pending; no inter-annotator figure exists yet) — *design ratified R1–R5,
    execution gated*
    ([gold/STORE_DE_RU_GOLD_CUT_SAMPLE_FRAME.md](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/gold/STORE_DE_RU_GOLD_CUT_SAMPLE_FRAME.md) §8).
    COMETKiwi remains a triangulation aid, unvalidated on 19th-century
@@ -133,7 +133,7 @@ zero.
 | # | Claim the paper wants | Blocking gate / artifact | Register |
 |---|---|---|---|
 | C1 | human-measured store precision + CI | [H1665](https://github.com/gasyoun/Uprava/blob/main/handoffs/H1665-Fable_SanskritLexicography_pwg-store-gold-cut-execute-r1-r5_26.07.26.md) execution (gated: g6/g5 votes + H1664 triage) → labels → report | N3 |
-| C2 | intra-rater agreement (inter-rater does not exist — ruling R3, no second reviewer through 2027) | MG test–retest pass ≥14 days after first labels | N3/N13 |
+| C2 | intra-rater agreement (inter-rater does not exist yet — R3 amended 25-12-2026: second reviewer named, consent pending) | MG test–retest pass ≥14 days after first labels | N3/N13 |
 | C3 | protocol comparison table | 30 voted `h178_da` cards + agent passes under retired rubrics (P1 ruling A2); labeled agent-vs-human, never human×human | — |
 | C4 | COMETKiwi correlation column | one-time HF license/token + `comet` run | — |
 | C5 | abbreviation canon in rendered examples | [H1303](https://github.com/gasyoun/Uprava/blob/main/handoffs/archive/H1303-Fable_RussianTranslation_pwg-ru-abbrev-unified-list-ratification_19.07.26.md) vote | N1 |

@@ -22,7 +22,8 @@ Index: [PLAN_RussianTranslation_saru-gloss-quality_2026H2.md](https://github.com
 - Provenance line states **model-vs-model, NOT gold** (org gold-provenance rule).
 - A `@DO` human-spot-check row exists in [Uprava/GTD_NEXT_ACTIONS.md](https://github.com/gasyoun/Uprava/blob/main/GTD_NEXT_ACTIONS.md).
 - Proof: open the report; confirm the strata cells sum to the sample n; confirm `gold_agreement.py`
-  runs against the produced artifacts without a "no double-reviewed item" hard-fail.
+  **refuses** `gold/saru_gloss_double_review.jsonl` (LLM panel votes; corrected 25-12-2026 — this
+  step used to require that it run, which is how model votes came to be stored as `human_label`).
 
 ### Wave 3
 - Coverage delta table (forms/tokens recovered) committed.

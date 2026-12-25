@@ -48,7 +48,8 @@ Deliverables:
   a `@DO` row for the human spot-check slot.
 
 Acceptance: `gold/saru_gloss_precision_report.md` exists with a per-tier × per-frequency precision
-table and explicit model-vs-model provenance; `gold_agreement.py`-compatible artifacts present.
+table and explicit model-vs-model provenance; per-judge panel votes present and
+attributed to their LLM judge (never `human_label`; corrected 25-12-2026).
 
 ## Wave 3 — Coverage on the miss classes (unblocks: nothing downstream; depends on: wave 2)
 

@@ -43,6 +43,23 @@ def load(path):
     return rows
 
 
+def provenance_errors(rows, require_reviewer=True):
+    """Why these rows may not be scored as HUMAN labels (empty list = they may).
+
+    A `human_label` without a named reviewer is refused: 326 LLM panel votes once sat
+    in gold/ in exactly that shape and would have produced a "human" kappa.
+    """
+    errors = []
+    for i, r in enumerate(rows, 1):
+        if 'judge' in r or 'panel_label' in r:
+            errors.append(f'row {i} id={r.get("id")}: LLM panel vote, not a human label')
+        elif not r.get('human_label'):
+            errors.append(f'row {i} id={r.get("id")}: no human_label')
+        elif require_reviewer and not (r.get('reviewer_id') or r.get('reviewer')):
+            errors.append(f'row {i} id={r.get("id")}: human_label without a reviewer_id')
+    return errors
+
+
 def item_labels(rows):
     by_id = collections.defaultdict(list)
     meta = {}
@@ -102,6 +119,10 @@ def main(argv=None):
     rows = load(path)
     if not rows:
         sys.exit('human gold labels are empty: {}'.format(path))
+    bad = provenance_errors(rows, require_reviewer=not args.fixture)
+    if bad:
+        sys.exit('refusing to report human agreement: {} of {} rows lack human provenance '
+                 'in {}\n  {}'.format(len(bad), len(rows), path, '\n  '.join(bad[:5])))
     final, meta, by_id = item_labels(rows)
     os.makedirs(out_dir, exist_ok=True)
     n, good, part, err, p, lo, hi = stats(final, meta, lambda _: True)
