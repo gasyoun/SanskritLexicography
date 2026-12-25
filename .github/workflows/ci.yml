@@ -576,3 +576,61 @@ jobs:
         run: npm install
       - if: steps.check.outputs.has_pkg == 'true'
         run: npm test --if-present
+
+  entry-anatomy-browser:
+    name: EntryAnatomy generator real browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Determine relevant changes (unknown runs the browser)
+        id: scope
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BASE: ${{ github.event.before }}
+        run: |
+          set -u
+          base=""
+          case "$EVENT" in
+            pull_request) base="$PR_BASE" ;;
+            push) base="$PUSH_BASE" ;;
+          esac
+          # Only a successful, exact diff proving no relevant change skips
+          # installs/tests. Missing commits, diff errors and manual runs execute.
+          run_browser=true
+          if [[ "$base" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "$base^{commit}" 2>/dev/null; then
+            if git diff --quiet "$base" HEAD -- EntryAnatomy/ .github/workflows/ci.yml; then
+              run_browser=false
+            fi
+          fi
+          echo "run_browser=$run_browser" >> "$GITHUB_OUTPUT"
+      - if: steps.scope.outputs.run_browser == 'true'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - if: steps.scope.outputs.run_browser == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "22"
+      - name: Existing exact-source anchor regression suite
+        if: steps.scope.outputs.run_browser == 'true'
+        run: python -I -B -m unittest discover -s EntryAnatomy -p test_generator_anchor_safety.py -v
+      - name: Install pinned Playwright
+        if: steps.scope.outputs.run_browser == 'true'
+        run: python -m pip install --disable-pip-version-check playwright==1.62.0
+      - name: Install Chromium for the hosted runner
+        if: steps.scope.outputs.run_browser == 'true'
+        run: python -m playwright install --with-deps chromium
+      - name: Execute generated synthetic pages in Chromium
+        if: steps.scope.outputs.run_browser == 'true'
+        run: python -I -B EntryAnatomy/test_generator_browser.py
+      - name: Unrelated diff (no browser install)
+        if: steps.scope.outputs.run_browser == 'false'
+        run: echo 'Exact diff has no EntryAnatomy or CI workflow changes; browser not run.'
