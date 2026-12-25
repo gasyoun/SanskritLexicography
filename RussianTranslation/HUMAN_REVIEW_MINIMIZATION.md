@@ -148,7 +148,7 @@ of record (ratified R1–R5):
 - Instrument: the six-label DE→RU vocabulary (frame §5) — approve/reject/defer
   sheet with reject-label-first-word notes, G6-style.
 - Agreement: **R3 amended 25-12-2026 — a second reviewer is named (handle `ML`), consent
-  pending**; inter-annotator κ is reported only once both people's labels exist. Until then the
+  pending; both label the same 200–300 rows during one month in 2027**; inter-annotator κ is reported only once both people's labels exist. Until then the
   reliability figure is MG intra-rater test–retest on 80 stratified rows
   ≥14 days later; report templates carry no inter-annotator cell.
 - Done when: 400/400 labels ingested to `gold/store_gold_labels.jsonl`, the

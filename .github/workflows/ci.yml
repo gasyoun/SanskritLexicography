@@ -169,7 +169,7 @@ jobs:
           # there) this one was a real, fixable missing dependency, not a false red. It only
           # became visible once the whole-suite gate stopped dying at collection.
           pip install pytest jsonschema
-          pytest tests/test_saru_gloss_pipeline.py tests/test_saru_gloss_wave2.py tests/test_saru_gloss_wave3.py tests/test_saru_gloss_tm.py -q
+          pytest tests/test_saru_gloss_pipeline.py tests/test_saru_gloss_wave2.py tests/test_saru_gloss_wave3.py tests/test_saru_gloss_tm.py tests/test_build_core500.py -q
       - name: Install the shared review-sheet emitter (H1808)
         # g5_card_render imports csl_pyutil.anatomy at module load, so this lane
         # needs the package rather than just py_compile. Pinned to a TAG, so a CI run
