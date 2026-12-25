@@ -415,3 +415,26 @@ def test_lock_is_exclusive_readable_and_released(lane, tmp_path):
     again = lock(tmp_path, "run")
     assert again is not None, "closing the handle releases the lock"
     again.close()
+
+
+def test_census_git_calls_run_in_the_c_locale(monkeypatch, tmp_path):
+    census = load_module("tools/cologne_entry_census.py")
+    seen = []
+
+    class Log:
+        stdout = (line for line in ())
+
+        def wait(self):
+            return 0
+
+    class Grep:
+        returncode, stdout, stderr = 1, b"", b""
+
+    monkeypatch.setenv("LC_ALL", "en_US.UTF-8")
+    monkeypatch.setattr(census.subprocess, "Popen",
+                        lambda cmd, **kw: seen.append(kw.get("env")) or Log())
+    monkeypatch.setattr(census.subprocess, "run",
+                        lambda cmd, **kw: seen.append(kw.get("env")) or Grep())
+    list(census.run_git_log(tmp_path))
+    census.grep_records(tmp_path, "abc", ["v02/mw/mw.txt"])
+    assert [env and env.get("LC_ALL") for env in seen] == ["C", "C"]
