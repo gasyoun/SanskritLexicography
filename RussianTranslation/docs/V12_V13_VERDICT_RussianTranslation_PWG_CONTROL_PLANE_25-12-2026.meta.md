@@ -12,12 +12,13 @@ _Created: 25-12-2026 · Last updated: 25-12-2026_
 
 ## Improvement backlog
 
-1. Link the signed receipt and the canary report once they exist.
+1. Link the signed receipt (done 25-12-2026) and the canary report once they exist.
 
 ## Revision history
 
 | Date | Change |
 |---|---|
 | 25-12-2026 | Initial verdict: PARTIAL |
+| 25-12-2026 | Pointer to the second review added; findings unchanged |
 
 _Dr. Mārcis Gasūns_
