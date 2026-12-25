@@ -1,61 +1,36 @@
-PWG DE edition graph sidecars — data licence
-============================================
+PWG DE edition graph sidecars (v1.0.1) — data licence
 
-Two distinct rights layers travel together in this pack. Read both.
+This pack is licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 3.0 Unported licence (CC BY-NC-SA 3.0):
 
-1. SOURCE TEXT — public domain
------------------------------
+  https://creativecommons.org/licenses/by-nc-sa/3.0/
 
-The German dictionary text reproduced in these artifacts comes from:
+It covers the Turtle and TEI files and the manifest, here and in the matching
+GitHub and Zenodo releases.
 
-  PWG    Böhtlingk, Otto & Roth, Rudolph. Sanskrit-Wörterbuch.
-         St. Petersburg, 1855–1875.
-  PW     Böhtlingk, Otto. Sanskrit-Wörterbuch in kürzerer Fassung.
-         St. Petersburg, 1879–1889.
-  SCH    Schmidt, Richard. Nachträge zum Sanskrit-Wörterbuch in kürzerer
-         Fassung. Leipzig, 1928.
-  PWKVN  Nachträge to the kürzere Fassung.
+Credit both:
 
-All four are in the public domain by age. No claim is made over them.
+  - German text: Cologne Digital Sanskrit Dictionaries (csl-orig).
+    Copyright (C) 2014 The Sanskrit Library and Thomas Malten (PWG, PW, SCH);
+    Copyright (C) 2022 Thomas Malten (PWKVN).
+    https://github.com/sanskrit-lexicon/csl-orig/tree/master/v02
+  - Edition graph and derived structure: Mārcis Gasūns.
+    https://doi.org/10.5281/zenodo.21961709
 
-  NWS    Nachtragswörterbuch — the Cologne Digital Sanskrit Dictionaries
-         working layer, 432 of 11,581 senses (3.7%). Redistributed here as
-         part of the edition graph. Attribute the Cologne project when
-         reusing NWS-layer senses.
+Why this licence:
 
-The digitisation and markup of the printed editions is the work of the Cologne
-Digital Sanskrit Dictionaries project (https://www.sanskrit-lexicon.uni-koeln.de/).
+  - The German text is that of the Cologne digital edition. Its header files
+    state CC BY-NC-SA 3.0 for PWG, PW and SCH, and CC BY 4.0 for PWKVN
+    (read 24-12-2026). The pack as a whole follows the stricter one.
+  - The printed dictionaries are old enough to be public domain. That does not
+    change the terms stated for the digital edition.
 
-2. DERIVED STRUCTURE — CC-BY-SA-4.0
------------------------------------
+Changes made to the German text: it is split into senses, markup is removed
+from the definitions, and government, form notes, citations, edition relations
+and gloss languages are added. Details: DATASHEET.md.
 
-Everything this project added is licensed under the Creative Commons
-Attribution-ShareAlike 4.0 International licence:
+Not included: 544 senses from the Halle Nachtragswörterbuch (NWS), for which no
+licence statement is on file, and the project's Russian translation.
 
-  https://creativecommons.org/licenses/by-sa/4.0/
-
-That covers the edition graph itself and every structural layer computed from
-the German string — government frames, form notes, citation edges and their
-resolver status, edition relations, non-German gloss spans — together with the
-OntoLex-Lemon and TEI Lex-0 modelling, the IRI scheme, and the manifest.
-
-Attribute as:
-
-  Gasūns, Mārcis. PWG DE edition graph — OntoLex-Lemon + TEI Lex-0 sidecars.
-  Sanskrit Lexicon project. CC-BY-SA-4.0.
-
-See CITATION.cff for the machine-readable form and the DOI.
-
-3. WHAT IS NOT HERE
--------------------
-
-This pack contains no translation, no review score, no reviewer identity and no
-evidence grade. The project's Russian translation store is a separate work under
-separate terms and is not redistributed here. Its absence is enforced
-mechanically, not by convention: a field allowlist at read time and a
-post-serialization byte fence, either of which fails the build.
-
-Correction, 24-12-2026: the label above is that of v1.0.0 as deposited and is wrong.
-The German text comes from Cologne's digital files, whose headers state CC BY-NC-SA 3.0
-(PWKVN: CC BY 4.0). Treat this pack as CC BY-NC-SA 3.0. The 432 NWS senses come from the
-Halle Nachtragswörterbuch, with no licence statement on file: do not reuse them.
+Version 1.0.0 was labelled CC BY-SA 4.0 and Public Domain, and it held the NWS
+senses. Please use this version.

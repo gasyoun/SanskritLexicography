@@ -1,23 +1,25 @@
 {
  "base_iri": "https://w3id.org/sanskrit-lexicon/repwg/",
- "entries": 459,
- "exported_rows": 11581,
+ "corrected_at": "2026-12-25",
+ "derived_from": "10.5281/zenodo.21961710",
+ "entries": 453,
+ "exported_rows": 11037,
  "generated_at": "2026-08-16",
  "handoff": "H1629",
  "layer_counts": {
   "citation_edges": 40700,
-  "edition_rel": 6008,
+  "edition_rel": 5576,
   "form_notes": 42,
   "gloss_spans": 86,
   "government": 2125
  },
  "layer_rows": {
-  "nws": 432,
   "pw": 5204,
-  "pwg": 5573,
+  "pwg": 5461,
   "pwkvn": 162,
   "sch": 210
  },
+ "license": "CC-BY-NC-SA-3.0",
  "profile": "pwg_de_edition.v1",
  "quarantined": [
   {
@@ -1084,5 +1086,12 @@
    "subcard": "hi_dm_a~~h0_zz_pw"
   }
  ],
- "source_rows": 11603
+ "source_rows": 11059,
+ "withheld": {
+  "layer": "nws",
+  "senses_by_published_edition": {
+   "nws": 432,
+   "pwg": 112
+  }
+ }
 }

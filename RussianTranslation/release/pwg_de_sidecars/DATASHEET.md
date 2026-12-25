@@ -1,6 +1,6 @@
 # Datasheet — PWG DE edition graph sidecars
 
-_Created: 16-08-2026 · Last updated: 24-12-2026_
+_Created: 16-08-2026 · Last updated: 25-12-2026 (v1.0.1)_
 
 Structured after Gebru et al., *Datasheets for Datasets*, and Bender & Friedman,
 *Data Statements for NLP*. The companion datasheet for the Russian translation
@@ -25,13 +25,15 @@ as part of the Sanskrit Lexicon project.
 
 **What do the instances represent?** Two nested instance types: a *lexical entry*
 (a headword with a homonym number) and a *lexical sense* belonging to one edition
-layer of that entry. 459 entries, 11,581 senses.
+layer of that entry. 453 entries, 11,037 senses.
 
 **Is any information missing?** Yes, by construction and by defect:
 
 - The Russian and English translations, review status, reviewer identity,
   evidence grade and corpus gate are **removed** — that is the point of the
   profile, not an omission to be repaired.
+- 544 senses from the Halle *Nachtragswörterbuch* (NWS) are left out since v1.0.1, because it
+  states no licence. v1.0.0 held them, 432 marked `nws` and 112 wrongly marked `pwg`.
 - 22 senses are withheld (quarantined) because their German is contaminated with
   Cyrillic; they are enumerated in `manifest.json`.
 - 110 sense labels were reduced to an ASCII skeleton for the same reason. The
@@ -106,16 +108,14 @@ Deposited on Zenodo as a dataset record with its own concept DOI — deliberatel
 describes the codebase, not this derived dataset. Also attached to a GitHub
 release; the bytes are hash-identical, verifiable against `SHA256SUMS`.
 
-**Licence.** Source editions PWG/PW/SCH/PWKVN are public domain. NWS (432
-senses, 3.7%) is the Cologne Nachtragswörterbuch working layer. The derived
-structure is the authors' own work, released CC-BY-SA-4.0.
+**Licence.** CC BY-NC-SA 3.0. The printed editions are in the public domain. The German text is that
+of the Cologne digital edition, whose files state CC BY-NC-SA 3.0 for PWG, PW and SCH and CC BY 4.0
+for PWKVN. The pack follows the stricter one.
 
-**Correction, 24-12-2026.** The paragraph above describes v1.0.0 as deposited, and its
-label is wrong. The public-domain status is that of the print. The digital text is
-Cologne's, whose headers state CC BY-NC-SA 3.0 for PWG, PW and SCH and CC BY 4.0 for
-PWKVN. The NWS senses come from the Halle *Nachtragswörterbuch*, with no licence
-statement on file. Treat this pack as CC BY-NC-SA 3.0 and do not reuse the NWS layer.
-A corrected version is not published yet. Evidence: [FINDINGS §659](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md).
+**Versions.** v1.0.0 (16-08-2026) was labelled CC BY-SA 4.0 and its files Public Domain. Neither
+matched the source. v1.0.1 (25-12-2026) corrects the label and removes the NWS senses. It is made from
+the published v1.0.0 files by `src/withhold_layer_de_sidecars.py`; every remaining sense is unchanged.
+Evidence: [FINDINGS §659](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md).
 
 ## Maintenance
 
@@ -123,6 +123,6 @@ Maintained by the author in [SanskritLexicography](https://github.com/gasyoun/Sa
 The pack is rebuilt by `src/build_de_sidecar_pack.py` from a fresh
 `src/export_de_edition.py` run; each release is a new Zenodo version under the
 same concept DOI. Errata and coverage growth are expected as the pwg_ru pipeline
-extends beyond its current 459 headwords.
+extends beyond its current headwords.
 
 _Dr. Mārcis Gasūns_

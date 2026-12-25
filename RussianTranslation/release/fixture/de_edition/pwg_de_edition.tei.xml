@@ -3,7 +3,7 @@
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader>
     <fileDesc>
-      <titleStmt><title>PWG German edition graph (PWG/PW/SCH/PWKVN/NWS)</title></titleStmt>
+      <titleStmt><title>PWG German edition graph (PWG/PW/SCH/PWKVN)</title></titleStmt>
       <publicationStmt>
         <availability status="free"><licence target="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0, the terms of the Cologne digital edition</licence></availability>
         <date when="2026-07-26"/>
@@ -11,7 +11,6 @@
       <sourceDesc>
         <p>German edition text from the Cologne PWG family; structural layers derived by RussianTranslation/src (H1624 G1-G6).</p>
         <listBibl>
-          <bibl xml:id="edition-nws" ana="project">NWS — Nachtragswörterbuch (Cologne working layer)</bibl>
           <bibl xml:id="edition-pw" ana="pd">PW — Böhtlingk, kürzere Fassung (1879–1889)</bibl>
           <bibl xml:id="edition-pwg" ana="pd">PWG — Böhtlingk-Roth, Sanskrit-Wörterbuch (1855–1875)</bibl>
           <bibl xml:id="edition-pwkvn" ana="pd">PWKVN — Nachträge to the kürzere Fassung</bibl>
@@ -36,14 +35,13 @@
         <gloss xml:lang="de">geniessen</gloss>
         <gloss xml:lang="de">geniessen, theilhaftig werden, theilnehmen an</gloss>
         <gloss xml:lang="de">durchlaufen</gloss>
-        <gloss xml:lang="en" type="sourceGloss" subtype="english_content">geniessen, theilhaftig werden, theilnehmen an</gloss>
         <gramGrp>
           <gram type="government" subtype="paren-single" norm="acc">(Acc.)</gram>
         </gramGrp>
         <cit type="example" xml:lang="sa-Latn-x-slp1"><quote>anu</quote></cit>
-        <xr type="editionRel" subtype="restate">
+        <xr type="editionRel" subtype="restate_unplaced">
           <ref target="#entry-Buj-h0">abridging</ref>
-          <note type="relEvidence">PW abridging restatement; sense_tag='PW3-anu'</note>
+          <note type="relEvidence">PW abridging restatement; sense_tag='PW3-anu'; no identified PWG target (no_target_marker)</note>
         </xr>
       </sense>
       <sense xml:id="sense-Buj-h0-pw-PW3-sam-desid" n="PW3-sam-desid" source="#edition-pw">
@@ -54,14 +52,14 @@
         <cit type="example" xml:lang="sa-Latn-x-slp1"><quote>Buj</quote></cit>
         <cit type="example" xml:lang="sa-Latn-x-slp1"><quote>upa</quote></cit>
         <cit type="citation">
-          <bibl corresp="#bibl-020" ana="bib">
+          <bibl corresp="#bibl-020" ana="orphan">
             <abbr type="siglum">HEM. PAR</abbr>
             <biblScope unit="locus">1,380</biblScope>
           </bibl>
         </cit>
-        <xr type="editionRel" subtype="restate">
+        <xr type="editionRel" subtype="restate_unplaced">
           <ref target="#entry-Buj-h0">abridging</ref>
-          <note type="relEvidence">PW abridging restatement; sense_tag='PW3-sam-desid'</note>
+          <note type="relEvidence">PW abridging restatement; sense_tag='PW3-sam-desid'; no identified PWG target (no_target_marker)</note>
         </xr>
       </sense>
       <sense xml:id="sense-Buj-h0-pwkvn-upa-desid" n="upa-desid" source="#edition-pwkvn">
@@ -72,7 +70,7 @@
         <cit type="example" xml:lang="sa-Latn-x-slp1"><quote>Buj</quote></cit>
         <cit type="example" xml:lang="sa-Latn-x-slp1"><quote>upa</quote></cit>
         <cit type="citation">
-          <bibl corresp="#bibl-020" ana="bib">
+          <bibl corresp="#bibl-020" ana="orphan">
             <abbr type="siglum">HEM. PAR</abbr>
             <biblScope unit="locus">1,380</biblScope>
           </bibl>
@@ -100,20 +98,20 @@
         <cit type="example" xml:lang="sa-Latn-x-slp1"><quote>hA Dik</quote></cit>
         <cit type="example" xml:lang="sa-Latn-x-slp1"><quote>hA hanta hanta</quote></cit>
         <cit type="citation">
-          <bibl corresp="#bibl-004" ana="bib">
+          <bibl corresp="#bibl-004" ana="orphan">
             <abbr type="siglum">Chr</abbr>
             <biblScope unit="locus">227,7</biblScope>
           </bibl>
         </cit>
         <cit type="citation">
-          <bibl corresp="#bibl-023" ana="bib">
+          <bibl corresp="#bibl-023" ana="orphan">
             <abbr type="siglum">KĀD</abbr>
             <biblScope unit="locus">2,122,1 (149,18)</biblScope>
           </bibl>
         </cit>
-        <xr type="editionRel" subtype="restate">
+        <xr type="editionRel" subtype="restate_unplaced">
           <ref target="#entry-hA-h0">abridging</ref>
-          <note type="relEvidence">PW abridging restatement; sense_tag='1'</note>
+          <note type="relEvidence">PW abridging restatement; sense_tag='1'; no identified PWG target (not_found)</note>
         </xr>
       </sense>
     </entry>
@@ -140,19 +138,19 @@
           </bibl>
         </cit>
         <cit type="citation">
-          <bibl corresp="#bibl-027" ana="bib">
+          <bibl corresp="#bibl-027" ana="orphan">
             <abbr type="siglum">LĀṬY</abbr>
             <biblScope unit="locus">8,8,41.</biblScope>
           </bibl>
         </cit>
         <cit type="citation">
-          <bibl corresp="#bibl-040" ana="bib">
+          <bibl corresp="#bibl-040" ana="orphan">
             <abbr type="siglum">ĪŚOP</abbr>
             <biblScope unit="locus">2.</biblScope>
           </bibl>
         </cit>
         <cit type="citation">
-          <bibl corresp="#bibl-034" ana="bib">
+          <bibl corresp="#bibl-034" ana="orphan">
             <abbr type="siglum">PRAB</abbr>
             <biblScope unit="locus">108,7.</biblScope>
           </bibl>
@@ -230,30 +228,6 @@
           </bibl>
         </cit>
       </sense>
-      <sense xml:id="sense-jIv-h0-nws-NWS-1" n="NWS-1" source="#edition-nws">
-        <def xml:lang="de">[Ved , unsp] leben. [ śatám śarádas : hundert Herbste (Jahre) hindurch leben. ] Kaus: lebendig machen, beleben</def>
-        <cit type="example" xml:lang="sa-Latn-x-slp1"><quote>jīv</quote></cit>
-        <xr type="editionRel" subtype="nws_at_sense">
-          <ref target="#entry-jIv-h0">additive</ref>
-          <note type="relEvidence">NWS additive at PWG sense *new; sense_tag='NWS-1'</note>
-        </xr>
-      </sense>
-      <sense xml:id="sense-jIv-h0-nws-NWS-3" n="NWS-3" source="#edition-nws">
-        <def xml:lang="de">[Jin , unsp] + upa : leben von (Akk), das Leben bewahren oder bestehen durch. Ved , unsp</def>
-        <cit type="example" xml:lang="sa-Latn-x-slp1"><quote>„ jīvāpaya “.</quote></cit>
-        <xr type="editionRel" subtype="nws_at_sense">
-          <ref target="#entry-jIv-h0">additive</ref>
-          <note type="relEvidence">NWS additive at PWG sense *new; sense_tag='NWS-3'</note>
-        </xr>
-      </sense>
-      <sense xml:id="sense-jIv-h0-nws-NWS-4" n="NWS-4" source="#edition-nws">
-        <def xml:lang="de">[Śā , Ling (s.v. jīv )] jīvamāna Śā , Ling &gt; habituated to live. BhāṣāVṛ 3.2,129 . Renou 1953 ( : 11 (s.v. jīv )</def>
-        <cit type="example" xml:lang="sa-Latn-x-slp1"><quote>+ pratyud ( pratyujjīvyate ): resuscitates (said fig. of a suffix which had been abolished by a previous rule). DurghVṛ 1.2,48 .</quote></cit>
-        <xr type="editionRel" subtype="foreign_fragment">
-          <ref target="#entry-jIv-h0">additive</ref>
-          <note type="relEvidence">NWS fragment in EN (heuristic); sense_tag='NWS-4'</note>
-        </xr>
-      </sense>
       <sense xml:id="sense-jIv-h0-pw-sam-1" n="sam-1" source="#edition-pw">
         <def xml:lang="de">seinen Lebensunterhalt haben; leben von, bestehen durch, erhalten werden von, Nutzen ziehen aus, benutzen, gebrauchen; in Abhängigkeit vom wegen</def>
         <gloss xml:lang="de">seinen Lebensunterhalt haben</gloss>
@@ -267,7 +241,7 @@
         <cit type="example" xml:lang="sa-Latn-x-slp1"><quote>upa</quote></cit>
         <cit type="example" xml:lang="sa-Latn-x-slp1"><quote>upajIvya</quote></cit>
         <cit type="citation">
-          <bibl corresp="#bibl-008" ana="bib">
+          <bibl corresp="#bibl-008" ana="orphan">
             <abbr type="siglum">Chr</abbr>
             <biblScope unit="locus">33,7</biblScope>
           </bibl>
@@ -284,9 +258,9 @@
             <biblScope unit="locus">9,4,6. 10,1,11. 2,14</biblScope>
           </bibl>
         </cit>
-        <xr type="editionRel" subtype="restate">
+        <xr type="editionRel" subtype="restate_unplaced">
           <ref target="#entry-jIv-h0">abridging</ref>
-          <note type="relEvidence">PW abridging restatement; sense_tag='sam- 1'</note>
+          <note type="relEvidence">PW abridging restatement; sense_tag='sam- 1'; no identified PWG target (no_target_marker)</note>
         </xr>
       </sense>
       <sense xml:id="sense-jIv-h0-pwkvn-abhi" n="abhi" source="#edition-pwkvn">
@@ -302,9 +276,9 @@
             <biblScope unit="locus">3,34,19</biblScope>
           </bibl>
         </cit>
-        <xr type="editionRel" subtype="a2a">
+        <xr type="editionRel" subtype="a2a_unplaced">
           <ref target="#entry-jIv-h0">additive</ref>
-          <note type="relEvidence">PWKVN Nachtraege-to-Nachtraege (a2a); sense_tag='abhi-'</note>
+          <note type="relEvidence">PWKVN Nachtraege-to-Nachtraege (a2a); sense_tag='abhi-'; no identified PWG target (no_target_marker)</note>
         </xr>
       </sense>
       <sense xml:id="sense-jIv-h0-sch-adhi-caus" n="adhi-caus" source="#edition-sch">
@@ -347,9 +321,9 @@
             <biblScope unit="locus">20,19</biblScope>
           </bibl>
         </cit>
-        <xr type="editionRel" subtype="a2a">
+        <xr type="editionRel" subtype="a2a_unplaced">
           <ref target="#entry-jYA-h0">additive</ref>
-          <note type="relEvidence">PWKVN Nachtraege-to-Nachtraege (a2a); sense_tag='2'</note>
+          <note type="relEvidence">PWKVN Nachtraege-to-Nachtraege (a2a); sense_tag='2'; no identified PWG target (not_found)</note>
         </xr>
       </sense>
     </entry>
@@ -364,20 +338,20 @@
         <cit type="example" xml:lang="sa-Latn-x-slp1"><quote>rakz</quote></cit>
         <cit type="example" xml:lang="sa-Latn-x-slp1"><quote>samanu</quote></cit>
         <cit type="citation">
-          <bibl corresp="#bibl-015" ana="bib">
+          <bibl corresp="#bibl-015" ana="orphan">
             <abbr type="siglum">DIVYĀVAD</abbr>
             <biblScope unit="locus">104,13</biblScope>
           </bibl>
         </cit>
         <cit type="citation">
-          <bibl corresp="#bibl-001" ana="bib">
+          <bibl corresp="#bibl-001" ana="orphan">
             <abbr type="siglum">DIVYĀVAD</abbr>
             <biblScope unit="locus">105,18</biblScope>
           </bibl>
         </cit>
-        <xr type="editionRel" subtype="a2a">
+        <xr type="editionRel" subtype="a2a_unplaced">
           <ref target="#entry-rakz-h0">additive</ref>
-          <note type="relEvidence">PWKVN Nachtraege-to-Nachtraege (a2a); sense_tag='samanu'</note>
+          <note type="relEvidence">PWKVN Nachtraege-to-Nachtraege (a2a); sense_tag='samanu'; no identified PWG target (no_target_marker)</note>
         </xr>
       </sense>
     </entry>
@@ -405,32 +379,32 @@
         </gramGrp>
         <cit type="example" xml:lang="sa-Latn-x-slp1"><quote>pravrajita</quote></cit>
         <cit type="citation">
-          <bibl corresp="#bibl-005" ana="bib">
+          <bibl corresp="#bibl-005" ana="orphan">
             <abbr type="siglum">Chr</abbr>
             <biblScope unit="locus">233,24</biblScope>
           </bibl>
         </cit>
         <cit type="citation">
-          <bibl corresp="#bibl-007" ana="bib">
+          <bibl corresp="#bibl-007" ana="orphan">
             <abbr type="siglum">Chr</abbr>
             <biblScope unit="locus">25</biblScope>
           </bibl>
         </cit>
         <cit type="citation">
-          <bibl corresp="#bibl-011" ana="bib">
+          <bibl corresp="#bibl-011" ana="orphan">
             <abbr type="siglum">BAUDH</abbr>
             <biblScope unit="locus">1,12</biblScope>
           </bibl>
         </cit>
         <cit type="citation">
-          <bibl corresp="#bibl-006" ana="bib">
+          <bibl corresp="#bibl-006" ana="orphan">
             <abbr type="siglum">Chr</abbr>
             <biblScope unit="locus">233,25</biblScope>
           </bibl>
         </cit>
-        <xr type="editionRel" subtype="restate">
+        <xr type="editionRel" subtype="restate_unplaced">
           <ref target="#entry-vraj-h0">abridging</ref>
-          <note type="relEvidence">PW abridging restatement; sense_tag='PW-pra-1'</note>
+          <note type="relEvidence">PW abridging restatement; sense_tag='PW-pra-1'; no identified PWG target (no_target_marker)</note>
         </xr>
       </sense>
       <sense xml:id="sense-vraj-h0-pwkvn-anupra-VI" n="anupra-VI" source="#edition-pwkvn">
@@ -438,7 +412,7 @@
         <gloss xml:lang="de">nach einem Andern das häusliche Leben aufgeben um ein asketisches zu beginnen</gloss>
         <cit type="example" xml:lang="sa-Latn-x-slp1"><quote>anupra</quote></cit>
         <cit type="citation">
-          <bibl corresp="#bibl-016" ana="bib">
+          <bibl corresp="#bibl-016" ana="orphan">
             <abbr type="siglum">DIVYĀVAD</abbr>
             <biblScope unit="locus">61,17</biblScope>
           </bibl>
@@ -455,9 +429,9 @@
             <biblScope unit="locus">21</biblScope>
           </bibl>
         </cit>
-        <xr type="editionRel" subtype="a2a">
+        <xr type="editionRel" subtype="a2a_unplaced">
           <ref target="#entry-vraj-h0">additive</ref>
-          <note type="relEvidence">PWKVN Nachtraege-to-Nachtraege (a2a); sense_tag='anupra-VI'</note>
+          <note type="relEvidence">PWKVN Nachtraege-to-Nachtraege (a2a); sense_tag='anupra-VI'; no identified PWG target (no_target_marker)</note>
         </xr>
       </sense>
       <sense xml:id="sense-vraj-h0-sch-SCH-anupra" n="SCH-anupra" source="#edition-sch">
@@ -529,7 +503,7 @@
           </bibl>
         </cit>
         <cit type="citation">
-          <bibl corresp="#bibl-028" ana="bib">
+          <bibl corresp="#bibl-028" ana="orphan">
             <abbr type="siglum">MAITRYUP</abbr>
             <biblScope unit="locus">6,9.</biblScope>
           </bibl>
@@ -550,9 +524,9 @@
           <gram type="government" subtype="paren-single" norm="instr">(Instr.)</gram>
           <gram type="government" subtype="paren-single" norm="instr">(Instr.)</gram>
         </gramGrp>
-        <xr type="editionRel" subtype="restate">
+        <xr type="editionRel" subtype="restate_unplaced">
           <ref target="#entry-yaj-h0">abridging</ref>
-          <note type="relEvidence">PW abridging restatement; sense_tag='Kaus-2'</note>
+          <note type="relEvidence">PW abridging restatement; sense_tag='Kaus-2'; no identified PWG target (no_target_marker)</note>
         </xr>
       </sense>
     </entry>
@@ -560,46 +534,46 @@
   <back>
     <div type="bibliography">
       <listBibl xml:id="cited-works">
-        <bibl xml:id="bibl-001" ana="bib"><abbr type="siglum">DIVYĀVAD</abbr><title>DIVYĀVADĀNA ? [Cologne Addition]</title></bibl>
+        <bibl xml:id="bibl-001" ana="orphan"><abbr type="siglum">DIVYĀVAD</abbr></bibl>
         <bibl xml:id="bibl-002" ana="map"><abbr type="siglum">MBH</abbr><title>Mahābhārata</title><note type="renouStratum">III</note></bibl>
         <bibl xml:id="bibl-003" ana="orphan"><abbr type="siglum">JĀTAKAM</abbr></bibl>
-        <bibl xml:id="bibl-004" ana="bib"><abbr type="siglum">Chr</abbr><title>? [Cologne Addition]</title></bibl>
-        <bibl xml:id="bibl-005" ana="bib"><abbr type="siglum">Chr</abbr><title>? [Cologne Addition]</title></bibl>
-        <bibl xml:id="bibl-006" ana="bib"><abbr type="siglum">Chr</abbr><title>? [Cologne Addition]</title></bibl>
-        <bibl xml:id="bibl-007" ana="bib"><abbr type="siglum">Chr</abbr><title>? [Cologne Addition]</title></bibl>
-        <bibl xml:id="bibl-008" ana="bib"><abbr type="siglum">Chr</abbr><title>? [Cologne Addition]</title></bibl>
+        <bibl xml:id="bibl-004" ana="orphan"><abbr type="siglum">Chr</abbr></bibl>
+        <bibl xml:id="bibl-005" ana="orphan"><abbr type="siglum">Chr</abbr></bibl>
+        <bibl xml:id="bibl-006" ana="orphan"><abbr type="siglum">Chr</abbr></bibl>
+        <bibl xml:id="bibl-007" ana="orphan"><abbr type="siglum">Chr</abbr></bibl>
+        <bibl xml:id="bibl-008" ana="orphan"><abbr type="siglum">Chr</abbr></bibl>
         <bibl xml:id="bibl-009" ana="map"><abbr type="siglum">AV</abbr><title>Atharvaveda</title><note type="renouStratum">I</note></bibl>
         <bibl xml:id="bibl-010" ana="map"><abbr type="siglum">AV</abbr><title>Atharvaveda</title><note type="renouStratum">I</note></bibl>
-        <bibl xml:id="bibl-011" ana="bib"><abbr type="siglum">BAUDH</abbr><title>BAUDHĀYANA</title></bibl>
+        <bibl xml:id="bibl-011" ana="orphan"><abbr type="siglum">BAUDH</abbr></bibl>
         <bibl xml:id="bibl-012" ana="map"><abbr type="siglum">BHAG</abbr><title>Bhagavadgītā</title><note type="renouStratum">III</note></bibl>
         <bibl xml:id="bibl-013" ana="map"><abbr type="siglum">BHĀG. P</abbr><title>Bhāgavata-Purāṇa</title><note type="renouStratum">III</note></bibl>
         <bibl xml:id="bibl-014" ana="orphan"><abbr type="siglum">Comm. zu NYĀYAM</abbr></bibl>
-        <bibl xml:id="bibl-015" ana="bib"><abbr type="siglum">DIVYĀVAD</abbr><title>DIVYĀVADĀNA ? [Cologne Addition]</title></bibl>
-        <bibl xml:id="bibl-016" ana="bib"><abbr type="siglum">DIVYĀVAD</abbr><title>DIVYĀVADĀNA ? [Cologne Addition]</title></bibl>
+        <bibl xml:id="bibl-015" ana="orphan"><abbr type="siglum">DIVYĀVAD</abbr></bibl>
+        <bibl xml:id="bibl-016" ana="orphan"><abbr type="siglum">DIVYĀVAD</abbr></bibl>
         <bibl xml:id="bibl-017" ana="orphan"><abbr type="siglum">Dharmaśarm</abbr></bibl>
         <bibl xml:id="bibl-018" ana="orphan"><abbr type="siglum">Divyāvad</abbr></bibl>
         <bibl xml:id="bibl-019" ana="orphan"><abbr type="siglum">Divyāvad</abbr></bibl>
-        <bibl xml:id="bibl-020" ana="bib"><abbr type="siglum">HEM. PAR</abbr><title>HEMACANDRA ? [Cologne Addition]</title></bibl>
+        <bibl xml:id="bibl-020" ana="orphan"><abbr type="siglum">HEM. PAR</abbr></bibl>
         <bibl xml:id="bibl-021" ana="orphan"><abbr type="siglum">JĀTAKAM</abbr></bibl>
         <bibl xml:id="bibl-022" ana="orphan"><abbr type="siglum">Jātakam</abbr></bibl>
-        <bibl xml:id="bibl-023" ana="bib"><abbr type="siglum">KĀD</abbr><title>? [Cologne Addition]</title></bibl>
+        <bibl xml:id="bibl-023" ana="orphan"><abbr type="siglum">KĀD</abbr></bibl>
         <bibl xml:id="bibl-024" ana="map"><abbr type="siglum">KĀTY. ŚR</abbr><title>Kātyāyana-Śrautasūtra</title><note type="renouStratum">I</note></bibl>
         <bibl xml:id="bibl-025" ana="orphan"><abbr type="siglum">Kaus</abbr></bibl>
         <bibl xml:id="bibl-026" ana="orphan"><abbr type="siglum">Kaus</abbr></bibl>
-        <bibl xml:id="bibl-027" ana="bib"><abbr type="siglum">LĀṬY</abbr><title>LĀṬYĀYANA'S SŪTRA zum SV</title></bibl>
-        <bibl xml:id="bibl-028" ana="bib"><abbr type="siglum">MAITRYUP</abbr><title>? [Cologne Addition]</title></bibl>
+        <bibl xml:id="bibl-027" ana="orphan"><abbr type="siglum">LĀṬY</abbr></bibl>
+        <bibl xml:id="bibl-028" ana="orphan"><abbr type="siglum">MAITRYUP</abbr></bibl>
         <bibl xml:id="bibl-029" ana="map"><abbr type="siglum">MBH</abbr><title>Mahābhārata</title><note type="renouStratum">III</note></bibl>
         <bibl xml:id="bibl-030" ana="map"><abbr type="siglum">MBH</abbr><title>Mahābhārata</title><note type="renouStratum">III</note></bibl>
         <bibl xml:id="bibl-031" ana="map"><abbr type="siglum">MBH</abbr><title>Mahābhārata</title><note type="renouStratum">III</note></bibl>
         <bibl xml:id="bibl-032" ana="map"><abbr type="siglum">MBH</abbr><title>Mahābhārata</title><note type="renouStratum">III</note></bibl>
         <bibl xml:id="bibl-033" ana="map"><abbr type="siglum">M</abbr><title>Manusmṛti</title><note type="renouStratum">III</note></bibl>
-        <bibl xml:id="bibl-034" ana="bib"><abbr type="siglum">PRAB</abbr><title>PRABODHACANDRODAYA, ed</title></bibl>
+        <bibl xml:id="bibl-034" ana="orphan"><abbr type="siglum">PRAB</abbr></bibl>
         <bibl xml:id="bibl-035" ana="map"><abbr type="siglum">R</abbr><title>Rāmāyaṇa</title><note type="renouStratum">III</note></bibl>
         <bibl xml:id="bibl-036" ana="map"><abbr type="siglum">R. ed. Bomb</abbr><title>Rāmāyaṇa</title><note type="renouStratum">III</note></bibl>
         <bibl xml:id="bibl-037" ana="map"><abbr type="siglum">Spr</abbr><title>Indische Sprüche (gnomic anthology)</title><note type="renouStratum">IV</note></bibl>
         <bibl xml:id="bibl-038" ana="map"><abbr type="siglum">TS</abbr><title>Taittirīya-Saṃhitā</title><note type="renouStratum">I</note></bibl>
         <bibl xml:id="bibl-039" ana="orphan"><abbr type="siglum">VAJRACCH</abbr></bibl>
-        <bibl xml:id="bibl-040" ana="bib"><abbr type="siglum">ĪŚOP</abbr><title>ĪŚOPANIṢAD in der Bibliotheca indica</title></bibl>
+        <bibl xml:id="bibl-040" ana="orphan"><abbr type="siglum">ĪŚOP</abbr></bibl>
         <bibl xml:id="bibl-041" ana="map"><abbr type="siglum">ṚV</abbr><title>Ṛgveda</title><note type="renouStratum">I</note></bibl>
       </listBibl>
     </div>

@@ -6,7 +6,7 @@ The **German** side of the PWG edition graph, serialized for FAIR reuse. Where
 ``assembled_cards.jsonl`` and carries only gloss + citation + Renou stratum,
 this profile exports the *edition graph* built by H1624 G1–G6 — one entry per
 (key1, homonym) whose senses come from several **editions** (PWG, PW, SCH,
-PWKVN, NWS), each sense carrying the five structured DE layers:
+PWKVN), each sense carrying the five structured DE layers:
 
   =====================  =========================  ==============================
   layer (H1624)          producer module            carried as
@@ -31,6 +31,9 @@ German-bearing fields contain Cyrillic is **quarantined**, not emitted: the stor
 has real RU-into-DE contamination (11 ``de`` rows / 110 ``sense_tag`` rows as of
 26-07-2026 — see FINDINGS), and a corrupted German source must never reach a
 public artifact.
+
+**Withheld layer.** Senses of the Halle Nachtragswörterbuch (NWS) are left out:
+it states no licence. See :func:`is_withheld`.
 
   python export_de_edition.py --selftest
   python export_de_edition.py export --out-dir release/fixture/de_edition
@@ -89,16 +92,25 @@ CYRILLIC = re.compile('[Ѐ-ӿ]')
 #: rather than one per character.
 CYRILLIC_RUN = re.compile('[Ѐ-ӿ]+(?:[\\s‐-―-]+[Ѐ-ӿ]+)*')
 
-#: Edition layer -> human label + licence posture. PWG/PW/SCH/PWKVN are the
-#: 19th–early-20th-c. German editions (public domain); NWS is the Cologne
-#: Nachtragswörterbuch working layer.
+#: Edition layer -> human label + licence posture of the PRINT (public domain).
+#: The digital text is Cologne's, CC BY-NC-SA 3.0 (PWKVN: CC BY 4.0).
 LAYERS = {
     'pwg':   ('PWG — Böhtlingk-Roth, Sanskrit-Wörterbuch (1855–1875)', 'pd'),
     'pw':    ('PW — Böhtlingk, kürzere Fassung (1879–1889)', 'pd'),
     'sch':   ('SCH — Schmidt, Nachträge (1928)', 'pd'),
     'pwkvn': ('PWKVN — Nachträge to the kürzere Fassung', 'pd'),
-    'nws':   ('NWS — Nachtragswörterbuch (Cologne working layer)', 'project'),
 }
+
+#: The Halle Nachtragswörterbuch (nws.uzi.uni-halle.de) states no licence.
+WITHHELD_LAYER = 'nws'
+
+
+def is_withheld(row: dict) -> bool:
+    """True for a Halle NWS sense. The layer field alone is not enough: the
+    store files some of them (112 in v1.0.0) under ``pwg`` with an ``NWS-n``
+    sense tag."""
+    return (row.get('layer') == WITHHELD_LAYER
+            or WITHHELD_LAYER in str(row.get('sense_tag') or '').lower())
 
 #: case slug -> lexinfo individual (OntoLex side) / TEI @norm value.
 LEXINFO_CASE = {
@@ -308,7 +320,7 @@ def group_entries(rows) -> list[dict]:
 def _ttl_vocab(f, R, args):
     f.write('# --- DE edition lexicon (H1629) ------------------------------\n')
     f.write('%s a lime:Lexicon ;\n' % R('lexicon/pwg-de-edition'))
-    f.write('  rdfs:label "PWG German edition graph (PWG/PW/SCH/PWKVN/NWS)"@en ;\n')
+    f.write('  rdfs:label "PWG German edition graph (PWG/PW/SCH/PWKVN)"@en ;\n')
     f.write('  dct:language "de" ; lime:language "de" ;\n')
     f.write('  dct:source <https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/> ;\n')
     f.write('  dct:license <https://creativecommons.org/licenses/by-nc-sa/3.0/> ;\n')
@@ -593,7 +605,7 @@ def emit_tei(entries, args) -> str:
            '<TEI xmlns="http://www.tei-c.org/ns/1.0">',
            '  <teiHeader>',
            '    <fileDesc>',
-           '      <titleStmt><title>PWG German edition graph (PWG/PW/SCH/PWKVN/NWS)</title></titleStmt>',
+           '      <titleStmt><title>PWG German edition graph (PWG/PW/SCH/PWKVN)</title></titleStmt>',
            '      <publicationStmt>',
            '        <availability status="free"><licence '
            'target="https://creativecommons.org/licenses/by-nc-sa/3.0/">'
@@ -655,7 +667,8 @@ def emit_tei(entries, args) -> str:
 # Driver
 # --------------------------------------------------------------------------- #
 def build(args):
-    rows_in = list(iter_rows(args.rows, limit=args.limit, keys=args.keyset))
+    rows_all = list(iter_rows(args.rows, limit=args.limit, keys=args.keyset))
+    rows_in = [r for r in rows_all if not is_withheld(r)]
     clean, quarantined, sanitized = [], [], []
     for r in rows_in:
         bad = de_impurity(r)
@@ -702,6 +715,7 @@ def build(args):
         'source_rows': len(rows_in),
         'exported_rows': sum(len(e['senses']) for e in entries),
         'entries': len(entries),
+        'withheld': {'layer': WITHHELD_LAYER, 'rows': len(rows_all) - len(rows_in)},
         'quarantined_rows': len(quarantined),
         'quarantined': quarantined,
         'sanitized_tag_rows': len(sanitized),
@@ -848,6 +862,14 @@ def selftest():
     # and every edition layer must be represented
     check(set(manifest['layer_rows']) == set(LAYERS),
           'fixture edition layers: %r' % sorted(manifest['layer_rows']))
+
+    # Halle NWS rows are withheld, also when filed under another edition
+    check(manifest['withheld']['rows'] == 4,
+          'fixture must carry exactly 4 NWS guard rows (1 filed under pwg), got %r'
+          % manifest['withheld'])
+    for text, what in ((ttl, 'TTL'), (tei, 'TEI')):
+        check('nws' not in text.lower() and 'Prüfzeile' not in text,
+              'withheld NWS row leaked into the %s' % what)
 
     # quarantined rows are really absent from both artifacts; the sanitized-tag
     # row's German IS present (only its label was reduced to an ASCII skeleton)
