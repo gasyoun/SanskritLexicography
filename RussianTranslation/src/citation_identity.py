@@ -99,15 +99,42 @@ def _target(value, kind, origin):
     return kind != "dictionary-print" or value["L"] == origin["L"]
 
 
-def _https(value):
-    if not _str(value) or any(ord(c) <= 32 or ord(c) == 127 for c in value) or "\\" in value:
-        return False
+def _https_identity(value):
+    """Conservative HTTPS authority identity; preserve the exact URI suffix.
+
+    Accept ASCII DNS names (use canonical ASCII IDNA labels for international
+    names) and an optional literal default port. Host case and explicit :443
+    have the same authority; percent-encoded hosts, credentials, IP literals,
+    noncanonical ports and ambiguous authorities are not accepted. No DNS,
+    network resolution or path/query/fragment normalization is performed.
+    """
+    if (not _str(value) or value[:8].lower() != "https://"
+            or any(ord(c) <= 32 or ord(c) == 127 for c in value) or "\\" in value):
+        return None
     try:
         parts = urlsplit(value)
-        return (parts.scheme == "https" and bool(parts.hostname) and not parts.username
-                and not parts.password and parts.port in (None, 443))
-    except ValueError:
-        return False
+        authority = re.fullmatch(r"([A-Za-z0-9.-]+)(?::443)?", parts.netloc)
+        if not authority or parts.scheme != "https":
+            return None
+        host = authority.group(1).lower()
+        labels = host.split(".")
+        if (len(host) > 253 or len(labels) < 2 or not labels[-1][:1].isalpha()
+                or any(not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label)
+                       for label in labels)):
+            return None
+        for label in labels:
+            if label.startswith("xn--"):
+                raw = label.encode("ascii")
+                if raw.decode("idna").encode("idna") != raw:
+                    return None
+        # The original exact URI is still bound by its independent receipt.
+        return host, value[8 + len(parts.netloc):]
+    except (ValueError, UnicodeError):
+        return None
+
+
+def _https(value):
+    return _https_identity(value) is not None
 
 
 def _receipt(receipts, evidence_snapshots, stage, binding):
@@ -197,15 +224,22 @@ def _scan_metadata_conflict(scan_pages, page):
     Do not count such rows as duplicate target receipts; incompatible metadata
     anywhere on that identity does invalidate the scan, not verified text.
     """
+    canvas = _https_identity(page["canvas"])
+    manifest = _https_identity(page["manifest"])
     for candidate in scan_pages:
         if type(candidate) is not dict:
-            continue
-        same_canvas = candidate.get("canvas") == page["canvas"]
-        same_slot = (candidate.get("manifest") == page["manifest"]
-                     and candidate.get("page_index") == page["page_index"])
-        if (same_canvas or same_slot) and any(
-                type(candidate.get(k)) is not type(v) or candidate.get(k) != v
-                for k, v in page.items()):
+            return True  # Unknown page authority cannot establish disjointness.
+        other_canvas = _https_identity(candidate.get("canvas"))
+        other_manifest = _https_identity(candidate.get("manifest"))
+        if other_canvas is None or other_manifest is None:
+            # Invalid or noncanonical authority cannot establish disjointness.
+            return True
+        same_canvas = other_canvas == canvas
+        same_slot = (other_manifest == manifest and candidate.get("page_index") == page["page_index"])
+        if (same_canvas or same_slot) and (
+                other_canvas != canvas or other_manifest != manifest or any(
+                    type(candidate.get(k)) is not type(v) or candidate.get(k) != v
+                    for k, v in page.items() if k not in ("canvas", "manifest"))):
             return True
     return False
 
@@ -405,8 +439,11 @@ def resolve(candidate, *, selected_sources, snapshots, records, surfaces, scan_p
     if len(exact_pages) != 1:
         return finish("verified_text", "scan_page_binding", text_receipt)
     # An identical canvas/page identifier with conflicting metadata is not unique.
-    if sum(1 for p in pages if p.get("canvas") == scan["canvas"]
-           or (p.get("manifest") == scan["manifest"] and p.get("page_index") == scan["page_index"])) != 1:
+    canvas = _https_identity(scan["canvas"])
+    manifest = _https_identity(scan["manifest"])
+    if sum(1 for p in pages if _https_identity(p.get("canvas")) == canvas
+           or (_https_identity(p.get("manifest")) == manifest
+               and p.get("page_index") == scan["page_index"])) != 1:
         return finish("verified_text", "scan_page_ambiguous", text_receipt)
     if _scan_metadata_conflict(scan_pages, page):
         return finish("verified_text", "scan_page_ambiguous", text_receipt)

@@ -455,6 +455,102 @@ class CitationIdentity(unittest.TestCase):
                 ctx["records"].append(other)
                 self.result(c,ctx,"ambiguous","target_record_overlap",safe=True)
 
+    def test_malformed_https_authority_refused_for_text_and_scan(self):
+        for bad in ("https://%zz/", "https://fixture.invalid%2fother/",
+                    "https://fixture.invalid|other/", "https://fixture.invalid\u00a0/",
+                    "https://fixture.invalid<other/", "https://fixture.invalid^other/"):
+            with self.subTest(uri=bad):
+                c,ctx=fixture(); c["uri"]=bad; accepted(c,ctx)
+                self.result(c,ctx,"unavailable","invalid_uri",safe=True)
+            for field in ("manifest","canvas"):
+                with self.subTest(scan_field=field,uri=bad):
+                    c,ctx=fixture()
+                    scan=c["scan"]
+                    key=tuple(scan[k] for k in ("manifest","canvas","image_sha256"))
+                    img=ctx["image_snapshots"].pop(key)
+                    scan[field]=bad
+                    ctx["scan_pages"][0][field]=bad
+                    ctx["image_snapshots"][tuple(scan[k] for k in ("manifest","canvas","image_sha256"))]=img
+                    accepted(c,ctx)
+                    r=self.result(c,ctx,"verified_text","invalid_scan")
+                    self.assertIsNone(r["scan"])
+                    self.assertEqual(r["selector"],c["selector"])
+                    self.assertEqual(r["target"]["locator"],c["target"]["locator"])
+                    self.assertEqual(r["target"]["uri"],c["uri"])
+
+    def test_scan_authority_alias_conflicting_metadata_is_not_unique(self):
+        for change in ("canvas-percent","both-percent","case","default-port"):
+            with self.subTest(change=change):
+                c,ctx=fixture(); accepted(c,ctx)
+                page=copy.deepcopy(ctx["scan_pages"][0])
+                page["target"]["locator"]["line"]="4"
+                page["width"]+=1
+                if change=="canvas-percent":
+                    page["canvas"]=page["canvas"].replace("fixture.invalid","%66ixture.invalid")
+                    page["page_index"]+=1
+                else:
+                    host={"both-percent":"%66ixture.invalid","case":"FIXTURE.INVALID",
+                          "default-port":"fixture.invalid:443"}[change]
+                    for field in ("manifest","canvas"):
+                        page[field]=page[field].replace("fixture.invalid",host)
+                ctx["scan_pages"].append(page)
+                r=self.result(c,ctx,"verified_text","scan_page_ambiguous")
+                self.assertIsNone(r["scan"])
+                self.assertEqual(r["selector"],c["selector"])
+                self.assertEqual(r["target"]["locator"],c["target"]["locator"])
+                self.assertEqual(r["target"]["uri"],c["uri"])
+
+    def test_https_authority_policy_preserves_exact_safe_uri(self):
+        for uri in ("https://fixture.invalid/edition#p7","HTTPS://fixture.invalid/path",
+                    "https://fixture.invalid:443/a%20b?q=x#z",
+                    "https://fixture.invalid/path?literal=%3Cscript%3E",
+                    "https://fixture.invalid/é"):
+            with self.subTest(uri=uri):
+                c,ctx=fixture()
+                c["uri"]=uri
+                accepted(c,ctx,"text")
+                r=self.result(c,ctx,"verified_text","independent_scan_receipt_missing")
+                self.assertEqual(r["target"]["uri"],uri)
+                self.assertEqual(r["selector"],c["selector"])
+                self.assertIsNone(r["scan"])
+                c["uri"]="https://fixture.invalid/changed"
+                self.result(c,ctx,"proposed","independent_text_receipt_missing",safe=True)
+        for uri in ("https://@fixture.invalid/","https://%66ixture.invalid/",
+                    "https://fixture.invalid:0443/","https://0x7f000001/",
+                    "https://127.0.0.1/","https://fixture.invalid./"):
+            with self.subTest(uri=uri):
+                c,ctx=fixture()
+                c["uri"]=uri
+                accepted(c,ctx)
+                self.result(c,ctx,"unavailable","invalid_uri",safe=True)
+
+    def test_valid_authority_alias_identical_metadata_other_target_only(self):
+        for host in ("FIXTURE.INVALID","fixture.invalid:443"):
+            with self.subTest(host=host):
+                c,ctx=fixture(); accepted(c,ctx)
+                page=copy.deepcopy(ctx["scan_pages"][0])
+                page["target"]["locator"]["line"]="4"
+                for field in ("manifest","canvas"):
+                    page[field]=page[field].replace("fixture.invalid",host)
+                ctx["scan_pages"].append(page)
+                self.result(c,ctx,"verified_text_and_scan")
+                page["target"]=copy.deepcopy(c["target"])
+                r=self.result(c,ctx,"verified_text","scan_page_ambiguous")
+                self.assertIsNone(r["scan"])
+
+    def test_malformed_scan_roster_rows_preserve_only_verified_text(self):
+        for row in (None, [], "not a page", 7):
+            with self.subTest(row=row):
+                c,ctx=fixture(); accepted(c,ctx)
+                self.result(c,ctx,"verified_text_and_scan")
+                ctx["scan_pages"].append(row)
+                r=self.result(c,ctx,"verified_text","scan_page_ambiguous")
+                self.assertEqual(r["selector"],c["selector"])
+                self.assertEqual(r["target"]["locator"],c["target"]["locator"])
+                self.assertEqual(r["target"]["uri"],c["uri"])
+                self.assertIsNone(r["scan"])
+                self.assertIsNone(r["verification"]["scan_receipt"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
