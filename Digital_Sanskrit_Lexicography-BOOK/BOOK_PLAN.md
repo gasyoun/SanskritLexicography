@@ -1,6 +1,6 @@
 # How to Make the Brill Book — *Digital Sanskrit Lexicography*
 
-_Created: 06-07-2026 · Last updated: 09-11-2026_
+_Created: 06-07-2026 · Last updated: 25-12-2026_
 
 A build plan for a single-authored English monograph at Brill, drawn from work already
 committed across the `sanskrit-lexicon` / `gasyoun` GitHub repos, and coordinated with
@@ -217,7 +217,7 @@ The book's evidentiary base already exists as committed datasets. Highest-value 
 | 10/11 (A08/A50) | `<ls>` citation graph (csl-atlas) | 828,505 citations → 912 texts | flagship network figure |
 | 12 (A10) | [`MW-UNABSORBED-CENSUS-*.tsv` (SanskritLexicography)](https://github.com/gasyoun/SanskritLexicography/blob/master/HeadwordLists/MW-UNABSORBED-CENSUS-WIDENED-16-09-2026.md) | 571 vol-7 homonym-extensions unabsorbed; 8,406 new vol-7 headwords | Appendix A tables (ALL-LAYERS + POS-CLASS), cited from Ch. 12 §3.5 (MG 17-09-2026: chapter stays prose) |
 | 14 (A12) | `correction_events_release.csv` (csl-observatory) | 52,498 events × 43 dicts × 208 correctors (released snapshot, 2014-03-18 → 2026-05-30) | figure + appendix dataset |
-| — (data-hub) | [kosha data-v0.1.0](https://github.com/gasyoun/kosha/releases/tag/data-v0.1.0) | 7 datasets, ~718k rows, CC BY-SA | appendix manifest |
+| — (data-hub) | [kosha data-v0.6.1](https://github.com/gasyoun/kosha/releases/tag/data-v0.6.1) | 18 datasets built on Cologne dictionaries, CC BY-NC-SA 3.0, DOI 10.5281/zenodo.25627734 | appendix manifest |
 
 **Data blockers (the real critical path — see §9):**
 1. **No minted DOI anywhere.** `CITATION.cff` exists in only 4 repos; every DOI field is
