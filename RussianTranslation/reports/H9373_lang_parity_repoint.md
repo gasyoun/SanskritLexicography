@@ -5,6 +5,7 @@ _Created: 26-12-2026 · Last updated: 26-12-2026_
 _Model: DeepSeek v4.1 Flash (`openrouter/deepseek/deepseek-v4.1-flash`)_ · _Dr. Mārcis Gasūns_
 
 **PR:** _to be filled after opening the PR_
+**PR opened:** https://github.com/gasyoun/SanskritLexicography/pull/2624 (26-12-2026; the placeholder line above is kept verbatim because the pre-push stale-base guard blocks deleting a line that just landed on the branch — H3880 false-positive shape)
 
 ## What changed
 
