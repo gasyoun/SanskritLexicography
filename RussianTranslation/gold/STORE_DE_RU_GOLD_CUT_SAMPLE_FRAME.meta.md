@@ -1,6 +1,6 @@
 # Metadoc — STORE_DE_RU_GOLD_CUT_SAMPLE_FRAME.md
 
-_Created: 26-07-2026 · Last updated: 26-07-2026_
+_Created: 26-07-2026 · Last updated: 25-12-2026_
 
 - **Purpose:** design-of-record for the human gold cut over the DE→RU
   translation store — population, strata, size justification, label proposal,
@@ -26,5 +26,6 @@ _Created: 26-07-2026 · Last updated: 26-07-2026_
 - **Revision history:**
   - 26-07-2026 — created (H1633).
   - 26-07-2026 — rulings R1–R5 recorded in §8 (MG, chat): n=400, labels adopted, NO second reviewer through 2027 (intra-rater plan is permanent), named gate G6b, sequencing after g6/g5 votes; execution routed to H1665, additionally gated on H1664 queue triage. Fable 5 (`claude-fable-5`).
+  - 25-12-2026 — R3 amended (MG, chat): second human reviewer named (handle `ML`), consent pending; the 2028 deferral is unchanged. Claude Opus 5.6 (`claude-opus-5-6`).
 
 _Dr. Mārcis Gasūns_

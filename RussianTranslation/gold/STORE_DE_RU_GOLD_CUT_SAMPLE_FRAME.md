@@ -1,6 +1,6 @@
 # Store DE→RU gold cut — stratified sample frame (design RATIFIED, execution gated)
 
-_Created: 26-07-2026 · Last updated: 26-07-2026_
+_Created: 26-07-2026 · Last updated: 25-12-2026_
 
 Designed by Fable 5 (`claude-fable-5`) under
 [H1633](https://github.com/gasyoun/Uprava/blob/main/handoffs/H1633-Fable_SanskritLexicography_pwg-human-gold-cut-methods-packet_25.07.26.md)
@@ -123,6 +123,14 @@ Precision = good / n; `partial` never silently folded into either side.
 
 ## 6. Annotation and the κ plan — no invented numbers
 
+> **R3 amended 25-12-2026 (MG).** A second human reviewer has now been named (handle
+> `ML`; the invitation and the reviewer's consent are pending). When that reviewer's
+> labels exist, the agreement figure is **inter-annotator** κ over rows both people
+> labelled independently, reported beside the intra-rater figure and never merged with
+> it. The hard rule below still holds: every κ cell stays `—` until labels are ingested.
+> Everything under R3 below is the 26-07-2026 text. The amendment does not schedule the
+> cut: execution was deferred to 2028 on 05-09-2026 and that ruling was not reopened.
+
 **Ruled R3 (MG, 26-07-2026): there is NO second human reviewer — not in 2026
 and not in 2027.** The former "if a second reviewer exists" tier is removed as
 a plan, not merely deferred; the agreement design is single-annotator by
@@ -171,7 +179,7 @@ which owns gate arithmetic.
 |---|---|---|
 | R1 | final n | **400** (15-row stratum floor stands) |
 | R2 | label vocabulary (§5) | **adopted as proposed** — the six DE→RU labels are the G6b instrument (D6-style ruling) |
-| R3 | double-review staffing | **no second reviewer — «not even in 2027»**; intra-rater test–retest is the permanent agreement plan (§6) |
+| R3 | double-review staffing | **no second reviewer — «not even in 2027»**; intra-rater test–retest is the permanent agreement plan (§6). **Amended 25-12-2026: second reviewer named (`ML`), consent pending — see §6** |
 | R4 | named gate | **yes — G6b** in HUMAN_REVIEW_MINIMIZATION.md |
 | R5 | sequencing | **after** the g6 starter + g5 batch1v3 votes are exported and applied |
 

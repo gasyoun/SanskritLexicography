@@ -1,326 +1,326 @@
-{"id": 0, "human_label": "correct"}
-{"id": 0, "human_label": "correct"}
-{"id": 0, "human_label": "partial"}
-{"id": 1, "human_label": "correct"}
-{"id": 1, "human_label": "correct"}
-{"id": 1, "human_label": "correct"}
-{"id": 2, "human_label": "wrong-sense"}
-{"id": 2, "human_label": "wrong-sense"}
-{"id": 2, "human_label": "wrong-sense"}
-{"id": 3, "human_label": "partial"}
-{"id": 3, "human_label": "correct"}
-{"id": 3, "human_label": "correct"}
-{"id": 4, "human_label": "correct"}
-{"id": 4, "human_label": "correct"}
-{"id": 4, "human_label": "correct"}
-{"id": 5, "human_label": "correct"}
-{"id": 5, "human_label": "correct"}
-{"id": 5, "human_label": "partial"}
-{"id": 6, "human_label": "correct"}
-{"id": 6, "human_label": "correct"}
-{"id": 6, "human_label": "correct"}
-{"id": 7, "human_label": "correct"}
-{"id": 7, "human_label": "correct"}
-{"id": 7, "human_label": "correct"}
-{"id": 8, "human_label": "correct"}
-{"id": 8, "human_label": "correct"}
-{"id": 8, "human_label": "correct"}
-{"id": 9, "human_label": "correct"}
-{"id": 9, "human_label": "correct"}
-{"id": 9, "human_label": "correct"}
-{"id": 10, "human_label": "correct"}
-{"id": 10, "human_label": "correct"}
-{"id": 10, "human_label": "correct"}
-{"id": 11, "human_label": "correct"}
-{"id": 11, "human_label": "correct"}
-{"id": 11, "human_label": "correct"}
-{"id": 12, "human_label": "correct"}
-{"id": 12, "human_label": "correct"}
-{"id": 12, "human_label": "correct"}
-{"id": 13, "human_label": "correct"}
-{"id": 13, "human_label": "correct"}
-{"id": 13, "human_label": "correct"}
-{"id": 14, "human_label": "correct"}
-{"id": 14, "human_label": "correct"}
-{"id": 14, "human_label": "correct"}
-{"id": 15, "human_label": "correct"}
-{"id": 15, "human_label": "correct"}
-{"id": 15, "human_label": "correct"}
-{"id": 16, "human_label": "correct"}
-{"id": 16, "human_label": "correct"}
-{"id": 16, "human_label": "correct"}
-{"id": 17, "human_label": "correct"}
-{"id": 17, "human_label": "correct"}
-{"id": 17, "human_label": "correct"}
-{"id": 18, "human_label": "correct"}
-{"id": 18, "human_label": "correct"}
-{"id": 18, "human_label": "correct"}
-{"id": 19, "human_label": "correct"}
-{"id": 19, "human_label": "partial"}
-{"id": 19, "human_label": "partial"}
-{"id": 20, "human_label": "correct"}
-{"id": 20, "human_label": "correct"}
-{"id": 20, "human_label": "correct"}
-{"id": 21, "human_label": "correct"}
-{"id": 21, "human_label": "correct"}
-{"id": 21, "human_label": "partial"}
-{"id": 22, "human_label": "correct"}
-{"id": 22, "human_label": "correct"}
-{"id": 22, "human_label": "correct"}
-{"id": 23, "human_label": "partial"}
-{"id": 23, "human_label": "partial"}
-{"id": 23, "human_label": "partial"}
-{"id": 24, "human_label": "correct"}
-{"id": 24, "human_label": "correct"}
-{"id": 24, "human_label": "correct"}
-{"id": 25, "human_label": "wrong-sense"}
-{"id": 25, "human_label": "partial"}
-{"id": 25, "human_label": "wrong-sense"}
-{"id": 26, "human_label": "correct"}
-{"id": 26, "human_label": "correct"}
-{"id": 26, "human_label": "correct"}
-{"id": 27, "human_label": "partial"}
-{"id": 27, "human_label": "partial"}
-{"id": 27, "human_label": "partial"}
-{"id": 28, "human_label": "correct"}
-{"id": 28, "human_label": "correct"}
-{"id": 28, "human_label": "correct"}
-{"id": 29, "human_label": "correct"}
-{"id": 29, "human_label": "correct"}
-{"id": 29, "human_label": "correct"}
-{"id": 30, "human_label": "correct"}
-{"id": 30, "human_label": "correct"}
-{"id": 30, "human_label": "correct"}
-{"id": 31, "human_label": "correct"}
-{"id": 31, "human_label": "correct"}
-{"id": 31, "human_label": "correct"}
-{"id": 32, "human_label": "correct"}
-{"id": 32, "human_label": "correct"}
-{"id": 32, "human_label": "correct"}
-{"id": 33, "human_label": "correct"}
-{"id": 33, "human_label": "correct"}
-{"id": 33, "human_label": "correct"}
-{"id": 34, "human_label": "partial"}
-{"id": 34, "human_label": "partial"}
-{"id": 34, "human_label": "partial"}
-{"id": 35, "human_label": "correct"}
-{"id": 35, "human_label": "correct"}
-{"id": 35, "human_label": "correct"}
-{"id": 36, "human_label": "correct"}
-{"id": 36, "human_label": "correct"}
-{"id": 36, "human_label": "correct"}
-{"id": 37, "human_label": "partial"}
-{"id": 37, "human_label": "correct"}
-{"id": 37, "human_label": "partial"}
-{"id": 38, "human_label": "correct"}
-{"id": 38, "human_label": "correct"}
-{"id": 38, "human_label": "correct"}
-{"id": 39, "human_label": "correct"}
-{"id": 39, "human_label": "partial"}
-{"id": 40, "human_label": "correct"}
-{"id": 40, "human_label": "correct"}
-{"id": 40, "human_label": "correct"}
-{"id": 41, "human_label": "correct"}
-{"id": 41, "human_label": "correct"}
-{"id": 41, "human_label": "correct"}
-{"id": 42, "human_label": "correct"}
-{"id": 42, "human_label": "correct"}
-{"id": 42, "human_label": "correct"}
-{"id": 43, "human_label": "correct"}
-{"id": 43, "human_label": "correct"}
-{"id": 43, "human_label": "correct"}
-{"id": 44, "human_label": "correct"}
-{"id": 44, "human_label": "correct"}
-{"id": 44, "human_label": "correct"}
-{"id": 45, "human_label": "partial"}
-{"id": 45, "human_label": "correct"}
-{"id": 45, "human_label": "correct"}
-{"id": 46, "human_label": "correct"}
-{"id": 46, "human_label": "correct"}
-{"id": 46, "human_label": "correct"}
-{"id": 47, "human_label": "correct"}
-{"id": 47, "human_label": "correct"}
-{"id": 47, "human_label": "correct"}
-{"id": 48, "human_label": "partial"}
-{"id": 48, "human_label": "partial"}
-{"id": 48, "human_label": "partial"}
-{"id": 49, "human_label": "correct"}
-{"id": 49, "human_label": "partial"}
-{"id": 49, "human_label": "correct"}
-{"id": 50, "human_label": "correct"}
-{"id": 50, "human_label": "partial"}
-{"id": 50, "human_label": "partial"}
-{"id": 51, "human_label": "correct"}
-{"id": 51, "human_label": "correct"}
-{"id": 51, "human_label": "correct"}
-{"id": 52, "human_label": "correct"}
-{"id": 52, "human_label": "correct"}
-{"id": 52, "human_label": "correct"}
-{"id": 53, "human_label": "correct"}
-{"id": 53, "human_label": "correct"}
-{"id": 53, "human_label": "correct"}
-{"id": 54, "human_label": "correct"}
-{"id": 54, "human_label": "correct"}
-{"id": 54, "human_label": "correct"}
-{"id": 55, "human_label": "correct"}
-{"id": 55, "human_label": "correct"}
-{"id": 55, "human_label": "correct"}
-{"id": 56, "human_label": "correct"}
-{"id": 56, "human_label": "correct"}
-{"id": 56, "human_label": "correct"}
-{"id": 57, "human_label": "partial"}
-{"id": 57, "human_label": "partial"}
-{"id": 57, "human_label": "partial"}
-{"id": 58, "human_label": "correct"}
-{"id": 58, "human_label": "correct"}
-{"id": 58, "human_label": "correct"}
-{"id": 59, "human_label": "correct"}
-{"id": 59, "human_label": "correct"}
-{"id": 59, "human_label": "correct"}
-{"id": 60, "human_label": "correct"}
-{"id": 60, "human_label": "correct"}
-{"id": 60, "human_label": "correct"}
-{"id": 61, "human_label": "wrong-sense"}
-{"id": 61, "human_label": "partial"}
-{"id": 61, "human_label": "partial"}
-{"id": 62, "human_label": "correct"}
-{"id": 62, "human_label": "correct"}
-{"id": 62, "human_label": "correct"}
-{"id": 63, "human_label": "correct"}
-{"id": 63, "human_label": "partial"}
-{"id": 63, "human_label": "partial"}
-{"id": 64, "human_label": "correct"}
-{"id": 64, "human_label": "correct"}
-{"id": 64, "human_label": "correct"}
-{"id": 65, "human_label": "correct"}
-{"id": 65, "human_label": "correct"}
-{"id": 65, "human_label": "correct"}
-{"id": 66, "human_label": "correct"}
-{"id": 66, "human_label": "correct"}
-{"id": 66, "human_label": "partial"}
-{"id": 67, "human_label": "partial"}
-{"id": 67, "human_label": "correct"}
-{"id": 67, "human_label": "correct"}
-{"id": 68, "human_label": "correct"}
-{"id": 68, "human_label": "partial"}
-{"id": 68, "human_label": "correct"}
-{"id": 69, "human_label": "correct"}
-{"id": 69, "human_label": "correct"}
-{"id": 69, "human_label": "correct"}
-{"id": 70, "human_label": "correct"}
-{"id": 70, "human_label": "partial"}
-{"id": 70, "human_label": "correct"}
-{"id": 71, "human_label": "correct"}
-{"id": 71, "human_label": "correct"}
-{"id": 71, "human_label": "correct"}
-{"id": 72, "human_label": "wrong-sense"}
-{"id": 73, "human_label": "correct"}
-{"id": 73, "human_label": "correct"}
-{"id": 73, "human_label": "correct"}
-{"id": 74, "human_label": "correct"}
-{"id": 74, "human_label": "correct"}
-{"id": 74, "human_label": "correct"}
-{"id": 75, "human_label": "correct"}
-{"id": 75, "human_label": "correct"}
-{"id": 75, "human_label": "correct"}
-{"id": 76, "human_label": "partial"}
-{"id": 76, "human_label": "correct"}
-{"id": 76, "human_label": "partial"}
-{"id": 77, "human_label": "correct"}
-{"id": 77, "human_label": "correct"}
-{"id": 77, "human_label": "correct"}
-{"id": 78, "human_label": "correct"}
-{"id": 78, "human_label": "correct"}
-{"id": 78, "human_label": "correct"}
-{"id": 79, "human_label": "correct"}
-{"id": 79, "human_label": "correct"}
-{"id": 79, "human_label": "correct"}
-{"id": 80, "human_label": "correct"}
-{"id": 80, "human_label": "correct"}
-{"id": 80, "human_label": "correct"}
-{"id": 81, "human_label": "correct"}
-{"id": 81, "human_label": "partial"}
-{"id": 81, "human_label": "partial"}
-{"id": 82, "human_label": "correct"}
-{"id": 82, "human_label": "correct"}
-{"id": 82, "human_label": "correct"}
-{"id": 83, "human_label": "correct"}
-{"id": 83, "human_label": "correct"}
-{"id": 83, "human_label": "correct"}
-{"id": 84, "human_label": "correct"}
-{"id": 84, "human_label": "correct"}
-{"id": 84, "human_label": "correct"}
-{"id": 85, "human_label": "correct"}
-{"id": 85, "human_label": "correct"}
-{"id": 85, "human_label": "correct"}
-{"id": 86, "human_label": "correct"}
-{"id": 86, "human_label": "correct"}
-{"id": 86, "human_label": "correct"}
-{"id": 87, "human_label": "correct"}
-{"id": 87, "human_label": "correct"}
-{"id": 87, "human_label": "correct"}
-{"id": 88, "human_label": "wrong-sense"}
-{"id": 88, "human_label": "wrong-sense"}
-{"id": 89, "human_label": "correct"}
-{"id": 89, "human_label": "correct"}
-{"id": 89, "human_label": "correct"}
-{"id": 90, "human_label": "correct"}
-{"id": 90, "human_label": "correct"}
-{"id": 90, "human_label": "correct"}
-{"id": 91, "human_label": "correct"}
-{"id": 91, "human_label": "correct"}
-{"id": 91, "human_label": "correct"}
-{"id": 92, "human_label": "correct"}
-{"id": 92, "human_label": "correct"}
-{"id": 92, "human_label": "correct"}
-{"id": 93, "human_label": "correct"}
-{"id": 93, "human_label": "correct"}
-{"id": 93, "human_label": "correct"}
-{"id": 94, "human_label": "correct"}
-{"id": 94, "human_label": "correct"}
-{"id": 94, "human_label": "correct"}
-{"id": 95, "human_label": "correct"}
-{"id": 95, "human_label": "correct"}
-{"id": 95, "human_label": "correct"}
-{"id": 96, "human_label": "correct"}
-{"id": 96, "human_label": "correct"}
-{"id": 96, "human_label": "correct"}
-{"id": 97, "human_label": "correct"}
-{"id": 97, "human_label": "partial"}
-{"id": 97, "human_label": "correct"}
-{"id": 98, "human_label": "correct"}
-{"id": 98, "human_label": "correct"}
-{"id": 98, "human_label": "correct"}
-{"id": 99, "human_label": "correct"}
-{"id": 99, "human_label": "correct"}
-{"id": 99, "human_label": "correct"}
-{"id": 100, "human_label": "correct"}
-{"id": 100, "human_label": "correct"}
-{"id": 100, "human_label": "correct"}
-{"id": 101, "human_label": "correct"}
-{"id": 101, "human_label": "correct"}
-{"id": 101, "human_label": "correct"}
-{"id": 102, "human_label": "correct"}
-{"id": 102, "human_label": "correct"}
-{"id": 102, "human_label": "correct"}
-{"id": 103, "human_label": "correct"}
-{"id": 103, "human_label": "correct"}
-{"id": 103, "human_label": "correct"}
-{"id": 104, "human_label": "correct"}
-{"id": 104, "human_label": "correct"}
-{"id": 104, "human_label": "correct"}
-{"id": 105, "human_label": "correct"}
-{"id": 105, "human_label": "correct"}
-{"id": 105, "human_label": "correct"}
-{"id": 106, "human_label": "correct"}
-{"id": 106, "human_label": "correct"}
-{"id": 106, "human_label": "correct"}
-{"id": 107, "human_label": "correct"}
-{"id": 107, "human_label": "correct"}
-{"id": 107, "human_label": "correct"}
-{"id": 108, "human_label": "correct"}
-{"id": 108, "human_label": "correct"}
-{"id": 108, "human_label": "correct"}
-{"id": 109, "human_label": "correct"}
-{"id": 109, "human_label": "correct"}
-{"id": 109, "human_label": "correct"}
+{"id": 0, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 0, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 0, "panel_label": "partial", "judge": "llm:sonnet"}
+{"id": 1, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 1, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 1, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 2, "panel_label": "wrong-sense", "judge": "llm:haiku"}
+{"id": 2, "panel_label": "wrong-sense", "judge": "llm:opus"}
+{"id": 2, "panel_label": "wrong-sense", "judge": "llm:sonnet"}
+{"id": 3, "panel_label": "partial", "judge": "llm:haiku"}
+{"id": 3, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 3, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 4, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 4, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 4, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 5, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 5, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 5, "panel_label": "partial", "judge": "llm:sonnet"}
+{"id": 6, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 6, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 6, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 7, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 7, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 7, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 8, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 8, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 8, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 9, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 9, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 9, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 10, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 10, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 10, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 11, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 11, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 11, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 12, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 12, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 12, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 13, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 13, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 13, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 14, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 14, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 14, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 15, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 15, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 15, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 16, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 16, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 16, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 17, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 17, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 17, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 18, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 18, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 18, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 19, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 19, "panel_label": "partial", "judge": "llm:opus"}
+{"id": 19, "panel_label": "partial", "judge": "llm:sonnet"}
+{"id": 20, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 20, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 20, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 21, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 21, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 21, "panel_label": "partial", "judge": "llm:sonnet"}
+{"id": 22, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 22, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 22, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 23, "panel_label": "partial", "judge": "llm:haiku"}
+{"id": 23, "panel_label": "partial", "judge": "llm:opus"}
+{"id": 23, "panel_label": "partial", "judge": "llm:sonnet"}
+{"id": 24, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 24, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 24, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 25, "panel_label": "wrong-sense", "judge": "llm:haiku"}
+{"id": 25, "panel_label": "partial", "judge": "llm:opus"}
+{"id": 25, "panel_label": "wrong-sense", "judge": "llm:sonnet"}
+{"id": 26, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 26, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 26, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 27, "panel_label": "partial", "judge": "llm:haiku"}
+{"id": 27, "panel_label": "partial", "judge": "llm:opus"}
+{"id": 27, "panel_label": "partial", "judge": "llm:sonnet"}
+{"id": 28, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 28, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 28, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 29, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 29, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 29, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 30, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 30, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 30, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 31, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 31, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 31, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 32, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 32, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 32, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 33, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 33, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 33, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 34, "panel_label": "partial", "judge": "llm:haiku"}
+{"id": 34, "panel_label": "partial", "judge": "llm:opus"}
+{"id": 34, "panel_label": "partial", "judge": "llm:sonnet"}
+{"id": 35, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 35, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 35, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 36, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 36, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 36, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 37, "panel_label": "partial", "judge": "llm:haiku"}
+{"id": 37, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 37, "panel_label": "partial", "judge": "llm:sonnet"}
+{"id": 38, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 38, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 38, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 39, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 39, "panel_label": "partial", "judge": "llm:sonnet"}
+{"id": 40, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 40, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 40, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 41, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 41, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 41, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 42, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 42, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 42, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 43, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 43, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 43, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 44, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 44, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 44, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 45, "panel_label": "partial", "judge": "llm:haiku"}
+{"id": 45, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 45, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 46, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 46, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 46, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 47, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 47, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 47, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 48, "panel_label": "partial", "judge": "llm:haiku"}
+{"id": 48, "panel_label": "partial", "judge": "llm:opus"}
+{"id": 48, "panel_label": "partial", "judge": "llm:sonnet"}
+{"id": 49, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 49, "panel_label": "partial", "judge": "llm:opus"}
+{"id": 49, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 50, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 50, "panel_label": "partial", "judge": "llm:opus"}
+{"id": 50, "panel_label": "partial", "judge": "llm:sonnet"}
+{"id": 51, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 51, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 51, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 52, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 52, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 52, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 53, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 53, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 53, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 54, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 54, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 54, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 55, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 55, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 55, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 56, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 56, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 56, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 57, "panel_label": "partial", "judge": "llm:haiku"}
+{"id": 57, "panel_label": "partial", "judge": "llm:opus"}
+{"id": 57, "panel_label": "partial", "judge": "llm:sonnet"}
+{"id": 58, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 58, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 58, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 59, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 59, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 59, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 60, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 60, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 60, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 61, "panel_label": "wrong-sense", "judge": "llm:haiku"}
+{"id": 61, "panel_label": "partial", "judge": "llm:opus"}
+{"id": 61, "panel_label": "partial", "judge": "llm:sonnet"}
+{"id": 62, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 62, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 62, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 63, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 63, "panel_label": "partial", "judge": "llm:opus"}
+{"id": 63, "panel_label": "partial", "judge": "llm:sonnet"}
+{"id": 64, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 64, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 64, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 65, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 65, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 65, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 66, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 66, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 66, "panel_label": "partial", "judge": "llm:sonnet"}
+{"id": 67, "panel_label": "partial", "judge": "llm:haiku"}
+{"id": 67, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 67, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 68, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 68, "panel_label": "partial", "judge": "llm:opus"}
+{"id": 68, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 69, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 69, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 69, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 70, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 70, "panel_label": "partial", "judge": "llm:opus"}
+{"id": 70, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 71, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 71, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 71, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 72, "panel_label": "wrong-sense", "judge": "llm:haiku"}
+{"id": 73, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 73, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 73, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 74, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 74, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 74, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 75, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 75, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 75, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 76, "panel_label": "partial", "judge": "llm:haiku"}
+{"id": 76, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 76, "panel_label": "partial", "judge": "llm:sonnet"}
+{"id": 77, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 77, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 77, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 78, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 78, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 78, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 79, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 79, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 79, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 80, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 80, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 80, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 81, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 81, "panel_label": "partial", "judge": "llm:opus"}
+{"id": 81, "panel_label": "partial", "judge": "llm:sonnet"}
+{"id": 82, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 82, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 82, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 83, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 83, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 83, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 84, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 84, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 84, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 85, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 85, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 85, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 86, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 86, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 86, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 87, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 87, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 87, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 88, "panel_label": "wrong-sense", "judge": "llm:haiku"}
+{"id": 88, "panel_label": "wrong-sense", "judge": "llm:sonnet"}
+{"id": 89, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 89, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 89, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 90, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 90, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 90, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 91, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 91, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 91, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 92, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 92, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 92, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 93, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 93, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 93, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 94, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 94, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 94, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 95, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 95, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 95, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 96, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 96, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 96, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 97, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 97, "panel_label": "partial", "judge": "llm:opus"}
+{"id": 97, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 98, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 98, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 98, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 99, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 99, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 99, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 100, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 100, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 100, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 101, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 101, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 101, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 102, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 102, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 102, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 103, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 103, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 103, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 104, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 104, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 104, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 105, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 105, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 105, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 106, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 106, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 106, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 107, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 107, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 107, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 108, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 108, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 108, "panel_label": "correct", "judge": "llm:sonnet"}
+{"id": 109, "panel_label": "correct", "judge": "llm:haiku"}
+{"id": 109, "panel_label": "correct", "judge": "llm:opus"}
+{"id": 109, "panel_label": "correct", "judge": "llm:sonnet"}
