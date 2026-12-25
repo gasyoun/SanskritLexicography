@@ -33,6 +33,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from html.parser import HTMLParser
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -345,17 +346,59 @@ a { color:#005a87; }
 """
 
 CALLOUT_JS = """
+function resolveCalloutTarget(c) {
+  const sel = c.dataset.target, raw = c.dataset.nth;
+  if (typeof sel !== 'string' || !sel.trim()) return null;
+  let els;
+  try { els = document.querySelectorAll(sel); } catch (_) { return null; }
+  let el;
+  if (raw === undefined) {
+    if (els.length !== 1) return null;
+    el = els[0];
+  } else {
+    if (typeof raw !== 'string' || !/^(?:0|[1-9][0-9]*)$/.test(raw)) return null;
+    const nth = Number(raw);
+    if (!Number.isSafeInteger(nth) || nth >= els.length) return null;
+    el = els[nth];
+  }
+  // A DOM change cannot silently substitute another node after resolution.
+  if (c._resolvedTarget && c._resolvedTarget !== el) return null;
+  return el || null;
+}
+function discardCallout(c) {
+  // Once a target is invalid, the old leader is evidence of nothing. Keep
+  // its immutable target identity, not its geometry, listeners or pin.
+  c._pin = false;
+  c.classList.remove('active');
+  if (c._resolvedTarget) {
+    c._resolvedTarget.classList.remove('hl-active');
+    c._resolvedTarget.classList.remove('hl');
+  }
+  if (c._p) {
+    c._p.classList.remove('on');
+    c._p.style.display = 'none';
+    if (typeof c._p.remove === 'function') c._p.remove();
+  }
+  c._p = null;
+  c.style.display = 'none';
+  c._wired = false;
+  c._wireToken = null;
+  const unbind = c._unbind;
+  c._unbind = null;
+  if (unbind) unbind();
+}
 function layout() {
   const board = document.querySelector('.board');
   const svg = document.querySelector('svg.leaders');
   svg.innerHTML = '';
+  document.querySelectorAll('.hl').forEach(e => e.classList.remove('hl'));
   const brect = board.getBoundingClientRect();
   const sides = {left: [], right: []};
   document.querySelectorAll('.callout').forEach(c => {
-    const sel = c.dataset.target, nth = +(c.dataset.nth || 0);
-    const els = document.querySelectorAll(sel);
-    const el = els[Math.min(nth, els.length - 1)];
-    if (!el) { c.style.display = 'none'; return; }
+    const el = resolveCalloutTarget(c);
+    if (!el) { discardCallout(c); return; }
+    c._resolvedTarget = el;
+    c.style.display = '';
     el.classList.add('hl');
     const r = el.getBoundingClientRect();
     c.tY = r.top - brect.top + r.height / 2;
@@ -418,19 +461,276 @@ def data_uri(png_path, quality=82, max_w=1200):
 
 
 def callout_html(side, target, nth, text):
-    return (f'<div class="callout {side}" data-target="{html.escape(target)}" '
-            f'data-nth="{nth}">{text}</div>')
+    nthattr = f' data-nth="{nth}"' if nth is not None else ""
+    return (f'<div class="callout {side}" data-target="{html.escape(target)}"'
+            f'{nthattr}>{text}</div>')
 
 
-def wrap_once(hay, needle, cls, ident=None):
-    """Wrap the first literal occurrence of plain text `needle` in a span."""
-    i = hay.find(needle)
-    if i < 0:
-        print(f"  !! anchor not found: {needle[:50]!r}")
+class _AnchorSource(HTMLParser):
+    """Record original visible-text ranges and inline element boundaries.
+
+    Never rewrite or render the HTML. Attribute values, comments and opaque
+    elements are not anchor text. Entity references are indivisible source
+    tokens. Context equality is needed only for explicitly authored fragments.
+    """
+    VOID = frozenset("area base br col embed hr img input link meta param source track wbr".split())
+    OPAQUE = frozenset("script style template title".split())
+    # Text in these conditional/control elements may be displayed, but
+    # static markup cannot prove an appropriate visible wrap target.
+    UNCERTAIN_ELEMENTS = frozenset("textarea noscript".split())
+
+    def __init__(self, source):
+        super().__init__(convert_charrefs=False)
+        self.source = source
+        self.lines = [0] + [m.end() for m in re.finditer("\\n", source)]
+        self.stack = []
+        self.epoch = 0
+        self.malformed = False
+        self.nontext = False
+        self.blocked_seen = False
+        self.ids = set()
+        self.tags = []
+        self.text_ranges = []
+        self.ambiguity_ranges = []
+        self.entity_ranges = []
+        self.boundaries = {}
+        self.ambiguity_boundaries = {}
+        self.feed(source)
+        self.close()
+
+    def _offset(self):
+        line, col = self.getpos()
+        return self.lines[line - 1] + col
+
+    def _visible(self):
+        return not self.stack or not self.stack[-1][2]
+
+    def _countable(self):
+        # Presentation attributes are never proof of visual absence.
+        # Count possible text even for hidden/display:none, but never wrap
+        # it from static markup. Verified DOM visibility is a separate gate.
+        return not self.stack or not self.stack[-1][3]
+
+    def _context(self):
+        return (self.epoch, tuple(frame[1] for frame in self.stack))
+
+    def _boundary(self, pos):
+        if self._countable():
+            self.ambiguity_boundaries.setdefault(pos, set()).add(self._context())
+        if self._visible():
+            self.boundaries.setdefault(pos, set()).add(self._context())
+
+    def _text(self, start, end, entity=False):
+        if not self._countable() or start >= end:
+            return
+        context = self._context()
+        for ranges in ([self.ambiguity_ranges, self.text_ranges]
+                       if self._visible() else [self.ambiguity_ranges]):
+            if ranges and ranges[-1][1:] == (start, context):
+                ranges[-1] = (ranges[-1][0], end, context)
+            else:
+                ranges.append((start, end, context))
+        if entity:
+            self.entity_ranges.append((start, end))
+
+    def _start(self, tag, attrs, closed=False):
+        start = self._offset()
+        end = start + len(self.get_starttag_text())
+        self._boundary(start)
+        self.tags.append(tag)
+        values = dict(attrs)
+        # HTMLParser keeps duplicate attributes, whereas a dict silently
+        # discards all but the last. Never derive visibility or ID uniqueness
+        # from that loss of evidence. Affected text may still be visible.
+        critical = {"style", "hidden", "aria-hidden", "id"}
+        attr_names = [name for name, _value in attrs if name in critical]
+        duplicate_critical = len(attr_names) != len(set(attr_names))
+        if duplicate_critical:
+            self.malformed = True
+        for name, value in attrs:
+            if name == "id" and value is not None:
+                self.ids.add(value)
+        # Static source cannot establish the computed visibility/cascade.
+        # Do not parse CSS or treat any presentation attribute as proof that
+        # another occurrence is absent, even a lone display:none or hidden.
+        # Affected text remains countable through descendants; it cannot
+        # itself be wrapped. This trades recall for no guessed highlights.
+        presentation = (any(name in values for name in ("style", "hidden", "aria-hidden"))
+                        or tag in self.UNCERTAIN_ELEMENTS)
+        hard_blocked = (not self._countable() or tag in self.OPAQUE)
+        blocked = (not self._visible() or hard_blocked
+                   or duplicate_critical or presentation)
+        self.blocked_seen |= blocked
+        if closed and tag not in self.VOID:
+            # A self-closing nonvoid span is not a balanced HTML fragment.
+            self.malformed = True
+        if not closed and tag not in self.VOID:
+            self.stack.append((tag, start, blocked, hard_blocked))
+        self._boundary(end)
+
+    def handle_starttag(self, tag, attrs):
+        self._start(tag, attrs)
+
+    def handle_startendtag(self, tag, attrs):
+        self._start(tag, attrs, closed=True)
+
+    def handle_endtag(self, tag):
+        start = self._offset()
+        end = self.source.find(">", start) + 1
+        self._boundary(start)
+        self.tags.append(tag)
+        if self.stack and self.stack[-1][0] == tag:
+            self.stack.pop()
+        else:
+            # A malformed crossing cannot authenticate one authored fragment.
+            # Separate the source contexts on either side of the mismatch.
+            self.malformed = True
+            self.epoch += 1
+            for i in range(len(self.stack) - 1, -1, -1):
+                if self.stack[i][0] == tag:
+                    del self.stack[i:]
+                    break
+        if end > start:
+            self._boundary(end)
+
+    def handle_data(self, data):
+        start = self._offset()
+        # A raw '<' in data can be an incomplete/malformed HTML token.
+        # Its lexical boundary is not a reliable visible anchor.
+        if "<" not in data and self.source[start:start + len(data)] == data:
+            self._text(start, start + len(data))
+
+    def _entity(self, prefix, name):
+        start = self._offset()
+        raw = prefix + name
+        if self.source[start:start + len(raw)] == raw:
+            end = start + len(raw)
+            if self.source[end:end + 1] == ";":
+                end += 1
+            self._text(start, end, entity=True)
+
+    def handle_entityref(self, name):
+        self._entity("&", name)
+
+    def handle_charref(self, name):
+        self._entity("&#", name)
+
+    def handle_comment(self, _data):
+        self.nontext = True
+
+    handle_decl = handle_pi = unknown_decl = handle_comment
+
+    def _entity_interior(self, pos):
+        return any(start < pos < end for start, end in self.entity_ranges)
+
+    def contexts_at(self, pos, *, countable=False):
+        if self._entity_interior(pos):
+            return set()
+        boundaries = self.ambiguity_boundaries if countable else self.boundaries
+        ranges = self.ambiguity_ranges if countable else self.text_ranges
+        contexts = set(boundaries.get(pos, ()))
+        contexts.update(context for start, end, context in ranges
+                        if start <= pos <= end)
+        return contexts
+
+    def _decoded_text(self, start, end):
+        """Exact displayed text with source offsets at complete token boundaries."""
+        parts = []
+        offsets = [start]
+        cursor = start
+        for a, b in self.entity_ranges:
+            if not start <= a < b <= end:
+                continue
+            plain = self.source[cursor:a]
+            parts.append(plain)
+            offsets.extend(range(cursor + 1, a + 1))
+            decoded = html.unescape(self.source[a:b])
+            parts.append(decoded)
+            if decoded:
+                offsets.extend([None] * (len(decoded) - 1) + [b])
+            else:
+                offsets[-1] = b
+            cursor = b
+        plain = self.source[cursor:end]
+        parts.append(plain)
+        offsets.extend(range(cursor + 1, end + 1))
+        return "".join(parts), offsets
+
+    def literal_matches(self, needle):
+        decoded = [self._decoded_text(start, end)
+                   for start, end, _context in self.text_ranges]
+        # Count visible equivalents, including an identical spelling split
+        # across inline nodes. A possible second occurrence is a HOLD, even
+        # where only one can be wrapped without crossing markup.
+        visible = "".join(self._decoded_text(start, end)[0]
+                          for start, end, _context in self.ambiguity_ranges)
+        first = visible.find(needle)
+        if first < 0 or visible.find(needle, first + 1) >= 0:
+            return []
+        positions = []
+        for text, offsets in decoded:
+            i = text.find(needle)
+            if i >= 0:
+                a, b = offsets[i], offsets[i + len(needle)]
+                if a is not None and b is not None and a < b:
+                    positions.append((a, b))
+        return positions
+
+    def authored_matches(self, needle):
+        fragment = _AnchorSource(needle)
+        if (not fragment.tags or set(fragment.tags) != {"span"}
+                or fragment.stack or fragment.malformed or fragment.nontext
+                or fragment.blocked_seen or not fragment.text_ranges):
+            return []
+        positions = []
+        potential = 0
+        i = self.source.find(needle)
+        while i >= 0:
+            end = i + len(needle)
+            if self.contexts_at(i, countable=True) & self.contexts_at(end, countable=True):
+                potential += 1
+                if self.contexts_at(i) & self.contexts_at(end):
+                    positions.append((i, end))
+            i = self.source.find(needle, i + 1)
+        return positions if potential == 1 else []
+
+
+def wrap_once(hay, needle, cls, ident=None, *, authored_markup=False):
+    """Wrap a unique source-backed anchor; never choose the first of several.
+
+    Generic anchors must occupy unique, statically eligible text. The opt-in inline-span
+    fragment path is for the hard-coded, curated legacy callouts, never an
+    incoming literal spec. An unresolved or ambiguous anchor changes nothing.
+    """
+    if not isinstance(needle, str) or not needle or ("<" in needle and not authored_markup):
         return hay
-    idattr = f' id="{ident}"' if ident else ""
-    return (hay[:i] + f'<span class="mark {cls}"{idattr}>' + needle +
-            "</span>" + hay[i + len(needle):])
+    try:
+        parsed = _AnchorSource(hay)
+        if ident and ident in parsed.ids:
+            return hay
+        positions = (parsed.authored_matches(needle) if authored_markup
+                     else parsed.literal_matches(needle))
+    except (ValueError, AssertionError):
+        positions = []
+    if len(positions) != 1:
+        print("  !! anchor unresolved or ambiguous (not highlighted)")
+        return hay
+    i, end = positions[0]
+    idattr = f' id="{html.escape(ident)}"' if ident else ""
+    return (hay[:i] + f'<span class="mark {html.escape(cls)}"{idattr}>' +
+            hay[i:end] + "</span>" + hay[end:])
+
+
+def _callout_nth(value):
+    """Exact nonnegative JS-safe integer; never coerce a fraction or bool."""
+    if isinstance(value, str) and re.fullmatch(r"(?:0|[1-9][0-9]*)", value):
+        try:
+            value = int(value)
+        except ValueError:
+            return None
+    if type(value) is not int or not 0 <= value <= 9007199254740991:
+        return None
+    return value
 
 
 def page(title, subtitle, columns, callouts, facs_uri, facs_cap, about, foot):
@@ -477,13 +777,13 @@ def build_pwg(pwg):
     col_b = pwg_paragraph(pwg, "25758")
 
     # plain-text anchors wrapped after rendering (unique substrings)
-    col_a = wrap_once(col_a, "(von <span class=\"hom\">1.</span>", "etym")
-    col_a = wrap_once(col_a, "nach <span class=\"ls\">SĀY.</span>", "dissent")
+    col_a = wrap_once(col_a, "(von <span class=\"hom\">1.</span>", "etym", authored_markup=True)
+    col_a = wrap_once(col_a, "nach <span class=\"ls\">SĀY.</span>", "dissent", authored_markup=True)
     col_a = wrap_once(col_a, "ed. Calc.", "varlect")
-    col_a = wrap_once(col_a, "nur <span class=\"ab\">loc.</span>", "restrict")
-    col_b = wrap_once(col_b, "so <span class=\"ab\">v. a.</span>", "sova")
-    col_b = wrap_once(col_b, "<span class=\"ab\">v. l.</span>", "varlectb")
-    col_b = wrap_once(col_b, "<span class=\"ab\">med.</span>", "medlbl")
+    col_a = wrap_once(col_a, "nur <span class=\"ab\">loc.</span>", "restrict", authored_markup=True)
+    col_b = wrap_once(col_b, "so <span class=\"ab\">v. a.</span>", "sova", authored_markup=True)
+    col_b = wrap_once(col_b, "<span class=\"ab\">v. l.</span>", "varlectb", authored_markup=True)
+    col_b = wrap_once(col_b, "<span class=\"ab\">med.</span>", "medlbl", authored_markup=True)
 
     L = "left"
     R = "right"
@@ -622,11 +922,11 @@ def build_mw(mw):
              + mw_paragraph(mw, ["65904", "65905", "65906"]))
 
     col_a = wrap_once(col_a, "(of doubtful derivation)", "doubt")
-    col_a = wrap_once(col_a, "in <span class=\"ab\">comp.</span> for", "compstub")
-    col_a = wrap_once(col_a, "&amp;c.", "etc") if "&amp;c." in col_a else \
+    col_a = wrap_once(col_a, "in <span class=\"ab\">comp.</span> for", "compstub", authored_markup=True)
+    col_a = wrap_once(col_a, html.unescape("&amp;c."), "etc") if "&amp;c." in col_a else \
         wrap_once(col_a, "&c.", "etc")
-    col_b = wrap_once(col_b, "<span class=\"ab\">cl.</span>", "cl")
-    col_b = wrap_once(col_b, "<span class=\"ab\">Desid.</span>", "desid")
+    col_b = wrap_once(col_b, "<span class=\"ab\">cl.</span>", "cl", authored_markup=True)
+    col_b = wrap_once(col_b, "<span class=\"ab\">Desid.</span>", "desid", authored_markup=True)
     col_b = wrap_once(col_b, "‘defending, protecting’", "litquote")
 
     L, R = "left", "right"
@@ -983,27 +1283,45 @@ a {{ color:var(--accent); }}
 
 SPEC_JS = """
 function targetEl(c) {
-  const els = document.querySelectorAll(c.dataset.target);
-  return els[Math.min(+(c.dataset.nth || 0), els.length - 1)];
+  return resolveCalloutTarget(c);
 }
 function wire() {
   document.querySelectorAll('.callout').forEach(c => {
-    if (c._wired) return;
+    if (c._wired) {
+      if (!targetEl(c)) discardCallout(c);
+      return;
+    }
     const el = targetEl(c);
-    if (!el) return;
+    if (!el) { discardCallout(c); return; }
     c._wired = true;
-    const on = () => { c.classList.add('active'); el.classList.add('hl-active');
+    c._resolvedTarget = el;
+    const token = {};
+    c._wireToken = token;
+    const valid = () => c._wired && c._wireToken === token && targetEl(c) === el;
+    const reject = () => { if (c._wireToken === token) discardCallout(c); };
+    const on = () => { if (!valid()) { reject(); return; }
+                       c.classList.add('active'); el.classList.add('hl-active');
                        if (c._p) c._p.classList.add('on'); };
-    const off = () => { if (c._pin) return;
+    const off = () => { if (!valid()) { reject(); return; }
+                        if (c._pin) return;
                         c.classList.remove('active');
                         el.classList.remove('hl-active');
                         if (c._p) c._p.classList.remove('on'); };
+    const click = ev => {
+      if (!valid()) { reject(); ev.stopPropagation(); return; }
+      c._pin = !c._pin; c._pin ? on() : off(); ev.stopPropagation();
+    };
+    const listeners = [['mouseenter', on], ['mouseleave', off], ['click', click]];
     for (const n of [c, el]) {
-      n.addEventListener('mouseenter', on);
-      n.addEventListener('mouseleave', off);
-      n.addEventListener('click', ev => {
-        c._pin = !c._pin; c._pin ? on() : off(); ev.stopPropagation(); });
+      for (const [name, fn] of listeners) n.addEventListener(name, fn);
     }
+    c._unbind = () => {
+      for (const n of [c, el]) {
+        for (const [name, fn] of listeners) {
+          if (typeof n.removeEventListener === 'function') n.removeEventListener(name, fn);
+        }
+      }
+    };
   });
 }
 window.addEventListener('load', () => setTimeout(wire, 700));
@@ -1262,12 +1580,20 @@ def build_markup_specimen(dic, hw, callout_rows=None, facs_img=None,
         callouts = []
         for d in callout_rows:
             t = d["target"]
+            nth = _callout_nth(d["nth"]) if "nth" in d else None
+            if "nth" in d and nth is None:
+                continue
             if not re.match(r"^[.#\[]", t):      # literal text -> wrap + id
+                if nth not in (None, 0):
+                    continue
+                nth = 0  # a new unique source-backed anchor, not a CSS guess
                 ident = f"anchor{len(callouts)}"
-                center = wrap_once(center, t, "anchor", ident)
+                marked = wrap_once(center, t, "anchor", ident)
+                if marked == center:
+                    continue
+                center = marked
                 t = f"#{ident}"
-            callouts.append((d.get("side", "left"), t,
-                             int(d.get("nth", 0)), d["note"]))
+            callouts.append((d.get("side", "left"), t, nth, d["note"]))
     else:
         callouts = propose_callouts(center)
 
@@ -1329,19 +1655,24 @@ def build_image_specimen(image_path, callout_rows, title=None, page_no=1,
                                  '<i class="prop">(proposed — verify)</i>'}]
     for d in callout_rows:
         t = d["target"]
+        nth = _callout_nth(d["nth"]) if "nth" in d else None
+        if "nth" in d and nth is None:
+            continue
         if isinstance(t, str) and re.match(r"^[\d.]+\s*,", t):
             t = [float(v) for v in t.split(",")]
         if isinstance(t, dict):
             t = [t["x"], t["y"], t["w"], t["h"]]
         if isinstance(t, (list, tuple)):
+            if nth not in (None, 0):
+                continue
+            nth = 0  # one explicitly supplied region, not a CSS guess
             rid = f"r{len(regions) + 1}"
             regions.append(
                 f'<div class="region" id="{rid}" style="'
                 f"left:{t[0] * 100:.2f}%;top:{t[1] * 100:.2f}%;"
                 f"width:{t[2] * 100:.2f}%;height:{t[3] * 100:.2f}%" '"></div>')
             t = f"#{rid}"
-        callouts.append((d.get("side", "right"), t,
-                         int(d.get("nth", 0)), d["note"]))
+        callouts.append((d.get("side", "right"), t, nth, d["note"]))
 
     name = Path(image_path).name
     center = f'<div class="imgwrap"><img src="{uri}" alt="{html.escape(name)}">' \
