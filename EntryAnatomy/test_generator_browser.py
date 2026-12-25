@@ -321,10 +321,74 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(len(p.locator(".rawgrid").evaluate(
             "(e)=>getComputedStyle(e).gridTemplateColumns.split(' ')")), 1)
         dot = p.locator('.beatdot[data-n="4"]')
+        # Observe, rather than alter, the real mobile scroll and keyboard
+        # lifecycle. The generator's pin is closure-private: click handling,
+        # scroll/resize, active dot and data-beat mutations are its observable
+        # evidence. No call to generator sync(), scrollTo(), or fake click.
+        p.evaluate("""() => {
+          const doc=document.documentElement;
+          const box=e=>{if(!e)return null;const b=e.getBoundingClientRect();
+            return {x:b.x,y:b.y,width:b.width,height:b.height,bottom:b.bottom};};
+          const target=e=>e && e.getAttribute ?
+            {tag:e.tagName,id:e.id||null,beat:e.getAttribute('data-n')} : null;
+          const snapshot=label=>{
+            const v=window.visualViewport,s=document.scrollingElement;
+            const runway=document.querySelector('.scroll-runway');
+            return {label,t:Math.round(performance.now()),
+              viewport:{innerWidth,innerHeight,clientWidth:doc.clientWidth,clientHeight:doc.clientHeight,
+                visual:v?{width:v.width,height:v.height,scale:v.scale,pageTop:v.pageTop,
+                  pageLeft:v.pageLeft,offsetTop:v.offsetTop,offsetLeft:v.offsetLeft}:null},
+              scroll:{x:scrollX,y:scrollY,rootTop:s?s.scrollTop:null,
+                documentHeight:doc.scrollHeight,
+                maxAsGenerator:Math.max(0,doc.scrollHeight-innerHeight),
+                rootMax:s?Math.max(0,s.scrollHeight-s.clientHeight):null},
+              targetBeat4:box(document.getElementById('beat4')),
+              dot4:box(document.querySelector('.beatdot[data-n="4"]')),
+              focused:target(document.activeElement),beat:document.body.dataset.beat||null,
+              activeDots:[...document.querySelectorAll('.beatdot.on')].map(e=>e.getAttribute('data-n')),
+              reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,
+              scrollBehavior:getComputedStyle(doc).scrollBehavior,
+              runway:box(runway),runwayDisplay:runway?getComputedStyle(runway).display:null};
+          };
+          const events=[],motion=[];
+          const note=(label,detail,stream=events)=>{
+            const r={...snapshot(label),detail};
+            if(stream.length>=48)stream.shift();
+            stream.push(r);
+          };
+          document.addEventListener('keydown',e=>note('keydown',{key:e.key,target:target(e.target)}),true);
+          document.addEventListener('keyup',e=>note('keyup',{key:e.key,target:target(e.target)}),true);
+          document.addEventListener('click',e=>{
+            note('click-capture',{target:target(e.target),defaultPrevented:e.defaultPrevented,trusted:e.isTrusted});
+            queueMicrotask(()=>note('click-after-handler',{target:target(e.target),defaultPrevented:e.defaultPrevented}));
+          },true);
+          window.addEventListener('scroll',()=>note('scroll',null,motion),{passive:true});
+          window.addEventListener('resize',()=>note('resize',null,motion),{passive:true});
+          if(window.visualViewport){
+            visualViewport.addEventListener('scroll',()=>note('visual-scroll',null,motion),{passive:true});
+            visualViewport.addEventListener('resize',()=>note('visual-resize',null,motion),{passive:true});
+          }
+          new MutationObserver(records=>{for(const r of records)note('beat-mutation',{old:r.oldValue});})
+            .observe(document.body,{attributes:true,attributeFilter:['data-beat'],attributeOldValue:true});
+          window.__fixtureScrollProbe={snapshot,events,motion};
+        }""")
+        before = p.evaluate("() => window.__fixtureScrollProbe.snapshot('before-focus')")
         dot.focus()
+        focused = p.evaluate("() => window.__fixtureScrollProbe.snapshot('after-focus')")
         p.keyboard.press("Enter")
-        p.wait_for_function("() => document.body.dataset.beat==='4' && scrollY>0", timeout=10000)
-        self.assertTrue(dot.evaluate("(e)=>e.classList.contains('on')"))
+        after = p.evaluate("() => window.__fixtureScrollProbe.snapshot('after-enter')")
+        try:
+            p.wait_for_function("() => document.body.dataset.beat==='4' && scrollY>0", timeout=10000)
+            self.assertTrue(dot.evaluate("(e)=>e.classList.contains('on')"))
+        finally:
+            diagnostic = p.evaluate("""() => ({
+              final:window.__fixtureScrollProbe.snapshot('after-wait'),
+              events:window.__fixtureScrollProbe.events,
+              motion:window.__fixtureScrollProbe.motion
+            })""")
+            print("SCROLLY_KEYBOARD_DIAGNOSTIC " + json.dumps({
+                "before":before,"focused":focused,"after":after,**diagnostic
+            },sort_keys=True),flush=True)
         self.assertEqual(dot.evaluate("(e)=>getComputedStyle(e).transitionDuration"), "0s")
         p.emulate_media(media="print")
         for selector in (".beat-rail", ".progress", ".tourhint", ".scroll-runway"):
