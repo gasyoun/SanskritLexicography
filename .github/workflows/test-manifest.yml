@@ -1,0 +1,21 @@
+name: test-manifest (H8766)
+
+# A test module that exists on disk but not in .test-manifest.json never runs
+# and never reddens CI — silent rot. This job is the one place that compares the
+# two sets. Exit 2 (cannot judge) is treated as a failure on purpose.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: test-manifest gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare disk tests with .test-manifest.json
+        run: python3 tools/test_manifest_gate.py --check

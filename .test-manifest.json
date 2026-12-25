@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "generated_utc": "2026-12-25T13:35Z",
+  "verdict": "tests",
+  "tests": {
+    "tests/test_cologne_census_check_lane.py": "unreviewed",
+    "tests/test_dashboard_generators.py": "unreviewed",
+    "tests/test_data_modules.py": "unreviewed",
+    "tests/test_findings_supersession.py": "unreviewed",
+    "tests/test_headword_normalise.py": "unreviewed",
+    "tests/test_headword_snapshots.py": "unreviewed",
+    "tests/test_nkrya_prompt_evidence.py": "unreviewed",
+    "tests/test_offline_sanskrit_scanner.py": "unreviewed",
+    "tests/test_prose_number_drift.py": "unreviewed",
+    "tests/test_sandhi_bench.py": "unreviewed",
+    "tests/test_scripts_tools.py": "unreviewed",
+    "tests/test_witness_independence_pd_extension.py": "unreviewed",
+    "tests/test_works_catalogue.py": "unreviewed",
+    "tools/test_manifest_gate.py": "unreviewed"
+  }
+}
