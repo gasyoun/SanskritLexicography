@@ -37,6 +37,7 @@ from concurrent.futures import ThreadPoolExecutor
 import gzip
 import itertools
 import operator
+import os
 import random
 import re
 import subprocess
@@ -75,6 +76,9 @@ GREP_PATTERN = r"^<L>(?!END>)[^<\s]+(?:.*?<k1>[^<]*)?"
 K1B = b"<k1>"
 SEP = "\x01"
 LEND = "<LEND>"
+# git runs in the C locale: under a UTF-8 locale, Apple git's ``grep -P`` over
+# the record headers is about 140x slower, with the same matches.
+GIT_ENV = {**os.environ, "LC_ALL": "C"}
 
 
 def tsv_chunks(rows, size=50_000):
@@ -122,7 +126,8 @@ def run_git_log(clone: Path):
         f"--pretty=format:{SEP}%H{SEP}%ad{SEP}%s", "-p", "-U0", "--", "v02",
     ]
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True,
-                            errors="replace", bufsize=1 << 20)
+                            errors="replace", bufsize=1 << 20,
+                            env=GIT_ENV)
     for line in proc.stdout:
         yield line.rstrip("\n")
     proc.stdout.close()
@@ -211,7 +216,7 @@ def grep_records(clone: Path, sha: str, paths):
     """
     cmd = ["git", "-C", str(clone), "grep", "-P", "-n", "-o", "--no-color",
            "-e", GREP_PATTERN, sha, "--", *paths]
-    proc = subprocess.run(cmd, capture_output=True, check=False)
+    proc = subprocess.run(cmd, capture_output=True, check=False, env=GIT_ENV)
     if proc.returncode not in (0, 1):
         raise SystemExit(f"git grep failed for {sha}: "
                          f"{proc.stderr.decode('utf-8', 'replace').strip()}")

@@ -1,0 +1,1 @@
+- **Cologne entry census:** its `git log` and `git grep` calls now run with `LC_ALL=C`. Under a UTF-8 locale on macOS, `git grep -P` took 4.48 s against 0.03 s on one file (same 8961 matches). A full `--check` run with `LC_ALL=C` on the MacBook was byte-identical (4,502,111 rows, 700 s).
