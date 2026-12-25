@@ -7,7 +7,7 @@ _Created: 15-09-2026 · tier: OxAlpha (opencode/z-ai/glm-5.3-flash)_
 | input | sha256 (first 12) | rows |
 |---|---|---|
 | wisdomlib-sanskrit-layers L8 `l8_definitions_index.tsv` (CC BY 4.0, Zenodo DOI 10.5281/zenodo.22117832) | `92341459134e` | 255348 |
-| dcs-cdsl-xref `dcs_cdsl_xref_v2__pending-upstream.tsv` (CC BY-SA 4.0, DOI 10.5281/zenodo.22105641) | `c897582b3504` | 98606 (56377 in_cdsl=1) |
+| dcs-cdsl-xref `dcs_cdsl_xref_v2__pending-upstream.tsv` (CC BY-NC-SA 3.0, DOI 10.5281/zenodo.25627734) | `c897582b3504` | 98606 (56377 in_cdsl=1) |
 
 Join key bridge: dcs-cdsl-xref slp1 keys (never re-derived); transliteration via
 canonical `sanskrit_util` (to_slp1/from_slp1/norm/strip_slp1_accents), never forked.

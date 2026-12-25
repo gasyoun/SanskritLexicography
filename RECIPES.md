@@ -1,6 +1,6 @@
 # RECIPES — reproduction recipes for the Sanskrit-data findings & datasets
 
-_Created: 08-07-2026 · Last updated: 01-09-2026_
+_Created: 08-07-2026 · Last updated: 25-12-2026_
 
 **Epistemic sibling of [`FINDINGS.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md).** FINDINGS cites *a number*; this file holds the act it cannot: **reproducing** — the exact runnable path back to that number. One recipe per derived dataset or heavy FINDINGS row, so a fact can be re-checked rather than trusted. This is what [`STALENESS.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/STALENESS.md)'s "Re-check recipe" column points at. One of the seven epistemic registries minted under [H356](https://github.com/gasyoun/Uprava/blob/main/handoffs/archive/H356-Opus_csl-corrections_epistemic-sibling-registries_08.07.26.md). Its infra twin is [`Uprava/RECIPES.md`](https://github.com/gasyoun/Uprava/blob/main/RECIPES.md).
 
@@ -71,7 +71,7 @@ Env/runtime: Python stdlib, offline, deterministic; outputs `slot_era_map.csv` a
 Inputs: 15 dicts' `<L>` headwords from `csl-orig/v02/`, SLP1-keyed.
 Command: the HeadwordLists union build → [`union_headwords.tsv`](https://github.com/gasyoun/SanskritLexicography/blob/master/HeadwordLists/union/union_headwords.tsv) (per-dict membership + gender flags).
 Expected: 323,422 union headwords; PWG-bearing 106,054, MW-bearing 193,852, both 94,753 — ties back to FINDINGS §29 / manifest `union-headwords` (323,422 rows, 12.4 MB). CONSUME, don't rebuild (a new pairwise-overlap script is reinvention).
-Env/runtime: Python; the built asset is public-tier in `data-v0.1.0`.
+Env/runtime: Python; the built asset is in kosha [`data-v0.6.1`](https://github.com/gasyoun/kosha/releases/tag/data-v0.6.1) (CC BY-NC-SA 3.0).
 ↔ Interlinks: [ASSUMPTIONS §4](https://github.com/gasyoun/SanskritLexicography/blob/master/ASSUMPTIONS.md) (PWG worklist covers the universe) is the scope premise this index actually measures · [DEAD_ENDS §1](https://github.com/gasyoun/SanskritLexicography/blob/master/DEAD_ENDS.md) (body-text headword mining) is the failed shortcut this canonical asset replaces · [GLOSSARY "headword vs lemma"](https://github.com/gasyoun/SanskritLexicography/blob/master/GLOSSARY.md) frames the `<L>` headword unit being unioned.
 > **Source:** [FINDINGS §29](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md#29-pwg-and-mw-share-94753-headwords-in-the-union-index) · [SanskritLexicography](https://github.com/gasyoun/SanskritLexicography) · [08-07-2026](https://github.com/gasyoun/SanskritLexicography/commits/master?since=2026-07-08&until=2026-07-09) · `claude-opus-4-8`
 

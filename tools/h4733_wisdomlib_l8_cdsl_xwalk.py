@@ -243,7 +243,7 @@ _Created: {date.today().strftime('%d-%m-%Y')} · tier: OxAlpha (opencode/z-ai/gl
 | input | sha256 (first 12) | rows |
 |---|---|---|
 | wisdomlib-sanskrit-layers L8 `{os.path.basename(l8_path)}` (CC BY 4.0, Zenodo DOI 10.5281/zenodo.22117832) | `{sha256(l8_path)[:12]}` | {stats['l8_rows']} |
-| dcs-cdsl-xref `{os.path.basename(xref_path)}` (CC BY-SA 4.0, DOI 10.5281/zenodo.22105641) | `{sha256(xref_path)[:12]}` | {idx.n_rows} ({idx.n_in_cdsl} in_cdsl=1) |
+| dcs-cdsl-xref `{os.path.basename(xref_path)}` (CC BY-NC-SA 3.0, DOI 10.5281/zenodo.25627734) | `{sha256(xref_path)[:12]}` | {idx.n_rows} ({idx.n_in_cdsl} in_cdsl=1) |
 
 Join key bridge: dcs-cdsl-xref slp1 keys (never re-derived); transliteration via
 canonical `sanskrit_util` (to_slp1/from_slp1/norm/strip_slp1_accents), never forked.
