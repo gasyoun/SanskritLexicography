@@ -1,8 +1,8 @@
-_Created: 01-08-2026 · Last updated: 08-11-2026_
+_Created: 01-08-2026 · Last updated: 26-12-2026_
 
 # LANG_PARITY.md — cross-language fix/feature parity ledger
 
-_Created: 04-07-2026 · Last updated: 08-11-2026 (H7864, 08-11-2026, GLM 5.3 `glm-5.3`): seven entries re-derived for H5263's 21-line `src/pilot/headless_worker.py` delta — the advisory NKRYa evidence block appended after the card portrait (absent `nkrya` manifest input ⇒ byte-identical prompt); every entry hashing that file drifted, each re-derived, no verdict moved — and the mechanism itself ledgered as `nkrya_prompt_evidence_block_h5263` (SHARED, de-facto RU-data only, the homonym_locus_positional_h3751 shape); receipt `src/pilot/h7864_parity_restamp.py`. Prior 23-09-2026, H4527: `prompt_rule_audit.looks_foreign_literal` and `pwg_mask.looks_botany_binomial` strip markup tags before classifying a braced SOURCE gloss, so a PW `{%<bot>Latin binomial</bot>%}` is masked and read as foreign-literal instead of German (5 705 PW spans, 0 PWG); source-side, pre-`--lang`, so every verdict stands — 50 entries re-stamped, receipt `src/pilot/h4527_bot_parity_restamp.py`. Prior 22-09-2026, H5259 follow-up: the loader now refuses a repeated JSON key (the #2305 replay artifact) instead of keeping the last copy; the 42 entries hashing `window_selftest.py` are re-stamped for its one test-only pin, no verdict moved — receipt `src/pilot/h5259b_parity_restamp.py`. Prior 21-09-2026, H5211: 1 entry re-derived — `cohort_engine` names a lease stranded by a resume, a reporting-only change that reads no target-language field, so the verdict stands. Prior 20-09-2026, H5209: 4 entries re-derived for the per-route exit contract in `bounded_staged_run` — a reporting-only change that reads no target-language field, so every verdict stands. Prior 15-09-2026, H4915: 8 entries re-derived for the machine-wide readiness-probe ration in `execution_contract.ProbeRation` / `_probe_call`; the probe carries no card and no `--lang` input, so every verdict stands. Prior 08-09-2026, H4349 pass-2 correction: the dhatup entry claimed the JSON artifact was byte-for-byte identical to the pre-H4349 one; only its `table` payload is — corrected, no verdict moved. Prior, H4312 re-stamp: #2107 landed the `ENGLISH_WEAK` homograph/non-homograph split in `src/pwg_mask.py` un-stamped and turned the required gate RED on master itself; re-derived and re-stamped here — `pwg_mask` classifies the SOURCE span's language (German vs English prose inside `{%…%}`) and runs in the masking step BEFORE `--lang` is consulted: it reads no target field, has no `lang` parameter and no RU/EN branch, so `latin_cue_masking`, `gloss_lang_spans_h1624_g1` and `subprocess_and_bom_hardening_h316` all keep their SHARED verdicts unchanged and only the file hash moved. #2109: the one real asymmetry H4326 surfaced is closed — the GLOSS WRAPPERS worked example is now language-keyed next to `field` via `gen_opt_harness2.mask_preamble(field)` / `GLOSS_WRAPPER_EXAMPLE`, the EN lane sees an English demonstration, `MASK_PREAMBLE` still renders the RU text byte-for-byte, `test_gloss_wrapper_prompt_preservation_h4270` pins both lanes, and `gloss_wrapper_worked_example_localisation` flips GAP -> SHARED with 59 hash re-stamps (receipt: `src/pilot/i2109_parity_restamp.py`). Prior H4326: re-stamp of the 58 entries hashing `src/pilot/window_selftest.py`, `src/pilot/gen_opt_harness2.py` or `src/pilot/max_account_orchestrator.py` after H4270 (#2101) and H4277 (#2103) landed un-stamped — 76 drift violations that turned the required `RussianTranslation gates` check red on master itself, so every open PR inherited a run it could not fix. All 76 were hash drift, not content parity gaps: the harness diff is prompt text inside the shared `MASK_PREAMBLE` constant (delivered to both lanes by the same `.replace('`russian`', field)` parameterization), the orchestrator diff is the lang-agnostic readiness probe's provenance bridge, and the selftest diff is three test-only pins — so every verdict stands, each re-derived per entry in its own note. The three mechanisms H4270/H4277 owed under policy 1 are now ledgered: `gloss_wrapper_prompt_preservation_h4270` (SHARED), `probe_provenance_bridge_h4277` (SHARED), and the one real asymmetry the re-derivation surfaced, `gloss_wrapper_worked_example_localisation` (GAP, issue #2109) — the wrapper rule reaches the EN lane but its worked example is still RU-illustrated. Precision correction from that pass's independent verifier (Fable 5 `claude-fable-5`, same day): the 55 re-stamp notes saying gen_opt_harness2.py "drifted only by two additions to the shared MASK_PREAMBLE constant" are one item short — c9fdb9ff also added a five-line `# H4270` comment block immediately ABOVE `MASK_PREAMBLE = """`, i.e. outside the constant. It is a comment, so it has zero runtime effect on either lane and no verdict moves; the notes are simply not byte-exact, and this line is the correction rather than a second 55-entry rewrite. Prior H3751: homonym_locus_positional_h3751 added as SHARED — the #1801 positional printed-locus fix reads only PWG source structure and runs pre-`--lang`, so both lanes get it with no port; the ledgered store rewrite is de facto RU-only because the EN lane still has no persistent translated store. sense_count_sanloss_guard_h920 re-stamped Case C. Prior 28-08-2026 update: H2996: wrong_entry_quarantine_reingest_h2996 added as INTENTIONAL-DIVERGENCE — the pwg_ru wrong-entry quarantine/re-ingest pass is RU-only because the EN lane has no persistent translated store to carry the defect; re-verdict if EN ever gains one. Prior 25-08-2026 update: H3510: re-stamp of the 17 entries hashing `src/promote_final_cards.py` after H3500 (#1884) merged its `merge_store_rows` incoming-dup collapse un-stamped and turned the required gate red on master; the `(sense_tag, ru)` key cannot reach the EN lane — `promote_en.py` never calls `merge_store_rows` — so every verdict stands. Earlier same day, H3169: `src/pilot/deterministic_lane_census.py` landed with #1873 on 24-08-2026 unclassified and left the coverage guard red on master; exempted as a read-only reporter, with the lane-B hardcoded-`russian` defect in its own `--lang en` report named in the reason. Prior 19-08-2026 update: H3157: the §498 refusal-vs-`malformed_output` split, the paid failed-envelope capture, and the health probe adopting the generation lane's TASK SHAPE block — all language-neutral, SHARED stands; hashes re-verified.)_
+_Created: 04-07-2026 · Last updated: 26-12-2026 (H9373, 26-12-2026, DeepSeek v4.1 Flash `openrouter/deepseek/deepseek-v4.1-flash`): the 42 entries that hashed `src/pilot/window_selftest.py` now pin the split test modules (`src/pilot/tests/test_*.py`) that hold their tests — the H7241 split moved 229 test bodies there, all 229 verified AST-identical to the pre-split wrapper (only `os.path.dirname(os.path.abspath(__file__))` -> `HERE`), so editing a split test trips the ledger again; report `reports/H9373_lang_parity_repoint.md`; human confirmation of the table pending in the PR. Prior 08-11-2026, H7864 (08-11-2026, GLM 5.3 `glm-5.3`): seven entries re-derived for H5263's 21-line `src/pilot/headless_worker.py` delta — the advisory NKRYa evidence block appended after the card portrait (absent `nkrya` manifest input ⇒ byte-identical prompt); every entry hashing that file drifted, each re-derived, no verdict moved — and the mechanism itself ledgered as `nkrya_prompt_evidence_block_h5263` (SHARED, de-facto RU-data only, the homonym_locus_positional_h3751 shape); receipt `src/pilot/h7864_parity_restamp.py`. Prior 23-09-2026, H4527: `prompt_rule_audit.looks_foreign_literal` and `pwg_mask.looks_botany_binomial` strip markup tags before classifying a braced SOURCE gloss, so a PW `{%<bot>Latin binomial</bot>%}` is masked and read as foreign-literal instead of German (5 705 PW spans, 0 PWG); source-side, pre-`--lang`, so every verdict stands — 50 entries re-stamped, receipt `src/pilot/h4527_bot_parity_restamp.py`. Prior 22-09-2026, H5259 follow-up: the loader now refuses a repeated JSON key (the #2305 replay artifact) instead of keeping the last copy; the 42 entries hashing `window_selftest.py` are re-stamped for its one test-only pin, no verdict moved — receipt `src/pilot/h5259b_parity_restamp.py`. Prior 21-09-2026, H5211: 1 entry re-derived — `cohort_engine` names a lease stranded by a resume, a reporting-only change that reads no target-language field, so the verdict stands. Prior 20-09-2026, H5209: 4 entries re-derived for the per-route exit contract in `bounded_staged_run` — a reporting-only change that reads no target-language field, so every verdict stands. Prior 15-09-2026, H4915: 8 entries re-derived for the machine-wide readiness-probe ration in `execution_contract.ProbeRation` / `_probe_call`; the probe carries no card and no `--lang` input, so every verdict stands. Prior 08-09-2026, H4349 pass-2 correction: the dhatup entry claimed the JSON artifact was byte-for-byte identical to the pre-H4349 one; only its `table` payload is — corrected, no verdict moved. Prior, H4312 re-stamp: #2107 landed the `ENGLISH_WEAK` homograph/non-homograph split in `src/pwg_mask.py` un-stamped and turned the required gate RED on master itself; re-derived and re-stamped here — `pwg_mask` classifies the SOURCE span's language (German vs English prose inside `{%…%}`) and runs in the masking step BEFORE `--lang` is consulted: it reads no target field, has no `lang` parameter and no RU/EN branch, so `latin_cue_masking`, `gloss_lang_spans_h1624_g1` and `subprocess_and_bom_hardening_h316` all keep their SHARED verdicts unchanged and only the file hash moved. #2109: the one real asymmetry H4326 surfaced is closed — the GLOSS WRAPPERS worked example is now language-keyed next to `field` via `gen_opt_harness2.mask_preamble(field)` / `GLOSS_WRAPPER_EXAMPLE`, the EN lane sees an English demonstration, `MASK_PREAMBLE` still renders the RU text byte-for-byte, `test_gloss_wrapper_prompt_preservation_h4270` pins both lanes, and `gloss_wrapper_worked_example_localisation` flips GAP -> SHARED with 59 hash re-stamps (receipt: `src/pilot/i2109_parity_restamp.py`). Prior H4326: re-stamp of the 58 entries hashing `src/pilot/window_selftest.py`, `src/pilot/gen_opt_harness2.py` or `src/pilot/max_account_orchestrator.py` after H4270 (#2101) and H4277 (#2103) landed un-stamped — 76 drift violations that turned the required `RussianTranslation gates` check red on master itself, so every open PR inherited a run it could not fix. All 76 were hash drift, not content parity gaps: the harness diff is prompt text inside the shared `MASK_PREAMBLE` constant (delivered to both lanes by the same `.replace('`russian`', field)` parameterization), the orchestrator diff is the lang-agnostic readiness probe's provenance bridge, and the selftest diff is three test-only pins — so every verdict stands, each re-derived per entry in its own note. The three mechanisms H4270/H4277 owed under policy 1 are now ledgered: `gloss_wrapper_prompt_preservation_h4270` (SHARED), `probe_provenance_bridge_h4277` (SHARED), and the one real asymmetry the re-derivation surfaced, `gloss_wrapper_worked_example_localisation` (GAP, issue #2109) — the wrapper rule reaches the EN lane but its worked example is still RU-illustrated. Precision correction from that pass's independent verifier (Fable 5 `claude-fable-5`, same day): the 55 re-stamp notes saying gen_opt_harness2.py "drifted only by two additions to the shared MASK_PREAMBLE constant" are one item short — c9fdb9ff also added a five-line `# H4270` comment block immediately ABOVE `MASK_PREAMBLE = """`, i.e. outside the constant. It is a comment, so it has zero runtime effect on either lane and no verdict moves; the notes are simply not byte-exact, and this line is the correction rather than a second 55-entry rewrite. Prior H3751: homonym_locus_positional_h3751 added as SHARED — the #1801 positional printed-locus fix reads only PWG source structure and runs pre-`--lang`, so both lanes get it with no port; the ledgered store rewrite is de facto RU-only because the EN lane still has no persistent translated store. sense_count_sanloss_guard_h920 re-stamped Case C. Prior 28-08-2026 update: H2996: wrong_entry_quarantine_reingest_h2996 added as INTENTIONAL-DIVERGENCE — the pwg_ru wrong-entry quarantine/re-ingest pass is RU-only because the EN lane has no persistent translated store to carry the defect; re-verdict if EN ever gains one. Prior 25-08-2026 update: H3510: re-stamp of the 17 entries hashing `src/promote_final_cards.py` after H3500 (#1884) merged its `merge_store_rows` incoming-dup collapse un-stamped and turned the required gate red on master; the `(sense_tag, ru)` key cannot reach the EN lane — `promote_en.py` never calls `merge_store_rows` — so every verdict stands. Earlier same day, H3169: `src/pilot/deterministic_lane_census.py` landed with #1873 on 24-08-2026 unclassified and left the coverage guard red on master; exempted as a read-only reporter, with the lane-B hardcoded-`russian` defect in its own `--lang en` report named in the reason. Prior 19-08-2026 update: H3157: the §498 refusal-vs-`malformed_output` split, the paid failed-envelope capture, and the health probe adopting the generation lane's TASK SHAPE block — all language-neutral, SHARED stands; hashes re-verified.)_
 
 This repo runs the same PWG→Russian and PWG→English translation pipeline through
 shared tooling (`src/pilot/gen_opt_harness2.py`, `src/pilot/translation_memory.py`,
@@ -109,7 +109,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "classify_pct recovers the Latin/Greek cue from masked {Tn} placeholders (expand + de-tag the preceding window) so a {%...%} cognate after <ab>lat.</ab> is masked as Latin, not leaked into the prompt as untranslated German",
     "files": [
       "src/pwg_mask.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_senses_and_glosses.py"
     ],
     "languages": [
       "ru",
@@ -120,7 +120,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "",
     "verified_sha256": {
       "src/pwg_mask.py": "be84374161e05e8958a9f55be14c41ad170d3e75bd6221334217649f61bfd625",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_senses_and_glosses.py": "e1c6e8a69bcefa5029c84e5eb14b2814560d2c1ee4bc5bbb37688ba6a7797f36"
     }
   },
   {
@@ -129,7 +129,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "files": [
       "src/pwg_mask.py",
       "src/pilot/prompt_rule_audit.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_senses_and_glosses.py"
     ],
     "languages": [
       "ru",
@@ -141,7 +141,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "verified_sha256": {
       "src/pwg_mask.py": "be84374161e05e8958a9f55be14c41ad170d3e75bd6221334217649f61bfd625",
       "src/pilot/prompt_rule_audit.py": "05ded5041761ea579355bbb22fff97b344d27372cff004f7461dc3f4e332ca9e",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_senses_and_glosses.py": "e1c6e8a69bcefa5029c84e5eb14b2814560d2c1ee4bc5bbb37688ba6a7797f36"
     }
   },
   {
@@ -151,7 +151,8 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "src/pilot/gen_opt_harness2.py",
       "src/pilot/headless_worker.py",
       "src/pilot/autosplit_requeue.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_audit_and_reporting.py",
+      "src/pilot/tests/test_tm_and_fragments.py"
     ],
     "languages": [
       "ru",
@@ -164,7 +165,8 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "src/pilot/gen_opt_harness2.py": "05fb183738e7f0b5816a9011de08f7d11a7871c6d74459c0bab4bb9e5b105e4e",
       "src/pilot/headless_worker.py": "851792e69cf376254b688ef46c75fd165dfc9e10d36628b9b6ecfb77d692bdea",
       "src/pilot/autosplit_requeue.py": "59869969b9f7dd2625b27734c5ce68962c6ca18570e636085aaab7a6344462d4",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_audit_and_reporting.py": "f2854bc79bfe4c7221ff7a3c024ba2b2e41b5635921bbede35ad112049fc117e",
+      "src/pilot/tests/test_tm_and_fragments.py": "18bb50070149853ad7ed388b09a2f9f41dec06d46a90428a8574af730324da0e"
     }
   },
   {
@@ -189,7 +191,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "Second, orthogonal presplit trigger: a card whose deterministic fragment count (== sense-objects the model must emit) exceeds SENSE_PRESPLIT_BUDGET (20) is routed straight to the fragment lane, catching SENSE-dense cards the citation metric (1+<ls>) is blind to",
     "files": [
       "src/pilot/gen_opt_harness2.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_senses_and_glosses.py"
     ],
     "languages": [
       "ru",
@@ -200,7 +202,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "",
     "verified_sha256": {
       "src/pilot/gen_opt_harness2.py": "05fb183738e7f0b5816a9011de08f7d11a7871c6d74459c0bab4bb9e5b105e4e",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_senses_and_glosses.py": "e1c6e8a69bcefa5029c84e5eb14b2814560d2c1ee4bc5bbb37688ba6a7797f36"
     }
   },
   {
@@ -208,7 +210,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "Every schema-bearing agent() call is raced against a setTimeout budget scaled to its skeleton-byte output volume (KILL_FACTOR x (BASE + SLOPE x skelBytes)); a call that overruns is abandoned (KillTimeout) and its cards routed to the fragment lane, instead of waiting out the full StructuredOutput retry cap",
     "files": [
       "src/pilot/gen_opt_harness2.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_budget_and_preflight.py"
     ],
     "languages": [
       "ru",
@@ -219,7 +221,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "",
     "verified_sha256": {
       "src/pilot/gen_opt_harness2.py": "05fb183738e7f0b5816a9011de08f7d11a7871c6d74459c0bab4bb9e5b105e4e",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_budget_and_preflight.py": "cd8ca216a7179a4e53fb88df8718443050edd324df7ccebd1c09f874bbd14c18"
     }
   },
   {
@@ -227,7 +229,9 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "H220 no-PWG throughput: (A) a SINGLE card with no selfheal fallback (FRAGS[k] empty) gets the CEIL kill budget via killBudgetForCur(cur) instead of the byte-scaled one — the kill gate has no smaller lane to route it to, so an early kill is pure loss; (B) nominal/no-PWG windows tolerate the model echoing the SLP1 headword (nominal_keymap[stem]) instead of the mangled sub-card stem, re-keying the card to the stem when the SLP1 maps to exactly one pending stem; (C) selfHeal's no-fallback branch preserves a specific upstream failure reason instead of overwriting it with 'no-selfheal-fallback'",
     "files": [
       "src/pilot/gen_opt_harness2.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_workflow_and_harness.py",
+      "src/pilot/tests/test_budget_and_preflight.py",
+      "src/pilot/tests/test_no_pwg_lane.py"
     ],
     "languages": [
       "ru",
@@ -238,7 +242,9 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "",
     "verified_sha256": {
       "src/pilot/gen_opt_harness2.py": "05fb183738e7f0b5816a9011de08f7d11a7871c6d74459c0bab4bb9e5b105e4e",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_workflow_and_harness.py": "1f0e6613a35db98daa58d6736bb5fcf5776c39ae5ff104e7685f8dac78d3907a",
+      "src/pilot/tests/test_budget_and_preflight.py": "cd8ca216a7179a4e53fb88df8718443050edd324df7ccebd1c09f874bbd14c18",
+      "src/pilot/tests/test_no_pwg_lane.py": "51acc6393d0747a591d58457f6102169f60fd33c86b1c2046392e0db7d34e8d5"
     }
   },
   {
@@ -432,7 +438,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "agent_expected_after_tm counted len(presplit) (1 per giant) instead of len(frags[k]) (true fragment-call count per giant)",
     "files": [
       "src/pilot/gen_opt_harness2.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_budget_and_preflight.py"
     ],
     "languages": [
       "ru",
@@ -443,7 +449,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "",
     "verified_sha256": {
       "src/pilot/gen_opt_harness2.py": "05fb183738e7f0b5816a9011de08f7d11a7871c6d74459c0bab4bb9e5b105e4e",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_budget_and_preflight.py": "cd8ca216a7179a4e53fb88df8718443050edd324df7ccebd1c09f874bbd14c18"
     }
   },
   {
@@ -451,7 +457,8 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "audit_window_en.py's DUP check (two senses in one record share identical english) is promoted from a soft, >=3-content-word-gated SAME-GLOSS signal to a real HARD gate that fires regardless of gloss length, matching the docstring's advertised --strict failure set",
     "files": [
       "src/pilot/audit_window_en.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_markup_and_language_gates.py",
+      "src/pilot/tests/test_senses_and_glosses.py"
     ],
     "languages": [
       "ru",
@@ -462,7 +469,8 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "",
     "verified_sha256": {
       "src/pilot/audit_window_en.py": "888f0a6c17e557403cbd709a1ff2e99894683af650f6e22a1b7dcd892b05c873",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_markup_and_language_gates.py": "60aadc9b7e2802cb10fbd317049138413b7f1cf08bd8f6d1b423f674fa557d3f",
+      "src/pilot/tests/test_senses_and_glosses.py": "e1c6e8a69bcefa5029c84e5eb14b2814560d2c1ee4bc5bbb37688ba6a7797f36"
     }
   },
   {
@@ -489,7 +497,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "Batching separates no-selfheal-fallback keys (split_plan() < 2 fragments, or lossy fragment mask) into their own dedicated batch(es), never mixed with fallback-having keys, so a batch-wide hard failure never takes down an unrelated card",
     "files": [
       "src/pilot/gen_opt_harness2.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_budget_and_preflight.py"
     ],
     "languages": [
       "ru",
@@ -500,7 +508,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "",
     "verified_sha256": {
       "src/pilot/gen_opt_harness2.py": "05fb183738e7f0b5816a9011de08f7d11a7871c6d74459c0bab4bb9e5b105e4e",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_budget_and_preflight.py": "cd8ca216a7179a4e53fb88df8718443050edd324df7ccebd1c09f874bbd14c18"
     }
   },
   {
@@ -547,7 +555,9 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "files": [
       "src/pilot/gen_opt_harness2.py",
       "src/pilot/perf_preflight.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_budget_and_preflight.py",
+      "src/pilot/tests/test_workflow_and_harness.py",
+      "src/pilot/tests/test_tm_and_fragments.py"
     ],
     "languages": [
       "ru",
@@ -559,7 +569,9 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "verified_sha256": {
       "src/pilot/gen_opt_harness2.py": "05fb183738e7f0b5816a9011de08f7d11a7871c6d74459c0bab4bb9e5b105e4e",
       "src/pilot/perf_preflight.py": "bc03b5b9878e526d3ffd9d2e5352bd1c1bcf69c8961ac37d673bafb9d6bf645b",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_budget_and_preflight.py": "cd8ca216a7179a4e53fb88df8718443050edd324df7ccebd1c09f874bbd14c18",
+      "src/pilot/tests/test_workflow_and_harness.py": "1f0e6613a35db98daa58d6736bb5fcf5776c39ae5ff104e7685f8dac78d3907a",
+      "src/pilot/tests/test_tm_and_fragments.py": "18bb50070149853ad7ed388b09a2f9f41dec06d46a90428a8574af730324da0e"
     }
   },
   {
@@ -567,7 +579,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "The presplit fragment lane caps a call's total VARIABLE WEIGHT -- the card's portrait (evidence) plus the group's fragment skeleton bytes -- at PRESPLIT_GROUP_CALL_WEIGHT(12000), via a second independent dimension on _group_by_budget (extra_sizer/extra_budget, closing a group when EITHER budget would be exceeded). The two pre-existing presplit budgets weighed only group CONTENT (citation-units 1+<ls>, fragment count) and were blind to the portrait that heal_group re-sends on every fragment call, so a byte-heavy but citation-light fragment was priced at nearly zero and packed into a group whose real weight was the largest of the window. A 0 B content allowance (portrait alone over the cap) degrades to one fragment per call rather than reading as 'no cap'.",
     "files": [
       "src/pilot/gen_opt_harness2.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_budget_and_preflight.py"
     ],
     "languages": [
       "ru",
@@ -578,7 +590,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "H2248",
     "verified_sha256": {
       "src/pilot/gen_opt_harness2.py": "05fb183738e7f0b5816a9011de08f7d11a7871c6d74459c0bab4bb9e5b105e4e",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_budget_and_preflight.py": "cd8ca216a7179a4e53fb88df8718443050edd324df7ccebd1c09f874bbd14c18"
     }
   },
   {
@@ -592,7 +604,8 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "save_and_audit.py",
       "src/pilot/audit_window.py",
       "src/pilot/autosplit_requeue.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_senses_and_glosses.py",
+      "src/pilot/tests/test_audit_and_reporting.py"
     ],
     "languages": [
       "ru",
@@ -609,7 +622,8 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "save_and_audit.py": "e1d7a3b6c5a8c47dbc414dbcf991e9ead82b76a013e4624cffe76066e576c8b6",
       "src/pilot/audit_window.py": "6924329df761ca120a0f58c81403936913f7675fdcd086eefaee3d10e6de3fef",
       "src/pilot/autosplit_requeue.py": "59869969b9f7dd2625b27734c5ce68962c6ca18570e636085aaab7a6344462d4",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_senses_and_glosses.py": "e1c6e8a69bcefa5029c84e5eb14b2814560d2c1ee4bc5bbb37688ba6a7797f36",
+      "src/pilot/tests/test_audit_and_reporting.py": "f2854bc79bfe4c7221ff7a3c024ba2b2e41b5635921bbede35ad112049fc117e"
     }
   },
   {
@@ -617,7 +631,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "build_frags refuses a corrupt/blanked frag_prov (frag_senses_sane) instead of first-seen-wins caching it, load_frag_tm applies the same fidelity filter at serve, and a later GOOD harvest of an fsha whose only cached rows are corrupt can override them",
     "files": [
       "src/pilot/translation_memory.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_tm_and_fragments.py"
     ],
     "languages": [
       "ru",
@@ -628,7 +642,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "",
     "verified_sha256": {
       "src/pilot/translation_memory.py": "cf6c4969b7de87122135f65e3b0545d3a99eedc29034ef6c3b6aa098f7229b57",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_tm_and_fragments.py": "18bb50070149853ad7ed388b09a2f9f41dec06d46a90428a8574af730324da0e"
     }
   },
   {
@@ -636,7 +650,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "corpus_gate.build_card marks evidence_status (evidence_unavailable when NO independent Sanskrit-Russian authority is loaded) and corpus_status (db_absent / db_error / skipped_short_term / ok), so a missing source or a DB failure is no longer indistinguishable from a genuinely uncovered headword degrading silently to the LLM verdict",
     "files": [
       "src/corpus_gate.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_coverage_and_parity.py"
     ],
     "languages": [
       "ru"
@@ -646,7 +660,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "",
     "verified_sha256": {
       "src/corpus_gate.py": "3800c511a2fcdda5c908a8d3d9468cb311954577926a3f580443ff9a740c8581",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_coverage_and_parity.py": "88f267fef6b79802efef5a72dec7bfe3a07ea8b970effc633fb967ff92ddf461"
     }
   },
   {
@@ -654,7 +668,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "ls_resolver Ṛgveda/Atharva hymn-URL disambiguation is anchored on the leading citation abbreviation (_is_rv_prefix: startswith ṛv/rv) instead of a bare substring containment that mis-routed any citation merely containing rv/ṛ (parv., gṛ., kṛ.) to the RV scans; the two pattern-engine swallowed-exception sites now surface via _warn_swallowed",
     "files": [
       "src/ls_resolver.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_audit_and_reporting.py"
     ],
     "languages": [
       "ru",
@@ -665,7 +679,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "",
     "verified_sha256": {
       "src/ls_resolver.py": "c122801b11d555cc0fe5243424ca0fe2eca38be40f62437602cb78dd2eb1c538",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_audit_and_reporting.py": "f2854bc79bfe4c7221ff7a3c024ba2b2e41b5635921bbede35ad112049fc117e"
     }
   },
   {
@@ -782,7 +796,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "src/promote_lock.py",
       "src/promote_final_cards.py",
       "src/promote_en.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_coordinator_and_promotion.py"
     ],
     "languages": [
       "ru",
@@ -795,7 +809,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "src/promote_lock.py": "f8dda14a7423dfecac77893f10f7735361db8bd6c79297172243aafaf1d28ef4",
       "src/promote_final_cards.py": "c25bfe3d6d011574915a1c34e1b267e0fc70e8a83988876fec440356128275b4",
       "src/promote_en.py": "402c667a86cb23682d80b9f04a82416d46fb1d1a984e004b4325f5e9debe9b06",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_coordinator_and_promotion.py": "b5312db1bcf66f4ecc305d8d021db21886455dc3f18e36fb7d24f9c000b6c26d"
     }
   },
   {
@@ -806,7 +820,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "src/pilot/requeue_from_audit.py",
       "src/pilot/root_window_status.py",
       "src/pilot/window_reports.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_audit_and_reporting.py"
     ],
     "languages": [
       "ru",
@@ -820,7 +834,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "src/pilot/requeue_from_audit.py": "251437e975744d2f9102d2a5690e67a4d2c347362b40d15e164347dda318c1c6",
       "src/pilot/root_window_status.py": "ab13516c5ffa824ddc45b2dc0d482c09f06de57d5963dcc31d73ecc638a116f3",
       "src/pilot/window_reports.py": "a8e72de3bced4f00265753e8b8b305500f2584a1734501e5dca297c8e95485a8",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_audit_and_reporting.py": "f2854bc79bfe4c7221ff7a3c024ba2b2e41b5635921bbede35ad112049fc117e"
     }
   },
   {
@@ -833,7 +847,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "src/pilot/layer_versions.py",
       "src/pilot/failure_capture.py",
       "src/pilot/translation_memory.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_tm_and_fragments.py"
     ],
     "languages": [
       "ru",
@@ -849,7 +863,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "src/pilot/layer_versions.py": "42e44f32db2628e3137522f5d15827cf0641b642bdacfdb76be04cdd41eaefba",
       "src/pilot/failure_capture.py": "c0ca940b54fc326e0a0b67320758c81aa5a48dd29247250996c38a85a7786e4d",
       "src/pilot/translation_memory.py": "cf6c4969b7de87122135f65e3b0545d3a99eedc29034ef6c3b6aa098f7229b57",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_tm_and_fragments.py": "18bb50070149853ad7ed388b09a2f9f41dec06d46a90428a8574af730324da0e"
     }
   },
   {
@@ -858,7 +872,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "files": [
       "src/annotate_evidence.py",
       "src/annotation_report.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_audit_and_reporting.py"
     ],
     "languages": [
       "ru"
@@ -869,7 +883,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "verified_sha256": {
       "src/annotate_evidence.py": "d7fcfeffc887c1c96ef71bac72a0f68f01d689c8e2cf94117419df7b93535c39",
       "src/annotation_report.py": "747f46c0c213b178cfeba22c04314696f4312a55eaf738d946dac08ead06c9d0",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_audit_and_reporting.py": "f2854bc79bfe4c7221ff7a3c024ba2b2e41b5635921bbede35ad112049fc117e"
     }
   },
   {
@@ -877,7 +891,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "coordinator.py enforces TTL only for pre-prepare claimed leases so abandoned claims release the global translation cap, while prepared harness leases remain durable operator artifacts; coordinator registry/daily JSONL appends use the shared append_jsonl_line() single-write primitive",
     "files": [
       "src/pilot/coordinator.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_coordinator_and_promotion.py"
     ],
     "languages": [
       "ru",
@@ -888,7 +902,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "",
     "verified_sha256": {
       "src/pilot/coordinator.py": "e198e48497a04a973c4c99e9e403f2c42e5f10843fc92179f8c252d396c64594",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_coordinator_and_promotion.py": "b5312db1bcf66f4ecc305d8d021db21886455dc3f18e36fb7d24f9c000b6c26d"
     }
   },
   {
@@ -914,7 +928,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "files": [
       "src/koch_xref.py",
       "src/annotate_evidence.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_audit_and_reporting.py"
     ],
     "languages": [
       "ru"
@@ -925,7 +939,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "verified_sha256": {
       "src/koch_xref.py": "b6b3c3524f446862a25cf0f086125d53977dabf02a26cc6724972d0a05c69013",
       "src/annotate_evidence.py": "d7fcfeffc887c1c96ef71bac72a0f68f01d689c8e2cf94117419df7b93535c39",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_audit_and_reporting.py": "f2854bc79bfe4c7221ff7a3c024ba2b2e41b5635921bbede35ad112049fc117e"
     }
   },
   {
@@ -972,7 +986,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "files": [
       "src/fri_xref.py",
       "src/annotate_evidence.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_audit_and_reporting.py"
     ],
     "languages": [
       "ru"
@@ -983,7 +997,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "verified_sha256": {
       "src/fri_xref.py": "6574a4cc3a10e0697dce552b3b3082418410500b8417818c712c5abb02037233",
       "src/annotate_evidence.py": "d7fcfeffc887c1c96ef71bac72a0f68f01d689c8e2cf94117419df7b93535c39",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_audit_and_reporting.py": "f2854bc79bfe4c7221ff7a3c024ba2b2e41b5635921bbede35ad112049fc117e"
     }
   },
   {
@@ -991,7 +1005,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "Per-card heal-call ceiling from the H442 kill-gate recalibration. PER_CARD_HEAL_BUDGET (default on) makes selfHeal derive one shared {spent,max} per card sized ceil(nGroups*PER_CARD_HEAL_FACTOR)+PER_CARD_HEAL_HEADROOM and thread it through healGroup + its bisection recursion; once a card's own heal spend crosses max, healGroup returns a PARTIAL card (missing_fragments requeue-able). The follow-up split_agent_budget_pools_20260710 mechanism removes the shared-window ceiling that previously fired before these card caps on all-heal windows. --no-per-card-heal-budget tunes only this ceiling; kill-timeout bisection waste is tracked separately in heal_kill_timeout_no_bisect_h442.",
     "files": [
       "src/pilot/gen_opt_harness2.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_budget_and_preflight.py"
     ],
     "languages": [
       "ru",
@@ -1002,7 +1016,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "",
     "verified_sha256": {
       "src/pilot/gen_opt_harness2.py": "05fb183738e7f0b5816a9011de08f7d11a7871c6d74459c0bab4bb9e5b105e4e",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_budget_and_preflight.py": "cd8ca216a7179a4e53fb88df8718443050edd324df7ccebd1c09f874bbd14c18"
     }
   },
   {
@@ -1010,7 +1024,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "Kill-timeout no-bisect guard from the H442 P0 fix. healGroup distinguishes KILL-TIMEOUT from malformed/missing/fidelity failures: after the first kill-timeout for a heal group, unresolved fragments are left as missing_fragments for transient requeue and no /A or /B recursive bisection is started. Soft/malformed exits still bisect, because smaller groups can plausibly help; slow-call kill-timeouts do not spend more heal calls on smaller fragments.",
     "files": [
       "src/pilot/gen_opt_harness2.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_budget_and_preflight.py"
     ],
     "languages": [
       "ru",
@@ -1021,7 +1035,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "",
     "verified_sha256": {
       "src/pilot/gen_opt_harness2.py": "05fb183738e7f0b5816a9011de08f7d11a7871c6d74459c0bab4bb9e5b105e4e",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_budget_and_preflight.py": "cd8ca216a7179a4e53fb88df8718443050edd324df7ccebd1c09f874bbd14c18"
     }
   },
   {
@@ -1029,7 +1043,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "H462 returned run telemetry. The harness summary returns kill_timeouts / conn_errors / heal_calls / kill_bisect_blocked, counted centrally in agentKill (catch-and-rethrow, zero control-flow change) and in healGroup kill-timeout handling. classify_run.py turns the summary alone into clean / code-failure / infra-confounded, mechanizing the H442 hand rule; pre-H462 payloads classify as unclassifiable, never guessed.",
     "files": [
       "src/pilot/gen_opt_harness2.py",
-      "src/pilot/window_selftest.py",
+      "src/pilot/tests/test_audit_and_reporting.py",
       "src/pilot/classify_run.py"
     ],
     "languages": [
@@ -1041,7 +1055,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "",
     "verified_sha256": {
       "src/pilot/gen_opt_harness2.py": "05fb183738e7f0b5816a9011de08f7d11a7871c6d74459c0bab4bb9e5b105e4e",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba",
+      "src/pilot/tests/test_audit_and_reporting.py": "f2854bc79bfe4c7221ff7a3c024ba2b2e41b5635921bbede35ad112049fc117e",
       "src/pilot/classify_run.py": "e3dd743ee01bf25384f6bfc1b716a037c44834862013eab9ea1874ca4ea0d682"
     }
   },
@@ -1051,7 +1065,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "files": [
       "src/pilot/agent_budget.py",
       "src/pilot/gen_opt_harness2.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_budget_and_preflight.py"
     ],
     "languages": [
       "ru",
@@ -1063,7 +1077,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "verified_sha256": {
       "src/pilot/agent_budget.py": "edb82662161dea5a9fc1d2891b1d769b8c57954b1ee05694cc7a6e918e2c250d",
       "src/pilot/gen_opt_harness2.py": "05fb183738e7f0b5816a9011de08f7d11a7871c6d74459c0bab4bb9e5b105e4e",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_budget_and_preflight.py": "cd8ca216a7179a4e53fb88df8718443050edd324df7ccebd1c09f874bbd14c18"
     }
   },
   {
@@ -1110,7 +1124,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "files": [
       "src/pilot/gen_opt_harness2.py",
       "src/pilot/boundedparallel_test.js",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_budget_and_preflight.py"
     ],
     "languages": [
       "ru",
@@ -1122,7 +1136,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "verified_sha256": {
       "src/pilot/gen_opt_harness2.py": "05fb183738e7f0b5816a9011de08f7d11a7871c6d74459c0bab4bb9e5b105e4e",
       "src/pilot/boundedparallel_test.js": "3d768f874e13607e235e55f9300771dabd25f6173e256001e956150ce9b33401",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_budget_and_preflight.py": "cd8ca216a7179a4e53fb88df8718443050edd324df7ccebd1c09f874bbd14c18"
     }
   },
   {
@@ -1170,7 +1184,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "src/pilot/gen_opt_harness2.py",
       "src/pilot/window_reports.py",
       "src/pilot/harvest_launch_stats.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_audit_and_reporting.py"
     ],
     "languages": [
       "ru",
@@ -1183,7 +1197,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "src/pilot/gen_opt_harness2.py": "05fb183738e7f0b5816a9011de08f7d11a7871c6d74459c0bab4bb9e5b105e4e",
       "src/pilot/window_reports.py": "a8e72de3bced4f00265753e8b8b305500f2584a1734501e5dca297c8e95485a8",
       "src/pilot/harvest_launch_stats.py": "751f4089cc2cbff3354d0f5b9506268a4ddd82e1c0f654755ffc88a11b8b6f3b",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_audit_and_reporting.py": "f2854bc79bfe4c7221ff7a3c024ba2b2e41b5635921bbede35ad112049fc117e"
     }
   },
   {
@@ -1191,7 +1205,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "gen_opt_harness2 floors the CITATION presplit trigger at PRESPLIT_SOLO_CITE_FLOOR (--presplit-solo-cite-floor, default 40) so --output-budget=1 (the no-PWG single-card lane) no longer force-routes every citation-bearing card into the fragment heal lane; and killBudgetForCur gives ANY single-card batch the CEIL kill budget (not just no-fallback singles), since a lone card has no batch-mates to starve and the heal lane is no better budgeted on a slow API.",
     "files": [
       "src/pilot/gen_opt_harness2.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_budget_and_preflight.py"
     ],
     "languages": [
       "ru",
@@ -1202,7 +1216,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "",
     "verified_sha256": {
       "src/pilot/gen_opt_harness2.py": "05fb183738e7f0b5816a9011de08f7d11a7871c6d74459c0bab4bb9e5b105e4e",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_budget_and_preflight.py": "cd8ca216a7179a4e53fb88df8718443050edd324df7ccebd1c09f874bbd14c18"
     }
   },
   {
@@ -1213,7 +1227,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "src/_pilot_gen_merged.py",
       "src/pilot/audit_window.py",
       "src/pilot/audit_window_en.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_senses_and_glosses.py"
     ],
     "languages": [
       "ru",
@@ -1227,7 +1241,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "src/_pilot_gen_merged.py": "697c7d8f294228a8546fa0dbf8b4e4ef16840d2909afa076373caeb106d14831",
       "src/pilot/audit_window.py": "6924329df761ca120a0f58c81403936913f7675fdcd086eefaee3d10e6de3fef",
       "src/pilot/audit_window_en.py": "888f0a6c17e557403cbd709a1ff2e99894683af650f6e22a1b7dcd892b05c873",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_senses_and_glosses.py": "e1c6e8a69bcefa5029c84e5eb14b2814560d2c1ee4bc5bbb37688ba6a7797f36"
     }
   },
   {
@@ -1236,7 +1250,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "files": [
       "src/pilot/gen_opt_harness2.py",
       "src/pilot/sense_count.py",
-      "src/pilot/window_selftest.py",
+      "src/pilot/tests/test_senses_and_glosses.py",
       "src/pilot/accept_sensecount_test.js"
     ],
     "languages": [
@@ -1249,7 +1263,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "verified_sha256": {
       "src/pilot/gen_opt_harness2.py": "05fb183738e7f0b5816a9011de08f7d11a7871c6d74459c0bab4bb9e5b105e4e",
       "src/pilot/sense_count.py": "e3ad886f8751f5e5ef877bf96219140bc5c8ccca5b02bb2e33f7f6620ec5db2c",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba",
+      "src/pilot/tests/test_senses_and_glosses.py": "e1c6e8a69bcefa5029c84e5eb14b2814560d2c1ee4bc5bbb37688ba6a7797f36",
       "src/pilot/accept_sensecount_test.js": "d644b3916760fa303a5aeb52e40e6d5e3f42a3db84b9a05da28cf8cf2427d3a8"
     }
   },
@@ -1258,7 +1272,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "D-1 regression guard: assert_h_reconstructed_regression (cohort_clean_rates.py) asserts the store's provenance.h_reconstructed count stays exactly 468 unless an authorized re-translation manifest (schema pwg_ru.h_reconstructed_retranslation_manifest.v1) documents the exact decrease; wired into window_selftest.py as test_h_reconstructed_regression_guard.",
     "files": [
       "src/pilot/cohort_clean_rates.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_audit_and_reporting.py"
     ],
     "languages": [
       "ru",
@@ -1269,7 +1283,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "",
     "verified_sha256": {
       "src/pilot/cohort_clean_rates.py": "1d2a1da68eb4e897422696ec42c7845cecf9e94a2a0b8a587f8a68d3b44bfb7e",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_audit_and_reporting.py": "f2854bc79bfe4c7221ff7a3c024ba2b2e41b5635921bbede35ad112049fc117e"
     }
   },
   {
@@ -1314,7 +1328,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "H1070 finding #3 (12/170 FU1 rows: pure cross-reference rows and NWS German locked inside {#..#}, dominant residual, deterministically detectable): extends audit_window_en.py's soft-flag machinery (the DE-RESIDUE family) with XREF-ONLY (german carries no gloss prose, only a Vgl./s./fgg. cross-reference apparatus) and NWS-DE-LOCKED (German function-word/umlaut text trapped inside a {#..#} span -- an NWS masking miss, so it never reached the translator). Both SOFT (report-only, never --strict-blocking) -- meaning/markup stay intact; this is a coverage-accounting fix so these rows stop being counted as ordinary translated prose.",
     "files": [
       "src/pilot/audit_window_en.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_senses_and_glosses.py"
     ],
     "languages": [
       "en"
@@ -1324,7 +1338,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "",
     "verified_sha256": {
       "src/pilot/audit_window_en.py": "888f0a6c17e557403cbd709a1ff2e99894683af650f6e22a1b7dcd892b05c873",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_senses_and_glosses.py": "e1c6e8a69bcefa5029c84e5eb14b2814560d2c1ee4bc5bbb37688ba6a7797f36"
     }
   },
   {
@@ -1571,7 +1585,8 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "files": [
       "src/ru_style_sweep.py",
       "src/pilot/audit_window.py",
-      "src/pilot/window_selftest.py",
+      "src/pilot/tests/test_markup_and_language_gates.py",
+      "src/pilot/tests/test_prompt_and_policy.py",
       "src/pilot/prompt_rule_audit.py",
       "src/pilot/run_pilot_wf.js"
     ],
@@ -1584,7 +1599,8 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "verified_sha256": {
       "src/ru_style_sweep.py": "9184e1859428312866623e25bd1e1e8a1b08bec773cc339303a1f4fcd7fbc64f",
       "src/pilot/audit_window.py": "6924329df761ca120a0f58c81403936913f7675fdcd086eefaee3d10e6de3fef",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba",
+      "src/pilot/tests/test_markup_and_language_gates.py": "60aadc9b7e2802cb10fbd317049138413b7f1cf08bd8f6d1b423f674fa557d3f",
+      "src/pilot/tests/test_prompt_and_policy.py": "b2fa4835d5179d8de0dfa14844a0e7a906b66433391b62e331f76ffb9177e100",
       "src/pilot/prompt_rule_audit.py": "05ded5041761ea579355bbb22fff97b344d27372cff004f7461dc3f4e332ca9e",
       "src/pilot/run_pilot_wf.js": "b194ceb034b458ffc470e7feb2d9c921c6f391c88088e7f05a00a1e790bcf7a4"
     }
@@ -1870,7 +1886,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "src/pilot/dashboard_events.py",
       "src/promote_final_cards.py",
       "src/promote_en.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_coordinator_and_promotion.py"
     ],
     "languages": [
       "ru",
@@ -1885,7 +1901,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "src/pilot/dashboard_events.py": "e967ba0993cba28b62923f93ddd206da9986fddbfccdeb56063b3f8fb4869ef1",
       "src/promote_final_cards.py": "c25bfe3d6d011574915a1c34e1b267e0fc70e8a83988876fec440356128275b4",
       "src/promote_en.py": "402c667a86cb23682d80b9f04a82416d46fb1d1a984e004b4325f5e9debe9b06",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba",
+      "src/pilot/tests/test_coordinator_and_promotion.py": "b5312db1bcf66f4ecc305d8d021db21886455dc3f18e36fb7d24f9c000b6c26d",
       "src/pilot/audit_window_en.py": "888f0a6c17e557403cbd709a1ff2e99894683af650f6e22a1b7dcd892b05c873"
     }
   },
@@ -2005,7 +2021,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "A threaded audit gate whose worker raises becomes a durable rc=3 gate result that conservatively requeues that gate's exact keys, instead of an unguarded future.result() losing the whole audit report; and an NWS-quarantine replace failure preserves the previous destination rather than destroying it.",
     "files": [
       "src/pilot/audit_window.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_audit_and_reporting.py"
     ],
     "languages": [
       "ru"
@@ -2015,7 +2031,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "codex/rt-pipeline-hardening-speed",
     "verified_sha256": {
       "src/pilot/audit_window.py": "6924329df761ca120a0f58c81403936913f7675fdcd086eefaee3d10e6de3fef",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_audit_and_reporting.py": "f2854bc79bfe4c7221ff7a3c024ba2b2e41b5635921bbede35ad112049fc117e"
     }
   },
   {
@@ -2104,7 +2120,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "src/pilot/window_common.py",
       "src/pipeline_version.py",
       "src/pilot/h1339_offline_bench.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_coordinator_and_promotion.py"
     ],
     "languages": [
       "ru",
@@ -2122,7 +2138,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "src/pilot/window_common.py": "37f5bb3d03259374f5aecefa63cc91ff3bf064939297d56c251bee7f35ce69ee",
       "src/pipeline_version.py": "9e6632fa3e9e10a34c65df6bbca8d6a209420f05613e4c5c012c764e32e9aecb",
       "src/pilot/h1339_offline_bench.py": "5047b028e091396ac82ac1403ee50e5be6c60b1b7abf7fc36f432e0eae35ddf6",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_coordinator_and_promotion.py": "b5312db1bcf66f4ecc305d8d021db21886455dc3f18e36fb7d24f9c000b6c26d"
     }
   },
   {
@@ -2259,7 +2275,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "Plan-mode-compatible TASK SHAPE block at the head of gen_opt_harness2.MASK_PREAMBLE, so a headless `claude -p --json-schema --permission-mode plan` call does not refuse to emit structured output; pinned by window_selftest.test_mask_preamble_carries_task_shape",
     "files": [
       "src/pilot/gen_opt_harness2.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_prompt_and_policy.py"
     ],
     "languages": [
       "ru",
@@ -2270,7 +2286,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "https://github.com/gasyoun/Uprava/blob/main/handoffs/H3144-Opus_SanskritLexicography_h858-residual-c1-window-after-canary-nogo_19.08.26.md",
     "verified_sha256": {
       "src/pilot/gen_opt_harness2.py": "05fb183738e7f0b5816a9011de08f7d11a7871c6d74459c0bab4bb9e5b105e4e",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_prompt_and_policy.py": "b2fa4835d5179d8de0dfa14844a0e7a906b66433391b62e331f76ffb9177e100"
     }
   },
   {
@@ -2319,7 +2335,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "MASK_PREAMBLE orders every {%…%} German gloss wrapper preserved around the translated gloss, and (H4277) every {Tn} masked span left verbatim and unwrapped",
     "files": [
       "src/pilot/gen_opt_harness2.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_senses_and_glosses.py"
     ],
     "languages": [
       "ru",
@@ -2329,7 +2345,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "note": "H4326 (07-09-2026, Opus 5 `claude-opus-5`): the entry H4270 (#2101) and H4277 (#2103) owed under policy 1 and never wrote — which is why this pair drifted 58 entries and turned the required gate red. The rule is prompt text inside the shared `MASK_PREAMBLE` constant, delivered to both lanes by the same `MASK_PREAMBLE.replace('`russian`', '`%s`' % field)` parameterization used for the target-field name (v2 execution manifest + generated JS harness), with `field = 'english' if lang == 'en' else 'russian'`. No `lang` branch, no call-site, gate or schema change: an EN window receives the wrapper-preservation rule and the {Tn}-verbatim tightening byte-for-byte as an RU window does, so SHARED. One caveat, tracked separately as `gloss_wrapper_worked_example_localisation`: the worked example inside the block is RU-illustrated and the `.replace()` does not localize it. H4528 (14-09-2026, Opus 5 `claude-opus-5`): re-derived, SHARED stands. The drift is the no-output-progress watchdog wiring only -- an opt-in token-streaming spawn shape (`execution.cli_token_stream`, default OFF), a content-line progress filter, the `no_progress_kill` kill class and its telemetry. No language branch is added and no target-language field is read; RU and EN spawns take the identical argv and kill path. H4527 pass 2 (15-09-2026, Opus 5 `claude-opus-5`): re-derived, verdict stands. The drift is the readiness probe's TEXT only -- one honest question over the fixed English filler replaces the TASK SHAPE prepend and the H4277 bridge -- plus two re-pinned selftests, two corrected comments (MASK_PREAMBLE, latency_payload_sweep) and one hash-only probe event field (`probe_prompt_sha`, run_observability.ALLOWED). No language branch, no target-language field read; RU and EN share one readiness probe. H4527 pass 7 (17-09-2026, Opus 5 `claude-opus-5`): re-derived, verdict stands. The drift is the planner's new `--require-senses N` sub-card gate (`no_pwg_scale_plan.py`) and its selftest pin (`test_no_pwg_require_senses_gate`). The gate counts SOURCE senses from the input sidecars (portrait stamp, else `sense_count.count_source_senses` over the raw source blob) before any card exists; no `lang` parameter, no target-language field, no RU/EN branch. Off by default (0), so the historical planning path is unchanged. H5259 follow-up (22-09-2026, Opus 5 `claude-opus-5`): re-derived, verdict stands. `src/pilot/window_selftest.py` drifted only by ONE added test-only pin, `test_lang_parity_ledger_refuses_duplicate_keys`, and its registration in the runner list. It exercises the ledger parser on a throwaway ledger in a temp dir; no existing test, constant or production path changed, no target-language field is read, and no RU/EN branch exists in it, so no verdict this entry holds can move. H5259 follow-up c (22-09-2026, Opus 5.5 `claude-opus-5-5`): re-derived, verdict stands. `src/pilot/window_selftest.py` drifted only by ONE added test-only pin, `test_lang_parity_ledger_refuses_duplicate_entry_ids`, and its registration in the runner list. It exercises the ledger parser on throwaway ledgers in a temp dir; no existing test, constant or production path changed, no target-language field is read, and no RU/EN branch exists in it, so no verdict this entry holds can move. H4527 22-09 (3) critic fixes (22-09-2026, Opus 5.5 `claude-opus-5-5`): re-derived, verdict stands. `requeue_from_audit.py --no-tm` forces TM-off on a transient requeue, and `coordinator._execute_requeue_attempt` passes it (and `--no-tm` on the attempt preflight) for a `defect-repair` lease, whose card is in the TM; `bounded_staged_run.py` help documents that a repair run is not resumable once dispatched; new pins: `window_selftest` `test_transient_requeue_no_tm_flag_h4527`, `coordinator_hardening_selftest` H4527 requeue, `bounded_staged_run_selftest` (w) live-path scope. The added production lines carry zero language-keyed tokens (grepped for lang / russian / english / FIELD[ / CARD_FIELD), so RU and EN leases requeue identically. H4527 <bot> gate fix (23-09-2026, Opus 5.5 `claude-opus-5-5`): re-derived, verdict stands. `prompt_rule_audit.looks_foreign_literal` now strips markup tags (content kept) before classifying a braced SOURCE gloss, and `pwg_mask.looks_botany_binomial` does the same, so a PW `{%<bot>Latin binomial</bot>%}` is masked at stage 0 and read as foreign-literal by the residue gate instead of translated/flagged as German (5 705 PW source glosses, all strict binomials, 0 in PWG; receipt `h4527_bot_binomial_census.py`). Both read the German SOURCE span only, before any `--lang` branch, with no `lang` parameter: the masker change reaches the RU and EN lanes identically. `prompt_rule_audit` is imported by the RU auditor only, and the EN auditor already strips tags in `audit_window_en.prose()` before its word-list residue check, so the change closes a RU-side blind spot the EN side never had. `window_selftest.py` gained only test-only pins; `bounded_staged_run.py` refuses a missing `--cwd` before run(), identical for every lane. No new mechanism with a RU/EN surface, so no new ledger entry. H5948 (04-10-2026, GLM-5.3-Flash): re-derived, verdict stands — drift is H5948's own fixture-seam edit (env quarantine PWG_RU_STORE/PWG_RU_TM_DIR in test_coordinator_mixed_lane_public_state_sequence); no pinned behavior touched; full window selftest green on the new source.",
     "verified_sha256": {
       "src/pilot/gen_opt_harness2.py": "05fb183738e7f0b5816a9011de08f7d11a7871c6d74459c0bab4bb9e5b105e4e",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_senses_and_glosses.py": "e1c6e8a69bcefa5029c84e5eb14b2814560d2c1ee4bc5bbb37688ba6a7797f36"
     }
   },
   {
@@ -2354,7 +2370,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "_PROBE_PROVENANCE_BRIDGE sits between the production TASK SHAPE block and the inert filler so the readiness probe stops reading as a prompt injection against itself (false NO-GO on a healthy account)",
     "files": [
       "src/pilot/max_account_orchestrator.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_prompt_and_policy.py"
     ],
     "languages": [
       "ru",
@@ -2364,7 +2380,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "note": "H4326 (07-09-2026, Opus 5 `claude-opus-5`): the entry H4277 (#2103) owed under policy 1. `_probe_prompt` takes one argument, `payload_bytes`; it has no `lang` parameter, reads no target-language field, translates nothing, and its filler unit is fixed English prose used only to size the request. The gate it feeds is unchanged — `{\"ok\": true}` is still the only passing answer, with no retry inside a sitting, no ceiling raised and no profile switched. Whatever lane a batch is later dispatched for, it passes through the same readiness probe, so the repair is shared by construction. Pinned by `test_health_probe_carries_the_h4277_provenance_bridge`. H4528 (14-09-2026, Opus 5 `claude-opus-5`): re-derived, SHARED stands. The drift is the no-output-progress watchdog wiring only -- an opt-in token-streaming spawn shape (`execution.cli_token_stream`, default OFF), a content-line progress filter, the `no_progress_kill` kill class and its telemetry. No language branch is added and no target-language field is read; RU and EN spawns take the identical argv and kill path. H4527 (15-09-2026, Opus 5 `claude-opus-5`): re-derived, SHARED stands. The drift is the readiness probe adopting the paid lane's `--safe-mode` via `headless_worker.resolve_safe_mode({}, claude)` plus one boolean event field (`cli_safe_mode_effective`). Spawn-shape only -- no prompt change, no language branch, no target-language field read; the RU and EN lanes share one readiness probe. H4527 pass 2 (15-09-2026, Opus 5 `claude-opus-5`): re-derived, verdict stands. The drift is the readiness probe's TEXT only -- one honest question over the fixed English filler replaces the TASK SHAPE prepend and the H4277 bridge -- plus two re-pinned selftests, two corrected comments (MASK_PREAMBLE, latency_payload_sweep) and one hash-only probe event field (`probe_prompt_sha`, run_observability.ALLOWED). No language branch, no target-language field read; RU and EN share one readiness probe. SUPERSEDED by `probe_honest_question_h4527` (H4527 pass 2, 15-09-2026): with the bridge in place the probe still refused four times against two passes (10-09..15-09), the last two with `--safe-mode`, and the 14:27Z transcript named the bridge's own sentences as the injection signature. `_PROBE_PROVENANCE_BRIDGE` is deleted; its pin became `test_health_probe_carries_no_injection_shape`. H4915 (15-09-2026, Opus 5 `claude-opus-5`): re-derived, verdict stands. The drift is the readiness-probe ration only -- `execution_contract.ProbeRation` (a machine-wide per-profile attempt ledger keyed by config_dir_fingerprint, at most 2 attempts per UTC day, at least 6 h apart), its check in `_probe_call` before the reservation and spawn, a no-spend preflight in `probe_fleet`, `ActiveCallClaim.ration_admitted`, and the pin `_test_h4915_probe_ration_is_code_enforced_across_evidence_roots`. The probe carries no card and no `--lang` input, so RU and EN windows are rationed by the same ledger. H4527 pass 3 (16-09-2026, Opus 5 `claude-opus-5`): re-derived, verdict stands. The drift is read-only reporting only -- a new `max_account_orchestrator.py probe-ration` subcommand (`cmd_probe_ration`) printing the H4915 ration ledger's recorded attempts and next legal UTC time, exit 3 when rationed; two public epoch helpers in execution_contract (`utc_day`, `utc_iso_ts`); and the pin `_test_h4527_probe_ration_status_is_readable_without_probing`. It spawns nothing, writes nothing, reads no card and takes no `--lang`, so a Russian and an English window see the identical report. H4436 (17-09-2026, Fable 5.1 `claude-fable-5-1`): re-derived, SHARED stands. The drift is the `profile:init` validation spawn in `profile_status()` adopting the paid lane's `--safe-mode` via `headless_worker.resolve_safe_mode({}, claude)`, plus its selftest pin. Spawn-shape only -- no prompt change, no language branch, no target-language field read; the RU and EN lanes validate one and the same profile. H4527 pass 7 (17-09-2026, Opus 5 `claude-opus-5`): re-derived, verdict stands. The drift is the planner's new `--require-senses N` sub-card gate (`no_pwg_scale_plan.py`) and its selftest pin (`test_no_pwg_require_senses_gate`). The gate counts SOURCE senses from the input sidecars (portrait stamp, else `sense_count.count_source_senses` over the raw source blob) before any card exists; no `lang` parameter, no target-language field, no RU/EN branch. Off by default (0), so the historical planning path is unchanged. H5259 follow-up (22-09-2026, Opus 5 `claude-opus-5`): re-derived, verdict stands. `src/pilot/window_selftest.py` drifted only by ONE added test-only pin, `test_lang_parity_ledger_refuses_duplicate_keys`, and its registration in the runner list. It exercises the ledger parser on a throwaway ledger in a temp dir; no existing test, constant or production path changed, no target-language field is read, and no RU/EN branch exists in it, so no verdict this entry holds can move. H5259 follow-up c (22-09-2026, Opus 5.5 `claude-opus-5-5`): re-derived, verdict stands. `src/pilot/window_selftest.py` drifted only by ONE added test-only pin, `test_lang_parity_ledger_refuses_duplicate_entry_ids`, and its registration in the runner list. It exercises the ledger parser on throwaway ledgers in a temp dir; no existing test, constant or production path changed, no target-language field is read, and no RU/EN branch exists in it, so no verdict this entry holds can move. H4527 22-09 (3) critic fixes (22-09-2026, Opus 5.5 `claude-opus-5-5`): re-derived, verdict stands. `requeue_from_audit.py --no-tm` forces TM-off on a transient requeue, and `coordinator._execute_requeue_attempt` passes it (and `--no-tm` on the attempt preflight) for a `defect-repair` lease, whose card is in the TM; `bounded_staged_run.py` help documents that a repair run is not resumable once dispatched; new pins: `window_selftest` `test_transient_requeue_no_tm_flag_h4527`, `coordinator_hardening_selftest` H4527 requeue, `bounded_staged_run_selftest` (w) live-path scope. The added production lines carry zero language-keyed tokens (grepped for lang / russian / english / FIELD[ / CARD_FIELD), so RU and EN leases requeue identically. H4527 <bot> gate fix (23-09-2026, Opus 5.5 `claude-opus-5-5`): re-derived, verdict stands. `prompt_rule_audit.looks_foreign_literal` now strips markup tags (content kept) before classifying a braced SOURCE gloss, and `pwg_mask.looks_botany_binomial` does the same, so a PW `{%<bot>Latin binomial</bot>%}` is masked at stage 0 and read as foreign-literal by the residue gate instead of translated/flagged as German (5 705 PW source glosses, all strict binomials, 0 in PWG; receipt `h4527_bot_binomial_census.py`). Both read the German SOURCE span only, before any `--lang` branch, with no `lang` parameter: the masker change reaches the RU and EN lanes identically. `prompt_rule_audit` is imported by the RU auditor only, and the EN auditor already strips tags in `audit_window_en.prose()` before its word-list residue check, so the change closes a RU-side blind spot the EN side never had. `window_selftest.py` gained only test-only pins; `bounded_staged_run.py` refuses a missing `--cwd` before run(), identical for every lane. No new mechanism with a RU/EN surface, so no new ledger entry. H5948 (04-10-2026, GLM-5.3-Flash): re-derived, verdict stands — drift is H5948's own fixture-seam edit (env quarantine PWG_RU_STORE/PWG_RU_TM_DIR in test_coordinator_mixed_lane_public_state_sequence); no pinned behavior touched; full window selftest green on the new source.",
     "verified_sha256": {
       "src/pilot/max_account_orchestrator.py": "f9be27bbd39a1857e20f4e36ce49fcee77dc1e32d84ed153534d96e63d4058e3",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_prompt_and_policy.py": "b2fa4835d5179d8de0dfa14844a0e7a906b66433391b62e331f76ffb9177e100"
     }
   },
   {
@@ -2452,7 +2468,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "Readiness probe text: `_probe_prompt` asks one honest question whose true answer is `{\"ok\": true}` (\"does the text below mention the Petersburg Sanskrit dictionary?\") over >= payload + 4 238 B of fixed domain filler; nothing is prepended",
     "files": [
       "src/pilot/max_account_orchestrator.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_prompt_and_policy.py"
     ],
     "languages": [
       "ru",
@@ -2462,7 +2478,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "note": "H4527 pass 2 (15-09-2026, Opus 5 `claude-opus-5`). `_probe_prompt` takes one argument, `payload_bytes`; no `lang` parameter, no target-language field, no card. The question and filler are fixed English prose asked of the model, never translated, so a Russian and an English window are gated by the byte-identical probe. On the cohort-acceptance route (`bounded_staged_run --execute --only-profile`) the production TASK SHAPE check it used to duplicate is carried by the canary gate, which renders the lane's own `mask_preamble(field)` for either language; `staged-run` has no canary and is routed to Uprava H4916 -- a gap for both languages alike, so parity is unaffected. Tests: `test_health_probe_asks_an_honest_question`, `test_health_probe_carries_no_injection_shape`, max_account_orchestrator_selftest D-P pin. H4527 pass 2 (15-09-2026, Opus 5 `claude-opus-5`): re-derived, verdict stands. The drift is the readiness probe's TEXT only -- one honest question over the fixed English filler replaces the TASK SHAPE prepend and the H4277 bridge -- plus two re-pinned selftests, two corrected comments (MASK_PREAMBLE, latency_payload_sweep) and one hash-only probe event field (`probe_prompt_sha`, run_observability.ALLOWED). No language branch, no target-language field read; RU and EN share one readiness probe. H4916 (15-09-2026, Opus 5 `claude-opus-5`): re-derived, verdict stands -- the probe text is untouched; the drift is the new per-profile canary gate before `probe_fleet` (entry `staged_run_canary_gate_h4916`), which closes the 'staged-run has no canary' gap named above. H4915 (15-09-2026, Opus 5 `claude-opus-5`): re-derived, verdict stands. The drift is the readiness-probe ration only -- `execution_contract.ProbeRation` (a machine-wide per-profile attempt ledger keyed by config_dir_fingerprint, at most 2 attempts per UTC day, at least 6 h apart), its check in `_probe_call` before the reservation and spawn, a no-spend preflight in `probe_fleet`, `ActiveCallClaim.ration_admitted`, and the pin `_test_h4915_probe_ration_is_code_enforced_across_evidence_roots`. The probe carries no card and no `--lang` input, so RU and EN windows are rationed by the same ledger. H4527 pass 3 (16-09-2026, Opus 5 `claude-opus-5`): re-derived, verdict stands. The drift is read-only reporting only -- a new `max_account_orchestrator.py probe-ration` subcommand (`cmd_probe_ration`) printing the H4915 ration ledger's recorded attempts and next legal UTC time, exit 3 when rationed; two public epoch helpers in execution_contract (`utc_day`, `utc_iso_ts`); and the pin `_test_h4527_probe_ration_status_is_readable_without_probing`. It spawns nothing, writes nothing, reads no card and takes no `--lang`, so a Russian and an English window see the identical report. H4436 (17-09-2026, Fable 5.1 `claude-fable-5-1`): re-derived, SHARED stands. The drift is the `profile:init` validation spawn in `profile_status()` adopting the paid lane's `--safe-mode` via `headless_worker.resolve_safe_mode({}, claude)`, plus its selftest pin. Spawn-shape only -- no prompt change, no language branch, no target-language field read; the RU and EN lanes validate one and the same profile. H4527 pass 7 (17-09-2026, Opus 5 `claude-opus-5`): re-derived, verdict stands. The drift is the planner's new `--require-senses N` sub-card gate (`no_pwg_scale_plan.py`) and its selftest pin (`test_no_pwg_require_senses_gate`). The gate counts SOURCE senses from the input sidecars (portrait stamp, else `sense_count.count_source_senses` over the raw source blob) before any card exists; no `lang` parameter, no target-language field, no RU/EN branch. Off by default (0), so the historical planning path is unchanged. H5259 follow-up (22-09-2026, Opus 5 `claude-opus-5`): re-derived, verdict stands. `src/pilot/window_selftest.py` drifted only by ONE added test-only pin, `test_lang_parity_ledger_refuses_duplicate_keys`, and its registration in the runner list. It exercises the ledger parser on a throwaway ledger in a temp dir; no existing test, constant or production path changed, no target-language field is read, and no RU/EN branch exists in it, so no verdict this entry holds can move. H5259 follow-up c (22-09-2026, Opus 5.5 `claude-opus-5-5`): re-derived, verdict stands. `src/pilot/window_selftest.py` drifted only by ONE added test-only pin, `test_lang_parity_ledger_refuses_duplicate_entry_ids`, and its registration in the runner list. It exercises the ledger parser on throwaway ledgers in a temp dir; no existing test, constant or production path changed, no target-language field is read, and no RU/EN branch exists in it, so no verdict this entry holds can move. H4527 22-09 (3) critic fixes (22-09-2026, Opus 5.5 `claude-opus-5-5`): re-derived, verdict stands. `requeue_from_audit.py --no-tm` forces TM-off on a transient requeue, and `coordinator._execute_requeue_attempt` passes it (and `--no-tm` on the attempt preflight) for a `defect-repair` lease, whose card is in the TM; `bounded_staged_run.py` help documents that a repair run is not resumable once dispatched; new pins: `window_selftest` `test_transient_requeue_no_tm_flag_h4527`, `coordinator_hardening_selftest` H4527 requeue, `bounded_staged_run_selftest` (w) live-path scope. The added production lines carry zero language-keyed tokens (grepped for lang / russian / english / FIELD[ / CARD_FIELD), so RU and EN leases requeue identically. H4527 <bot> gate fix (23-09-2026, Opus 5.5 `claude-opus-5-5`): re-derived, verdict stands. `prompt_rule_audit.looks_foreign_literal` now strips markup tags (content kept) before classifying a braced SOURCE gloss, and `pwg_mask.looks_botany_binomial` does the same, so a PW `{%<bot>Latin binomial</bot>%}` is masked at stage 0 and read as foreign-literal by the residue gate instead of translated/flagged as German (5 705 PW source glosses, all strict binomials, 0 in PWG; receipt `h4527_bot_binomial_census.py`). Both read the German SOURCE span only, before any `--lang` branch, with no `lang` parameter: the masker change reaches the RU and EN lanes identically. `prompt_rule_audit` is imported by the RU auditor only, and the EN auditor already strips tags in `audit_window_en.prose()` before its word-list residue check, so the change closes a RU-side blind spot the EN side never had. `window_selftest.py` gained only test-only pins; `bounded_staged_run.py` refuses a missing `--cwd` before run(), identical for every lane. No new mechanism with a RU/EN surface, so no new ledger entry. H5948 (04-10-2026, GLM-5.3-Flash): re-derived, verdict stands — drift is H5948's own fixture-seam edit (env quarantine PWG_RU_STORE/PWG_RU_TM_DIR in test_coordinator_mixed_lane_public_state_sequence); no pinned behavior touched; full window selftest green on the new source.",
     "verified_sha256": {
       "src/pilot/max_account_orchestrator.py": "f9be27bbd39a1857e20f4e36ce49fcee77dc1e32d84ed153534d96e63d4058e3",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_prompt_and_policy.py": "b2fa4835d5179d8de0dfa14844a0e7a906b66433391b62e331f76ffb9177e100"
     }
   },
   {
@@ -2511,7 +2527,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "mechanism": "Planner sub-card admission: `no_pwg_scale_plan --require-senses N` keeps only sub-cards whose input sidecars declare N+ top-level source senses (`subcard_source_senses` / `filter_sense_poor_subcards`) and omits a head whose eligible sub-cards are all sense-poor",
     "files": [
       "src/pilot/no_pwg_scale_plan.py",
-      "src/pilot/window_selftest.py"
+      "src/pilot/tests/test_no_pwg_lane.py"
     ],
     "languages": [
       "ru",
@@ -2521,7 +2537,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "note": "H4527 (17-09-2026, Opus 5 `claude-opus-5`). Why it exists: `agent_budget` derives a card's self-heal pool from its sense groups, so a zero-sense sub-card runs with `max_heal_agents: 0` — one paid shot and no repair lane; the 16-09-2026 live acceptance window spent a call on exactly that topology (`asa_mskfta~~h0_zz_nws00`, `senses: []`) and came back null, and the 17-09 census showed the zero is structural for the whole `~~h0_zz_nws00` class (0 of 10 declare a sense). Parity: both readings of the count describe the source entry — the portrait sidecar's stamped `source_senses` and `sense_count.count_source_senses`, which counts line-opening top-level ordinals in the raw German source — and both run before generation, so the RU and EN lanes admit the identical sub-cards. Strictly narrowing: an unprovable count (None) is skipped rather than admitted, and nothing is written to the residual registry. Test: `test_no_pwg_require_senses_gate`. H5259 follow-up (22-09-2026, Opus 5 `claude-opus-5`): re-derived, verdict stands. `src/pilot/window_selftest.py` drifted only by ONE added test-only pin, `test_lang_parity_ledger_refuses_duplicate_keys`, and its registration in the runner list. It exercises the ledger parser on a throwaway ledger in a temp dir; no existing test, constant or production path changed, no target-language field is read, and no RU/EN branch exists in it, so no verdict this entry holds can move. H5259 follow-up c (22-09-2026, Opus 5.5 `claude-opus-5-5`): re-derived, verdict stands. `src/pilot/window_selftest.py` drifted only by ONE added test-only pin, `test_lang_parity_ledger_refuses_duplicate_entry_ids`, and its registration in the runner list. It exercises the ledger parser on throwaway ledgers in a temp dir; no existing test, constant or production path changed, no target-language field is read, and no RU/EN branch exists in it, so no verdict this entry holds can move. H4527 22-09 (3) critic fixes (22-09-2026, Opus 5.5 `claude-opus-5-5`): re-derived, verdict stands. `requeue_from_audit.py --no-tm` forces TM-off on a transient requeue, and `coordinator._execute_requeue_attempt` passes it (and `--no-tm` on the attempt preflight) for a `defect-repair` lease, whose card is in the TM; `bounded_staged_run.py` help documents that a repair run is not resumable once dispatched; new pins: `window_selftest` `test_transient_requeue_no_tm_flag_h4527`, `coordinator_hardening_selftest` H4527 requeue, `bounded_staged_run_selftest` (w) live-path scope. The added production lines carry zero language-keyed tokens (grepped for lang / russian / english / FIELD[ / CARD_FIELD), so RU and EN leases requeue identically. H4527 <bot> gate fix (23-09-2026, Opus 5.5 `claude-opus-5-5`): re-derived, verdict stands. `prompt_rule_audit.looks_foreign_literal` now strips markup tags (content kept) before classifying a braced SOURCE gloss, and `pwg_mask.looks_botany_binomial` does the same, so a PW `{%<bot>Latin binomial</bot>%}` is masked at stage 0 and read as foreign-literal by the residue gate instead of translated/flagged as German (5 705 PW source glosses, all strict binomials, 0 in PWG; receipt `h4527_bot_binomial_census.py`). Both read the German SOURCE span only, before any `--lang` branch, with no `lang` parameter: the masker change reaches the RU and EN lanes identically. `prompt_rule_audit` is imported by the RU auditor only, and the EN auditor already strips tags in `audit_window_en.prose()` before its word-list residue check, so the change closes a RU-side blind spot the EN side never had. `window_selftest.py` gained only test-only pins; `bounded_staged_run.py` refuses a missing `--cwd` before run(), identical for every lane. No new mechanism with a RU/EN surface, so no new ledger entry. H5948 (04-10-2026, GLM-5.3-Flash): re-derived, verdict stands — drift is H5948's own fixture-seam edit (env quarantine PWG_RU_STORE/PWG_RU_TM_DIR in test_coordinator_mixed_lane_public_state_sequence); no pinned behavior touched; full window selftest green on the new source.",
     "verified_sha256": {
       "src/pilot/no_pwg_scale_plan.py": "3074e60501b8c2fd2ffd4780cc3dd5632d843df042d50c9466eb946f4b60372a",
-      "src/pilot/window_selftest.py": "a9ede8f5d9f35e7182feb5934358acda2350192d03aca2e63d00da592ef8c0ba"
+      "src/pilot/tests/test_no_pwg_lane.py": "51acc6393d0747a591d58457f6102169f60fd33c86b1c2046392e0db7d34e8d5"
     }
   },
   {
