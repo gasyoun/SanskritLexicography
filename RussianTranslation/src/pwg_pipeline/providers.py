@@ -37,7 +37,9 @@ XAI_DEFAULT_MODEL = 'grok-4.6'
 XAI_KEY_ENV = 'XAI_API_KEY'
 
 DEEPSEEK_BASE_URL = 'https://api.deepseek.com'
-DEEPSEEK_DEFAULT_MODEL = 'deepseek-v4-flash'
+# H8976, live model list 25-12-2026: `deepseek-v4-flash` is a retired alias, and
+# the kernel refuses a served model that differs from the requested one.
+DEEPSEEK_DEFAULT_MODEL = 'deepseek-flash'
 DEEPSEEK_KEY_ENV = 'DEEPSEEK_API_KEY'
 
 # H4057: the z.ai OpenAI-compatible GLM route. The default model id is the
@@ -60,7 +62,8 @@ GLM_KEY_ENV = 'ZAI_API_KEY'
 # DeepSeek or Claude prices borrowed for GLM).
 PRICE_PER_MTOK_USD: dict[str, dict[str, float]] = {
     model.ROUTE_XAI: {'input': 3.0, 'output': 15.0},
-    model.ROUTE_DEEPSEEK: {'input': 0.28, 'output': 0.42},
+    # Peak, cache-miss rates of deepseek-flash (api-docs.deepseek.com, 25-12-2026).
+    model.ROUTE_DEEPSEEK: {'input': 0.30, 'output': 1.20},
 }
 
 

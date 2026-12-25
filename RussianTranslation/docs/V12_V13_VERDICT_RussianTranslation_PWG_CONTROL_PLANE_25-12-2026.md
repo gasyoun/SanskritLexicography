@@ -36,6 +36,16 @@ to a production writer.
 The repair makes this reviewer an implementer of the new code, so this document
 is **not** a V12 receipt for it. A different reviewer has to sign.
 
+The DeepSeek settings of the canary were also out of date (**F7**, repaired):
+the default model `deepseek-v4-flash` is a [retired alias](https://api-docs.deepseek.com/quick_start/pricing)
+of `deepseek-flash`, which the kernel's exact-model rule would be expected to
+refuse, and the price card (USD 0.28 in, 0.42 out per million tokens) was below
+the peak price (0.30 in, 1.20 out), so the ceiling check under-estimated.
+
+An independent advisory review of the repair diff by DeepSeek (served model
+`deepseek-flash`) confirmed F1–F5 and the F6 command change and reported no new
+defect. It ran before F7 was repaired and is not a V12 receipt.
+
 Two observations, not counted as broken contracts:
 
 1. The packet also describes old data: 2,392 canonical TM rows with 79 defective.
@@ -48,7 +58,7 @@ Two observations, not counted as broken contracts:
 
 - Offline gate at the reviewed commit: 142 tests passed, four replays exact with
   0 unexplained mismatches, four-tier selftest OK.
-- After the repair: 153 passed, including 11 new regression tests.
+- After the repair: 154 passed, including 12 new regression tests.
 - Recursive validation of the canonical TM made no change to the file (SHA-256
   `bfa7d39d3f73809aadf1a794a55fa00448bb24842e27acef6e3eb5e4a93da654`, 2,376 rows).
 
@@ -63,7 +73,7 @@ there is no before/after hash of it to report.
 
 | Provider | Credential | Note |
 |---|---|---|
-| DeepSeek | present | In the opencode auth store on both machines; not exported as `DEEPSEEK_API_KEY`. Its validity was not tested. |
+| DeepSeek | present | In the opencode auth store on both machines; not exported as `DEEPSEEK_API_KEY`. The key on the workstation works. Thinking is on by default and can use up the output limit, leaving an empty reply. |
 | xAI | **not found** | `XAI_API_KEY` is unset on both machines, and the auth store has no xAI entry. |
 
 OpenRouter is not a substitute: the canary refuses it, and it would test a

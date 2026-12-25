@@ -31,7 +31,7 @@
       "contract": "V13: the canary report states calls made and total cost",
       "control_holds": true,
       "holds": true,
-      "observed": "dispatched 1, reported calls_made 1, reported cost USD 0.001050 (clean run USD 0.001099)"
+      "observed": "dispatched 1, reported calls_made 1, reported cost USD 0.001050 (clean run USD 0.001140)"
     },
     "F6_committed_packet_names_a_commit": {
       "contract": "VERIFICATION V12: \"Review receipt names commit, reviewer, findings, and disposition\"",

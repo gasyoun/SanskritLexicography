@@ -211,3 +211,9 @@ def test_a_global_stop_halts_the_wave_and_stays_on_the_bill(tmp_path, monkeypatc
     assert report['observed_cost_usd'] > 0
     assert [(row['provider'], row['class']) for row in report['stopped_tracks']] == \
         [('xai', 'global_stop'), ('deepseek', 'not_dispatched')]
+
+
+def test_the_deepseek_lane_does_not_default_to_the_retired_alias():
+    """H8976 F7 — the alias is served as another model, which is a global stop."""
+    assert providers.DeepSeekTmAdapter().default_model == 'deepseek-flash'
+    assert providers.PRICE_PER_MTOK_USD[model.ROUTE_DEEPSEEK]['output'] >= 1.20
