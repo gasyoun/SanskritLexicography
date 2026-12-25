@@ -162,6 +162,10 @@ class FixtureTests(unittest.TestCase):
             self.assertIn('id="' + name + '"', tour)
         self.assertIn('window.__TOUR = ', tour)
         self.assertIn('prefers-reduced-motion', tour)
+        self.assertIn('class="board-scroll" role="region" aria-label="Specimen board" '
+                      'tabindex="0">\n<div class="board">', tour)
+        self.assertIn('</div>\n</div>\n<div class="bottomrow">', tour)
+        self.assertNotIn('class="board-scroll"', image)
 
 
 class BrowserTests(unittest.TestCase):
@@ -321,6 +325,30 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(len(p.locator(".rawgrid").evaluate(
             "(e)=>getComputedStyle(e).gridTemplateColumns.split(' ')")), 1)
         dot = p.locator('.beatdot[data-n="4"]')
+        # A real mobile layout must fit the root viewport; the specimen's
+        # fixed geometry is scrollable inside its own region, not clipped.
+        dimensions = p.evaluate("""() => {
+          const root=document.scrollingElement, doc=document.documentElement;
+          const box=document.querySelector('.board-scroll'), board=document.querySelector('.board');
+          const rail=document.querySelector('.beat-rail').getBoundingClientRect();
+          const beat=document.getElementById('beat4').getBoundingClientRect();
+          return {rootWidth:root.clientWidth,rootScrollWidth:root.scrollWidth,
+            rootHeight:root.clientHeight,innerWidth,innerHeight,
+            boardWidth:board.clientWidth,boardScrollWidth:box.scrollWidth,
+            boardViewport:box.clientWidth,railLeft:rail.left,railRight:rail.right,
+            beatLeft:beat.left,beatRight:beat.right,docWidth:doc.clientWidth};
+        }""")
+        print("SCROLLY_VIEWPORT_DIMENSIONS " + json.dumps(dimensions, sort_keys=True), flush=True)
+        self.assertLessEqual(dimensions["rootScrollWidth"], dimensions["rootWidth"] + 1)
+        self.assertLessEqual(abs(dimensions["innerWidth"] - dimensions["rootWidth"]), 1)
+        self.assertLessEqual(abs(dimensions["innerHeight"] - dimensions["rootHeight"]), 1)
+        self.assertEqual(dimensions["boardWidth"], 1660)
+        self.assertGreaterEqual(dimensions["boardScrollWidth"], dimensions["boardWidth"])
+        self.assertLess(dimensions["boardViewport"], dimensions["boardWidth"])
+        self.assertGreaterEqual(dimensions["railLeft"], 0)
+        self.assertLessEqual(dimensions["railRight"], dimensions["docWidth"] + 1)
+        self.assertGreaterEqual(dimensions["beatLeft"], 0)
+        self.assertLessEqual(dimensions["beatRight"], dimensions["docWidth"] + 1)
         # Observe, rather than alter, the real mobile scroll and keyboard
         # lifecycle. The generator's pin is closure-private: click handling,
         # scroll/resize, active dot and data-beat mutations are its observable
@@ -380,6 +408,13 @@ class BrowserTests(unittest.TestCase):
         try:
             p.wait_for_function("() => document.body.dataset.beat==='4' && scrollY>0", timeout=10000)
             self.assertTrue(dot.evaluate("(e)=>e.classList.contains('on')"))
+            # The active pin alone is insufficient: the actual root scroll
+            # reaches the section within the available scroll range.
+            self.assertTrue(p.evaluate("""() => {
+              const root=document.scrollingElement;
+              const beat=document.getElementById('beat4').getBoundingClientRect();
+              return root.scrollTop>0 && Math.abs(beat.top)<=4;
+            }"""))
         finally:
             diagnostic = p.evaluate("""() => ({
               final:window.__fixtureScrollProbe.snapshot('after-wait'),
@@ -396,6 +431,10 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(p.locator(".callout").evaluate_all(
             "(xs)=>xs.map(x=>getComputedStyle(x).opacity)"), ["1", "1"])
         self.assertEqual(p.locator("html").evaluate("(e)=>getComputedStyle(e).scrollBehavior"), "auto")
+        self.assertEqual(p.locator(".sheet").evaluate("(e)=>e.offsetWidth"), 1720)
+        self.assertEqual(p.locator(".board").evaluate("(e)=>e.clientWidth"), 1660)
+        self.assertEqual(p.locator(".board-scroll").evaluate(
+            "(e)=>getComputedStyle(e).overflowX"), "visible")
 
 
 if __name__ == "__main__":

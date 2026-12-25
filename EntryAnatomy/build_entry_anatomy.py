@@ -1781,10 +1781,29 @@ body[data-beat="2"] .callout.beat2,
 body[data-beat="3"] .callout.beat3 { opacity:1; }
 .callout.now { outline:2.5px solid var(--scaccent); outline-offset:3px;
                border-radius:3px; }
-@media (max-width:1100px) {
+/* The fixed specimen board retains its original coordinate system. Only
+   its own scroll region may overflow horizontally, never the document. */
+@media screen and (max-width:1719px) {
+  body:not(.tour-print-layout) .sheet {
+    width:100%; padding:20px 42px 24px 16px; overflow-wrap:anywhere;
+  }
+  body:not(.tour-print-layout) .board-scroll { max-width:100%; overflow-x:auto; }
+  body:not(.tour-print-layout) .board { width:1660px; overflow-wrap:normal; }
+  body:not(.tour-print-layout) .bottomrow { flex-direction:column; gap:16px; }
+  body:not(.tour-print-layout) .facsimile { width:min(520px, 100%); }
+  body:not(.tour-print-layout) .aboutbox { max-width:100%; }
+  body:not(.tour-print-layout) .rawgrid > *,
+  body:not(.tour-print-layout) .twinrow > * { min-width:0; }
+}
+@media screen and (max-width:1100px) {
   .beat-rail { right:6px; gap:6px; }
   .beatdot { width:26px; height:26px; font:600 11px/23px 'Segoe UI', Arial, sans-serif; }
-  .rawgrid, .twinrow { grid-template-columns:1fr; }
+  body:not(.tour-print-layout) .beathead {
+    display:grid; grid-template-columns:32px minmax(0, 1fr); gap:6px 10px;
+  }
+  body:not(.tour-print-layout) .beathead p { grid-column:2; }
+  body:not(.tour-print-layout) .rawgrid,
+  body:not(.tour-print-layout) .twinrow { grid-template-columns:minmax(0, 1fr); }
 }
 @media print {
   html { scroll-behavior:auto; }
@@ -1840,8 +1859,8 @@ SCROLLY_JS = """
       clearTimeout(pinT);
       pinT = setTimeout(function () { pin = null; }, 1400);
       var top = beatY(b.n);
-      if (b.n <= 3) top -= window.innerHeight * 0.45;
-      window.scrollTo({ top: Math.max(0, top),
+      if (b.n <= 3) top -= viewportHeight() * 0.45;
+      window.scrollTo({ top: Math.min(maxScroll(), Math.max(0, top)),
                         behavior: REDUCE ? 'auto' : 'smooth' });
     });
     rail.appendChild(a);
@@ -1860,15 +1879,26 @@ SCROLLY_JS = """
   //    reachable even when the page cannot scroll further.
   var pin = null, pinT = null;
   var board = document.querySelector('.board');
+  function scrollRoot() {
+    return document.scrollingElement || document.documentElement;
+  }
+  function viewportHeight() {
+    return scrollRoot().clientHeight || document.documentElement.clientHeight
+        || window.innerHeight;
+  }
+  function maxScroll() {
+    return Math.max(0, scrollRoot().scrollHeight - viewportHeight());
+  }
   function beatY(n) {
     if (n !== 1 && board) {
       var r = board.getBoundingClientRect();
-      var span = Math.max(0, r.height - window.innerHeight * 0.5);
+      var vh = viewportHeight();
+      var span = Math.max(0, r.height - vh * 0.5);
       var top = r.top + window.pageYOffset;
       if (n === 2)
-        return Math.max(window.innerHeight * 0.55, top + 0.30 * span);
+        return Math.max(vh * 0.55, top + 0.30 * span);
       if (n === 3)
-        return Math.max(beatY(2) + window.innerHeight * 0.30,
+        return Math.max(beatY(2) + vh * 0.30,
                         top + 0.62 * span);
     }
     var el = document.getElementById('beat' + n);
@@ -1880,15 +1910,14 @@ SCROLLY_JS = """
     });
   }
   function sync() {
-    var doc = document.documentElement;
     var pts = anchors();
     var y = window.pageYOffset;
-    var vh = window.innerHeight;
-    var maxScroll = Math.max(0, doc.scrollHeight - vh);
+    var vh = viewportHeight();
+    var limit = maxScroll();
     var mid = y + vh * 0.45;
     var cur = 1;
     for (var i = 0; i < pts.length; i++) if (pts[i].y <= mid) cur = pts[i].n;
-    if (y >= maxScroll - 4) {    // end of document: keep beats 4-5 reachable
+    if (y >= limit - 4) {    // end of document: keep beats 4-5 reachable
       for (i = 0; i < pts.length; i++)
         if (pts[i].y <= y + vh * 0.05) cur = pts[i].n;
     }
@@ -1900,11 +1929,32 @@ SCROLLY_JS = """
             +(dot.getAttribute('data-n')) === cur);
       });
     }
-    var frac = y / Math.max(1, maxScroll);
+    var frac = y / Math.max(1, limit);
     bar.style.width = (100 * Math.min(1, Math.max(0, frac))) + '%';
   }
   window.addEventListener('scroll', sync, { passive: true });
   window.addEventListener('resize', sync);
+  // The shared layout() also writes @page dimensions. For printing from a
+  // narrow screen, measure the original full sheet rather than its screen
+  // wrapper, then restore the responsive screen layout after printing.
+  var narrowPrint = false;
+  window.addEventListener('beforeprint', function () {
+    var sheet = document.querySelector('.sheet');
+    narrowPrint = sheet && (sheet.offsetWidth < 1720 ||
+        document.documentElement.clientWidth < 1720);
+    if (narrowPrint) {
+      document.body.classList.add('tour-print-layout');
+      layout();
+    }
+  });
+  window.addEventListener('afterprint', function () {
+    if (narrowPrint) {
+      document.body.classList.remove('tour-print-layout');
+      narrowPrint = false;
+      layout();
+      sync();
+    }
+  });
   // 4. sequential emphasis: the in-beat callout nearest the viewport centre
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -1999,6 +2049,13 @@ def scrolly_wrap(page_html, tour, extra_sections):
         1)
     page_html = page_html.replace(
         "</style>", SCROLLY_CSS + GENERIC_EXTRA_CSS + "</style>", 1)
+    page_html = page_html.replace(
+        '<div class="board">',
+        '<div class="board-scroll" role="region" aria-label="Specimen board" '
+        'tabindex="0">\n<div class="board">', 1)
+    page_html = page_html.replace(
+        '</div>\n<div class="bottomrow">',
+        '</div>\n</div>\n<div class="bottomrow">', 1)
     page_html = page_html.replace("<footer>", extra_sections + "<footer>", 1)
     tour_js = ("window.__TOUR = "
                + json.dumps(tour, ensure_ascii=False) + ";")
