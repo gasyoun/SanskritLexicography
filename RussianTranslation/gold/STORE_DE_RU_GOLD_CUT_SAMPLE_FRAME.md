@@ -128,8 +128,10 @@ Precision = good / n; `partial` never silently folded into either side.
 > labels exist, the agreement figure is **inter-annotator** κ over rows both people
 > labelled independently, reported beside the intra-rater figure and never merged with
 > it. The hard rule below still holds: every κ cell stays `—` until labels are ingested.
-> Everything under R3 below is the 26-07-2026 text. The amendment does not schedule the
-> cut: execution was deferred to 2028 on 05-09-2026 and that ruling was not reopened.
+> Everything under R3 below is the 26-07-2026 text. **Scheduled the same
+> day (MG): one month in 2027**, both reviewers labelling the same 200–300 rows. This
+> replaces the 05-09-2026 deferral to 2028. The jointly labelled rows are part of the
+> n=400 frame, not a second sample.
 
 **Ruled R3 (MG, 26-07-2026): there is NO second human reviewer — not in 2026
 and not in 2027.** The former "if a second reviewer exists" tier is removed as
@@ -179,7 +181,7 @@ which owns gate arithmetic.
 |---|---|---|
 | R1 | final n | **400** (15-row stratum floor stands) |
 | R2 | label vocabulary (§5) | **adopted as proposed** — the six DE→RU labels are the G6b instrument (D6-style ruling) |
-| R3 | double-review staffing | **no second reviewer — «not even in 2027»**; intra-rater test–retest is the permanent agreement plan (§6). **Amended 25-12-2026: second reviewer named (`ML`), consent pending — see §6** |
+| R3 | double-review staffing | **no second reviewer — «not even in 2027»**; intra-rater test–retest is the permanent agreement plan (§6). **Amended 25-12-2026: second reviewer named (`ML`), consent pending; both label the same 200–300 rows, one month in 2027 — see §6** |
 | R4 | named gate | **yes — G6b** in HUMAN_REVIEW_MINIMIZATION.md |
 | R5 | sequencing | **after** the g6 starter + g5 batch1v3 votes are exported and applied |
 

@@ -52,6 +52,8 @@ Baseline: [MATURITY_DATA_ESTATE_2026-10-10](https://github.com/gasyoun/SanskritL
 
 ## Top three levers
 
+Dates, sizes and the 500-word list: [Road to 10](https://github.com/gasyoun/SanskritLexicography/blob/master/reports/ROAD_TO_10_DICTIONARY_FACTORY_2026-12-25.md).
+
 1. **Human judgement on a sample.** Two Sanskritists label the same 200–300 PWG→Russian senses; report agreement. Lifts measurement, editorial finish and the papers together.
 2. **Finish one small slice.** 500 common headwords taken to human-approved, citable and readable. Proves the whole route.
 3. **Submit the papers that are ready.** Peer review is the missing outside check.

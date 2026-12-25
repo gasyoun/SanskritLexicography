@@ -1,0 +1,39 @@
+{
+ "headwords": 500,
+ "groups": {
+  "verb": {
+   "headwords": 97,
+   "blocks": 2653,
+   "chars": 1262154,
+   "full_blocks": 10698,
+   "full_chars": 3237723
+  },
+  "function": {
+   "headwords": 75,
+   "blocks": 1096,
+   "chars": 493182,
+   "full_blocks": 1320,
+   "full_chars": 539509
+  },
+  "nominal": {
+   "headwords": 328,
+   "blocks": 4821,
+   "chars": 1518337,
+   "full_blocks": 4963,
+   "full_chars": 1554826
+  }
+ },
+ "total": {
+  "blocks": 8570,
+  "chars": 3273673,
+  "full_blocks": 16981,
+  "full_chars": 5332058
+ },
+ "lemmas_without_pwg_entry": [
+  "kaScit",
+  "enad",
+  "nityam",
+  "pUrvam",
+  "tA"
+ ]
+}
