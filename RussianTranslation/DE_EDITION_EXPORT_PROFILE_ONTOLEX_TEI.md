@@ -1,6 +1,6 @@
 # DE edition-graph export profile — OntoLex-Lemon + TEI Lex-0
 
-_Created: 26-07-2026 · Last updated: 26-07-2026_
+_Created: 26-07-2026 · Last updated: 25-12-2026_
 
 Field-by-field mapping, provenance and limitations for
 [`src/export_de_edition.py`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/export_de_edition.py)
@@ -15,7 +15,7 @@ reuse as OntoLex-Lemon (Turtle) and TEI Lex-0 (XML).
 ## 1. What this profile is, and what it is not
 
 The generator exports **one entry per (key1, homonym)** whose senses come from
-several *editions* of the Petersburg family — PWG, PW, SCH, PWKVN, NWS — each
+several *editions* of the Petersburg family — PWG, PW, SCH, PWKVN — each
 sense carrying the five structured German layers built by
 [H1624](https://github.com/gasyoun/Uprava/blob/main/handoffs/H1624-Opus_SanskritLexicography_pwg-german-layers-backlog-ordered_25.07.26.md)
 G1–G6. That multi-edition grouping is what makes the artifact an *edition
@@ -64,8 +64,10 @@ carries Russian disambiguation prose (`PW 3 (с sam, о супружеском �
 so reading it would import a contaminated field for no gain.
 
 Licence posture per edition is emitted with the graph: PWG / PW / SCH / PWKVN
-are marked `pd` (Public Domain Mark 1.0 — 19th–early-20th-c. German editions);
-NWS is marked `project` (the Cologne Nachtragswörterbuch working layer).
+are marked `pd`, which describes the print. The digital text is Cologne's, so the files
+carry CC BY-NC-SA 3.0. Senses of the Halle Nachtragswörterbuch (NWS) are withheld, because
+it states no licence: `is_withheld()` checks the edition field and the `NWS-n` sense tag,
+since the store files some of them under `pwg`.
 
 ---
 
@@ -154,18 +156,18 @@ The committed golden set is
 [`release/fixture/de_edition/`](https://github.com/gasyoun/SanskritLexicography/tree/master/RussianTranslation/release/fixture/de_edition),
 generated from
 [`src/fixtures/pwg_de_edition.fixture.jsonl`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/fixtures/pwg_de_edition.fixture.jsonl)
-— 22 DE-only rows curated to exercise **every** layer and **every** edition
-layer, plus three deliberate contamination guard rows. The selftest fails if
+— 23 DE-only rows curated to exercise **every** layer and **every** edition
+layer, plus three deliberate contamination guard rows and four made-up NWS rows that must be withheld. The selftest fails if
 any layer's count drops to zero, so an extractor regression cannot ship
 silently.
 
-Golden fixture counts (26-07-2026):
+Golden fixture counts (25-12-2026):
 
 | | entries | senses | government | form_notes | citation_edges | gloss_spans | edition_rel |
 |---|---|---|---|---|---|---|---|
-| fixture | 7 | 20 | 15 | 2 | 42 | 3 | 17 |
+| fixture | 7 | 17 | 15 | 2 | 42 | 2 | 14 |
 
-Edition-layer coverage: `pwg` 3 · `pw` 6 · `sch` 3 · `pwkvn` 5 · `nws` 3.
+Edition-layer coverage: `pwg` 3 · `pw` 6 · `sch` 3 · `pwkvn` 5.
 
 ---
 

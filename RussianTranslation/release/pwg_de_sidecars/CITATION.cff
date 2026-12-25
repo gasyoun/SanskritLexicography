@@ -3,8 +3,8 @@ message: "If you use the PWG DE edition-graph sidecars, please cite them."
 title: "PWG DE edition graph: OntoLex-Lemon + TEI Lex-0 sidecars"
 type: dataset
 abstract: >-
-  The German side of the Petersburger Wörterbuch edition graph — 459 lexical
-  entries / 11,581 edition senses from five editions (PWG, PW, SCH, PWKVN, NWS),
+  The German side of the Petersburger Wörterbuch edition graph — 453 lexical
+  entries / 11,037 edition senses from four editions (PWG, PW, SCH, PWKVN),
   each sense carrying structural layers recomputed from the German string:
   government frames, form notes, normalized citation edges, edition relations and
   non-German gloss spans. Serialized as OntoLex-Lemon (Turtle) and TEI Lex-0
@@ -17,20 +17,20 @@ authors:
     email: "gasyoun@ya.ru"
     affiliation: "Институт лингвистических исследований РАН (ИЛИ РАН)"
 repository-code: "https://github.com/gasyoun/SanskritLexicography"
-url: "https://github.com/gasyoun/SanskritLexicography/releases/tag/pwg-de-edition-v1.0.0"
-license: "CC-BY-SA-4.0"
-version: 1.0.0
-date-released: 2026-08-16
+url: "https://github.com/gasyoun/SanskritLexicography/releases/tag/pwg-de-edition-v1.0.1"
+license: "CC-BY-NC-SA-3.0"
+version: 1.0.1
+date-released: 2026-12-25
 doi: 10.5281/zenodo.21961709
 identifiers:
   - type: doi
     value: "10.5281/zenodo.21961709"
     description: "Zenodo concept DOI (cite this)"
   - type: doi
-    value: "10.5281/zenodo.21961710"
-    description: "Zenodo version DOI for 1.0.0"
+    value: "10.5281/zenodo.25621050"
+    description: "Zenodo version DOI for 1.0.1"
   - type: other
-    value: "pwg-de-edition-v1.0.0"
+    value: "pwg-de-edition-v1.0.1"
     description: "GitHub release tag; bytes hash-identical to the Zenodo version"
 keywords:
   - sanskrit

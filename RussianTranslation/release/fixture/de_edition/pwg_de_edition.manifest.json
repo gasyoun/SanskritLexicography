@@ -1,18 +1,17 @@
 {
   "base_iri": "https://w3id.org/sanskrit-lexicon/repwg/",
   "entries": 7,
-  "exported_rows": 20,
+  "exported_rows": 17,
   "generated_at": "2026-07-26",
   "handoff": "H1629",
   "layer_counts": {
     "citation_edges": 42,
-    "edition_rel": 17,
+    "edition_rel": 14,
     "form_notes": 2,
-    "gloss_spans": 3,
+    "gloss_spans": 2,
     "government": 15
   },
   "layer_rows": {
-    "nws": 3,
     "pw": 6,
     "pwg": 3,
     "pwkvn": 5,
@@ -72,5 +71,9 @@
       "subcard": "yaj~~h0_00_pwg01"
     }
   ],
-  "source_rows": 22
+  "source_rows": 19,
+  "withheld": {
+    "layer": "nws",
+    "rows": 4
+  }
 }

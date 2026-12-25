@@ -9849,6 +9849,11 @@ Eval script: [`data/semdom_ak_fusion_eval.py`](https://github.com/gasyoun/Sanskr
 
 > Source: [csl-orig LICENSE](https://github.com/sanskrit-lexicon/csl-orig/blob/3286b9e/LICENSE) · [PWG header](https://github.com/sanskrit-lexicon/csl-orig/blob/6fc1ae9/v02/pwg/pwgheader.xml) · [PWG TM pack v1.0.2](https://github.com/gasyoun/SanskritLexicography/releases/tag/pwg-tm-canonical-v1.0.2) · Opus 5.6 (`claude-opus-5-6`) -- SanskritLexicography -- 24-12-2026
 
+**Added 25-12-2026.** The DE sidecar pack is corrected as v1.0.1 ([10.5281/zenodo.25621050](https://doi.org/10.5281/zenodo.25621050)).
+It held more Halle text than its own counts said: 432 senses are marked `nws`, and 112 more are marked
+`pwg` with an `NWS-n` sense tag. Implication: to find Halle NWS text in the store or in anything built
+from it, check the sense tag as well as `layer`. The published TM pack v1.0.2 was checked and holds none.
+
 §660 takes the next number.
 
 _Dr. Mārcis Gasūns_

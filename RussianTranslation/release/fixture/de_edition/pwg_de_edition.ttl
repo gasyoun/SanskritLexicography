@@ -19,7 +19,7 @@
 
 # --- DE edition lexicon (H1629) ------------------------------
 <https://w3id.org/sanskrit-lexicon/repwg/lexicon/pwg-de-edition> a lime:Lexicon ;
-  rdfs:label "PWG German edition graph (PWG/PW/SCH/PWKVN/NWS)"@en ;
+  rdfs:label "PWG German edition graph (PWG/PW/SCH/PWKVN)"@en ;
   dct:language "de" ; lime:language "de" ;
   dct:source <https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/> ;
   dct:license <https://creativecommons.org/licenses/by-nc-sa/3.0/> ;
@@ -32,7 +32,6 @@
 
 gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexicon/repwg/grade/scheme> ; skos:prefLabel "German edition text + machine-derived DE structure (no translation, no review score)"@en ; pwglex:citable true .
 
-<https://w3id.org/sanskrit-lexicon/repwg/edition/nws> a pwglex:Edition ; rdfs:label "NWS — Nachtragswörterbuch (Cologne working layer)"@en ; pwglex:rightsPosture "project" .
 <https://w3id.org/sanskrit-lexicon/repwg/edition/pw> a pwglex:Edition ; rdfs:label "PW — Böhtlingk, kürzere Fassung (1879–1889)"@en ; pwglex:rightsPosture "pd" .
 <https://w3id.org/sanskrit-lexicon/repwg/edition/pwg> a pwglex:Edition ; rdfs:label "PWG — Böhtlingk-Roth, Sanskrit-Wörterbuch (1855–1875)"@en ; pwglex:rightsPosture "pd" .
 <https://w3id.org/sanskrit-lexicon/repwg/edition/pwkvn> a pwglex:Edition ; rdfs:label "PWKVN — Nachträge to the kürzere Fassung"@en ; pwglex:rightsPosture "pd" .
@@ -63,7 +62,6 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   pwglex:page "5-p0150" ;
   pwglex:volume "5" ;
   pwglex:government <https://w3id.org/sanskrit-lexicon/repwg/government/Buj/h0/PW3-anu/1> ;
-  pwglex:glossSpan <https://w3id.org/sanskrit-lexicon/repwg/glossspan/Buj/h0/PW3-anu/1> ;
   pwglex:evidenceGrade gr:pwg-de-edition .
 <https://w3id.org/sanskrit-lexicon/repwg/government/Buj/h0/PW3-anu/1> a pwglex:Government ;
   pwglex:case "acc" ;
@@ -71,19 +69,15 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   pwglex:variation false ;
   pwglex:governmentKind "paren-single" ;
   pwglex:span "(<ab>Acc.</ab>)" .
-<https://w3id.org/sanskrit-lexicon/repwg/glossspan/Buj/h0/PW3-anu/1> a pwglex:GlossSpan ;
-  rdfs:label "geniessen, theilhaftig werden, theilnehmen an"@en ;
-  pwglex:glossLang "en" ;
-  pwglex:ruleId "english_content" .
 <https://w3id.org/sanskrit-lexicon/repwg/editionrel/Buj/h0/PW3-anu> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/Buj/h0/pw/PW3-anu> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/Buj/h0/de> ;
-  vartrans:category "restate" ;
+  vartrans:category "restate_unplaced" ;
   pwglex:relOp "restate" ;
   pwglex:relDirection "abridging" ;
   pwglex:editionLayer <https://w3id.org/sanskrit-lexicon/repwg/edition/pw> ;
   pwglex:confidence "rule" ;
-  rdfs:comment "PW abridging restatement; sense_tag='PW3-anu'" .
+  rdfs:comment "PW abridging restatement; sense_tag='PW3-anu'; no identified PWG target (no_target_marker)" .
 <https://w3id.org/sanskrit-lexicon/repwg/sense/Buj/h0/pw/PW3-sam-desid> a ontolex:LexicalSense ;
   skos:definition "zu geniessen; Willens sein"@de ;
   pwglex:germanEquivalent "zu geniessen"@de ;
@@ -105,12 +99,12 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
 <https://w3id.org/sanskrit-lexicon/repwg/editionrel/Buj/h0/PW3-sam-desid> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/Buj/h0/pw/PW3-sam-desid> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/Buj/h0/de> ;
-  vartrans:category "restate" ;
+  vartrans:category "restate_unplaced" ;
   pwglex:relOp "restate" ;
   pwglex:relDirection "abridging" ;
   pwglex:editionLayer <https://w3id.org/sanskrit-lexicon/repwg/edition/pw> ;
   pwglex:confidence "rule" ;
-  rdfs:comment "PW abridging restatement; sense_tag='PW3-sam-desid'" .
+  rdfs:comment "PW abridging restatement; sense_tag='PW3-sam-desid'; no identified PWG target (no_target_marker)" .
 <https://w3id.org/sanskrit-lexicon/repwg/sense/Buj/h0/pwkvn/upa-desid> a ontolex:LexicalSense ;
   skos:definition "zu geniessen; Willens sein"@de ;
   pwglex:germanEquivalent "zu geniessen"@de ;
@@ -175,12 +169,12 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
 <https://w3id.org/sanskrit-lexicon/repwg/editionrel/hA/h0/1> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/hA/h0/pw/1> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/hA/h0/de> ;
-  vartrans:category "restate" ;
+  vartrans:category "restate_unplaced" ;
   pwglex:relOp "restate" ;
   pwglex:relDirection "abridging" ;
   pwglex:editionLayer <https://w3id.org/sanskrit-lexicon/repwg/edition/pw> ;
   pwglex:confidence "rule" ;
-  rdfs:comment "PW abridging restatement; sense_tag='1'" .
+  rdfs:comment "PW abridging restatement; sense_tag='1'; no identified PWG target (not_found)" .
 
 <https://w3id.org/sanskrit-lexicon/repwg/lemma/jIv> a ontolex:Form, lila:Lemma ;
   ontolex:writtenRep "jIv"@sa-Latn-x-slp1 ;
@@ -193,7 +187,7 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   dct:isPartOf <https://w3id.org/sanskrit-lexicon/repwg/lexicon/pwg-de-edition> ;
   ontolex:canonicalForm <https://w3id.org/sanskrit-lexicon/repwg/lemma/jIv> ;
   pwglex:homonym "h0" ;
-  ontolex:sense <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/pwg/desid-1>, <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/pwg/2>, <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/nws/NWS-1>, <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/nws/NWS-3>, <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/nws/NWS-4>, <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/pw/sam-1>, <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/pwkvn/abhi>, <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/sch/adhi-caus> .
+  ontolex:sense <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/pwg/desid-1>, <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/pwg/2>, <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/pw/sam-1>, <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/pwkvn/abhi>, <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/sch/adhi-caus> .
 <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/pwg/desid-1> a ontolex:LexicalSense ;
   skos:definition "leben wollen, zu leben wünschen; seinen Lebensunterhalt zu finden suchen, leben wollen von"@de ;
   pwglex:germanEquivalent "leben wollen, zu leben wünschen"@de ;
@@ -238,60 +232,6 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   pwglex:variation false ;
   pwglex:governmentKind "paren-single" ;
   pwglex:span "(<ab>instr.</ab>)" .
-<https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/nws/NWS-1> a ontolex:LexicalSense ;
-  skos:definition "[Ved , unsp] leben. [ śatám śarádas : hundert Herbste (Jahre) hindurch leben. ] Kaus: lebendig machen, beleben"@de ;
-  pwglex:exampleForm "jīv"@sa-Latn-x-slp1 ;
-  pwglex:senseTag "NWS-1" ;
-  pwglex:homonym "h0" ;
-  pwglex:edition <https://w3id.org/sanskrit-lexicon/repwg/edition/nws> ;
-  pwglex:page "3-p0056" ;
-  pwglex:volume "3" ;
-  pwglex:evidenceGrade gr:pwg-de-edition .
-<https://w3id.org/sanskrit-lexicon/repwg/editionrel/jIv/h0/NWS-1> a vartrans:SenseRelation ;
-  vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/nws/NWS-1> ;
-  vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/jIv/h0/de> ;
-  vartrans:category "nws_at_sense" ;
-  pwglex:relOp "add" ;
-  pwglex:relDirection "additive" ;
-  pwglex:editionLayer <https://w3id.org/sanskrit-lexicon/repwg/edition/nws> ;
-  pwglex:confidence "rule" ;
-  rdfs:comment "NWS additive at PWG sense *new; sense_tag='NWS-1'" .
-<https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/nws/NWS-3> a ontolex:LexicalSense ;
-  skos:definition "[Jin , unsp] + upa : leben von (Akk), das Leben bewahren oder bestehen durch. Ved , unsp"@de ;
-  pwglex:exampleForm "„ jīvāpaya “."@sa-Latn-x-slp1 ;
-  pwglex:senseTag "NWS-3" ;
-  pwglex:homonym "h0" ;
-  pwglex:edition <https://w3id.org/sanskrit-lexicon/repwg/edition/nws> ;
-  pwglex:page "3-p0056" ;
-  pwglex:volume "3" ;
-  pwglex:evidenceGrade gr:pwg-de-edition .
-<https://w3id.org/sanskrit-lexicon/repwg/editionrel/jIv/h0/NWS-3> a vartrans:SenseRelation ;
-  vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/nws/NWS-3> ;
-  vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/jIv/h0/de> ;
-  vartrans:category "nws_at_sense" ;
-  pwglex:relOp "add" ;
-  pwglex:relDirection "additive" ;
-  pwglex:editionLayer <https://w3id.org/sanskrit-lexicon/repwg/edition/nws> ;
-  pwglex:confidence "rule" ;
-  rdfs:comment "NWS additive at PWG sense *new; sense_tag='NWS-3'" .
-<https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/nws/NWS-4> a ontolex:LexicalSense ;
-  skos:definition "[Śā , Ling (s.v. jīv )] jīvamāna Śā , Ling > habituated to live. BhāṣāVṛ 3.2,129 . Renou 1953 ( : 11 (s.v. jīv )"@de ;
-  pwglex:exampleForm "+ pratyud ( pratyujjīvyate ): resuscitates (said fig. of a suffix which had been abolished by a previous rule). DurghVṛ 1.2,48 ."@sa-Latn-x-slp1 ;
-  pwglex:senseTag "NWS-4" ;
-  pwglex:homonym "h0" ;
-  pwglex:edition <https://w3id.org/sanskrit-lexicon/repwg/edition/nws> ;
-  pwglex:page "3-p0056" ;
-  pwglex:volume "3" ;
-  pwglex:evidenceGrade gr:pwg-de-edition .
-<https://w3id.org/sanskrit-lexicon/repwg/editionrel/jIv/h0/NWS-4> a vartrans:SenseRelation ;
-  vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/nws/NWS-4> ;
-  vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/jIv/h0/de> ;
-  vartrans:category "foreign_fragment" ;
-  pwglex:relOp "add" ;
-  pwglex:relDirection "additive" ;
-  pwglex:editionLayer <https://w3id.org/sanskrit-lexicon/repwg/edition/nws> ;
-  pwglex:confidence "rule" ;
-  rdfs:comment "NWS fragment in EN (heuristic); sense_tag='NWS-4'" .
 <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/pw/sam-1> a ontolex:LexicalSense ;
   skos:definition "seinen Lebensunterhalt haben; leben von, bestehen durch, erhalten werden von, Nutzen ziehen aus, benutzen, gebrauchen; in Abhängigkeit vom wegen"@de ;
   pwglex:germanEquivalent "seinen Lebensunterhalt haben"@de ;
@@ -330,12 +270,12 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
 <https://w3id.org/sanskrit-lexicon/repwg/editionrel/jIv/h0/sam-1> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/pw/sam-1> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/jIv/h0/de> ;
-  vartrans:category "restate" ;
+  vartrans:category "restate_unplaced" ;
   pwglex:relOp "restate" ;
   pwglex:relDirection "abridging" ;
   pwglex:editionLayer <https://w3id.org/sanskrit-lexicon/repwg/edition/pw> ;
   pwglex:confidence "rule" ;
-  rdfs:comment "PW abridging restatement; sense_tag='sam- 1'" .
+  rdfs:comment "PW abridging restatement; sense_tag='sam- 1'; no identified PWG target (no_target_marker)" .
 <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/pwkvn/abhi> a ontolex:LexicalSense ;
   skos:definition "glücklicher im Leben sich befinden als"@de ;
   pwglex:germanEquivalent "glücklicher im Leben sich befinden als"@de ;
@@ -357,12 +297,12 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
 <https://w3id.org/sanskrit-lexicon/repwg/editionrel/jIv/h0/abhi> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/pwkvn/abhi> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/jIv/h0/de> ;
-  vartrans:category "a2a" ;
+  vartrans:category "a2a_unplaced" ;
   pwglex:relOp "relocate" ;
   pwglex:relDirection "additive" ;
   pwglex:editionLayer <https://w3id.org/sanskrit-lexicon/repwg/edition/pwkvn> ;
   pwglex:confidence "rule" ;
-  rdfs:comment "PWKVN Nachtraege-to-Nachtraege (a2a); sense_tag='abhi-'" .
+  rdfs:comment "PWKVN Nachtraege-to-Nachtraege (a2a); sense_tag='abhi-'; no identified PWG target (no_target_marker)" .
 <https://w3id.org/sanskrit-lexicon/repwg/sense/jIv/h0/sch/adhi-caus> a ontolex:LexicalSense ;
   skos:definition "jīv; adhi"@de ;
   pwglex:germanEquivalent "jīv"@de ;
@@ -417,12 +357,12 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
 <https://w3id.org/sanskrit-lexicon/repwg/editionrel/jYA/h0/2> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/jYA/h0/pwkvn/2> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/jYA/h0/de> ;
-  vartrans:category "a2a" ;
+  vartrans:category "a2a_unplaced" ;
   pwglex:relOp "relocate" ;
   pwglex:relDirection "additive" ;
   pwglex:editionLayer <https://w3id.org/sanskrit-lexicon/repwg/edition/pwkvn> ;
   pwglex:confidence "rule" ;
-  rdfs:comment "PWKVN Nachtraege-to-Nachtraege (a2a); sense_tag='2'" .
+  rdfs:comment "PWKVN Nachtraege-to-Nachtraege (a2a); sense_tag='2'; no identified PWG target (not_found)" .
 
 <https://w3id.org/sanskrit-lexicon/repwg/lemma/rakz> a ontolex:Form, lila:Lemma ;
   ontolex:writtenRep "rakz"@sa-Latn-x-slp1 ;
@@ -451,12 +391,12 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
 <https://w3id.org/sanskrit-lexicon/repwg/editionrel/rakz/h0/samanu> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/rakz/h0/pwkvn/samanu> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/rakz/h0/de> ;
-  vartrans:category "a2a" ;
+  vartrans:category "a2a_unplaced" ;
   pwglex:relOp "relocate" ;
   pwglex:relDirection "additive" ;
   pwglex:editionLayer <https://w3id.org/sanskrit-lexicon/repwg/edition/pwkvn> ;
   pwglex:confidence "rule" ;
-  rdfs:comment "PWKVN Nachtraege-to-Nachtraege (a2a); sense_tag='samanu'" .
+  rdfs:comment "PWKVN Nachtraege-to-Nachtraege (a2a); sense_tag='samanu'; no identified PWG target (no_target_marker)" .
 
 <https://w3id.org/sanskrit-lexicon/repwg/lemma/vraj> a ontolex:Form, lila:Lemma ;
   ontolex:writtenRep "vraj"@sa-Latn-x-slp1 ;
@@ -516,12 +456,12 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
 <https://w3id.org/sanskrit-lexicon/repwg/editionrel/vraj/h0/PW-pra-1> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/vraj/h0/pw/PW-pra-1> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/vraj/h0/de> ;
-  vartrans:category "restate" ;
+  vartrans:category "restate_unplaced" ;
   pwglex:relOp "restate" ;
   pwglex:relDirection "abridging" ;
   pwglex:editionLayer <https://w3id.org/sanskrit-lexicon/repwg/edition/pw> ;
   pwglex:confidence "rule" ;
-  rdfs:comment "PW abridging restatement; sense_tag='PW-pra-1'" .
+  rdfs:comment "PW abridging restatement; sense_tag='PW-pra-1'; no identified PWG target (no_target_marker)" .
 <https://w3id.org/sanskrit-lexicon/repwg/sense/vraj/h0/pwkvn/anupra-VI> a ontolex:LexicalSense ;
   skos:definition "nach einem Andern das häusliche Leben aufgeben um ein asketisches zu beginnen"@de ;
   pwglex:germanEquivalent "nach einem Andern das häusliche Leben aufgeben um ein asketisches zu beginnen"@de ;
@@ -536,12 +476,12 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
 <https://w3id.org/sanskrit-lexicon/repwg/editionrel/vraj/h0/anupra-VI> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/vraj/h0/pwkvn/anupra-VI> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/vraj/h0/de> ;
-  vartrans:category "a2a" ;
+  vartrans:category "a2a_unplaced" ;
   pwglex:relOp "relocate" ;
   pwglex:relDirection "additive" ;
   pwglex:editionLayer <https://w3id.org/sanskrit-lexicon/repwg/edition/pwkvn> ;
   pwglex:confidence "rule" ;
-  rdfs:comment "PWKVN Nachtraege-to-Nachtraege (a2a); sense_tag='anupra-VI'" .
+  rdfs:comment "PWKVN Nachtraege-to-Nachtraege (a2a); sense_tag='anupra-VI'; no identified PWG target (no_target_marker)" .
 <https://w3id.org/sanskrit-lexicon/repwg/sense/vraj/h0/sch/SCH-anupra> a ontolex:LexicalSense ;
   skos:definition "anupra"@de ;
   pwglex:germanEquivalent "anupra"@de ;
@@ -655,21 +595,20 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
 <https://w3id.org/sanskrit-lexicon/repwg/editionrel/yaj/h0/Kaus-2> a vartrans:SenseRelation ;
   vartrans:source <https://w3id.org/sanskrit-lexicon/repwg/sense/yaj/h0/pw/Kaus-2> ;
   vartrans:target <https://w3id.org/sanskrit-lexicon/repwg/entry/yaj/h0/de> ;
-  vartrans:category "restate" ;
+  vartrans:category "restate_unplaced" ;
   pwglex:relOp "restate" ;
   pwglex:relDirection "abridging" ;
   pwglex:editionLayer <https://w3id.org/sanskrit-lexicon/repwg/edition/pw> ;
   pwglex:confidence "rule" ;
-  rdfs:comment "PW abridging restatement; sense_tag='Kaus-2'" .
+  rdfs:comment "PW abridging restatement; sense_tag='Kaus-2'; no identified PWG target (no_target_marker)" .
 
 # --- citations ------------------------------------------------
 <https://w3id.org/sanskrit-lexicon/repwg/citation/105_x2c_18> a pwglex:Citation, prov:Entity ;
   rdfs:label "105,18" ;
   pwglex:sourceSigla "DIVYĀVAD" ;
   pwglex:locus "105,18" ;
-  pwglex:workName "DIVYĀVADĀNA ? [Cologne Addition]" ;
-  pwglex:bibOk true ;
-  pwglex:resolverStatus "bib" .
+  pwglex:bibOk false ;
+  pwglex:resolverStatus "orphan" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/14_x2c_103_x2e_> a pwglex:Citation, prov:Entity ;
   rdfs:label "14,103." ;
   pwglex:sourceSigla "MBH" ;
@@ -677,7 +616,7 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   pwglex:workId "MBH" ;
   pwglex:workName "Mahābhārata" ;
   pwglex:renouStratum "III" ;
-  pwglex:bibOk true ;
+  pwglex:bibOk false ;
   pwglex:resolverStatus "map" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/21> a pwglex:Citation, prov:Entity ;
   rdfs:label "21" ;
@@ -689,44 +628,39 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   rdfs:label "227,7" ;
   pwglex:sourceSigla "Chr" ;
   pwglex:locus "227,7" ;
-  pwglex:workName "? [Cologne Addition]" ;
-  pwglex:bibOk true ;
-  pwglex:resolverStatus "bib" .
+  pwglex:bibOk false ;
+  pwglex:resolverStatus "orphan" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/233_x2c_24> a pwglex:Citation, prov:Entity ;
   rdfs:label "233,24" ;
   pwglex:sourceSigla "Chr" ;
   pwglex:locus "233,24" ;
-  pwglex:workName "? [Cologne Addition]" ;
-  pwglex:bibOk true ;
-  pwglex:resolverStatus "bib" .
+  pwglex:bibOk false ;
+  pwglex:resolverStatus "orphan" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/233_x2c_25> a pwglex:Citation, prov:Entity ;
   rdfs:label "233,25" ;
   pwglex:sourceSigla "Chr" ;
   pwglex:locus "233,25" ;
-  pwglex:workName "? [Cologne Addition]" ;
-  pwglex:bibOk true ;
-  pwglex:resolverStatus "bib" .
+  pwglex:bibOk false ;
+  pwglex:resolverStatus "orphan" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/25> a pwglex:Citation, prov:Entity ;
   rdfs:label "25" ;
   pwglex:sourceSigla "Chr" ;
   pwglex:locus "25" ;
-  pwglex:workName "? [Cologne Addition]" ;
-  pwglex:bibOk true ;
-  pwglex:resolverStatus "bib" .
+  pwglex:bibOk false ;
+  pwglex:resolverStatus "orphan" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/33_x2c_7> a pwglex:Citation, prov:Entity ;
   rdfs:label "33,7" ;
   pwglex:sourceSigla "Chr" ;
   pwglex:locus "33,7" ;
-  pwglex:workName "? [Cologne Addition]" ;
-  pwglex:bibOk true ;
-  pwglex:resolverStatus "bib" .
+  pwglex:bibOk false ;
+  pwglex:resolverStatus "orphan" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/AV_x2e_> a pwglex:Citation, prov:Entity ;
   rdfs:label "AV." ;
   pwglex:sourceSigla "AV" ;
   pwglex:workId "AV" ;
   pwglex:workName "Atharvaveda" ;
   pwglex:renouStratum "I" ;
-  pwglex:bibOk true ;
+  pwglex:bibOk false ;
   pwglex:resolverStatus "map" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/AV_x2e__x2d_19_x2c_69_x2c_3_x2e_> a pwglex:Citation, prov:Entity ;
   rdfs:label "AV. 19,69,3." ;
@@ -735,15 +669,14 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   pwglex:workId "AV" ;
   pwglex:workName "Atharvaveda" ;
   pwglex:renouStratum "I" ;
-  pwglex:bibOk true ;
+  pwglex:bibOk false ;
   pwglex:resolverStatus "map" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/BAUDH_x2e__x2d_1_x2c_12> a pwglex:Citation, prov:Entity ;
   rdfs:label "BAUDH. 1,12" ;
   pwglex:sourceSigla "BAUDH" ;
   pwglex:locus "1,12" ;
-  pwglex:workName "BAUDHĀYANA" ;
-  pwglex:bibOk true ;
-  pwglex:resolverStatus "bib" .
+  pwglex:bibOk false ;
+  pwglex:resolverStatus "orphan" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/BHAG_x2e__x2d_2_x2c_6_x2e_> a pwglex:Citation, prov:Entity ;
   rdfs:label "BHAG. 2,6." ;
   pwglex:sourceSigla "BHAG" ;
@@ -751,7 +684,7 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   pwglex:workId "BHAG" ;
   pwglex:workName "Bhagavadgītā" ;
   pwglex:renouStratum "III" ;
-  pwglex:bibOk true ;
+  pwglex:bibOk false ;
   pwglex:resolverStatus "map" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/BH_xc4__x80_G_x2e__x2d_P_x2e__x2d_4_x2c_21_x2c_47_x2e_> a pwglex:Citation, prov:Entity ;
   rdfs:label "BHĀG. P. 4,21,47." ;
@@ -760,7 +693,7 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   pwglex:workId "BHĀG. P" ;
   pwglex:workName "Bhāgavata-Purāṇa" ;
   pwglex:renouStratum "III" ;
-  pwglex:bibOk true ;
+  pwglex:bibOk false ;
   pwglex:resolverStatus "map" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/Comm_x2e__x2d_zu_x2d_NY_xc4__x80_YAM_x2e__x2d_9_x2c_4_x2c_6_x2e__x2d_10_x2c_1_x2c_11_x2e__x2d_2_x2c_14> a pwglex:Citation, prov:Entity ;
   rdfs:label "Comm. zu NYĀYAM. 9,4,6. 10,1,11. 2,14" ;
@@ -772,16 +705,14 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   rdfs:label "DIVYĀVAD. 104,13" ;
   pwglex:sourceSigla "DIVYĀVAD" ;
   pwglex:locus "104,13" ;
-  pwglex:workName "DIVYĀVADĀNA ? [Cologne Addition]" ;
-  pwglex:bibOk true ;
-  pwglex:resolverStatus "bib" .
+  pwglex:bibOk false ;
+  pwglex:resolverStatus "orphan" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/DIVY_xc4__x80_VAD_x2e__x2d_61_x2c_17> a pwglex:Citation, prov:Entity ;
   rdfs:label "DIVYĀVAD. 61,17" ;
   pwglex:sourceSigla "DIVYĀVAD" ;
   pwglex:locus "61,17" ;
-  pwglex:workName "DIVYĀVADĀNA ? [Cologne Addition]" ;
-  pwglex:bibOk true ;
-  pwglex:resolverStatus "bib" .
+  pwglex:bibOk false ;
+  pwglex:resolverStatus "orphan" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/Dharma_xc5__x9b_arm_x2e__x2d_15_x2c_1_x2e_> a pwglex:Citation, prov:Entity ;
   rdfs:label "Dharmaśarm. 15,1." ;
   pwglex:sourceSigla "Dharmaśarm" ;
@@ -804,9 +735,8 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   rdfs:label "HEM. PAR. 1,380" ;
   pwglex:sourceSigla "HEM. PAR" ;
   pwglex:locus "1,380" ;
-  pwglex:workName "HEMACANDRA ? [Cologne Addition]" ;
-  pwglex:bibOk true ;
-  pwglex:resolverStatus "bib" .
+  pwglex:bibOk false ;
+  pwglex:resolverStatus "orphan" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/J_xc4__x80_TAKAM_x2e__x2d_19> a pwglex:Citation, prov:Entity ;
   rdfs:label "JĀTAKAM. 19" ;
   pwglex:sourceSigla "JĀTAKAM" ;
@@ -823,9 +753,8 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   rdfs:label "KĀD. 2,122,1 (149,18)" ;
   pwglex:sourceSigla "KĀD" ;
   pwglex:locus "2,122,1 (149,18)" ;
-  pwglex:workName "? [Cologne Addition]" ;
-  pwglex:bibOk true ;
-  pwglex:resolverStatus "bib" .
+  pwglex:bibOk false ;
+  pwglex:resolverStatus "orphan" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/K_xc4__x80_TY_x2e__x2d__xc5__x9a_R_x2e__x2d_22_x2c_6_x2c_20_x2e_> a pwglex:Citation, prov:Entity ;
   rdfs:label "KĀTY. ŚR. 22,6,20." ;
   pwglex:sourceSigla "KĀTY. ŚR" ;
@@ -833,7 +762,7 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   pwglex:workId "KĀTY. ŚR" ;
   pwglex:workName "Kātyāyana-Śrautasūtra" ;
   pwglex:renouStratum "I" ;
-  pwglex:bibOk true ;
+  pwglex:bibOk false ;
   pwglex:resolverStatus "map" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/Kaus_x2e_> a pwglex:Citation, prov:Entity ;
   rdfs:label "Kaus." ;
@@ -850,16 +779,14 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   rdfs:label "LĀṬY. 8,8,41." ;
   pwglex:sourceSigla "LĀṬY" ;
   pwglex:locus "8,8,41." ;
-  pwglex:workName "LĀṬYĀYANA'S SŪTRA zum SV" ;
-  pwglex:bibOk true ;
-  pwglex:resolverStatus "bib" .
+  pwglex:bibOk false ;
+  pwglex:resolverStatus "orphan" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/MAITRYUP_x2e__x2d_6_x2c_9_x2e_> a pwglex:Citation, prov:Entity ;
   rdfs:label "MAITRYUP. 6,9." ;
   pwglex:sourceSigla "MAITRYUP" ;
   pwglex:locus "6,9." ;
-  pwglex:workName "? [Cologne Addition]" ;
-  pwglex:bibOk true ;
-  pwglex:resolverStatus "bib" .
+  pwglex:bibOk false ;
+  pwglex:resolverStatus "orphan" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/MBH_x2e__x2d_12_x2c_2917_x2e_> a pwglex:Citation, prov:Entity ;
   rdfs:label "MBH. 12,2917." ;
   pwglex:sourceSigla "MBH" ;
@@ -867,7 +794,7 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   pwglex:workId "MBH" ;
   pwglex:workName "Mahābhārata" ;
   pwglex:renouStratum "III" ;
-  pwglex:bibOk true ;
+  pwglex:bibOk false ;
   pwglex:resolverStatus "map" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/MBH_x2e__x2d_3_x2c_3054_x2e_> a pwglex:Citation, prov:Entity ;
   rdfs:label "MBH. 3,3054." ;
@@ -876,7 +803,7 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   pwglex:workId "MBH" ;
   pwglex:workName "Mahābhārata" ;
   pwglex:renouStratum "III" ;
-  pwglex:bibOk true ;
+  pwglex:bibOk false ;
   pwglex:resolverStatus "map" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/MBH_x2e__x2d_4_x2c_615_x2e_> a pwglex:Citation, prov:Entity ;
   rdfs:label "MBH. 4,615." ;
@@ -885,7 +812,7 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   pwglex:workId "MBH" ;
   pwglex:workName "Mahābhārata" ;
   pwglex:renouStratum "III" ;
-  pwglex:bibOk true ;
+  pwglex:bibOk false ;
   pwglex:resolverStatus "map" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/MBH_x2e__x2d_5_x2c_702_x2e_> a pwglex:Citation, prov:Entity ;
   rdfs:label "MBH. 5,702." ;
@@ -894,7 +821,7 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   pwglex:workId "MBH" ;
   pwglex:workName "Mahābhārata" ;
   pwglex:renouStratum "III" ;
-  pwglex:bibOk true ;
+  pwglex:bibOk false ;
   pwglex:resolverStatus "map" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/M_x2e__x2d_10_x2c_121_x2e_> a pwglex:Citation, prov:Entity ;
   rdfs:label "M. 10,121." ;
@@ -903,15 +830,14 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   pwglex:workId "M" ;
   pwglex:workName "Manusmṛti" ;
   pwglex:renouStratum "III" ;
-  pwglex:bibOk true ;
+  pwglex:bibOk false ;
   pwglex:resolverStatus "map" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/PRAB_x2e__x2d_108_x2c_7_x2e_> a pwglex:Citation, prov:Entity ;
   rdfs:label "PRAB. 108,7." ;
   pwglex:sourceSigla "PRAB" ;
   pwglex:locus "108,7." ;
-  pwglex:workName "PRABODHACANDRODAYA, ed" ;
-  pwglex:bibOk true ;
-  pwglex:resolverStatus "bib" .
+  pwglex:bibOk false ;
+  pwglex:resolverStatus "orphan" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/R_x2e__x2d_2_x2c_107_x2c_11_x2e_> a pwglex:Citation, prov:Entity ;
   rdfs:label "R. 2,107,11." ;
   pwglex:sourceSigla "R" ;
@@ -919,7 +845,7 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   pwglex:workId "R" ;
   pwglex:workName "Rāmāyaṇa" ;
   pwglex:renouStratum "III" ;
-  pwglex:bibOk true ;
+  pwglex:bibOk false ;
   pwglex:resolverStatus "map" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/R_x2e__x2d_ed_x2e__x2d_Bomb_x2e__x2d_3_x2c_34_x2c_19> a pwglex:Citation, prov:Entity ;
   rdfs:label "R. ed. Bomb. 3,34,19" ;
@@ -928,7 +854,7 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   pwglex:workId "R" ;
   pwglex:workName "Rāmāyaṇa" ;
   pwglex:renouStratum "III" ;
-  pwglex:bibOk true ;
+  pwglex:bibOk false ;
   pwglex:resolverStatus "map" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/Spr_x2e__x2d_7865> a pwglex:Citation, prov:Entity ;
   rdfs:label "Spr. 7865" ;
@@ -937,7 +863,7 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   pwglex:workId "Spr" ;
   pwglex:workName "Indische Sprüche (gnomic anthology)" ;
   pwglex:renouStratum "IV" ;
-  pwglex:bibOk true ;
+  pwglex:bibOk false ;
   pwglex:resolverStatus "map" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/TS_x2e__x2d_1_x2c_7_x2c_2_x2c_4_x2e_> a pwglex:Citation, prov:Entity ;
   rdfs:label "TS. 1,7,2,4." ;
@@ -946,7 +872,7 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   pwglex:workId "TS" ;
   pwglex:workName "Taittirīya-Saṃhitā" ;
   pwglex:renouStratum "I" ;
-  pwglex:bibOk true ;
+  pwglex:bibOk false ;
   pwglex:resolverStatus "map" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/VAJRACCH_x2e__x2d_20_x2c_19> a pwglex:Citation, prov:Entity ;
   rdfs:label "VAJRACCH. 20,19" ;
@@ -958,9 +884,8 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   rdfs:label "ĪŚOP. 2." ;
   pwglex:sourceSigla "ĪŚOP" ;
   pwglex:locus "2." ;
-  pwglex:workName "ĪŚOPANIṢAD in der Bibliotheca indica" ;
-  pwglex:bibOk true ;
-  pwglex:resolverStatus "bib" .
+  pwglex:bibOk false ;
+  pwglex:resolverStatus "orphan" .
 <https://w3id.org/sanskrit-lexicon/repwg/citation/_xe1__xb9__x9a_V_x2e__x2d_10_x2c_128_x2c_4_x2e_> a pwglex:Citation, prov:Entity ;
   rdfs:label "ṚV. 10,128,4." ;
   pwglex:sourceSigla "ṚV" ;
@@ -968,5 +893,5 @@ gr:pwg-de-edition a skos:Concept ; skos:inScheme <https://w3id.org/sanskrit-lexi
   pwglex:workId "ṚV" ;
   pwglex:workName "Ṛgveda" ;
   pwglex:renouStratum "I" ;
-  pwglex:bibOk true ;
+  pwglex:bibOk false ;
   pwglex:resolverStatus "map" .

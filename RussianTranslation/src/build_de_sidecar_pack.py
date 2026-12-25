@@ -60,8 +60,16 @@ PROSE = ('README.md', 'DATASHEET.md', 'LICENSE-DATA', 'CITATION.cff')
 GENERATED = ('SHA256SUMS', 'manifest.json', '.zenodo.json')
 
 # The German text is Cologne's, so the pack follows the licence in its headers.
-# v1.0.0 was deposited as cc-by-sa-4.0; the next version carries this one.
+# v1.0.0 was deposited as cc-by-sa-4.0; v1.0.1 corrects that.
 DATA_LICENSE = 'cc-by-nc-sa-3.0'
+#: What a reader of one version's Zenodo page must know, by version.
+NOTES = {'v1.0.1': (
+    '<p><strong>Correction of v1.0.0.</strong> Two things changed; every '
+    'remaining sense is unchanged. (1) The licence is now CC BY-NC-SA 3.0, as '
+    'the Cologne source files state; v1.0.0 said CC BY-SA 4.0. (2) 544 senses '
+    'from the Halle Nachtragsw&ouml;rterbuch, which states no licence, were '
+    'removed: 432 marked nws and 112 wrongly marked pwg. Please use this '
+    'version and do not reuse those senses from v1.0.0.</p>')}
 #: Matches release/pwg_tm/CITATION.cff — do not retype the ORCID from memory.
 CREATOR = {'name': 'Gasūns, Mārcis',
            'affiliation': 'Институт лингвистических исследований РАН (ИЛИ РАН)',
@@ -100,7 +108,7 @@ def zenodo_metadata(manifest: dict, version: str | None) -> dict:
         '<p>The <strong>German</strong> side of the Petersburger W&ouml;rterbuch '
         'edition graph, serialized for FAIR reuse as OntoLex-Lemon (Turtle) and '
         'TEI Lex-0 (XML).</p>'
-        '<p>%d lexical entries / %d edition senses drawn from five editions '
+        '<p>%d lexical entries / %d edition senses drawn from %d editions '
         '(%s). Each sense carries machine-derived structural layers computed '
         'from the German string: government (%d), citation edges (%d), '
         'edition relations (%d), form notes (%d), non-German gloss spans '
@@ -111,15 +119,14 @@ def zenodo_metadata(manifest: dict, version: str | None) -> dict:
         'translation store from the export.</p>'
         '<p>Source editions PWG (1855&ndash;1875), PW (1879&ndash;1889), SCH '
         '(1928) and PWKVN are in the public domain as print; the digital text is '
-        'the Cologne edition (CC BY-NC-SA 3.0; PWKVN CC BY 4.0). The NWS layer '
-        '(%d senses) is from the Halle Nachtragsw&ouml;rterbuch, which states no '
-        'licence. The pack is released under CC BY-NC-SA 3.0. See '
-        'DATASHEET.md in the deposit.</p>'
+        'the Cologne edition (CC BY-NC-SA 3.0; PWKVN CC BY 4.0). The pack is '
+        'released under CC BY-NC-SA 3.0. See DATASHEET.md in the deposit.</p>'
+        '%s'
         % (manifest.get('entries', 0), manifest.get('exported_rows', 0),
-           ', '.join(sorted(rows)), counts.get('government', 0),
+           len(rows), ', '.join(sorted(rows)), counts.get('government', 0),
            counts.get('citation_edges', 0), counts.get('edition_rel', 0),
            counts.get('form_notes', 0), counts.get('gloss_spans', 0),
-           rows.get('nws', 0)))
+           NOTES.get(version, '')))
     meta = {
         'title': 'PWG DE edition graph — OntoLex-Lemon + TEI Lex-0 sidecars',
         'upload_type': 'dataset',
@@ -188,7 +195,7 @@ def selftest() -> None:
                     'layer_counts': {'government': 1, 'citation_edges': 2,
                                      'edition_rel': 3, 'form_notes': 4,
                                      'gloss_spans': 5},
-                    'layer_rows': {'pwg': 7, 'nws': 2}}
+                    'layer_rows': {'pwg': 7, 'pw': 2}}
         write(os.path.join(td, 'pwg_de_edition.manifest.json'),
               json.dumps(manifest))
 
@@ -210,6 +217,9 @@ def selftest() -> None:
               'description must state the DE-only fence')
         check('9 edition senses' in z['description'],
               'description must carry real counts: {!r}'.format(z['description'][:200]))
+        check('drawn from 2 editions (pw, pwg)' in z['description'], 'edition list')
+        check('Correction of v1.0.0' in zenodo_metadata(
+            manifest, 'v1.0.1')['metadata']['description'], 'v1.0.1 correction note')
         check(zenodo_metadata(manifest, None)['metadata'].get('version') is None,
               'version omitted when not supplied')
 
