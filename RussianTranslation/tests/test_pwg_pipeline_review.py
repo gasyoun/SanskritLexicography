@@ -159,3 +159,25 @@ def test_the_canary_readiness_section_never_dials(monkeypatch):
     assert section['max_calls'] == 2
     assert section['cost_ceiling_usd'] == 4.0
     assert 'NOT RUN' in section['disposition']
+
+
+def test_verify_refuses_a_receipt_bound_to_another_bundle(tmp_path):
+    """H8976 F3 — same commit, different reviewed content."""
+    packet = make_packet()
+    other = dict(packet, replay={'present': False})
+    other['bundle_sha256'] = review.canonical_sha256(
+        {name: other[name] for name in review.REQUIRED_SECTIONS})
+    packet_path = str(tmp_path / 'packet.json')
+    receipt_path = str(tmp_path / 'receipt.json')
+    review.seal_packet(packet_path, packet)
+    seal(receipt_path, review.sign(other, reviewer='reviewer'))
+    with pytest.raises(review.ReviewRefusal, match='different bundle'):
+        review.verify(packet_path, receipt_path)
+
+
+@pytest.mark.parametrize('value', ['working-tree', 'f7703f08', ''])
+def test_the_evidence_command_refuses_a_packet_without_a_full_commit(value):
+    """H8976 F6 — the first sealed packet was bound to 'working-tree'."""
+    with pytest.raises(review.ReviewRefusal, match='full commit SHA'):
+        wave1_evidence.resolve_commit(value)
+    assert wave1_evidence.resolve_commit('a' * 40) == 'a' * 40

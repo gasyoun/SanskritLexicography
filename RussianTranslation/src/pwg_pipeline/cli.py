@@ -253,8 +253,14 @@ def cmd_canary(args: argparse.Namespace) -> int:
     repository = open_repository(os.path.join(workdir, 'canary.sqlite'))
     envelopes: list[dict[str, Any]] = []
     stopped: list[dict[str, Any]] = []
+    attempted: list[str] = []
+    global_stop = False
     try:
         for name in names:
+            if global_stop:
+                stopped.append({'provider': name, 'class': 'not_dispatched',
+                                'detail': 'an earlier global stop halted the wave'})
+                continue
             adapter = providers.adapter_for(name)
             campaign_id = 'canary-{}'.format(name)
             # One campaign per provider, each with exactly one call: an
@@ -264,6 +270,7 @@ def cmd_canary(args: argparse.Namespace) -> int:
                 route=adapter.route, max_calls=1,
                 cost_ceiling_usd=args.cost_ceiling_usd / max(len(names), 1),
                 promotable=False, created_by='pwg_pipeline.cli.canary'))
+            attempted.append(campaign_id)
             job_id = '{}.job'.format(campaign_id)
             repository.add_job(model.Job(
                 job_id=job_id, campaign_id=campaign_id, kind='fragment',
@@ -285,8 +292,12 @@ def cmd_canary(args: argparse.Namespace) -> int:
                     max_output_tokens=args.max_output_tokens,
                     estimated_input_tokens=200)
             except kernel.GlobalStop as exc:
+                # Accounting, route or integrity doubt halts the whole wave:
+                # the next provider must not be paid.
                 stopped.append({'provider': name, 'class': 'global_stop',
+                                'failure_class': exc.failure_class,
                                 'detail': str(exc)})
+                global_stop = True
                 continue
             except kernel.KernelRefusal as exc:
                 stopped.append({'provider': name, 'class': exc.failure_class,
@@ -313,8 +324,10 @@ def cmd_canary(args: argparse.Namespace) -> int:
             envelopes.append(envelope)
             seal(os.path.join(workdir, 'envelope.{}.json'.format(name)), envelope)
 
-        total_cost = sum(float(env['usage'].get('observed_cost_usd') or 0.0)
-                         for env in envelopes)
+        # Spend comes from the call rows, not the envelopes: a call that ends in
+        # a global stop was still billed but never yields an envelope.
+        accounts = [repository.call_accounting(item) for item in attempted]
+        total_cost = sum(item['observed_cost_usd'] for item in accounts)
         billed = [env for env in envelopes
                   if env['state'] == model.CALL_SUCCEEDED]
         report = {
@@ -322,7 +335,9 @@ def cmd_canary(args: argparse.Namespace) -> int:
             'providers_requested': names,
             'max_calls': args.max_calls,
             'cost_ceiling_usd': args.cost_ceiling_usd,
-            'calls_made': len(envelopes),
+            'calls_made': sum(item['calls'] for item in accounts),
+            'unevaluable_calls': sum(item['unevaluable_calls']
+                                     for item in accounts),
             'successful_calls': len(billed),
             'observed_cost_usd': round(total_cost, 6),
             'within_ceiling': total_cost <= args.cost_ceiling_usd + 1e-9,
@@ -330,7 +345,8 @@ def cmd_canary(args: argparse.Namespace) -> int:
             'retries': 0,
             'stopped_tracks': stopped,
             'envelopes': envelopes,
-            'verdict': ('GO' if billed and len(billed) == len(names)
+            'verdict': ('NO-GO' if global_stop
+                        else 'GO' if billed and len(billed) == len(names)
                         and total_cost <= args.cost_ceiling_usd + 1e-9
                         else 'INCONCLUSIVE' if not billed else 'PARTIAL'),
         }
