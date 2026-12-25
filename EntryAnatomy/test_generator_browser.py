@@ -139,6 +139,60 @@ def scrolly_fixture():
     return g["scrolly_wrap"](page, tour, sections)
 
 
+# Invented display text only. These are not entries, editions, quotations or
+# scan metadata from any dictionary.
+LOCALIZED_CASES = (
+    ("fr", "L’été, l’élève décrit une œuvre : cœur et lumière.",
+     "Référence non vérifiée — exemple fictif.", "Autre élément fictif."),
+    ("ru", "Ёж, съёмка, тест: значение и ссылка.",
+     "Ссылка не проверена — вымышленный пример.", "Другой вымышленный элемент."),
+)
+
+
+def localized_card_fixtures(lang, definition, citation, other):
+    """Actual generator fixture paths with invented localized text, no real scan."""
+    g = generator()
+    # This is an intentionally absent facsimile, not a request to a scan server.
+    g["fetch_facsimile"] = lambda *_: None
+    g["DICT_LABEL"] = {"fixture": f"Invented language card ({lang})"}
+    escaped = html.escape(definition)
+    unresolved = (f'<p class="fixture-unverified-citation" lang="{lang}">'
+                  f'{html.escape(citation)}</p>')
+    center = (f'<p id="localized-entry" lang="{lang}">{escaped}</p>'
+              + unresolved + unresolved)
+    g["group_paragraph"] = lambda *_: center
+    rows = [{"target": definition, "note": "Invented anatomy label"},
+            {"target": citation, "note": "Rejected repeated unverified citation"}]
+    with contextlib.redirect_stdout(io.StringIO()):
+        markup = g["build_markup_specimen"](
+            "fixture", "fixture", rows, title=f"Invented card ({lang})")
+
+    # The supported scrolly path wraps the legacy page() layout, not
+    # build_markup_specimen()'s distinct .board.spec-text layout.
+    tour = {"hint": "Invented localized five-beat tour", "beats": [
+        {"n": 1, "title": "Start", "text": "Invented display"},
+        {"n": 2, "title": "Second", "text": "Anatomy", "match": ["#tour-target"]},
+        {"n": 3, "title": "Third", "text": "Anatomy", "match": ["#other-target"]},
+        {"n": 4, "title": "Digital", "text": "Invented text"},
+        {"n": 5, "title": "Compare", "text": "Invented comparison"},
+    ]}
+    sections = (
+        '<section class="tourbeat" id="beat4">' + g["_beat_head"](4, "Digital", "Fixture")
+        + '<div class="rawgrid"><pre class="raw">Invented raw text</pre>'
+        + f'<div class="rendered" lang="{lang}">{escaped}</div></div></section>'
+        + '<section class="tourbeat" id="beat5">' + g["_beat_head"](5, "Compare", "Fixture")
+        + '<div class="twinrow"><div>Invented first</div><div>Invented second</div></section>'
+    )
+    page = g["page"](
+        f"Invented tour ({lang})", "Synthetic display only",
+        [("First", f'<p id="tour-target" lang="{lang}">{escaped}</p>' + unresolved),
+         ("Second", f'<p id="other-target" lang="{lang}">{html.escape(other)}</p>' + unresolved)],
+        [("left", "#tour-target", 0, "Invented first label"),
+         ("right", "#other-target", 0, "Invented second label")],
+        IMAGE_URI, "Invented illustration — not a scan", "Invented about", "Fixture only")
+    return markup, g["scrolly_wrap"](page, tour, sections)
+
+
 class FixtureTests(unittest.TestCase):
     def test_generated_markup_fixture_has_one_literal_and_no_guessed_nth(self):
         result = markup_fixture()
@@ -435,6 +489,68 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(p.locator(".board").evaluate("(e)=>e.clientWidth"), 1660)
         self.assertEqual(p.locator(".board-scroll").evaluate(
             "(e)=>getComputedStyle(e).overflowX"), "visible")
+
+
+    def test_mobile_fr_ru_card_unicode_and_citation_hold(self):
+        for lang, definition, citation, other in LOCALIZED_CASES:
+            with self.subTest(language=lang):
+                markup, tour = localized_card_fixtures(lang, definition, citation, other)
+                p = self.open_fixture(markup, mobile=True, reduced=True)
+                p.wait_for_function("""() =>
+                    [...document.querySelectorAll('.callout')].filter(c=>c._wired).length===1
+                    && document.querySelectorAll('svg.leaders path').length===1""",
+                    timeout=10000)
+                entry = p.locator("#localized-entry")
+                mark = entry.locator(".mark")
+                self.assertEqual(entry.get_attribute("lang"), lang)
+                self.assertEqual(entry.text_content(), definition)
+                self.assertEqual(mark.count(), 1)
+                self.assertEqual(mark.text_content(), definition)
+                self.assertTrue(mark.is_visible())
+                self.assertTrue(mark.evaluate("(e)=>e.classList.contains('hl')"))
+                citations = p.locator(".fixture-unverified-citation")
+                self.assertEqual(citations.all_text_contents(), [citation, citation])
+                self.assertEqual(citations.evaluate_all("(xs)=>xs.map(x=>x.lang)"), [lang, lang])
+                self.assertEqual(p.locator(".fixture-unverified-citation .mark, "
+                                           ".fixture-unverified-citation.hl, "
+                                           ".fixture-unverified-citation.hl-active").count(), 0)
+                self.assertEqual(p.locator(".fixture-unverified-citation a[href]").count(), 0)
+                self.assertEqual(p.locator(".facsimile, .region").count(), 0)
+
+                # Real native mobile keyboard and scroll behavior on the
+                # supported scrolly shell, with identical Unicode display.
+                p = self.open_fixture(tour, mobile=True, reduced=True)
+                p.wait_for_function("() => document.querySelectorAll('.beatdot').length===5 "
+                                    "&& document.querySelectorAll('svg.leaders path').length===2",
+                                    timeout=10000)
+                self.assertEqual(p.locator("#tour-target").text_content(), definition)
+                self.assertEqual(p.locator("#tour-target").get_attribute("lang"), lang)
+                self.assertEqual(p.locator("#other-target").text_content(), other)
+                self.assertEqual(p.locator(".fixture-unverified-citation").all_text_contents(),
+                                 [citation, citation])
+                self.assertEqual(p.locator(".fixture-unverified-citation .mark, "
+                                           ".fixture-unverified-citation.hl, "
+                                           ".fixture-unverified-citation.hl-active, "
+                                           ".fixture-unverified-citation a[href]").count(), 0)
+                self.assertEqual(p.locator(".facsimile img").get_attribute("src"), IMAGE_URI)
+                self.assertTrue(p.evaluate("() => {const r=document.scrollingElement;"
+                                           "return r.scrollWidth<=r.clientWidth+1}"))
+                self.assertTrue(p.evaluate("() => matchMedia('(prefers-reduced-motion: reduce)').matches"))
+                dot = p.locator('.beatdot[data-n="4"]')
+                dot.focus()
+                p.keyboard.press("Enter")
+                p.wait_for_function("() => document.body.dataset.beat==='4' && scrollY>0",
+                                    timeout=10000)
+                self.assertTrue(dot.evaluate("(e)=>e.classList.contains('on')"))
+                self.assertTrue(p.evaluate("""() => {
+                    const root=document.scrollingElement;
+                    const beat=document.getElementById('beat4').getBoundingClientRect();
+                    return root.scrollTop>0 && Math.abs(beat.top)<=4;
+                }"""))
+                rendered = p.locator("#beat4 .rendered")
+                self.assertEqual(rendered.get_attribute("lang"), lang)
+                self.assertEqual(rendered.text_content(), definition)
+                self.assertTrue(rendered.is_visible())
 
 
 if __name__ == "__main__":
