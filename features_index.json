@@ -1097,6 +1097,13 @@
     "repo": "gasyoun/ocr-benchmark-ru"
   },
   {
+    "id": "L24",
+    "section": "IV. Tools — import the toolkit, call the external stacks",
+    "title": "Uprava lazy-surface census kit — the measured-only lazy bar (H8879/E037, 25-12-2026)",
+    "url": "https://github.com/gasyoun/Uprava/blob/main/tools/harness_lazy_census.py",
+    "repo": "gasyoun/Uprava"
+  },
+  {
     "id": "L8",
     "section": "IV. Tools — import the toolkit, call the external stacks",
     "title": "ZettelkastenWiki",
