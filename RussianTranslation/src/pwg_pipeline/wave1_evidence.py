@@ -17,6 +17,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
+import subprocess
 import sys
 
 if __package__ in (None, ''):  # pragma: no cover - direct-script invocation
@@ -236,6 +238,18 @@ def build(commit: str, implementer: str, matrix: str, canonical: str,
     }
 
 
+def resolve_commit(value: str | None) -> str:
+    """The full SHA the packet is bound to; a receipt cannot name less (V12)."""
+    if value is None:
+        value = subprocess.run(
+            ['git', 'rev-parse', 'HEAD'], cwd=HERE, capture_output=True,
+            text=True, check=True, timeout=60).stdout.strip()
+    if not re.fullmatch(r'[0-9a-f]{40}', value):
+        raise review.ReviewRefusal(
+            'the evidence packet must name a full commit SHA, got {!r}'.format(value))
+    return value
+
+
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, 'reconfigure'):
@@ -243,12 +257,12 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description='build the Wave-1 evidence')
     parser.add_argument('--out', default=os.path.join(RT_ROOT, 'docs',
                                                       'evidence'))
-    parser.add_argument('--commit', default='working-tree')
+    parser.add_argument('--commit', help='full SHA (default: git HEAD)')
     parser.add_argument('--implementer', default='claude-opus-4-8')
     parser.add_argument('--matrix', default=DEFAULT_MATRIX)
     parser.add_argument('--canonical', default=DEFAULT_CANONICAL)
     args = parser.parse_args(argv)
-    summary = build(args.commit, args.implementer, args.matrix,
+    summary = build(resolve_commit(args.commit), args.implementer, args.matrix,
                     args.canonical, args.out)
     sys.stdout.write(json.dumps(summary, ensure_ascii=False, indent=2,
                                 sort_keys=True) + '\n')

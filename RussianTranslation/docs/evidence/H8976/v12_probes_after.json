@@ -1,0 +1,45 @@
+{
+  "broken": [
+    "F6_committed_packet_names_a_commit"
+  ],
+  "probes": {
+    "F1_fence_covers_real_store": {
+      "contract": "promotion.py: \"the canonical PWG card store ... refused by path\"",
+      "control_holds": true,
+      "holds": true,
+      "observed": "src/pwg_ru_translated.jsonl (DEFAULT_STORE of promote_final_cards.py and promote_en.py)"
+    },
+    "F2_fence_is_case_insensitive": {
+      "contract": "promotion.py: \"a worktree, a clone, or a drive letter cannot smuggle one past the fence\"",
+      "control_holds": true,
+      "holds": true,
+      "observed": "case variant of canonical.v1.jsonl"
+    },
+    "F3_receipt_is_bundle_bound": {
+      "contract": "review.py: verify refuses a receipt \"bound to a different bundle\"",
+      "control_holds": true,
+      "holds": true,
+      "observed": "same commit, different bundle_sha256"
+    },
+    "F4_global_stop_halts_the_wave": {
+      "contract": "kernel.GlobalStop: \"halt the *whole* wave on these, not just one track\"",
+      "control_holds": true,
+      "holds": true,
+      "observed": "after a route substitution on xAI, DeepSeek dispatches = 0"
+    },
+    "F5_global_stop_is_accounted": {
+      "contract": "V13: the canary report states calls made and total cost",
+      "control_holds": true,
+      "holds": true,
+      "observed": "dispatched 1, reported calls_made 1, reported cost USD 0.001050 (clean run USD 0.001099)"
+    },
+    "F6_committed_packet_names_a_commit": {
+      "contract": "VERIFICATION V12: \"Review receipt names commit, reviewer, findings, and disposition\"",
+      "control_holds": true,
+      "holds": false,
+      "observed": "committed packet commit = 'working-tree'"
+    }
+  },
+  "provider_calls": 0,
+  "schema": "pwg.pipeline.v12_review_probes.v1"
+}

@@ -461,3 +461,30 @@ def test_a_usage_capture_fault_still_leaves_the_response_sealed(tmp_path):
     assert repo.artifacts(CAMPAIGN, kind='response')
     assert len(repo.unfinalized_calls(CAMPAIGN)) == 1
     repo.close()
+
+
+@pytest.mark.parametrize('parts', [
+    ('src', 'pwg_ru_translated.jsonl'),
+    ('src', 'PWG_RU_Translated.JSONL'),
+    ('Release', 'PWG_TM_canonical', 'Canonical.v1.jsonl'),
+])
+def test_the_fence_covers_the_live_store_and_case_variants(tmp_path, parts):
+    """H8976 F1/F2 — the live card store was missing from the fence."""
+    with pytest.raises(promotion.FenceViolation):
+        promotion.assert_scratch_store(str(tmp_path.joinpath(*parts)))
+
+
+def test_the_fence_still_admits_a_scratch_store(tmp_path):
+    path = str(tmp_path / 'scratch_store.jsonl')
+    assert promotion.assert_scratch_store(path).endswith('/scratch_store.jsonl')
+
+
+def test_the_fence_names_the_store_the_promoters_write():
+    """Pin the fence to the promoters' own default, so a rename breaks here."""
+    for name in ('promote_final_cards.py', 'promote_en.py'):
+        with open(os.path.join(SRC, name), encoding='utf-8') as handle:
+            text = handle.read()
+        default = next(line for line in text.splitlines()
+                       if line.startswith('DEFAULT_STORE = '))
+        store = default.split("'")[1]
+        assert '/' + store in promotion.CANONICAL_FENCE

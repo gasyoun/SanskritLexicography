@@ -110,6 +110,10 @@ def verify(packet_path: str, receipt_path: str) -> dict[str, Any]:
         {name: packet[name] for name in REQUIRED_SECTIONS})
     if recomputed != packet.get('bundle_sha256'):
         raise ReviewRefusal('the packet bundle hash does not match its content')
+    if receipt.get('bundle_sha256') != packet['bundle_sha256']:
+        raise ReviewRefusal(
+            'the receipt is bound to a different bundle ({})'.format(
+                receipt.get('bundle_sha256')))
     try:
         # One receipt contract for review and promotion; re-raised as a review
         # refusal so a caller of `verify` handles a single exception type.

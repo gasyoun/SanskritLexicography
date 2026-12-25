@@ -40,8 +40,11 @@ SCHEMA = 'pwg.pipeline.promotion.v1'
 PHASES: tuple[str, ...] = model.PROMOTION_STATES
 
 # Canonical paths that Wave 1 may never write. Matched on a normalized suffix so
-# a worktree, a clone, or a drive letter cannot smuggle one past the fence.
+# a worktree, a clone, a drive letter or a case variant cannot smuggle one past
+# the fence. The first entry is the live card store (DEFAULT_STORE of
+# promote_final_cards.py / promote_en.py); H8976 found it missing here.
 CANONICAL_FENCE: tuple[str, ...] = (
+    '/pwg_ru_translated.jsonl',
     'release/pwg_tm_canonical/canonical.v1.jsonl',
     'release/pwg_tm_canonical/priority_5000.jsonl',
     'release/pwg_tm_canonical/priority_5000_w2.jsonl',
@@ -61,8 +64,12 @@ class FenceViolation(PromotionRefusal):
 def assert_scratch_store(path: str) -> str:
     """Refuse a canonical destination.  This is the last line before bytes."""
     normalized = os.path.abspath(path).replace('\\', '/')
+    # Compare the symlink-resolved path too, both case-folded: Windows and
+    # default macOS filesystems treat a case variant as the same file.
+    candidates = (normalized.casefold(),
+                  os.path.realpath(path).replace('\\', '/').casefold())
     for fenced in CANONICAL_FENCE:
-        if normalized.endswith(fenced):
+        if any(item.endswith(fenced.casefold()) for item in candidates):
             raise FenceViolation(
                 'Wave 1 must not write the canonical store: {}'.format(normalized))
     return normalized

@@ -178,3 +178,36 @@ def test_env_example_documents_both_provider_keys():
         for name in ('XAI_API_KEY', 'DEEPSEEK_API_KEY'):
             if line.strip().startswith('{}='.format(name)):
                 assert line.strip() == '{}='.format(name), 'no value may be committed'
+
+
+def fake_pair(monkeypatch, **xai):
+    pair = {'xai': providers.FakeAdapter(model.ROUTE_XAI, **xai),
+            'deepseek': providers.FakeAdapter(model.ROUTE_DEEPSEEK)}
+    for adapter in pair.values():
+        adapter.default_model = 'fake-model'
+    monkeypatch.setattr(providers, 'adapter_for', lambda name: pair[name])
+    return pair
+
+
+def test_two_clean_tracks_are_a_go(tmp_path, monkeypatch):
+    pair = fake_pair(monkeypatch)
+    code, report = run_cli(['--database', str(tmp_path / 'c.sqlite'), 'canary',
+                            '--workdir', str(tmp_path / 'out')])
+    assert code == cli.EXIT_OK
+    assert report['verdict'] == 'GO'
+    assert [adapter.calls for adapter in pair.values()] == [1, 1]
+    assert report['calls_made'] == 2
+
+
+def test_a_global_stop_halts_the_wave_and_stays_on_the_bill(tmp_path, monkeypatch):
+    """H8976 F4/F5 — the second provider was paid, the first call went unreported."""
+    pair = fake_pair(monkeypatch, served_model='some-other-model')
+    code, report = run_cli(['--database', str(tmp_path / 'c.sqlite'), 'canary',
+                            '--workdir', str(tmp_path / 'out')])
+    assert code == cli.EXIT_STOP
+    assert report['verdict'] == 'NO-GO'
+    assert [adapter.calls for adapter in pair.values()] == [1, 0]
+    assert report['calls_made'] == 1
+    assert report['observed_cost_usd'] > 0
+    assert [(row['provider'], row['class']) for row in report['stopped_tracks']] == \
+        [('xai', 'global_stop'), ('deepseek', 'not_dispatched')]
