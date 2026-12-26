@@ -1,0 +1,294 @@
+{
+  "broken_contracts": [],
+  "first_pass_probes": {
+    "broken": [],
+    "probes": {
+      "F1_fence_covers_real_store": {
+        "contract": "promotion.py: \"the canonical PWG card store ... refused by path\"",
+        "control_holds": true,
+        "holds": true,
+        "observed": "src/pwg_ru_translated.jsonl (DEFAULT_STORE of promote_final_cards.py and promote_en.py)"
+      },
+      "F2_fence_is_case_insensitive": {
+        "contract": "promotion.py: \"a worktree, a clone, or a drive letter cannot smuggle one past the fence\"",
+        "control_holds": true,
+        "holds": true,
+        "observed": "case variant of canonical.v1.jsonl"
+      },
+      "F3_receipt_is_bundle_bound": {
+        "contract": "review.py: verify refuses a receipt \"bound to a different bundle\"",
+        "control_holds": true,
+        "holds": true,
+        "observed": "same commit, different bundle_sha256"
+      },
+      "F4_global_stop_halts_the_wave": {
+        "contract": "kernel.GlobalStop: \"halt the *whole* wave on these, not just one track\"",
+        "control_holds": true,
+        "holds": true,
+        "observed": "after a route substitution on xAI, DeepSeek dispatches = 0"
+      },
+      "F5_global_stop_is_accounted": {
+        "contract": "V13: the canary report states calls made and total cost",
+        "control_holds": true,
+        "holds": true,
+        "observed": "dispatched 1, reported calls_made 1, reported cost USD 0.001050 (clean run USD 0.001140)"
+      },
+      "F6_committed_packet_names_a_commit": {
+        "contract": "VERIFICATION V12: \"Review receipt names commit, reviewer, findings, and disposition\"",
+        "control_holds": true,
+        "holds": true,
+        "observed": "committed packet commit = '8dd21c568ba40fc120c1b10622e9487569123946'"
+      }
+    }
+  },
+  "open_advisories": [
+    "S12_packet_hash_is_checkout_independent",
+    "S6_evidence_flags_are_measured",
+    "S7_canary_workdir_is_fenced"
+  ],
+  "open_cutover_conditions": [
+    "S2_kernel_finalizes_when_an_adapter_raises",
+    "S3_independence_covers_every_author",
+    "S4_promotion_gate_binds_the_receipt",
+    "S5_fence_covers_the_release_tree"
+  ],
+  "provider_calls": 0,
+  "reviewed_commit": "8dd21c568ba40fc120c1b10622e9487569123946",
+  "reviewer": "glm-5.4 (zai-coding-plan, ZCode)",
+  "schema": "pwg.pipeline.v12_second_review_probes.v1",
+  "second_review_probes": {
+    "S10_paid_client_has_no_retry": {
+      "class": "contract",
+      "contract": "PLAN R5.6: \"no retries/rerolls/promotion\"",
+      "control_holds": true,
+      "holds": true,
+      "observed": "the paid client is built with max_retries=0 and a timeout; the request carries max_tokens = the kernel ceiling, so the pre-spend worst case is a true bound on output"
+    },
+    "S11_bound_breaches_are_refused_before_io": {
+      "class": "contract",
+      "contract": "cli.py: \"at most one xAI plus one DeepSeek request, max_calls=2, USD 4 total, no retry, a non-promotable scratch-only campaign\"",
+      "control_holds": true,
+      "holds": true,
+      "observed": [
+        {
+          "arguments": "--providers openrouter",
+          "exit": 2,
+          "refused": true
+        },
+        {
+          "arguments": "--max-calls 3",
+          "exit": 2,
+          "refused": true
+        },
+        {
+          "arguments": "--cost-ceiling-usd 5",
+          "exit": 2,
+          "refused": true
+        },
+        {
+          "arguments": "--promotable",
+          "exit": 2,
+          "refused": true
+        },
+        {
+          "arguments": "--providers xai,deepseek --max-calls 1",
+          "exit": 2,
+          "refused": true
+        }
+      ]
+    },
+    "S12_packet_hash_is_checkout_independent": {
+      "checkout_paths_in_packet": [
+        "shadow.legacy_import.absent[]",
+        "validation_fence.path"
+      ],
+      "class": "advisory",
+      "contract": "wave1_evidence.py: \"Build the whole Wave-1 evidence bundle in one reproducible command\"",
+      "control_holds": true,
+      "differing_fields": [
+        "bundle_sha256",
+        "validation_fence.path"
+      ],
+      "holds": false,
+      "moved_copy_gives_a_different_packet": true,
+      "observed": "two builds in this checkout agree byte for byte; the same 2376-row file (sha256 bfa7d39d3f73809aadf1a794a55fa00448bb24842e27acef6e3eb5e4a93da654) read from another directory gives a different packet and bundle; fields that differ: ['bundle_sha256', 'validation_fence.path']. Fields carrying a path inside the build checkout: ['shadow.legacy_import.absent[]', 'validation_fence.path']. A rebuild in another clone cannot be compared by hash; only the committed sealed packet can anchor a receipt",
+      "same_checkout_rebuild_agrees": true
+    },
+    "S1_canary_rerun_never_pays_twice": {
+      "class": "contract",
+      "contract": "PLAN R5.6: \"At most one xAI request plus one DeepSeek request; USD 4 total\"",
+      "control_holds": true,
+      "holds": true,
+      "observed": "dispatches per provider after run 1: {'xai': 1, 'deepseek': 1}; after a second run in the same workdir: {'xai': 1, 'deepseek': 1} (IntegrityError: UNIQUE constraint failed: campaigns.campaign_id); a second run in a NEW workdir dispatched {'xai': 1, 'deepseek': 1}, so the bound holds per invocation and the one-run rule is the operator's"
+    },
+    "S2_kernel_finalizes_when_an_adapter_raises": {
+      "class": "cutover-condition",
+      "contract": "VERIFICATION V1: \"One provider request creates exactly one reserved and finalized Call row\"; kernel.py: \"finalizes exactly one call record on *every* exit path: success, refusal, malformed output, timeout, or exception\"",
+      "control_holds": true,
+      "holds": false,
+      "observed": "an adapter whose normalize_usage raises RuntimeError leaves 1 call row(s) unfinalized (pending_calls=1); shipped adapters raise only on non-finite floats: {'xai.normalize_usage(nan)': 'ValueError', 'xai.normalize_usage(inf)': 'OverflowError', 'deepseek.normalize_usage(nan)': 'ValueError', 'deepseek.normalize_usage(inf)': 'OverflowError', 'glm.normalize_usage(nan)': 'ValueError', 'glm.normalize_usage(inf)': 'OverflowError'}"
+    },
+    "S3_independence_covers_every_author": {
+      "class": "cutover-condition",
+      "commits": [
+        {
+          "co_authored_by": [
+            "Claude Opus 5.6 <noreply@anthropic.com>"
+          ],
+          "commit": "8dd21c56",
+          "date": "2026-12-25",
+          "subject": "fix(pwg-pipeline): V12 review not approved — repair store fence, receipt and canary accoun"
+        },
+        {
+          "co_authored_by": [],
+          "commit": "ecc8bdfb",
+          "date": "2026-10-11",
+          "subject": "H6128 batch 1: convert 394 safe-class UP031 printf sites to f-strings (in-scope, LANG_PARI"
+        },
+        {
+          "co_authored_by": [],
+          "commit": "97714804",
+          "date": "2026-10-05",
+          "subject": "H5798: RUF100 dead-noqa + UP031 printf-to-fstring sweep (batched, export-parity-gated, LAN"
+        },
+        {
+          "co_authored_by": [],
+          "commit": "68225455",
+          "date": "2026-10-03",
+          "subject": "H5712: execute H5707 recommendations R1-R7 — tail-anchored owner strip (scan: 2 rescued/0 "
+        },
+        {
+          "co_authored_by": [],
+          "commit": "54df829a",
+          "date": "2026-09-05",
+          "subject": "H4057: GLM 5.3 Flash route offline qualification — glm-flash billable route + OpenAI-compa"
+        },
+        {
+          "co_authored_by": [
+            "Claude Opus 5 <noreply@anthropic.com>"
+          ],
+          "commit": "b64213cd",
+          "date": "2026-08-31",
+          "subject": "feat(pwg_pipeline): PWG control-plane strangler Wave 1 (H3714) — shared paid-call kernel, "
+        }
+      ],
+      "contract": "VERIFICATION V12: \"Independent review approves money/store paths\"; review.py: \"verify refuses a receipt that is unbound, self-signed, or bound to a different bundle\"",
+      "control_holds": true,
+      "holds": false,
+      "observed": "the packet names one implementer ('claude-opus-4-8'); a receipt by the repair author claude-opus-5-6: ACCEPTED; the reviewed commit carries 6 commits to src/pwg_pipeline"
+    },
+    "S4_promotion_gate_binds_the_receipt": {
+      "class": "cutover-condition",
+      "contract": "promotion.py: \"Promotion requires a bound clean verdict *and* an independent-review receipt\"",
+      "control_holds": true,
+      "holds": false,
+      "observed": "a hand-typed receipt (commit ffffffff, bundle 00000000, no packet behind it) with implementer=None: scratch store written; PromotionService is constructed only in ['replay.py']"
+    },
+    "S5_fence_covers_the_release_tree": {
+      "class": "cutover-condition",
+      "contract": "promotion.py: \"Wave-1 fence. Only scratch stores may be written. The canonical PWG card store and canonical PWG-TM data are refused by path\"; VERIFICATION V13: \"store digest unchanged\"",
+      "control_holds": true,
+      "holds": false,
+      "observed": "the docstring promises allow-only; the code ships a 6-name deny-list, which refuses 3 of 49 tracked files under release/pwg_tm_canonical; accepted as a promotion destination today: 17 .jsonl (wave receipts and slices) and 29 other files, canonical .json inputs among them",
+      "outside_fence": [
+        "release/pwg_tm_canonical/fragment_inventory.v1.json",
+        "release/pwg_tm_canonical/priority_5000.denominators.json",
+        "release/pwg_tm_canonical/priority_5000.manifest.json",
+        "release/pwg_tm_canonical/priority_5000_w2.denominators.json",
+        "release/pwg_tm_canonical/priority_5000_w2.manifest.json",
+        "release/pwg_tm_canonical/reconciliation.v1.json",
+        "release/pwg_tm_canonical/wave1_b_receipt/adjudication400.jsonl",
+        "release/pwg_tm_canonical/wave1_b_receipt/quality_report.json",
+        "release/pwg_tm_canonical/wave1_b_receipt/reconciliation.json",
+        "release/pwg_tm_canonical/wave1_b_receipt/sample400.jsonl",
+        "release/pwg_tm_canonical/wave1_b_receipt/sample400.jsonl.meta.json",
+        "release/pwg_tm_canonical/wave1_b_slice/checkpoint.json",
+        "release/pwg_tm_canonical/wave1_b_slice/cost_ledger.json",
+        "release/pwg_tm_canonical/wave1_b_slice/extract_receipt.json",
+        "release/pwg_tm_canonical/wave1_b_slice/extracted_fragments.jsonl",
+        "release/pwg_tm_canonical/wave1_b_slice/extracted_parents.jsonl",
+        "release/pwg_tm_canonical/wave1_b_slice/gate_receipts.jsonl",
+        "release/pwg_tm_canonical/wave1_b_slice/grok46_drafts.jsonl",
+        "release/pwg_tm_canonical/wave1_b_slice/independent_packet.jsonl",
+        "release/pwg_tm_canonical/wave1_b_slice/promoted.jsonl",
+        "release/pwg_tm_canonical/wave1_b_slice/quality_report.json",
+        "release/pwg_tm_canonical/wave1_b_slice/quarantine.jsonl",
+        "release/pwg_tm_canonical/wave1_b_slice/reconciliation.json",
+        "release/pwg_tm_canonical/wave1_b_slice/sample400.jsonl",
+        "release/pwg_tm_canonical/wave1_b_slice/sample400.jsonl.meta.json",
+        "release/pwg_tm_canonical/wave1_b_slice/slice_manifest.json",
+        "release/pwg_tm_canonical/wave2_b_receipt/reconciliation.json",
+        "release/pwg_tm_canonical/wave2_receipt/R15_GATE_VERDICT.md",
+        "release/pwg_tm_canonical/wave2_receipt/adjudication400_r15.jsonl",
+        "release/pwg_tm_canonical/wave2_receipt/blind_packet_r15.jsonl",
+        "release/pwg_tm_canonical/wave2_receipt/placeholder_fills.jsonl",
+        "release/pwg_tm_canonical/wave2_receipt/quality_report.json",
+        "release/pwg_tm_canonical/wave2_receipt/reconciliation.json",
+        "release/pwg_tm_canonical/wave2_receipt/reconciliation_delta_vs_wave2b.md",
+        "release/pwg_tm_canonical/wave2_receipt/sample400_r15.jsonl",
+        "release/pwg_tm_canonical/wave2_receipt/sample400_r15.jsonl.meta.json",
+        "release/pwg_tm_canonical/wave3_receipt/WAVE3_GATE_VERDICT.md",
+        "release/pwg_tm_canonical/wave3_receipt/adjudication400_r3434.jsonl",
+        "release/pwg_tm_canonical/wave3_receipt/blind_packet_r3434.jsonl",
+        "release/pwg_tm_canonical/wave3_receipt/denylist_census.json",
+        "release/pwg_tm_canonical/wave3_receipt/quality_report.json",
+        "release/pwg_tm_canonical/wave3_receipt/reconciliation_delta_vs_h3299.md",
+        "release/pwg_tm_canonical/wave3_receipt/sample400_r3434.jsonl",
+        "release/pwg_tm_canonical/wave3_receipt/sample400_r3434.jsonl.meta.json",
+        "release/pwg_tm_canonical/wave4_receipt/carried_fill_census.json",
+        "release/pwg_tm_canonical/withheld.v1.json"
+      ],
+      "refused": [
+        "release/pwg_tm_canonical/canonical.v1.jsonl",
+        "release/pwg_tm_canonical/priority_5000.jsonl",
+        "release/pwg_tm_canonical/priority_5000_w2.jsonl"
+      ]
+    },
+    "S6_evidence_flags_are_measured": {
+      "class": "advisory",
+      "contract": "wave1_evidence.py FAULT_COVERAGE: \"Kept next to the matrix so a dropped test is visible in the evidence\"",
+      "control_holds": true,
+      "holds": false,
+      "named_tests": [
+        "test_a_crash_between_store_replace_and_journal_advance_is_recovered",
+        "test_a_fault_after_the_apply_intent_leaves_no_canonical_mutation",
+        "test_a_fault_after_the_response_keeps_the_raw_reply",
+        "test_a_fault_after_the_seal_does_not_call_the_provider_again",
+        "test_a_fault_before_the_request_leaves_one_reservation_and_no_spend",
+        "test_a_usage_capture_fault_still_leaves_the_response_sealed",
+        "test_promotion_recovers_idempotently_from_every_boundary"
+      ],
+      "observed": "the matrix names 7 distinct tests over 11 boundaries and all exist today (missing: []); fault_section() sets green from the mapping alone (True) and never runs the suite, and build() passes offline_green=True as a literal (True)"
+    },
+    "S7_canary_workdir_is_fenced": {
+      "class": "advisory",
+      "contract": "cli.py: \"The canary command is the one paid surface, and it is fenced hard: at most one xAI plus one DeepSeek request, max_calls=2, USD 4 total, no retry, a non-promotable scratch-only campaign, and no canonical-path access\"",
+      "control_holds": true,
+      "created": [
+        "call_reservations.json",
+        "call_reservations.json.lock",
+        "canary.sqlite",
+        "canary_report.json",
+        "envelope.deepseek.json",
+        "envelope.xai.json",
+        "evidence"
+      ],
+      "holds": false,
+      "observed": "a workdir named like the canonical release directory is accepted: the canary exited 0, dispatched {'xai': 1, 'deepseek': 1} and created 7 files of its own there; the decoy canonical file is byte-identical afterwards: True (the canary opens no canonical file; the workdir is not checked, so a mistyped --workdir litters the release tree with canary artifacts)"
+    },
+    "S8_empty_reply_is_billed_and_counted": {
+      "class": "contract",
+      "contract": "VERIFICATION V13: \"the canary report states calls made and total cost\"",
+      "control_holds": true,
+      "holds": true,
+      "observed": "an empty DeepSeek reply with usage: calls_made 2, successful 1, USD 0.001627, verdict PARTIAL (a thinking model that spends the output limit on reasoning lands here)"
+    },
+    "S9_provider_exception_is_counted": {
+      "class": "contract",
+      "contract": "VERIFICATION V1: \"One provider request creates exactly one reserved and finalized Call row\"",
+      "control_holds": true,
+      "holds": true,
+      "observed": "dispatched {'xai': 1, 'deepseek': 1}, calls_made 2, unevaluable 1, verdict PARTIAL"
+    }
+  }
+}

@@ -7,6 +7,8 @@ Handoff: [H8976](https://github.com/gasyoun/Uprava/blob/main/handoffs/H8976-GLM_
 at commit `f7703f08b8f57c809c1c175939ca485bb692235a`
 · Reviewer: Opus 5.6 (`claude-opus-5-6`), a fresh context, not the Wave 1 implementer (Opus 4.8, `claude-opus-4-8`).
 
+**Second review, 25-12-2026 (GLM-5.4):** the packet is rebuilt at commit `8dd21c56…`, the six probes below now exit 0, and a scoped V12 receipt is signed — see the [second-review verdict](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/docs/V12_V13_SECOND_REVIEW_VERDICT_RussianTranslation_PWG_CONTROL_PLANE_25-12-2026.md). The findings on this page are unchanged.
+
 ## Verdict: **PARTIAL** — no legacy writer may be disabled
 
 | ID | Criterion | Result |

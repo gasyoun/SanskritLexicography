@@ -1,0 +1,178 @@
+H8976 — CI-listed offline gates at commit 8dd21c568ba40fc120c1b10622e9487569123946
+Reviewer: glm-5.4 (zai-coding-plan, ZCode). Provider keys unset; nothing here dials out.
+Working directory: RussianTranslation of a clean worktree; PYTHONPATH=src.
+
+$ python3 -m pytest -q tests/test_pwg_pipeline_model.py tests/test_pwg_pipeline_repository.py tests/test_pwg_pipeline_validation.py tests/test_pwg_pipeline_replay.py tests/test_pwg_pipeline_faults.py tests/test_pwg_pipeline_compat.py tests/test_pwg_pipeline_review.py tests/test_pwg_pipeline_canary.py
+........................................................................ [ 51%]
+.....................................................................    [100%]
+141 passed in 1.15s
+
+$ python3 -m pwg_pipeline replay --matrix tests/fixtures/pwg_pipeline --exact
+{
+  "campaigns": [
+    {
+      "campaign": "clean_success",
+      "exact": true,
+      "frozen": true,
+      "mismatches": [],
+      "projection_sha256": "8a748b962b26944eaefa7b9682406433cc501239726f7640c3443d37e2059239",
+      "schema": "pwg.pipeline.replay.v1"
+    },
+    {
+      "campaign": "partial_requeue",
+      "exact": true,
+      "frozen": true,
+      "mismatches": [],
+      "projection_sha256": "055241a6d2d3c6f8525fda8381aa5a96c70e094c8d1fbc197bd79f5143b60838",
+      "schema": "pwg.pipeline.replay.v1"
+    },
+    {
+      "campaign": "provider_timeout",
+      "exact": true,
+      "frozen": true,
+      "mismatches": [],
+      "projection_sha256": "6e3837219a2fc1a0adda00a7f5cc584a3f96a82e906cb834c8cd5759cc162503",
+      "schema": "pwg.pipeline.replay.v1"
+    },
+    {
+      "campaign": "promotion_interrupt",
+      "exact": true,
+      "frozen": true,
+      "mismatches": [],
+      "projection_sha256": "5a999e0ffd39aa195e3fd294eefc425d0596f23a923d9047731812a86b3fbfc2",
+      "schema": "pwg.pipeline.replay.v1"
+    }
+  ],
+  "exact": true,
+  "schema": "pwg.pipeline.replay_matrix.v1",
+  "unexplained_mismatches": 0
+}
+
+$ python3 -m pwg_pipeline compat
+{
+  "mapped_verbs": {
+    "pwg_tm_generate.py": [
+      "drain",
+      "needed",
+      "reconcile",
+      "refill",
+      "run"
+    ],
+    "pwg_tm_w2_run.py": [
+      "--all",
+      "--probe"
+    ]
+  },
+  "modules": [
+    "pwg_tm_generate.py",
+    "pwg_tm_w2_run.py"
+  ],
+  "preserved_offline": {
+    "pwg_tm_generate.py": [
+      "extract",
+      "--verify",
+      "selftest"
+    ],
+    "pwg_tm_w2_run.py": [
+      "--gold-limit",
+      "--n-per-class"
+    ]
+  },
+  "refused_direct_mutation": {
+    "pwg_tm_generate.py": [
+      "refill"
+    ]
+  },
+  "schema": "pwg.pipeline.compat.v1",
+  "writer_disable_criterion": "two non-promotable provider canaries (one xAI, one DeepSeek), one production-equivalent replay, and two exact shim-parity runs",
+  "writer_disabled": false
+}
+
+$ python3 src/pwg_tm_migrate_v1.py --verify
+fixture: fixture-ok 2
+live: live-ok 2376/2376, publishable 2376 (0 fenced for unresolved tokens, 0 for rights)
+
+$ python3 src/pwg_tm_fragmentize.py --verify
+fixture-ok 16; live-ok 111624 fragments / 2376 parents
+
+$ python3 src/pwg_tm_priority.py --verify --limit 5000
+ok 5000 unique; universe 94074 k1 / 98639 index rows; hash d39d51e2d966a937
+
+$ python3 -m pytest -q tests/test_pwg_tm_canonical.py tests/test_pwg_tm_export.py
+.........................                                                [100%]
+25 passed in 3.19s
+
+$ python3 -m pytest tests/test_pwg_pipeline_*.py -q
+........................................................................ [ 46%]
+........................................................................ [ 93%]
+..........                                                               [100%]
+154 passed in 1.25s
+
+$ python3 src/microstructure_four_tier_selftest.py
+H3948 four-tier segmentation selftest (READ-ONLY)
+corpus: /Users/mac/Documents/GitHub-worktrees/csl-orig/v02/pwg/pwg.txt
+
+unit tests
+  ok    test_adjacent_markers_knows_all_four_tiers
+  ok    test_backward_compatible_sense_ids
+  ok    test_childless_roman_stays_in_leaf_senses
+  ok    test_false_positive_ascii_greek
+  ok    test_false_positive_ascii_roman
+  ok    test_false_positive_open_paren_lookbehind
+  ok    test_false_positive_three_digit
+  ok    test_four_tier_nesting
+  ok    test_greek_and_roman_tokens_classify
+  ok    test_pre_sense_head_is_still_n0
+  ok    test_protected_spans_are_not_markers
+unit: 11/11 passed
+
+corpus tests SKIPPED — /Users/mac/Documents/GitHub-worktrees/csl-orig/v02/pwg/pwg.txt not present
+
+selftest OK
+
+$ python3 src/pilot/cohort_engine_selftest.py
+    (1) EVIDENCE serial baseline: BoundedSupervisor drained leaseA+leaseB with peak_concurrency=1 (barrier rendezvous met by 0 of 2 workers)
+  GREEN (1 two profile-bound leases: peak_concurrency >= 2)
+  GREEN (2 reverse completion == serial order/store bytes)
+  GREEN (3 crash resumes only its lease, sibling not relaunched)
+  GREEN (4 rejection requeues only its keys, siblings batch)
+  GREEN (5 promotion-barrier crash: exactly one promotion+TM)
+    (6) EVIDENCE legacy ceiling: max_calls=0 launched 0 window(s), spent 0 call(s), stop_reason='call_count' (pre-spawn refusal since #761); max_calls=1 still OVERSHOOTS post-hoc with calls_spent=3 against a ceiling of 1
+  GREEN (6 max_calls=0/1/3 reservation never exceeded)
+    (7) EVIDENCE admitted accX parked + excluded-healthy accY present: dispatch entered 0 time(s); stop message: 'bounded_staged_run: lease leaseX pending but all admitted accounts parked — rerun with --resume after the reset'
+  GREEN (7 coord-dir exactness + admitted/parked filtering)
+  GREEN (8 H9: transient probe failure re-probed on resume)
+  GREEN (9 H9: settling with undispatched leases reports stop_reason)
+  GREEN (10 H3: _save_checkpoint fsyncs the live fd before os.replace)
+  GREEN (11 H5211(B): unparked-after-promote resume names its stranded lease)
+  GREEN (12 H5211(C): settled wave with a new plan member names it)
+cohort_engine_selftest: PASS (12 pins)
+
+$ python3 -m pwg_pipeline validate --canonical release/pwg_tm_canonical/canonical.v1.jsonl --recursive --read-only --fence-existing
+{
+  "by_code": {},
+  "disposition": "reported and fenced; repair is out of Wave-1 scope",
+  "fenced_occurrences": 0,
+  "fenced_rows": 0,
+  "identities": [],
+  "mutation": "none",
+  "path": "/Users/mac/Documents/GitHub-worktrees/SanskritLexicography/SanskritLexicography-h8976-44412/RussianTranslation/release/pwg_tm_canonical/canonical.v1.jsonl",
+  "rows": 2376,
+  "schema": "pwg.pipeline.fence.v1",
+  "sha256": "bfa7d39d3f73809aadf1a794a55fa00448bb24842e27acef6e3eb5e4a93da654",
+  "validator_version": "pwg_pipeline.validation.v1"
+}
+
+Exit status of each command above, as recorded by the runner:
+pipeline_tests exit=0
+replay exit=0
+compat exit=0
+tm_migrate exit=0
+tm_fragmentize exit=0
+tm_priority exit=0
+tm_tests exit=0
+pipeline_all exit=0
+four_tier exit=0
+cohort_engine exit=0
+validate exit=0
+git status --porcelain before and after the gates: identical (the gates wrote nothing into the tree)
