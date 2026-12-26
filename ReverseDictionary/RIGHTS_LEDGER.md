@@ -1,6 +1,6 @@
 # Reverse Dictionary — rights ledger
 
-_Created: 17-07-2026 · Last updated: 17-07-2026_
+_Created: 17-07-2026 · Last updated: 26-12-2026_
 
 **What this is.** A rights *position* for the ~266,820-headword reverse Sanskrit
 dictionary — every source dictionary sorted into exactly one of three buckets, so a
@@ -181,6 +181,12 @@ exposure**, consistent with [PR #481](https://github.com/gasyoun/SanskritLexicog
 **This ledger FLAGS it only.** Removing the file or purging it from history is a human
 decision, made via [`/publish-safety-check`](https://github.com/gasyoun/claude-config/blob/main/commands/publish-safety-check.md);
 no file is moved, renamed, or deleted by W1-E.
+
+**Ruled 26-12-2026 (MG, interactive):** the exposure is **accepted — option (b), leave
+as is.** [`Reverse-Kochergina.mdx`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/.doc.pdf/Reverse-Kochergina.mdx)
+stays on public `master`; no file is moved, renamed, or purged from history. Recorded
+as the resolution of Uprava GTD row `ZRB5`; the 266,820-headword master itself and its
+publication queue (GTD `ZRB4`) are unaffected by this ruling.
 
 ---
 
