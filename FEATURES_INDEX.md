@@ -1,4 +1,4 @@
-_Created: 01-08-2026 · Last updated: 25-12-2026_
+_Created: 01-08-2026 · Last updated: 27-12-2026_
 
 # FEATURES_INDEX.md — what the Sanskrit Lexicon project actually has
 
@@ -26,7 +26,7 @@ carries a **real example** and its **first-introduced month/year**.
 > Some linked repos are private ([`github-spine`](https://github.com/gasyoun/github-spine),
 > [`Uprava`](https://github.com/gasyoun/Uprava)).
 
-**At a glance:** 44 dictionaries · 28 interfaces (21 live) · 49 data assets · 19 tools · 4 external stacks · 12 learner-facing drill/practice sets (P1–P12) · 30 catalogued methods/algorithms (Q1–Q30).
+**At a glance:** 44 dictionaries · 28 interfaces (21 live) · 50 data assets · 19 tools · 4 external stacks · 12 learner-facing drill/practice sets (P1–P12) · 30 catalogued methods/algorithms (Q1–Q30).
 
 **IDs & tiers.** Every asset has a **stable ID** — a **running number within its category**
 (1–N; it does *not* restart at each sub-section) prefixed by a **section letter** (`A`–`F` data ·
@@ -91,6 +91,7 @@ actual files (⚪-tier / *schema*-marked = gitignored / binary / too large, so t
 | 🟢 C20 | `bhs_dcs_mw_key2_crosswalk.tsv` — BHS (Edgerton) × MW × DCS Buddhist loci (H4744) | First crosswalk for the BHS dictionary: all 18,188 BHS key2 headwords against MW key2, PWG key2 and DCS lemmas attested in the 20 Buddhist texts of the pinned `dcs_full.sqlite` (285,109 locus tokens; H1000 period-map register classes kept per-row: pm-excluded / bhs-hybrid / buddhist-classical). Tiered matching (exact → form_key → marker_strip for BHS's `˚`/`-`/`()` conventions → ms+form_key), IAST→SLP1 via canonical `sanskrit_util.to_slp1`. Headline: **MW misses 13,604 of 18,188 BHS headwords (74.8%)** — the Buddhist-dictionary gap (retired H4808 measure); PWG gap 13,305 (73.2%); 3,171 BHS headwords (17.4%) DCS-attested carrying 130,416 tokens. Report of record [bhs_dcs_mw_key2_crosswalk_report_15-09-2026.md](https://github.com/gasyoun/SanskritLexicography/blob/master/HeadwordLists/bhs_dcs_mw_key2_crosswalk_report_15-09-2026.md); builder [bhs_dcs_mw_key2_crosswalk.py](https://github.com/gasyoun/SanskritLexicography/blob/master/HeadwordLists/bhs_dcs_mw_key2_crosswalk.py) (stdlib + sanskrit_util, re-run regenerates byte-identical). | 18,188 rows · 982 KB | `aBisaMboDi  unlinked  unlinked  220451  2  Aṣṭasāhasrikā;Divyāvadāna  exact  1` | 09/26 | [HeadwordLists](https://github.com/gasyoun/SanskritLexicography/blob/master/HeadwordLists/bhs_dcs_mw_key2_crosswalk.tsv) |
 
 | ⚪ C21 | KoshaSHRI `agni` fixture (H7316) | First fixture-only KoshaSHRI export: `pd_koshashri_entries.tsv` (one entry, all 29 senses) + `pd_koshashri_citations.tsv` (1,400 citation-reference rows); first sense preserves 242 texts→248 rows, only exact `ṚV.` resolves through H7296. Deterministic offline regeneration, five tests and source canaries; restricted single fixture, full response uncommitted | 1 + 1,400 rows · 1.37 MB | `ṚV.  ["i.12.6;"]  Maṇḍala.Sūkta.Ṛc.  1400BCE` | 10/26 | [csl-atlas export report](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/reports/PD_KOSHASHRI_FIXTURE_EXPORT_2026.md) |
+| 🟢 C22 | Reverse Dictionary of Sanskrit — 266,820-headword suffix-sorted index (v1.1.0, 27-12-2026) | Published openly after the MG ruling of 19-07-2026 (full list, no subtraction; RIGHTS_LEDGER lower bound 14,471/266,820 = 5.4% in-copyright-marked + unmeasured residue, stated in LICENSE-DATA). Bare headword + single-letter source-code TSV: 266,820 rows, every word unique; 12 source codes (PWK default 131,916 · M 57,177 · A 21,081 · H 12,552 · S 10,311 …). GitHub release [`rd-v1.1.0`](https://github.com/gasyoun/SanskritLexicography/releases/tag/rd-v1.1.0) · Zenodo concept DOI [10.5281/zenodo.25676632](https://doi.org/10.5281/zenodo.25676632) · [datasheet](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/DATASHEET.md) · [README](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/README.md) | 266,820 rows · 4.1 MB | `A\taṃṣ` · `M\tçeṣāvasthā` · `\thvārya` (code → IAST headword) | 07/26 | [ReverseDictionary/CITATION.cff](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/CITATION.cff) |
 
 ### D · Heritage & morphology oracles
 
@@ -487,6 +488,7 @@ is rendered on the interactive artifact._
 
 | When | Change |
 |---|---|
+| 12/26 | **C22** — Reverse Dictionary of Sanskrit (266,820-headword suffix-sorted index) registered in §C after the 19-07-2026 ruling: first public release `rd-v1.1.0` (`266820-reverse-Gasuns.txt`, 4,135,335 B, SHA-256 `925e696f…`), Zenodo concept DOI 10.5281/zenodo.25676632, datasheet + LICENSE-DATA (rights: no rights asserted over third-party headwords; 5.4% in-copyright lower bound stated). |
 | 12/26 | **A8** — PWG translation-memory pack v1.0.2 registered in §A: 2,376 German–Russian records in four formats, CC BY-NC-SA 3.0, with a DOI. |
 | 12/26 | **K21** — drumam (SamasaChakram samāsa-analysis trainer) registered in §III.K: live guided compound-analysis decision tree + trainer drill page, hint tiers `KNOWN_SPLITS` → `ATTESTED_SPLITS` (1,031 attested splits) → MW slot-mate examples, canonical clickthrough zero-harm gate; at-a-glance interface counts reconciled to the table (28 interfaces, 21 live). Closes GTD ZLQ (Uprava). |
 | 12/26 | **L24** — the `Uprava` lazy-surface census kit registered (H8879/E037): harness (19 surfaces) + products (8 surfaces) stdlib censuses + anti-regrowth gate; the measured-only lazy bar (before-number + named trigger + exercised eager fallback + after-number; no number = NO-GO); landed receipts kosha#781 (~86× per-request) and csl-websanlexicon#200 (webtc1 keyboard.js lazy, −70 % first-paint bytes, 11/11 browser smoke both paths). |

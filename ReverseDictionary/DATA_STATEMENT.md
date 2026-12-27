@@ -1,6 +1,6 @@
 # Data statement — Reverse Dictionary of Sanskrit
 
-_Created: 07-07-2026 · Last updated: 07-07-2026_
+_Created: 07-07-2026 · Last updated: 27-12-2026_
 
 A [Bender & Friedman (2018)](https://aclanthology.org/Q18-1041/)-style data statement,
 following the current [schema v3 (2024)](https://techpolicylab.uw.edu/data-statements/)
@@ -91,36 +91,37 @@ this repo's parent tree serves); a currency check against present-day `csl-orig`
 likely surface both new source dictionaries and corrections, and has not been done in
 this pass.
 
-## J. Distribution — **undecided, documented honestly**
+## J. Distribution — **published openly (v1.1.0, 27-12-2026)**
 
-**Not currently distributed in any tier.** Publication tier is gated on a pending
-human ruling among three options (§3.1 of
-[`ACL_DH_COMPATIBILITY_ANALYSIS.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/ACL_DH_COMPATIBILITY_ANALYSIS.md)):
-**(a)** publish the full 266,820-word list openly (facts-not-expression reading),
-**(b)** publish a PD-only subset (drop headwords unique to the ~10 sources still in
-copyright somewhere — this pass measured that cost, see
-`ACL_DH_COMPATIBILITY_ANALYSIS.md` §5 and the mirrored
-[`GTD_NEXT_ACTIONS.md`](https://github.com/gasyoun/Uprava/blob/main/GTD_NEXT_ACTIONS.md)
-`@DECIDE` row), or **(c)** keep the data restricted-tier and publish only a descriptive
-paper + statistics (the org's existing
-[kosha `tier: restricted`](https://github.com/gasyoun/kosha/blob/main/data/manifest/datasets.json)
-pattern). This data statement, `SCHEMA.md`, and `CITATION.cff` are written now,
-independent of that ruling, so the documentation exists regardless of which tier is
-chosen — and so the [Responsible NLP Research checklist](https://aclrollingreview.org/responsibleNLPresearch/)
-§B (per-artifact license/provenance disclosure) can be satisfied honestly once a
-paper is drafted.
+MG ruled 19-07-2026: publish the full 266,820-headword list openly
+(facts-not-expression reading), no subtraction. The
+[`RIGHTS_LEDGER.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/RIGHTS_LEDGER.md)
+lower bound (14,471 / 266,820 = 5.4% in-copyright-marked, plus an unmeasured
+residue) ships as documentation, not as a filter; a "PD-only" subset cannot be
+certified on available data.
 
-## K. Maintenance — **undecided, documented honestly**
+| | |
+|---|---|
+| GitHub release | [`rd-v1.1.0`](https://github.com/gasyoun/SanskritLexicography/releases/tag/rd-v1.1.0) — asset `266820-reverse-Gasuns.txt` |
+| Concept DOI (cite this) | [10.5281/zenodo.25676632](https://doi.org/10.5281/zenodo.25676632) |
+| Version DOI (v1.1.0) | [10.5281/zenodo.25676633](https://doi.org/10.5281/zenodo.25676633) |
+| Rights / licence | [`LICENSE-DATA.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/LICENSE-DATA.md) — Zenodo licence field `other-open` |
+| Datasheet | [`DATASHEET.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/DATASHEET.md) |
 
-No maintenance commitment currently exists — this is unpublished personal research
-material (see `README.md` "This is a data/research workspace, not a finished
-publication"). If a distribution tier is ruled and the dataset is registered (kosha
-manifest / `FEATURES_INDEX.md`, per the analysis's step 7), maintenance would follow
-the org's existing pattern for other registered derived datasets — versioned releases
-via [`/cut-release`](https://github.com/gasyoun/github-spine/blob/main/CLAUDE.md), a
-single maintainer (Gasūns) with corrections routed through the same GitHub-issue
-workflow the org already uses for the Cologne dictionaries. No commitment beyond that
-exists today.
+The file is a bare index of third-party headwords: no copyright is asserted
+over them and no CC licence applies; the compiler's own selection, source
+coding and sort order are released for reuse without restriction. This
+disclosure satisfies the [Responsible NLP Research checklist](https://aclrollingreview.org/responsibleNLPresearch/)
+§B (per-artifact license/provenance disclosure).
+
+## K. Maintenance
+
+Maintained by Mārcis Gasūns in
+[`SanskritLexicography/ReverseDictionary/`](https://github.com/gasyoun/SanskritLexicography/tree/master/ReverseDictionary).
+Fixed first public release (v1.1.0, 27-12-2026); no scheduled update cadence —
+source coverage stops at 2005. Any change to the master list is a human-gated
+content edit that re-runs the checksums (`SHA256SUMS`) and bumps the release.
+Corrections route through the repository's GitHub issue flow.
 
 ---
 

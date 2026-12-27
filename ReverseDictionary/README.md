@@ -1,6 +1,6 @@
 # Reverse Dictionary of Sanskrit — working materials
 
-_Created: 06-07-2026 · Last updated: 18-07-2026_
+_Created: 06-07-2026 · Last updated: 27-12-2026_
 
 ## What this is
 
@@ -25,12 +25,33 @@ Indo-European studies for decades — Latin and Greek have had one for a long ti
 not — because a reverse index enables systematic word-formation research and helps identify
 partial word-forms in damaged manuscripts.
 
-**This is a data/research workspace, not a finished publication.** A transliteration (IAST) draft
+**This is a data/research workspace, not a finished book publication.** The word list itself is
+now publicly released (see *Public release* below); the InDesign book draft never went to press.
+A transliteration (IAST) draft
 of the dictionary was laid out in InDesign at 1,014 pages (see
 [`Колонтитул от Евгения/reverse.indd`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/%D0%9A%D0%BE%D0%BB%D0%BE%D0%BD%D1%82%D0%B8%D1%82%D1%83%D0%BB%20%D0%BE%D1%82%20%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D1%8F/reverse.indd)); a Devanagari-script
 edition was estimated at 832 pages (18% shorter) but, as far as these files show, was never
 actually typeset. Several parallel drafts exist at different headword counts (250,026 /
 255,882 / 266,820) representing different stages of the compilation, not different editions.
+
+## Public release (v1.1.0, 27-12-2026)
+
+The 266,820-headword master list is published openly after the MG ruling of
+19-07-2026 (publish the full list, no subtraction — see [`RIGHTS_LEDGER.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/RIGHTS_LEDGER.md)):
+
+| | |
+|---|---|
+| Release | [`rd-v1.1.0`](https://github.com/gasyoun/SanskritLexicography/releases/tag/rd-v1.1.0) — asset `266820-reverse-Gasuns.txt` |
+| Concept DOI (cite this) | [10.5281/zenodo.25676632](https://doi.org/10.5281/zenodo.25676632) |
+| Version DOI (v1.1.0) | [10.5281/zenodo.25676633](https://doi.org/10.5281/zenodo.25676633) |
+| Integrity | 4,135,335 bytes · 266,820 data lines · SHA-256 `925e696f533d5a9607ea90fb71fae2d2e51d2cc3cb21f332c81cc43e150b9970` · [`SHA256SUMS`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/SHA256SUMS) |
+| Rights | [`LICENSE-DATA.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/LICENSE-DATA.md) — no rights asserted over the third-party headwords; in-copyright lower bound 14,471/266,820 (5.4%) stated; Zenodo licence field `other-open` |
+| Datasheet / statement / schema | [`DATASHEET.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/DATASHEET.md) · [`DATA_STATEMENT.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/DATA_STATEMENT.md) · [`SCHEMA.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/SCHEMA.md) |
+| Citation | [`CITATION.cff`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/CITATION.cff) |
+
+The file is byte-identical on GitHub and Zenodo. It is **not** a repo file
+(folder policy — see *Data location* below): the release asset and the Zenodo
+deposit are the data.
 
 ## What's inside — and what's not
 
@@ -220,7 +241,10 @@ proposed volume — reusable as a starting layout template, but the content spli
 - [`ACL_DH_COMPATIBILITY_ANALYSIS.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/ACL_DH_COMPATIBILITY_ANALYSIS.md) — venue landscape, DH data-standard gap analysis, and the licensing `@DECIDE` with per-source facts.
 - [`CHANGELOG.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/CHANGELOG.md) — canonical-version declaration (`266820-reverse-Gasuns.txt`) and the outstanding-errata investigation.
 - [`SCHEMA.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/SCHEMA.md) — TSV column semantics, source-code→bibliography-key table, encoding audit.
-- [`DATA_STATEMENT.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/DATA_STATEMENT.md) / [`CITATION.cff`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/CITATION.cff) — Bender & Friedman data statement + citation metadata (distribution tier honestly marked undecided pending the licensing ruling).
+- [`DATA_STATEMENT.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/DATA_STATEMENT.md) / [`CITATION.cff`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/CITATION.cff) — Bender & Friedman data statement + citation metadata (distribution section updated 27-12-2026 after the ruling: **published**).
+- [`DATASHEET.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/DATASHEET.md) — Gebru-style datasheet for the released list (v1.1.0).
+- [`LICENSE-DATA.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/LICENSE-DATA.md) — data licence / rights statement for the release.
+- [`SHA256SUMS`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/SHA256SUMS) — checksums of the released files.
 
 ## Data location, integrity & backups
 
@@ -245,21 +269,25 @@ clone (see [`CHANGELOG.md`](https://github.com/gasyoun/SanskritLexicography/blob
   UTF-8 with BOM, SHA-256
   `925e696f533d5a9607ea90fb71fae2d2e51d2cc3cb21f332c81cc43e150b9970` (identical in all
   three copies).
-- **Off-machine backup:** still an open @DO — the Yandex Disk WebDAV path in
-  [`Uprava/BACKUPS.md`](https://github.com/gasyoun/Uprava/blob/main/BACKUPS.md) needs its
-  app-password env vars set before `backup_census_priority.py` can carry this file.
-- **Distribution tier:** undecided — publication of the full list is gated by the rights
-  ruling in [`RIGHTS_LEDGER.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/RIGHTS_LEDGER.md)
-  (a "PD-only" subset cannot be certified on available data), so no public release asset
-  exists yet by design.
+- **Off-machine backup:** the `pwg-ru-data` repo copy (`durable/reverse-dictionary/266820-reverse-Gasuns.txt`,
+  SHA-256 identical) plus the Yandex Disk `04_Reverse` copy (verified 26-12-2026) — the
+  Yandex WebDAV automation path in [`Uprava/BACKUPS.md`](https://github.com/gasyoun/Uprava/blob/main/BACKUPS.md)
+  remains a separate @DO for its own creds.
+- **Distribution tier: PUBLISHED.** MG ruled 19-07-2026 to publish the full list openly
+  (no subtraction; [`RIGHTS_LEDGER.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/RIGHTS_LEDGER.md)
+  ships as documentation). Released 27-12-2026 as
+  [`rd-v1.1.0`](https://github.com/gasyoun/SanskritLexicography/releases/tag/rd-v1.1.0)
+  (asset `266820-reverse-Gasuns.txt`) and deposited at Zenodo — concept DOI
+  [10.5281/zenodo.25676632](https://doi.org/10.5281/zenodo.25676632), version DOI
+  [10.5281/zenodo.25676633](https://doi.org/10.5281/zenodo.25676633); rights and licence in
+  [`LICENSE-DATA.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/LICENSE-DATA.md),
+  datasheet in [`DATASHEET.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/DATASHEET.md).
 
 ## See also
 
 - [`INDEX.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/INDEX.md) — full 413-file inventory with relevance classification.
 - [`../CLAUDE.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/CLAUDE.md) — Sanskrit Lexicography repo conventions (encoding/BOM caveats
   apply to the `.txt` corpora in this folder too — check before re-saving any of them).
-- [`../FEATURES_INDEX.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/FEATURES_INDEX.md) — org-wide capability inventory; this reverse
-  dictionary is not yet registered there — registration follows the licensing ruling
-  (see `ACL_DH_COMPATIBILITY_ANALYSIS.md` §4 step 7).
+- [`../FEATURES_INDEX.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/FEATURES_INDEX.md) — org-wide capability inventory; the reverse dictionary is registered there as **C22**.
 
 _Dr. Mārcis Gasūns_

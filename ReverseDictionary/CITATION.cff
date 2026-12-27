@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use the Reverse Dictionary of Sanskrit, please cite it using the metadata below."
+message: "If you use the Reverse Dictionary of Sanskrit headword list, please cite it using the metadata below."
 title: >-
   Reverse Dictionary of Sanskrit: a suffix-sorted headword index merging
   ~30 source dictionaries (1822-2005)
@@ -14,19 +14,35 @@ abstract: >-
   headwords, roughly double the size of its main predecessor (Wolfgang Schwarz's
   1974 German reverse dictionary of Sanskrit, ~130,000 words). This dataset is
   the bare headword + source-attribution list only (no definitions/glosses) --
-  see DATA_STATEMENT.md for scope, restrictions, and current distribution status.
+  see DATA_STATEMENT.md and DATASHEET.md for scope, rights and known limits.
 type: dataset
 authors:
   - family-names: Gasūns
     given-names: Mārcis
-    # orcid: "https://orcid.org/0000-0000-0000-0000"  # TODO: insert real ORCID and uncomment
-  - name: "Dhaval Patel"
+    alias: gasyoun
+    orcid: "https://orcid.org/0000-0003-4513-884X"
+    affiliation: "Институт лингвистических исследований РАН (ИЛИ РАН)"
+  - family-names: Patel
+    given-names: Dhaval
     # role: algorithmic sorting (reverse-Devanagari sort, reverse15.php, 2013)
-  - name: "Anton Pilyuganov"
+  - family-names: Pilyuganov
+    given-names: Anton
     # role: statistical appendices
-date-released: "2026-07-07"
-version: "1.0.0"
+version: "1.1.0"
+date-released: "2026-12-27"
+doi: "10.5281/zenodo.25676632"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25676632"
+    description: "Zenodo concept DOI (cite this)"
+  - type: doi
+    value: "10.5281/zenodo.25676633"
+    description: "Zenodo version DOI for 1.1.0"
+  - type: other
+    value: "rd-v1.1.0"
+    description: "GitHub release tag; same file, hash-listed in SHA256SUMS"
 repository-code: "https://github.com/gasyoun/SanskritLexicography"
+url: "https://github.com/gasyoun/SanskritLexicography/releases/tag/rd-v1.1.0"
 keywords:
   - sanskrit
   - lexicography
@@ -35,12 +51,12 @@ keywords:
   - digital humanities
   - word formation
   - indology
-# `license` deliberately omitted (optional per CFF 1.2.0) rather than asserted:
-# publication tier (open / PD-subset / restricted) awaits the licensing @DECIDE
-# ruling -- see ACL_DH_COMPATIBILITY_ANALYSIS.md §3.1 / GTD_NEXT_ACTIONS.md. The
-# merged headword list draws on ~30 source dictionaries of mixed copyright
-# status; asserting a license here before that ruling would misstate the
-# dataset's actual, still-undecided legal status.
+# `license` deliberately omitted (optional per CFF 1.2.0) rather than asserted as
+# a standard licence: the list is a bare index of third-party headwords with an
+# in-copyright lower bound (14,471/266,820 = 5.4%) and an unmeasured residue, so
+# no SPDX licence applies. Published openly after the 19-07-2026 ruling; the
+# rights position is stated in LICENSE-DATA.md and RIGHTS_LEDGER.md. Zenodo's
+# licence field is `other-open`.
 references:
   - type: generic
     title: "Sanskrit-Wörterbuch in kürzerer Fassung"
