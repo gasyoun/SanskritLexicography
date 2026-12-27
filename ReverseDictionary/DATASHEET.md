@@ -81,11 +81,15 @@ and deposited at Zenodo (see *Distribution*).
   NFC on all 266,820 lines, CRLF line endings except the final line (no line
   terminator at all). One tab per line, exactly two columns.
 - **Script / romanization.** IAST transliteration throughout, not Devanagari.
-  The compilation writes ś as legacy `ç` (40,029 headwords; `ś` occurs zero
-  times) — carried verbatim from the source compilation.
+  The compilation writes ś as legacy `ç` (40,029 occurrences across 37,598
+  headwords; `ś` occurs zero times) — carried verbatim from the source
+  compilation.
 - **Residue.** 99 headwords show encoding residue carried verbatim, not
-  silently repaired: 26 contain `&tod;` entity fragments, 69 mix Devanagari
-  characters, some carry `$` or `ॄ` (e.g. `aṅ&tod;ḍḥ`, `atitॄ`, `aḍo$kṣa`).
+  silently repaired: 26 contain HTML-entity fragments (`&tod;` in 25,
+  `&dcirc;` in 1), 69 mix Devanagari characters, 4 carry `$` (e.g.
+  `aṅ&tod;ḍḥ`, `atitॄ`, `aḍo$kṣa`); a further 63 rows carry `L` (25), `|` (23),
+  a digit (12), `ṉ` (2) or `:` (1). Counts recomputed 27-12-2026 by
+  [`tools/revdict_release_verify.py`](https://github.com/gasyoun/SanskritLexicography/blob/master/tools/revdict_release_verify.py).
 - **Conversion provenance.** No transliteration conversion is applied; the
   headwords are as compiled. The error class is described in `DATA_STATEMENT.md`
   and `SCHEMA.md`.
