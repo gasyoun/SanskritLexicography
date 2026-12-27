@@ -1,4 +1,4 @@
-_Created: 01-08-2026 · Last updated: 05-09-2026_
+_Created: 01-08-2026 · Last updated: 27-12-2026_
 
 # Literature Index — repo relevance map
 
@@ -27,7 +27,7 @@ OCR-noise body (*needs OCR*), or a multi-paper bundle where the cited paper isn'
 
 | PDF | Author · Year | Repos | Primary use |
 |---|---|---|---|
-| lies_sl.pdf ⚠ blocked (no extraction) | Scharf & Hyman · 2011 | **csl-orig**, SaLex, csl-standards | Encoding-theory foundation (3 axes, SLP encodings) — feeds the standards divergence line and any Lex-0 gap note; deep read = [H5511](https://github.com/gasyoun/Uprava/blob/main/handoffs/H5511-Sonnet_SanskritLexicography_lies-2010-deep-read_26.09.26.md) |
+| [lies_sl.md + deep-note](SanskritLibrary/Scharf-Hyman_LinguisticIssuesInEncodingSanskrit_2011.md) ✅ unblocked 27-12-2026 | Scharf & Hyman · 2011 | **csl-orig**, SaLex, csl-standards | Encoding-theory foundation (3 axes, SLP1/SLP2/SLP3; broad-phoneme defaults doctrine; collation-independent-of-encoding pp. 38–39) — feeds the standards divergence line, ROADMAP Part I G2 + access-structures gap, and Part II's encoding-vs-epistemics thesis. Full text: [extraction](SanskritLibrary/Scharf-Hyman_LinguisticIssuesInEncodingSanskrit_2011.md) (H5510) · analytical [deep-note](SanskritLibrary/Scharf-Hyman_LinguisticIssuesInEncodingSanskrit_2011_deep-note.md) (H5511, page-anchored claim map to BOOK chapters + slStyle.html + data/dhp DTD pairing) |
 | scharf-ReviewOfRajpopat-InPaniniWeTrust.pdf ⚠ blocked (no extraction) | Scharf · 2022 | **GRA**, SaLex | Pāṇinian rule-conflict resolution debate (A. 1.4.2); pointer in [BibliothecaSanscritica](https://github.com/gasyoun/SanskritGrammar/blob/main/BibliothecaSanscritica/RAJPOPAT_REVIEW_POINTER.md) |
 | chars.pdf ⚠ blocked (no extraction) | Scharf · 2023 | csl-websanlexicon, SaLex | 12-font conjunct coverage tables — font-pick authority for Devanāgarī web rendering; crossrow in [sanskrit-fonts](https://github.com/sanskrit-lexicon/sanskrit-fonts/blob/gh-pages/README.md) |
 
