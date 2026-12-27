@@ -1,20 +1,20 @@
 {
- "generated_at": "2026-11-28T05:46:18Z",
+ "generated_at": "2026-12-27T10:38:18Z",
  "side": "Sanskrit-data",
  "repo_url": "https://github.com/gasyoun/SanskritLexicography/blob/master",
  "core": {
   "key": "FINDINGS",
   "act": "measuring — the settled facts the seven siblings graduate into",
   "url": "https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md",
-  "total": 307,
+  "total": 310,
   "by_importance": {
-   "3": 120,
-   "2": 146,
-   "1": 41
+   "3": 121,
+   "2": 147,
+   "1": 42
   },
   "by_origin": {
    "auto": 0,
-   "human": 307
+   "human": 310
   }
  },
  "layers": [
@@ -567,18 +567,18 @@
    "key": "GLOSSARY",
    "act": "defining canonical terms",
    "url": "https://github.com/gasyoun/SanskritLexicography/blob/master/GLOSSARY.md",
-   "total": 12,
+   "total": 13,
    "by_importance": {
-    "3": 4,
+    "3": 5,
     "2": 7,
     "1": 1
    },
    "by_origin": {
     "auto": 0,
-    "human": 12
+    "human": 13
    },
    "categories": 4,
-   "interlinks": 12,
+   "interlinks": 13,
    "entries": [
     {
      "title": "form_key",
@@ -615,6 +615,12 @@
      "importance": 2,
      "origin": "human",
      "url": "https://github.com/gasyoun/SanskritLexicography/blob/master/GLOSSARY.md#ls-source-map"
+    },
+    {
+     "title": "Definition form and semantic relation",
+     "importance": 3,
+     "origin": "human",
+     "url": "https://github.com/gasyoun/SanskritLexicography/blob/master/GLOSSARY.md#definition-form-and-semantic-relation"
     },
     {
      "title": "gaṇa",
@@ -679,19 +685,19 @@
   "url": "https://github.com/gasyoun/SanskritLexicography/blob/master/epistemic_dashboard/FINDINGS_VERIFIABILITY_RULING_2026.md"
  },
  "totals": {
-  "rows": 198,
+  "rows": 199,
   "auto": 120,
-  "human": 78,
+  "human": 79,
   "by_importance": {
-   "3": 25,
+   "3": 26,
    "2": 38,
    "1": 13
   },
   "layers": 7,
-  "entry_rows": 84,
+  "entry_rows": 85,
   "candidates": 6,
   "categories": 21,
-  "interlinks": 63,
-  "findings": 307
+  "interlinks": 64,
+  "findings": 310
  }
 }
