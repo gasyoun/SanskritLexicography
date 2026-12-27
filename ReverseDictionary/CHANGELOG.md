@@ -1,6 +1,6 @@
 # Reverse Dictionary of Sanskrit — changelog
 
-_Created: 07-07-2026 · Last updated: 18-07-2026_
+_Created: 07-07-2026 · Last updated: 27-12-2026_
 
 Tracks version/canonicity decisions and applied-corrections for the reverse-dictionary
 dataset, per [`ACL_DH_COMPATIBILITY_ANALYSIS.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/ACL_DH_COMPATIBILITY_ANALYSIS.md)
@@ -11,6 +11,32 @@ The master `.txt` itself is gitignored (personal-materials-dump folder policy �
 against it.
 
 ## [Unreleased]
+
+## [1.1.0] - 2026-12-27
+
+### Added — first public data release (27-12-2026)
+
+**`266820-reverse-Gasuns.txt` is published openly**, per the MG ruling of
+19-07-2026 (the full list, no subtraction; `RIGHTS_LEDGER.md` ships as
+documentation, not a filter).
+
+- **GitHub release** [`rd-v1.1.0`](https://github.com/gasyoun/SanskritLexicography/releases/tag/rd-v1.1.0)
+  (asset `266820-reverse-Gasuns.txt`) and **Zenodo deposit** — concept DOI
+  [10.5281/zenodo.25676632](https://doi.org/10.5281/zenodo.25676632), version DOI
+  [10.5281/zenodo.25676633](https://doi.org/10.5281/zenodo.25676633). The file
+  stays outside git (release asset + deposit): 4,135,335 bytes, 266,820 data lines,
+  SHA-256 `925e696f533d5a9607ea90fb71fae2d2e51d2cc3cb21f332c81cc43e150b9970`.
+- **FAIR pack:** new [`DATASHEET.md`](DATASHEET.md) (Gebru-style datasheet),
+  [`LICENSE-DATA.md`](LICENSE-DATA.md) (rights statement), `SHA256SUMS`,
+  `.zenodo.json`; [`CITATION.cff`](CITATION.cff) gains ORCID, DOI and version
+  1.1.0; [`README.md`](README.md) gains the *Public release* section and its stale
+  "distribution undecided" text is refreshed; [`DATA_STATEMENT.md`](DATA_STATEMENT.md)
+  §J/§K updated; [`RIGHTS_LEDGER.md`](RIGHTS_LEDGER.md) gains the ruling (§6) and
+  its stale §3 ("canonical list not recovered") corrected.
+- **Registration:** [`FEATURES_INDEX.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/FEATURES_INDEX.md)
+  row **C22**; kosha manifest row `reverse-dictionary-sanskrit`; Uprava
+  `PROJECT_INTERLINKS` / `SHADOW_ASSETS_POINTERS` / `DATA_LAYERS_CENSUS` refreshed.
+
 
 ## [1.0.0] - 2026-08-24
 

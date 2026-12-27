@@ -1,6 +1,6 @@
 # Reverse Dictionary — rights ledger
 
-_Created: 17-07-2026 · Last updated: 26-12-2026_
+_Created: 17-07-2026 · Last updated: 27-12-2026_
 
 **What this is.** A rights *position* for the ~266,820-headword reverse Sanskrit
 dictionary — every source dictionary sorted into exactly one of three buckets, so a
@@ -21,6 +21,14 @@ sources), not effort. See [§4](#4-the-residue-is-unresolvable-by-agent-effort).
 > contribute an unknown, unmeasurable additional amount because they carry no marked
 > source-code anywhere in the data. A "PD-only" subset **cannot be certified** on
 > available data.
+
+> **Ruled and published (27-12-2026 update).** MG ruled **19-07-2026**: option **(ii)** —
+> publish the full 266,820-headword list openly, no subtraction; this ledger ships as
+> documentation, not as a filter. Released 27-12-2026 as
+> [`rd-v1.1.0`](https://github.com/gasyoun/SanskritLexicography/releases/tag/rd-v1.1.0)
+> (Zenodo concept DOI [10.5281/zenodo.25676632](https://doi.org/10.5281/zenodo.25676632));
+> data rights statement in [`LICENSE-DATA.md`](LICENSE-DATA.md), datasheet in
+> [`DATASHEET.md`](DATASHEET.md).
 
 Provenance for every figure and status below: [`ACL_DH_COMPATIBILITY_ANALYSIS.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/ACL_DH_COMPATIBILITY_ANALYSIS.md)
 §3.1 + §5 (the H270 measurement, 07-07-2026) and [`SCHEMA.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/SCHEMA.md)'s
@@ -134,27 +142,21 @@ which is not on disk (§3). Even with the list, the tool would emit "PD-minus-a-
 
 ---
 
-## 3. The canonical list is NOT recovered — escalated as data loss
+## 3. The canonical list — recovered 18-07-2026 (superseded: not data loss)
 
-The rights question turns on the *source-code column*, which is documented in
-`SCHEMA.md` and reproduced above — so this ledger stands without the list itself. But the
-acceptance clause requires the canonical list be "recovered+backed-up or its absence
-escalated as data loss". As of this pass:
+The original 17-07-2026 text of this section escalated the canonical
+`266820-reverse-Gasuns.txt` as missing. That was superseded the next day:
+the 07-07-2026 fast-forward had moved the untracked dump to a sibling
+`ReverseDictionary.untracked-backup.20260707T093250` folder, and
+[H736](https://github.com/gasyoun/Uprava/blob/main/handoffs/H736-Fable_SanskritLexicography_reverse-dictionary-dataset-recovery_11.07.26.md)
+recovered it intact on 18-07-2026 — **4,135,335 bytes, 266,820 data lines,
+UTF-8 with BOM, SHA-256 `925e696f533d5a9607ea90fb71fae2d2e51d2cc3cb21f332c81cc43e150b9970`**,
+identical in three copies (working tree, drive C backup, drive D mirror; see
+[`CHANGELOG.md`](CHANGELOG.md) and the repo reading copy in
+`pwg-ru-data/durable/reverse-dictionary/`).
 
-- **The canonical `266820-reverse-Gasuns.txt` is absent from the repo.**
-  [`ACL_DH_COMPATIBILITY_ANALYSIS.md:124`](https://github.com/gasyoun/SanskritLexicography/blob/master/ReverseDictionary/ACL_DH_COMPATIBILITY_ANALYSIS.md)
-  cites `.doc.pdf/266820-reverse-Gasuns.txt`, but `.doc.pdf/` contains only four `.mdx`
-  files plus `Sorting-Samples/` and `Statistica/` dirs — no 266,820-line source file.
-- **Recovery is owned by [H736](https://github.com/gasyoun/Uprava/blob/main/handoffs/H736-Fable_SanskritLexicography_reverse-dictionary-dataset-recovery_11.07.26.md)**
-  (locate on disk / git history / `.doc` drafts, back up durably, repoint dead links).
-  As of 17-07-2026, H736 is **🟡 QUEUED — not executed, no PR** (per the
-  [Uprava handoffs registry](https://github.com/gasyoun/Uprava/blob/main/handoffs/README.md)).
-- **This ledger does not reconstruct the list.** The 250,026 / 255,882 `.doc` drafts are
-  *not* substituted for the canonical 266,820 — a reconstruction of unknown provenance
-  masquerading as canonical is a worse outcome than the loss.
-
-**Escalation:** the canonical list is data-loss-at-risk, and **H736 is the owner of that
-escalation.** This ledger consumes H736 by naming it; it does not duplicate H736's search.
+No count in the buckets above changed: the buckets were built from the
+`source_code` column that [`SCHEMA.md`](SCHEMA.md) documents.
 
 ---
 
@@ -190,22 +192,17 @@ publication queue (GTD `ZRB4`) are unaffected by this ruling.
 
 ---
 
-## 6. The decision this hands the human
+## 6. The ruling
 
-The GTD `@DECIDE` is sharpened from "publish full vs PD-only vs restricted" to the
-question the ledger actually poses:
+The ledger sharpened the question to: **(i)** fund per-source headword lists
+for the five silent sources; **(ii)** publish with a stated lower-bound caveat;
+or **(iii)** keep the data restricted-tier and publish only the paper +
+statistics.
 
-> The PD-only subset **cannot be certified** on available data — 5 of the 7 clear-risk
-> sources (Stchoupak–Nitti–Renou, Turner, Mylius, Kochergina, Pujol) are unmarked, so
-> **14,471 / 266,820 is a lower bound**, not a total. Choose one:
-> **(i)** fund per-source headword lists for the five silent sources (money + time, the
-> only path to a certified subtraction); **(ii)** publish with a stated lower-bound
-> caveat (accept that an unknown residue of in-copyright headwords remains, documented);
-> or **(iii)** keep the data restricted-tier and publish only the paper + statistics
-> (zero legal risk, weakest FAIR score).
-
-Nothing in this ledger pre-empts that ruling. W1-E delivers the position; the human
-rules.
+**MG ruled 19-07-2026: option (ii).** Publish the full 266,820-headword list
+openly, no subtraction — the facts-not-expression reading of a bare headword
+index. This ledger ships with the data as documentation, not as a filter.
+See [`LICENSE-DATA.md`](LICENSE-DATA.md) for the rights statement a reuser sees.
 
 ---
 

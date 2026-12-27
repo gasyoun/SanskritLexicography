@@ -12,7 +12,11 @@
 !SCHEMA.md
 !RIGHTS_LEDGER.md
 !DATA_STATEMENT.md
+!DATASHEET.md
+!LICENSE-DATA.md
 !CITATION.cff
+!.zenodo.json
+!SHA256SUMS
 !.ai_state.md
 !*/
 !*.mdx
