@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-28T06:13:14Z",
- "findings_count": 307,
+ "generated_at": "2026-12-27T10:45:45Z",
+ "findings_count": 310,
  "edges": [
   {
    "from": 39,
@@ -27,14 +27,14 @@
    "from": 536,
    "to": "§537",
    "relation": "superseded_by",
-   "line": 6217,
+   "line": 6224,
    "quote": "superseded by [§537"
   },
   {
    "from": 606,
    "to": "§607",
    "relation": "refuted_by",
-   "line": 9225,
+   "line": 9232,
    "quote": "REFUTED the same day by §607"
   },
   {
@@ -62,28 +62,28 @@
    "from": 573,
    "to": "§561",
    "relation": "extends",
-   "line": 8071,
+   "line": 8078,
    "quote": "extends §561"
   },
   {
    "from": 604,
    "to": "§603",
    "relation": "extends",
-   "line": 9162,
+   "line": 9169,
    "quote": "extends §603"
   },
   {
    "from": 608,
    "to": "§605",
    "relation": "extends",
-   "line": 9213,
+   "line": 9220,
    "quote": "extends §605"
   },
   {
    "from": 651,
    "to": "§508",
    "relation": "extends",
-   "line": 9799,
+   "line": 9810,
    "quote": "Extends §508"
   },
   {
@@ -97,28 +97,28 @@
    "from": 453,
    "to": "§447",
    "relation": "builds_on",
-   "line": 1320,
+   "line": 1323,
    "quote": "code path §447 built"
   },
   {
    "from": 608,
    "to": "§605",
    "relation": "builds_on",
-   "line": 9201,
+   "line": 9208,
    "quote": "§605 established"
   },
   {
    "from": 650,
    "to": "§458",
    "relation": "builds_on",
-   "line": 9776,
+   "line": 9787,
    "quote": "§458 refuted"
   },
   {
    "from": 650,
    "to": "§458",
    "relation": "builds_on",
-   "line": 9789,
+   "line": 9800,
    "quote": "The §458 verdict"
   }
  ],
@@ -127,50 +127,64 @@
    "n": 54,
    "handoff": null,
    "kind": "update_note",
-   "line": 547,
+   "line": 550,
    "quote": "**Update 05-07-2026 ("
   },
   {
    "n": 40,
    "handoff": "H7497",
    "kind": "superseded_in_place",
-   "line": 1632,
+   "line": 1635,
    "quote": "**SUPERSEDED IN PART (H7497"
   },
   {
    "n": 48,
    "handoff": null,
    "kind": "update_note",
-   "line": 1872,
+   "line": 1879,
    "quote": "**Update 08-07-2026 ("
   },
   {
    "n": 465,
    "handoff": null,
    "kind": "update_note",
-   "line": 3968,
+   "line": 3975,
    "quote": "**Update 26-07-2026 ("
   },
   {
    "n": 465,
    "handoff": "H1670",
    "kind": "update_note",
-   "line": 3981,
+   "line": 3988,
    "quote": "**⚠️ Update 26-07-2026 (H1670"
   },
   {
    "n": 465,
    "handoff": "H1691",
    "kind": "update_note",
-   "line": 4066,
+   "line": 4073,
    "quote": "**Update 26-07-2026 (H1691"
+  },
+  {
+   "n": 616,
+   "handoff": null,
+   "kind": "update_note",
+   "line": 9326,
+   "quote": "**Update 23-12-2026 ("
   },
   {
    "n": 650,
    "handoff": "H7586",
    "kind": "update_note",
-   "line": 9793,
+   "line": 9804,
    "quote": "**Update 02-11-2026 (H7586"
+  },
+  {
+   "n": 659,
+   "handoff": null,
+   "kind": "update_note",
+   "line": 9852,
+   "quote": "**Update 24-12-2026"
   },
   {
    "n": 40,
@@ -481,6 +495,16 @@
    {
     "n": 465,
     "handoff": "H1691",
+    "kind": "update_note"
+   },
+   {
+    "n": 616,
+    "handoff": null,
+    "kind": "update_note"
+   },
+   {
+    "n": 659,
+    "handoff": null,
     "kind": "update_note"
    }
   ],
