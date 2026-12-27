@@ -5000,6 +5000,13 @@ Implication: GAPS §6 is not closed — the 3 fully-Cyrillic glossaries still ne
 
 ### §496. Edit-distance record linkage over Sanskrit headwords is 70–98 % false matches — use a length-preserving normalization key and measure the false-match rate against the dictionary's own inventory
 
+> **Correction, 27-12-2026.** The 70–98 % was measured on misread headwords (see the correction
+> under §498). On the corrected data the false share at edit distance 1 is 81–99 %: PW over 99 %,
+> MW 95 %, BUR 81 %. The advice stands and is stronger. The BUR figures at the end of this section
+> are superseded too: ~17,247 is now ~11,974.
+>
+> **Source:** [release 1.1 of the correction data](https://github.com/sanskrit-lexicon/csl-observatory/blob/main/data/publication/e32-correction-events-release-1.1-2026-12-27/README.md) · [PR #416](https://github.com/sanskrit-lexicon/csl-observatory/pull/416) — csl-observatory · 27-12-2026, Opus 5.6 (`claude-opus-5-6`).
+
 ⚠️ **Reusable method gotcha, and a load-bearing one:** any join between two spellings of the same
 Sanskrit headword (correction logs, OCR vs. clean text, cross-dictionary crosswalks, spell-check
 candidate generation) is tempting to do with edit distance. Measured on the OBS-T correction corpus,
@@ -5052,6 +5059,16 @@ had been an artefact of the join rather than a fact about the dictionary.
 > ([PR #120](https://github.com/sanskrit-lexicon/csl-observatory/pull/120)) — csl-observatory · 27-07-2026, Opus 5 1M (`claude-opus-5[1m]`).
 
 ### §497. The csl-orig L-number is not a join key — only 35 % of form-era L-codes still point at their own headword
+
+> **Correction, 27-12-2026.** The table below compares against misread headwords (see the correction
+> under §498), so it counts good numbers as drifted. The same test, which gives 53.9 % for PW on the old
+> headwords, gives **97.9 % on the corrected ones**; MW 81.3 %, BUR 65.3 %, PUI 62.1 %, PWG 44.5 %, BEN
+> 31.8 %; all dictionaries 64.3 % (14,452 of 22,466 numbers that still exist), not 36.0 %.
+> **"Even the best dictionary is a coin flip" is wrong: in PW the number is a good key.** The warning
+> stands elsewhere: CAE, WIL and AP stay below 4 %, CCS at 11 %. The test ignores diacritics; with an
+> exact match MW falls to 57.2 % and PUI to 1.9 %. Check each dictionary before joining on the number.
+>
+> **Source:** [release 1.1 of the correction data](https://github.com/sanskrit-lexicon/csl-observatory/blob/main/data/publication/e32-correction-events-release-1.1-2026-12-27/README.md) · [PR #416](https://github.com/sanskrit-lexicon/csl-observatory/pull/416) — csl-observatory · 27-12-2026, Opus 5.6 (`claude-opus-5-6`).
 
 ⚠️ **The most tempting key in the corpus, and the worst.** Joining two records of the same
 dictionary by their csl-orig `<L>` number looks strictly better than any string key: every
@@ -5109,6 +5126,19 @@ on validity, i.e. a lower bound on drift.**
 > session whose figures were re-measured, not imported · 27-07-2026, Opus 5 1M (`claude-opus-5[1m]`).
 
 ### §498. Word-initial Harvard-Kyoto capitals never decode — 113 correction-event headwords entered the corpus mis-transcoded
+
+> **Correction, 27-12-2026: the cause below is wrong, and the damage was far larger.** The form's
+> headword column is typed in SLP1, not Harvard-Kyoto. Word-initial capitals were only the visible
+> part: `BAratI` came out as `Bāratī` instead of `bhāratī`. 14,750 of 24,441 headwords were wrong,
+> not 113. Fixed in release 1.1 by deciding each word from evidence. The estimates fall as predicted
+> here, but not by a small amount: PW ~67,852 → ~36,951, MW ~60,997 → ~48,026.
+>
+> **What to reuse:** when a decoder fails on some cells, test the whole column against the other
+> transliteration before patching the cells. A "zero ambiguous cases" result says the patch is safe,
+> not that the diagnosis is right. The old and new word columns have the same fault, still open:
+> [csl-observatory #415](https://github.com/sanskrit-lexicon/csl-observatory/issues/415).
+>
+> **Source:** [release 1.1 of the correction data](https://github.com/sanskrit-lexicon/csl-observatory/blob/main/data/publication/e32-correction-events-release-1.1-2026-12-27/README.md) · [PR #416](https://github.com/sanskrit-lexicon/csl-observatory/pull/416) — csl-observatory · 27-12-2026, Opus 5.6 (`claude-opus-5-6`).
 
 🐛 **A live data defect with a one-character cause.** `build_correction_events.looks_hk` decides
 whether a roman cell is Harvard-Kyoto and needs transcoding to IAST:
