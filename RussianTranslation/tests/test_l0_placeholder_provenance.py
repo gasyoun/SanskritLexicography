@@ -51,5 +51,15 @@ class L0PlaceholderProvenanceTest(unittest.TestCase):
         self.assertNotIn("align",self.props(dict(w, align="placeholder-index")))
         self.assertEqual(self.props(w,grade="A")["grade"],"A")
 
+    def test_direct_tmx_marker_requires_translation_kind(self):
+        base = self.unit('placeholder-index', 'placeholder-index')[0]
+        for kind in ('commentary', None, '', 'unknown'):
+            with self.subTest(kind=kind):
+                rec = dict(base, kind=kind)
+                if kind is None:
+                    del rec['kind']
+                self.assertNotIn('align', self.props(rec))
+        self.assertEqual(self.props(base)['align'], 'placeholder-index')
+
 if __name__ == "__main__":
     unittest.main()
