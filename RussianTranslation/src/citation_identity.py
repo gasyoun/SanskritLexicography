@@ -235,7 +235,13 @@ def _scan_metadata_conflict(scan_pages, page):
             # Invalid or noncanonical authority cannot establish disjointness.
             return True
         same_canvas = other_canvas == canvas
-        same_slot = (other_manifest == manifest and candidate.get("page_index") == page["page_index"])
+        same_manifest = other_manifest == manifest
+        index = candidate.get("page_index")
+        # A different canvas in this manifest may occupy the very same slot.
+        # Only a valid integer index can establish that the slots are disjoint.
+        if same_manifest and (type(index) is not int or index < 0):
+            return True
+        same_slot = same_manifest and index == page["page_index"]
         if (same_canvas or same_slot) and (
                 other_canvas != canvas or other_manifest != manifest or any(
                     type(candidate.get(k)) is not type(v) or candidate.get(k) != v

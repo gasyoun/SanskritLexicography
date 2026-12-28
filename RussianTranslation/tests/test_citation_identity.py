@@ -538,6 +538,36 @@ class CitationIdentity(unittest.TestCase):
                 r=self.result(c,ctx,"verified_text","scan_page_ambiguous")
                 self.assertIsNone(r["scan"])
 
+    def test_unusable_slot_in_same_manifest_withholds_only_scan(self):
+        for index in ("6", "06", None, True, -1, 6.5, "missing"):
+            with self.subTest(index=index):
+                c, ctx = fixture()
+                accepted(c, ctx)
+                other = copy.deepcopy(ctx["scan_pages"][0])
+                other["target"]["locator"]["line"] = "4"
+                other["manifest"] = "https://FIXTURE.INVALID:443/manifest"
+                other["canvas"] = "https://fixture.invalid/other-canvas"
+                if index == "missing":
+                    del other["page_index"]
+                else:
+                    other["page_index"] = index
+                ctx["scan_pages"].append(other)
+                r = self.result(c, ctx, "verified_text", "scan_page_ambiguous")
+                self.assertEqual(r["selector"], c["selector"])
+                self.assertEqual(r["target"]["uri"], c["uri"])
+                self.assertIsNone(r["scan"])
+                self.assertIsNone(r["verification"]["scan_receipt"])
+
+    def test_disjoint_manifest_and_canvas_do_not_require_shared_slot(self):
+        c, ctx = fixture()
+        accepted(c, ctx)
+        other = copy.deepcopy(ctx["scan_pages"][0])
+        other["manifest"] += "/other"
+        other["canvas"] += "/other"
+        del other["page_index"]
+        ctx["scan_pages"].append(other)
+        self.result(c, ctx, "verified_text_and_scan")
+
     def test_malformed_scan_roster_rows_preserve_only_verified_text(self):
         for row in (None, [], "not a page", 7):
             with self.subTest(row=row):
