@@ -68,10 +68,11 @@ def build_regex(claim: dict) -> re.Pattern:
         else:
             # stale: every separator variant of the same digit groups hits
             alts.append(re.escape(v).replace(re.escape(","), _SEP_CLASS))
+    # A trailing comma is ordinary punctuation unless another digit follows it.
     return re.compile(
         rf"(?<![\d,])(?<!\d{_SEP_CLASS})"
         rf"(?:{'|'.join(alts)})"
-        rf"(?![\d,])(?![,\u00a0\u202f\u2009 ]\d)"
+        rf"(?!\d)(?!{_SEP_CLASS}\d)"
     )
 
 
