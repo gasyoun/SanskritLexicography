@@ -713,7 +713,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "note": "H1308 (19-07-2026, Opus 4.8 claude-opus-4-8). government_index() reads s['de_raw'] (the German SOURCE sense text, identical across the RU and EN editions) via the shared extract_government() — the same authoritative reference set ab_frequency()/ls_stats() use — and marker spans render through the shared _render() layer. No RU/EN branch anywhere in the government surface; a future EN site build would show the identical government index. Language-neutral analysis layer, exactly like the H775 government sidecar precedent. Pinned by build_article_site.py --selftest (selftest_government). H1333 re-stamp (07-09-2026, Opus 5 `claude-opus-5`): re-derived, verdict stands. `src/pilot/build_article_site.py` drifted by exactly two additions — an import of `dhatup_palsule` and a three-line fallback inside `_ls_tooltip` that consults it AFTER the Spr. (II) branch and BEFORE `_ls_title`. Nothing else in the file moved: no existing branch, constant or `--lang` path was touched, `_ls_href` and `_ls_visible_display` are byte-identical, and the new call keys on the citation coordinate `DHĀTUP. x,y` with a Sanskrit-only payload, so no verdict this entry holds can move. `src/pilot/ls_enrichment_selftest.py` drifted by three ADDED tests and their registration in the runner list — test-only, no production behaviour on either lane. Ledgered in its own right as `dhatup_palsule_enrichment_h1333` (SHARED).",
     "tracking": "",
     "verified_sha256": {
-      "src/pilot/build_article_site.py": "bf4865f1e1b96868237e3d44827d0b57277c06f0636f42cba4354c4e1d4ed0d5"
+      "src/pilot/build_article_site.py": "1b7d1c150bd41c9ef6c83478c1d62133e6772f8aaeece830dcc3e6841c9443a8"
     }
   },
   {
@@ -1094,7 +1094,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "note": "New mechanism 11-07-2026 (H727): both language lanes are handled by the same clean_prose/mdf_record path parameterized by lang; the RU <ab> Bucket-A display policy is the documented intentional per-language difference INSIDE the shared path (EN keeps the original token), per ABBREVIATIONS_RU.md. Design: docs/MDF_EXPORT_PWG_RU.md.",
     "tracking": "",
     "verified_sha256": {
-      "src/pilot/export_mdf_pwg_ru.py": "1d32e10622d246295cc3b5f8300e166de76cb210e74719ca7d79ddc7170d2be4"
+      "src/pilot/export_mdf_pwg_ru.py": "f3b7bea9e0c2f647445c80b61481dc14ef7591c39071c143cf841c045e78f33a"
     }
   },
   {
@@ -1428,7 +1428,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "verified_sha256": {
       "src/dhatup_palsule.py": "196e495c180d5d093cab7f5700bca3d7a863ead12001b988e6369ea79d2e3f5e",
       "src/build_dhatup_palsule.py": "5e0dc1caed21624003811c8c531b95a08a6c676e460e5486e66db0722b7a2256",
-      "src/pilot/build_article_site.py": "bf4865f1e1b96868237e3d44827d0b57277c06f0636f42cba4354c4e1d4ed0d5",
+      "src/pilot/build_article_site.py": "1b7d1c150bd41c9ef6c83478c1d62133e6772f8aaeece830dcc3e6841c9443a8",
       "src/ls_coverage.py": "09bf3416dd4e1de92ab69737523239b9bf72c6dc40f8e8f1a79e0f8652ecb230"
     }
   },
@@ -1450,7 +1450,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "verified_sha256": {
       "src/ls_resolver.py": "c122801b11d555cc0fe5243424ca0fe2eca38be40f62437602cb78dd2eb1c538",
       "src/spr_fulltext.py": "446fe8ce8146cfdda3a0cd0b2e6f62c3b76e08cfb872823116549ed3992fe0d5",
-      "src/pilot/build_article_site.py": "bf4865f1e1b96868237e3d44827d0b57277c06f0636f42cba4354c4e1d4ed0d5"
+      "src/pilot/build_article_site.py": "1b7d1c150bd41c9ef6c83478c1d62133e6772f8aaeece830dcc3e6841c9443a8"
     }
   },
   {
@@ -1469,7 +1469,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "tracking": "",
     "verified_sha256": {
       "src/ls_links.py": "1594100634c0629cc02a94cdf9aaecf79d655cdb3a1ec4fa0842af6188a33a7c",
-      "src/pilot/build_article_site.py": "bf4865f1e1b96868237e3d44827d0b57277c06f0636f42cba4354c4e1d4ed0d5"
+      "src/pilot/build_article_site.py": "1b7d1c150bd41c9ef6c83478c1d62133e6772f8aaeece830dcc3e6841c9443a8"
     }
   },
   {
@@ -1491,7 +1491,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "verified_sha256": {
       "src/mbh_locus.py": "d46dea2aade8bcaa097a3124576446bad5eb731d0425494334d8c700e322ed14",
       "src/build_mbh_verse_pages.py": "b9c148f95cbe721ec2725b27cdec6001e4b1bc82487bc07b2f7f08ecabcf39b1",
-      "src/pilot/build_article_site.py": "bf4865f1e1b96868237e3d44827d0b57277c06f0636f42cba4354c4e1d4ed0d5"
+      "src/pilot/build_article_site.py": "1b7d1c150bd41c9ef6c83478c1d62133e6772f8aaeece830dcc3e6841c9443a8"
     }
   },
   {
@@ -1527,8 +1527,26 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "note": "H2005 (01-08-2026, Grok 4.5 `grok-4.5`, Sonnet-tier handoff override). MG R4 (H1305) ruled `ed. Bomb.` → «Бомбейская ред.»; store rewrite of in-ls text would break pwg_sources. EN has no equivalent Cyrillic display form. Pinned by ls_enrichment_selftest.test_h2005_ed_bomb_ru_display_not_resolve. H1333 re-stamp (07-09-2026, Opus 5 `claude-opus-5`): re-derived, verdict stands. `src/pilot/build_article_site.py` drifted by exactly two additions — an import of `dhatup_palsule` and a three-line fallback inside `_ls_tooltip` that consults it AFTER the Spr. (II) branch and BEFORE `_ls_title`. Nothing else in the file moved: no existing branch, constant or `--lang` path was touched, `_ls_href` and `_ls_visible_display` are byte-identical, and the new call keys on the citation coordinate `DHĀTUP. x,y` with a Sanskrit-only payload, so no verdict this entry holds can move. `src/pilot/ls_enrichment_selftest.py` drifted by three ADDED tests and their registration in the runner list — test-only, no production behaviour on either lane. Ledgered in its own right as `dhatup_palsule_enrichment_h1333` (SHARED). H1333 verifier-correction re-stamp (07-09-2026, Opus 5 `claude-opus-5`; adversarial review Fable 5.1 `claude-fable-5-1`): re-derived, SHARED stands. The drift is four corrections an independent verifier found in the DOCS and DATA, none of them language-keyed: (a) `arthas` is now stored complete instead of truncated to 8 — the cut had dropped `sattāyām` from DHĀTUP. 1,1 while `artha_count` still said 11; (b) footnote digits the XLS captured (`gādh39`) and edge punctuation (`⎷bhu,`) are stripped from the root before keying and display; (c) a two-item XLS source-typo fold (`bhu`→`bhū`, `dhu`→`dhū`); (d) a new `audit_inline_artha` pass that measures the table against the artha PWG prints beside the citation (139/232 exact, 174/232 loose) plus a pre-filter baseline, both recorded in `_stats`. Every one of these reads the Sanskrit root/artha or PWG's own markup; none touches a target-language field, and the render path is unchanged. `src/pilot/ls_enrichment_selftest.py` gained one test and had one rewritten to assert PWG-attested arthas (`prītau` at 26,91, `gatinivṛttau` at 22,30) instead of the mistaken `snehane`/`sthāne` — test-only, no production behaviour on either lane. H4339 re-stamp (07-09-2026, Opus 5 `claude-opus-5`): re-derived, INTENTIONAL-DIVERGENCE stands. `src/pilot/ls_enrichment_selftest.py` drifted by three ADDED tests for the MW second coordinate witness and one clarifying comment on the existing 2,8 assertion; the `ed. Bomb.` RU-display test itself is byte-identical and no production file this entry holds a verdict on was touched. H4339 adjudication re-stamp (07-09-2026, Opus 5 `claude-opus-5`): re-derived, INTENTIONAL-DIVERGENCE stands. `src/pilot/ls_enrichment_selftest.py` drifted by one further ADDED test (the 20,21 variant-reading regression) and its registry line; the `ed. Bomb.` RU-display test is byte-identical and no production file this entry holds a verdict on was touched. H4386 re-stamp (08-09-2026, Opus 5 `claude-opus-5`): re-derived, INTENTIONAL-DIVERGENCE stands. `src/pilot/ls_enrichment_selftest.py` drifted by three ADDED DHĀTUP.-concordance tests and their registration in the runner list. Nothing in the `ed. Bomb.` RU-display surface was read or changed: no existing test body moved, and the new ones touch the builder signature, the artifact's builder hash and pw's published refusal counts only — test-only, no production behaviour on either lane. H4386 second pass (08-09-2026, Opus 5 `claude-opus-5`): re-derived, INTENTIONAL-DIVERGENCE stands. `src/pilot/ls_enrichment_selftest.py` gained four more assertions inside the H4386 signature test (empty same-book screen, three always-contains `pwg_cited` shapes, the named exemption) after an adversarial verifier refuted the first cut. Test-only; the `ed. Bomb.` RU-display surface is untouched. H4438 re-stamp (09-09-2026, Opus 5 `claude-opus-5`; independent verifier required and delivered): re-derived, verdict stands. The drift is H4438, which admits PWG's THIRD `DHĀTUP.` citation form — `<ls n=\"DHĀTUP.\">4,13</ls>`, 320 occurrences over 270 coordinates, 141 cited no other way — and adds three scoping corrections plus a coordinate ceiling built from the spelled-out forms alone. Denominator 1751 → 1890, table 1465 → 1573 (131 added, 23 DELETED, 17 roots changed, 26 source-changed-only). Re-derived rather than asserted: every changed rule in `build_dhatup_palsule.py` reads the SOURCE dictionary's markup and keys on the citation coordinate with a Sanskrit-only payload; the file contains no `--lang` branch and touches no `ru`/`en`/`de_raw` field, so a wider concordance is wider on both lanes identically. `src/dhatup_palsule.py` drifted in its module docstring only (the coverage header, 1465/1751 → 1573/1890); `palsule_for()` is byte-identical. `src/pilot/ls_enrichment_selftest.py` drifted test-only — two ADDED tests and re-pinned baselines, with `test_h2005_ed_bomb_ru_display_not_resolve` itself byte-identical.",
     "tracking": "H2005",
     "verified_sha256": {
-      "src/pilot/build_article_site.py": "bf4865f1e1b96868237e3d44827d0b57277c06f0636f42cba4354c4e1d4ed0d5",
+      "src/pilot/build_article_site.py": "1b7d1c150bd41c9ef6c83478c1d62133e6772f8aaeece830dcc3e6841c9443a8",
       "src/pilot/ls_enrichment_selftest.py": "57916e3ccab23d0766759505d20436effb5195aa71d1ede29e42f0bcbeabc9d2"
+    }
+  },
+  {
+    "id": "pwg_so_va_ru_display",
+    "mechanism": "PWG `so v. a.` (so viel als) prints «то же, что» in the Russian column: pwg_ab_ru.drop_so_before_va removes the stored «так»/`so` directly before <ab>v. a.</ab> in build_article_site._render and export_mdf_pwg_ru.clean_prose, both only when lang=='ru'. `med.` stays Latin as the middle voice. The tooltip corrections in pwg_ab.EXPANSION_FIXES apply to every language column.",
+    "files": [
+      "src/pwg_ab.py",
+      "src/pwg_ab_ru.py"
+    ],
+    "languages": [
+      "ru"
+    ],
+    "verdict": "INTENTIONAL-DIVERGENCE",
+    "note": "28-12-2026, Opus 5.6 `claude-opus-5-6`, FINDINGS §660. The wording is Russian and was ruled by MG; the German and English columns print the source token `v. a.` unchanged, so there is nothing to port. Pinned by tests/test_pwg_abbreviation_maps.py. The same change re-stamped the eight entries that hash build_article_site.py, export_mdf_pwg_ru.py or pwg_tm_generate.py: the two renderer edits are the lang=='ru' lines above, no citation, tooltip-lookup or government path moved, and pwg_tm_generate.py changed only the German-to-Russian FORMULA_RU wording and its selftest pin, so all eight verdicts stand.",
+    "tracking": "",
+    "verified_sha256": {
+      "src/pwg_ab.py": "5e261c7f0ecc0ad9a1e240f4efab5f57c54f9e811f50cdd85e5f2889eb11e6f7",
+      "src/pwg_ab_ru.py": "06f6a0162d504b244a0f12cc84d4c1b96715a8da4e3d377a64b71bdaa9d5299d"
     }
   },
   {
@@ -2239,7 +2257,7 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
     "note": "H2684 Track B is the Wave-1 German to Russian fragment TM route. The runner is opt-in via --route grok-4.6 and does not change default headless or EN production routes. An EN fragment wave needs its own prompt, residue gate, and independent judge packet; it is not a silent same-session port.",
     "tracking": "H2684",
     "verified_sha256": {
-      "src/pwg_tm_generate.py": "92d2fd738b1fdc1d507d887d30482bccd1b82ded8537cc45710d857c1020b935",
+      "src/pwg_tm_generate.py": "3cafcadf6ff30b1233e33200993307a1618a9dccecff6b20f36085f8d37f4446",
       "src/pwg_tm_gates.py": "e24be30a8bb6aa99f168ab7403b7b1b955b1cdf7c27d314ec60af04f5ab74710",
       "src/pwg_tm_quality.py": "42b7c292f2d2aa28eba3bdb483caaa4509e1ae0c9d4c27ea0fc145c42950531e"
     }

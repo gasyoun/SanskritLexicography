@@ -32,6 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
+import pwg_ab_ru  # noqa: E402
 import pwg_tm_canonical as C  # noqa: E402
 import pwg_tm_fragmentize as F  # noqa: E402
 import pwg_tm_gates as G  # noqa: E402
@@ -104,7 +105,7 @@ FORMULA_RU = {
     'dgl.': 'то же',
     'sc.': 'т. е.',
     'scil.': 'т. е.',
-    'v. a.': 'особенно',
+    'v. a.': 'то же, что',
     'schol.': 'схолия',
     'sch.': 'схолия',
     'übertr.': 'перен.',
@@ -151,6 +152,14 @@ FORMULA_RU = {
     'uneig.': 'несобств.',
     'uebertr': 'перен.',
 }
+# pwg_ab_ru.RU_MAP is the ratified glossary. Every abbreviation both maps know
+# takes its wording from there; the literals above only decide for tokens RU_MAP
+# lacks. The two had drifted apart on 22 tokens, `u.` («и» for "unter") and `Z.`
+# («стр.» for "Zeile") outright wrongly (code audit 25-12-2026, item 3).
+FORMULA_RU.update({
+    token.lower(): ru for token, ru in pwg_ab_ru.RU_MAP.items()
+    if token.lower() in FORMULA_RU
+})
 # Grammatical metalanguage that fragmentize may class as formula: keep Latin.
 FORMULA_COPY = {
     'nom. act.', 'pronom.', 'impers.', 'simpl.', 'autt.',
@@ -1391,7 +1400,7 @@ def selftest_placeholder_fill():
 def selftest_denylist_no_fill():
     """H3434 pin: no denylisted short-gloss source can produce any target
     through the exact_reuse or source-lexicon fill paths, and the v. a.
-    formula renders «особенно». (Curated drafts remain the sanctioned
+    formula renders «то же, что». (Curated drafts remain the sanctioned
     channel for eventually filling these spans by hand.)"""
     import pwg_tm_wave2_policy as W2L
     poisoned_reuse = {}
@@ -1427,17 +1436,18 @@ def selftest_denylist_no_fill():
     for frag in filled:
         tgt = frag.get('target_string') or ''
         assert 'поручать' not in tgt, frag
-    # H3434 formula repair: German v. a. = vor allem = «особенно», never «т. е.»
+    # PWG "so v. a." = "so viel als" = «то же, что» (FINDINGS §660). H3434 had
+    # pinned «особенно» here on the reading "vor allem".
     ru, key = _formula_lookup('<ab>v. a.</ab>')
-    assert ru == 'особенно' and key == 'v. a.', (ru, key)
+    assert ru == 'то же, что' and key == 'v. a.', (ru, key)
     det, origin = deterministic_target({
         'fragment_class': 'recurring_formula', 'source_string': '<ab>v. a.</ab>'})
-    assert det == '<ab>особенно</ab>' and origin == 'formula', (det, origin)
+    assert det == '<ab>то же, что</ab>' and origin == 'formula', (det, origin)
     # neighbours checked 24-08-2026: absent from FORMULA_RU, pinned absent
     for absent in ('v. a', 'u.a.', 'u.a', 'u. a.', 'va'):
         assert absent not in FORMULA_RU, absent
     print('H3434 denylist/formula selftest OK: %d tokens unfilled through '
-          'exact_reuse+lexicon, v. a. -> особенно' % len(frags))
+          'exact_reuse+lexicon, v. a. -> то же, что' % len(frags))
     return 0
 
 

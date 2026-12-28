@@ -95,7 +95,7 @@ TAXONOMY = {
         'scope': 'recurring_formula',
         'mechanism': (
             'The house table read <ab>v. a.</ab> as videlicet and emitted a '
-            'translated Russian abbreviation; PWG uses it for vor allem, and '
+            'translated Russian abbreviation; PWG uses it for so viel als, and '
             'house convention is to copy <ab> tokens verbatim in any case.'),
         'covered_by': None,
     },

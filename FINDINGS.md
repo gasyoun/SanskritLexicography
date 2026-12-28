@@ -9892,6 +9892,10 @@ from it, check the sense tag as well as `layer`. The published TM pack v1.0.2 wa
 
 🔴 **In PWG `v. a.` means "so viel als" and `med.` means the middle voice; our Russian abbreviation map has both wrong.** Evidence: in csl-orig `pwg.txt` 6,528 of 6,566 tagged `v. a.` stand in "so v. a."; of 40 `med.` taken at regular intervals from 1,936, 39 are the middle voice and one is "medical". `RU_MAP` gives «преим.» and «мед.», `FORMULA_RU` gives «особенно» for `v. a.`. The list they were taken from expands `v. a.` as "vor allem" and `med.` as "Medizin". Implication: check an abbreviation against its contexts in the dictionary before trusting an expansion list. Do not count «т. е.» for `v. a.` as a serious error, as the R15 gate did.
 
+**Corrected in code 28-12-2026.** "so v. a." now prints «то же, что» (MG's wording) and `med.` stays Latin;
+`FORMULA_RU` takes shared tokens from `RU_MAP`. Pinned by [`test_pwg_abbreviation_maps.py`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/tests/test_pwg_abbreviation_maps.py).
+Released TM files that already carry «особенно» or «т. е.» were not rewritten.
+
 > Source: [code audit 25-12-2026, items 1–3](https://github.com/gasyoun/SanskritLexicography/blob/master/reports/CODE_AUDIT_BUGS_DUPLICATES_ARCHITECTURE_2026-12-25.md) · [`pwg_ab_ru.py`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/pwg_ab_ru.py) · [R15 gate verdict](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm_canonical/wave2_receipt/R15_GATE_VERDICT.md) · Opus 5.6 (`claude-opus-5-6`) -- SanskritLexicography -- 25-12-2026
 
 §661 takes the next number.

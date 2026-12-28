@@ -122,6 +122,23 @@ asserted and one direction correction:
    design fell back to the raw token for anything not in `RU_MAP`, so a residue of
    Bucket-A tokens rendered as German inside Russian prose *by design*.
 
+### Ruling 28-12-2026: `so v. a.` is «то же, что»; `med.` stays Latin
+
+Two readings taken from Cologne's `pwgab` table were wrong for PWG
+([FINDINGS §660](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md)):
+
+- **`v. a.`** is "so viel als" in 6,528 of 6,566 places, not "vor allem". MG ruled the
+  wording on 28-12-2026: the whole phrase "so v. a." is **«то же, что»**. The stored text
+  keeps the first word («так `<ab>v. a.</ab>`»), so the article site and the MDF export
+  drop that «так» when rendering (`pwg_ab_ru.drop_so_before_va`).
+- **`med.`** is the middle voice (39 of 40 sampled), so it moves to Bucket B and prints as
+  `med.`. Medicine is `medic.` → «мед.».
+
+Tooltips show the corrected expansions (`pwg_ab.EXPANSION_FIXES`).
+`pwg_tm_generate.FORMULA_RU` now takes every shared token from `RU_MAP`. The July 2026
+proposal list and vote sheets keep the old values as a record of what was proposed.
+The census below predates this change: `med.` counts there as A-mapped.
+
 ### The four-bucket census (H3959, 02-09-2026)
 
 Method: every `<ab>…</ab>` span in the `ru` field of all 11,519 rows of
@@ -334,12 +351,9 @@ lookaround context checks (see their docstrings for the exact mechanism):
   cross-check against any names Кочергина/Елизаренкова already transliterate)
   is recommended before treating this as authoritative — see the mint
   handoff.
-* **`'med.'`/`'medic.'`** resolve in `pwgab` as "Medizin/medicine" (a
-  subject-domain label) and are translated to `мед.` on that basis. If a
-  genuine grammatical "medium voice" sense shares the bare token `med.`
-  anywhere in the corpus (pwgab's table only stores one meaning per token
-  string), that occurrence would be mistranslated. Not observed in a spot
-  check but not exhaustively verified either.
+* ~~**`'med.'`** is translated to `мед.` although a middle-voice sense may share
+  the token.~~ **Closed 28-12-2026:** it is the middle voice, see the ruling above.
+  About one in 40 does mean "medical"; those now print the source form `med.`.
 - ~~**`RU_MAP` is a first pass covering the highest-frequency tokens (~95 of 266
   distinct)**~~ — **closed by H3959, 02-09-2026.** Every one of the 272 distinct
   tokens the corpus actually uses is now classified into exactly one of `RU_MAP`,

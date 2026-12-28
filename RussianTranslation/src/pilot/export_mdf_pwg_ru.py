@@ -130,6 +130,7 @@ def clean_prose(text, lang):
     t = text or ''
     t = _LS.sub(lambda m: one_line('%s %s' % (m.group(1) or '', one_line(m.group(2)))), t)
     if lang == 'ru':
+        t = pwg_ab_ru.drop_so_before_va(t)
         t = _AB.sub(lambda m: pwg_ab_ru.display(one_line(m.group(1)))[0], t)
     else:
         t = _AB.sub(lambda m: one_line(m.group(1)), t)

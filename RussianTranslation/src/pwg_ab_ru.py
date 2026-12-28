@@ -71,9 +71,11 @@ RU_MAP = {
     # whether the source token happens to be German "siehe" or Latin "sub verbo"):
     's.': 'см.', 'S.': 'см.', 's. u.': 'см.', 's. d.': 'см.', 's. v.': 'см.',
     's. u. d.': 'см.',
-    # highest-frequency token overall (989 occurrences) — "vor allem" is a plain
-    # emphasis adverb, not a grammatical siglum:
-    'v. a.': 'преим.',
+    # highest-frequency token overall. PWG prints it in "so v. a." = "so viel als"
+    # (6,528 of 6,566 in csl-orig, FINDINGS §660), not "vor allem". Wording ruled
+    # by MG 28-12-2026 for the whole phrase, so RU renderers call
+    # drop_so_before_va() first or the column reads "так то же, что":
+    'v. a.': 'то же, что',
     'Vgl.': 'ср.', 'vgl.': 'ср.', 'Vergl.': 'ср.',
     'sc.': 'а именно', 'd. i.': 'т.е.', 'd. h.': 'т.е.',
 
@@ -123,11 +125,8 @@ RU_MAP = {
     'buddh.': 'будд.', 'astrol.': 'астрол.', 'Astrol.': 'астрол.',
     'astr.': 'астр.', 'Astr.': 'астр.', 'liturg.': 'литург.',
     'techn.': 'техн.', 'philos.': 'филос.', 'Philos.': 'филос.', 'Rhet.': 'рит.',
-    # 'med.'/'medic.' resolve in pwgab as "Medizin/medicine" (domain label), NOT
-    # the grammatical "medium voice" -- translated on that basis; flagged as a
-    # residual risk in ABBREVIATIONS_RU.md if a genuine medium-voice usage of
-    # the bare token 'med.' turns out to share the same string.
-    'med.': 'мед.', 'medic.': 'мед.',
+    # only 'medic.' is "medicinisch"; bare 'med.' is the middle voice -> BUCKET_B
+    'medic.': 'мед.',
 
     'Wörterb.': 'словарь', 'Unterschr.': 'подпись', 'Verbind.': 'связь',
     'Einschieb.': 'вставка', 'Uebers.': 'пер.', 'bildl.': 'перен.',
@@ -182,7 +181,7 @@ BUCKET_B = frozenset([
     'Voc.', 'voc.', 'locc.', 'datt.', 'nomm.', 'pronomm.',
     'Sg.', 'sg.', 'sing.', 'Pl.', 'pl.', 'Du.', 'du.', 'masc.', 'neutr.',
     # voice, causation, tense, mood, non-finite forms
-    'Act.', 'act.', 'Med.', 'Pass.', 'pass.',
+    'Act.', 'act.', 'Med.', 'med.', 'Pass.', 'pass.',
     'Caus.', 'caus.', 'Desid.', 'desid.', 'desider.', 'Intens.', 'intens.',
     'Aor.', 'aor.', 'Perf.', 'perf.', 'Imperf.', 'imperf.',
     'Praes.', 'praes.', 'Präs.', 'Praet.', 'praet.', 'Fut.', 'fut.',
@@ -229,6 +228,17 @@ RESIDUE = {
     'pers.': 'pwgab reads "Person / persisch" — grammatical vs domain, undecidable',
     'ind.': 'pwgab reads "indisch / Indikativ" — domain vs grammatical, undecidable',
 }
+
+
+_SO_BEFORE_VA = re.compile(
+    r'(?<!\w)(?:[Тт]ак|[Ss]o)\s+(?=<ab\b[^>]*>\s*v\.\s*a\.\s*</ab>)')
+
+
+def drop_so_before_va(ru_text):
+    """Remove the "так" (or untranslated "so") standing before <ab>v. a.</ab>.
+    «то же, что» renders the whole of PWG's "so v. a.", so the first word must go.
+    RU column only; run on the raw field, before the <ab> tags are replaced."""
+    return _SO_BEFORE_VA.sub('', ru_text or '')
 
 
 def display(token):
