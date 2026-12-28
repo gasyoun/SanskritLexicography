@@ -34,12 +34,14 @@ per-source rights table (§Composition) before reusing either one.
   kürzerer Fassung*, 1879–1889) headword card or fragment: Sanskrit key (`key1`/`iast`), the
   original German entry, and its Russian translation, sense-by-sense, with citation/example text
   (`<ls>`, `<ab>`) preserved untouched.
-- **How many instances?** 2,376 records (2,159 exact-card + 217 exact-fragment) —
+- **How many instances?** 2,544 records (2,343 exact-card + 201 exact-fragment) —
   `release/translation_memory/manifest.ru.json`, `artifact_sha256` pinned.
 - **Rights.** The printed PWG is in the public domain. The German text here is that of the Cologne
   digital edition, whose PWG header states CC BY-NC-SA 3.0, so this dataset is **CC BY-NC-SA 3.0**.
-  The Russian is our own machine translation. The 16 cards from the Halle *Nachtragswörterbuch*, for
-  which no licence statement is on file, were taken out on 24-12-2026.
+  The Russian is our own machine translation. The 78 cards with text from the Halle *Nachtragswörterbuch*, for
+  which no licence statement is on file, are left out.
+- **Quality.** The independent check of 28-12-2026 failed: serious errors 2.75% (limit 1%),
+  fidelity 91.75% (target 98%). [Result](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm_canonical/pack_gate_2026-12-28/PACK_GATE_VERDICT.md).
 - **Is any information missing / is the dataset a sample?** This is a growing subset of the full
   pwg_ru production store (~5,580 headwords remain untranslated as of H1339); this datasheet
   covers only the promoted, gated, publication-tracked slice.
@@ -93,11 +95,11 @@ per-source rights table (§Composition) before reusing either one.
 - **How was the data associated with each instance acquired?** B1/B3: Claude Sonnet models
   translate PWG headword-by-headword against the printed German, gated by deterministic
   window/audit scripts (`window_selftest.py` et al.), promoted to the publication JSONL by
-  `build_tmx.py`'s legacy promotion path (all 2,376 records carry `gate_status: legacy_promoted`).
+  `build_tmx.py`'s legacy promotion path (2,543 of 2,544 records carry `gate_status: legacy_promoted`).
   B2: DeepSeek aligns each Sanskrit content word in a verse to its counterpart in the existing
   (human-translated) SamudraManthanam parallel corpus — no new translation is produced, only
   alignment over pre-existing text.
-- **Timeframe.** PWG TM promoted 04-07-2026 (`built_at`); corpus_lexicon alignment ongoing since
+- **Timeframe.** PWG TM promoted 04-07-2026, rebuilt from the live store 28-12-2026; corpus_lexicon alignment ongoing since
   early July 2026 (`build_corpus_lexicon.py`, resumable/append-only).
 
 ## D. Preprocessing / Cleaning / Labeling (Gebru §4)
@@ -131,7 +133,7 @@ per-source rights table (§Composition) before reusing either one.
   future per-translator clearance and may never apply to any of the 131 current sources.
 - **Licence note, 24-12-2026:** this file said CC-BY-SA-4.0 before. Cologne's PWG header states
   CC BY-NC-SA 3.0, and these artifacts now follow it, as the
-  [PWG TM pack v1.0.2](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm/README.md) does. Evidence: [FINDINGS §659](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md).
+  [PWG TM pack](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm/README.md) does. Evidence: [FINDINGS §659](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md).
 
 ## G. Maintenance (Gebru §7)
 

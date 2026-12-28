@@ -1,8 +1,22 @@
 # RussianTranslation — results log
 
-_Created: 09-07-2026 · Last updated: 24-12-2026_
+_Created: 09-07-2026 · Last updated: 28-12-2026_
 
 Append-only, reverse-chronological. Each entry: date, context, model tier, table.
+
+## 28-12-2026 - PWG translation-memory pack v1.1.0: rebuilt, quality check failed (Opus 5.6, `claude-opus-5-6`)
+
+Rebuilt from the live store without a translation call. Judges: GLM-5.4 and DeepSeek V4 Pro, with
+Qwen4 35B A3B on the 54 disputed rows. [Verdict](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm_canonical/pack_gate_2026-12-28/PACK_GATE_VERDICT.md).
+
+| Check | Result |
+|---|---|
+| Records, v1.0.2 → v1.1.0 | 2,376 → 2,544 (188 added, 20 removed) |
+| Fidelity, n=400 | 91.75%, target 98%: fail |
+| Equivalence, n=400 | 95.5%, target 95%: pass |
+| Serious errors, n=400 | 2.75%, limit 1%: fail (1.75% if every dispute goes the pack's way) |
+| Planted errors caught | 40 of 40 by each main judge |
+| Loss ledger | 162,816 checks, 0 lost |
 
 ## 24-12-2026 - PWG translation-memory pack v1.0.2 released (Opus 5.6, `claude-opus-5-6`)
 

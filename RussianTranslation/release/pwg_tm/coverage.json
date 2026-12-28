@@ -1,12 +1,28 @@
 {
   "publication_green": {
-    "records": 2376,
-    "exact_card": 2159,
-    "exact_fragment": 217,
+    "records": 2544,
+    "exact_card": 2343,
+    "exact_fragment": 201,
     "excluded_unresolved_tokens": 0,
-    "excluded_rights": 16,
-    "quality": "canonical_migrated_lossless",
-    "independent_gate": "not_applicable_legacy_publication"
+    "excluded_rights": 78,
+    "quality": "rebuilt_from_store_then_wrapped_lossless",
+    "independent_gate": "fail",
+    "independent_gate_n": 400,
+    "independent_gate_floors": {
+      "fidelity": 0.98,
+      "equivalence": 0.95,
+      "serious_error": 0.01
+    },
+    "independent_gate_rates": {
+      "fidelity": 0.9175,
+      "equivalence": 0.955,
+      "serious_error": 0.0275
+    },
+    "independent_gate_reasons": [
+      "fidelity 0.9175 < 0.98",
+      "serious_error 0.0275 > 0.01"
+    ],
+    "independent_gate_publication_sha256": "8dcb610e88f5d06651baa12c0509f61dc8f84ee21c91163a0eae19917883f9f2"
   },
   "wave1_5000": {
     "published_as": "coverage_denominator_only_not_green_export",

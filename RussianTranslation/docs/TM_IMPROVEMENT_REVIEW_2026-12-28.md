@@ -6,6 +6,8 @@ _Created: 28-12-2026 · Last updated: 28-12-2026_
 
 This covers the German→Russian memory for PWG. The separate Sanskrit→Russian corpus memory was not examined.
 
+> **Progress, 28-12-2026.** Step 1 is done: the pack was rebuilt from the live store as v1.1.0 (2,544 records). Step 2 is done, and the pack [failed](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm_canonical/pack_gate_2026-12-28/PACK_GATE_VERDICT.md): fidelity 91.75%, equivalence 95.5%, serious errors 2.75%. The decision below has been made. The measurements in this document describe the pack before the rebuild.
+
 ## What the measurements show
 
 | Question | Result |
@@ -56,16 +58,18 @@ The percentages are upper limits. A repeated gloss saves work only if its Russia
 - **Do not work on whole-entry matching.** A hold-out test on 60 entries found no reuse between cards ([H4119](https://github.com/gasyoun/SanskritLexicography/pull/2080)), and the counts above explain why.
 - **Do not take the most frequent existing Russian as correct.** Almost none of it has been reviewed.
 
-## Decision needed
+## Decision: who approves the first 500 glosses
 
-**Who approves the first 500 glosses?**
+**Decided by a human on 28-12-2026: two independent models approve, and a person sees only their disagreements.**
 
-- **A person approves all 500 (recommended).** Models prepare the renderings and labels with PWG examples. These rows are reused most, so one mistake spreads furthest. It costs reviewer time.
+What the pack check says about this choice: two models judging 400 senses separately disagreed on 54 (13.5%). At that rate a person would see about 70 of the 500 glosses. The risk named below remains, so a small sample of agreed glosses should also be read by a person.
+
+The options were:
+
+- **A person approves all 500 (recommended at the time).** Models prepare the renderings and labels with PWG examples. These rows are reused most, so one mistake spreads furthest. It costs reviewer time.
 - **Two independent models approve, and a person sees only disagreements.** This takes less reviewer time, but an error both models share goes through unseen.
 
-Choose the second if a 100-row trial shows that the person almost never changes a rendering on which both models agreed.
 
-Steps 1, 2 and 4 do not depend on this decision.
 
 ## Evidence
 

@@ -31,14 +31,15 @@ autonomy contract and is not overridable by this document.
 > **Corrected 24-12-2026.** The German text comes from Cologne's digital files, whose PWG header states
 > CC BY-NC-SA 3.0, so the bundles below follow it. The 16 cards from the Halle *Nachtragswörterbuch*, for
 > which no licence statement is on file, are no longer in them (2,392 → 2,376 records, 2,175 → 2,159 terms).
+> Rebuilt from the live store on 28-12-2026: 2,544 records, 2,343 terms. The [quality check](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm_canonical/pack_gate_2026-12-28/PACK_GATE_VERDICT.md) failed.
 > Evidence: [FINDINGS §659](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md).
 
 | Artifact | Path | Records | Rights |
 |---|---|---:|---|
-| PWG translation memory (public) | [`release/translation_memory/`](https://github.com/gasyoun/SanskritLexicography/tree/master/RussianTranslation/release/translation_memory) | 2,376 | own translation of the Cologne PWG text — CC BY-NC-SA 3.0 |
-| Corpus-TM public_full bundle | [`release/corpus_tm/public_full.jsonl`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/corpus_tm/public_full.jsonl) / `.tmx` | 2,376 | same PWG source as above (re-derived TMX form) — CC BY-NC-SA 3.0 |
+| PWG translation memory (public) | [`release/translation_memory/`](https://github.com/gasyoun/SanskritLexicography/tree/master/RussianTranslation/release/translation_memory) | 2,544 | own translation of the Cologne PWG text — CC BY-NC-SA 3.0 |
+| Corpus-TM public_full bundle | [`release/corpus_tm/public_full.jsonl`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/corpus_tm/public_full.jsonl) / `.tmx` | 2,544 | same PWG source as above (re-derived TMX form) — CC BY-NC-SA 3.0 |
 | Corpus-TM derived_only bundle | [`release/corpus_tm/derived_only.sample.jsonl`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/corpus_tm/derived_only.sample.jsonl) (sample; full 1,093,391-row file regenerable, gitignored) | 1,093,391 | structure only — NO Russian surface text, verified by `--audit-rights` |
-| Curated Sa→Ru terminology (D13) | [`release/sa_ru_terminology/`](https://github.com/gasyoun/SanskritLexicography/tree/master/RussianTranslation/release/sa_ru_terminology) | 2,159 terms | own translation of the Cologne PWG text — CC BY-NC-SA 3.0 |
+| Curated Sa→Ru terminology (D13) | [`release/sa_ru_terminology/`](https://github.com/gasyoun/SanskritLexicography/tree/master/RussianTranslation/release/sa_ru_terminology) | 2,343 terms | own translation of the Cologne PWG text — CC BY-NC-SA 3.0 |
 | Datasheet (Bender/Friedman + Gebru) | [`TRANSLATION_MEMORY_DATASHEET.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/TRANSLATION_MEMORY_DATASHEET.md) | — | documentation |
 
 **License for the above:** CC BY-NC-SA 3.0, per

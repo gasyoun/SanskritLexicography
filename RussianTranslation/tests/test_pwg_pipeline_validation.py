@@ -50,6 +50,15 @@ def test_a_middle_row_placeholder_at_depth_is_found(tmp_path):
     assert report['rows_detail'][0]['identity'] == 'row-2'
 
 
+def test_the_damaged_placeholder_spelling_is_found(tmp_path):
+    rows = [clean_row(0)]
+    rows[0]['target_string'] = '<ls>{T T4}</ls> и {TTX}'
+    path = write_jsonl(tmp_path / 'store.jsonl', rows)
+    report = validation.validate_jsonl(path)
+    assert report['by_code'][validation.UNRESOLVED_PLACEHOLDER] == 1
+    assert report['rows_detail'][0]['findings'][0]['token'] == '{T T4}'
+
+
 def test_every_occurrence_in_a_row_is_counted(tmp_path):
     rows = [clean_row(0)]
     rows[0]['target_string'] = '{T1} и {T2}'

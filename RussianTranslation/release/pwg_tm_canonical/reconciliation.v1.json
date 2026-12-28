@@ -1,13 +1,13 @@
 {
   "schema": "pwg.tm.canonical.reconciliation.v1",
-  "in_count": 2376,
-  "out_count": 2376,
+  "in_count": 2544,
+  "out_count": 2544,
   "in_types": {
-    "exact_card": 2159,
-    "exact_fragment": 217
+    "exact_card": 2343,
+    "exact_fragment": 201
   },
   "out_kinds": {
-    "publication": 2376
+    "publication": 2544
   },
   "orphan_source_ids": [],
   "orphan_canonical_ids": [],
@@ -16,16 +16,16 @@
   "lost_field_records": 0,
   "lost_field_samples": [],
   "invalid": [],
-  "unresolved_sense_alignment": 1138,
+  "unresolved_sense_alignment": 1203,
   "unresolved_token_rows": 0,
   "unresolved_token_occurrences": 0,
   "unfenced_token_ids": [],
   "rights_blocked_rows": 0,
-  "publishable_count": 2376,
+  "publishable_count": 2544,
   "ok": true,
   "source_path": "release/translation_memory/translation_memory.ru.publication.jsonl",
-  "source_sha256": "85d0685a27ba25377d839ff4bd49181bf32b198ad4841acae319b7d4ce2a7ce6",
+  "source_sha256": "8dcb610e88f5d06651baa12c0509f61dc8f84ee21c91163a0eae19917883f9f2",
   "artifact": "release/pwg_tm_canonical/canonical.v1.jsonl",
-  "artifact_sha256": "bfa7d39d3f73809aadf1a794a55fa00448bb24842e27acef6e3eb5e4a93da654",
-  "expected_count": 2376
+  "artifact_sha256": "6e01116d796cab3206ad4959d8d817fcf03b169bcfbdb26ed012833b37d454ab",
+  "expected_count": 2544
 }

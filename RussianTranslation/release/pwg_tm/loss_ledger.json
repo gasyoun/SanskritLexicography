@@ -1,7 +1,7 @@
 {
   "schema": "pwg.tm.export_loss.v1",
   "pipeline_version": "pwg_tm_export.v1",
-  "records": 2376,
+  "records": 2544,
   "scholarly_paths": [
     "schema",
     "schema_version",
@@ -68,7 +68,7 @@
     "superseded_by",
     "source_publication"
   ],
-  "accounted_checks": 152064,
+  "accounted_checks": 162816,
   "lost_count": 0,
   "lost": [],
   "ok": true,
@@ -77,9 +77,9 @@
     "tmx": "release/pwg_tm/pwg_tm.de-ru.tmx",
     "tei": "release/pwg_tm/pwg_tm.tei.lex0.xml",
     "ttl": "release/pwg_tm/pwg_tm.ontolex.ttl",
-    "canonical_sha256": "bfa7d39d3f73809aadf1a794a55fa00448bb24842e27acef6e3eb5e4a93da654",
-    "tmx_sha256": "6ad52665dc2215ffa316c96a5f71915f7c286c6eacf520896de62fd22638600b",
-    "tei_sha256": "dece0e53f329694a7c968d24a3ac53e3a57b41eeeb3f01f23ef2f6ac3c2c003f",
-    "ttl_sha256": "642889f0abb38a98009105105bd44df352ded006f5fa20e785429f0209f9ced6"
+    "canonical_sha256": "6e01116d796cab3206ad4959d8d817fcf03b169bcfbdb26ed012833b37d454ab",
+    "tmx_sha256": "8d63beb840eb7fb3ea5c2933078657527c0c2ab8ddbf77eda23f2571215941a5",
+    "tei_sha256": "d509e2d8f8ad8a3c86d0b8d88232cc371a592cc71f961009cad1928af6e93d06",
+    "ttl_sha256": "e2d5b8740abfd58c9e4a63572a2c1f041ff03e784b14af5ff21d2de64eb9eb9d"
   }
 }

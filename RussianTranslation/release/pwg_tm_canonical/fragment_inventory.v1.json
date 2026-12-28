@@ -1,14 +1,14 @@
 {
   "schema": "pwg.tm.canonical.fragment_inventory.v1",
-  "parent_count": 2376,
-  "fragment_count": 111624,
+  "parent_count": 2544,
+  "fragment_count": 113553,
   "by_class": {
-    "sense": 10871,
-    "definition_gloss": 15708,
-    "grammar_label": 6820,
-    "citation": 41145,
-    "example": 31414,
-    "recurring_formula": 5666
+    "sense": 11152,
+    "definition_gloss": 15962,
+    "grammar_label": 7025,
+    "citation": 41723,
+    "example": 31927,
+    "recurring_formula": 5764
   },
   "orphan_count": 0,
   "duplicate_fragment_ids": 0,
@@ -17,5 +17,5 @@
   "unresolved_sense_alignment": 0,
   "ok": true,
   "artifact": "release/pwg_tm_canonical/fragments.v1.jsonl",
-  "artifact_sha256": "9dcde32ef4ef43322e87573e89ac86dd30a9f125c1c72dba2f3fff07bbf486c6"
+  "artifact_sha256": "2bd2a6f66f115217c5a8694347c815b948cf83237bfbf5fea0c6a76867736bf3"
 }

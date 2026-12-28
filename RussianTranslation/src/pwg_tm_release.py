@@ -27,14 +27,17 @@ import pwg_tm_export_loss as L  # noqa: E402
 # v1.0.0 (14-08-2026) shipped 79 rows with unresolved {Tn} tokens. v1.0.1 has them
 # restored (#1987). v1.0.2 carries the licence of the Cologne source text and leaves
 # out the 16 Halle NWS cards. C.is_publishable refuses a token or a rights block.
-CREATED = '2026-12-24T06:45:00Z'
-RELEASE_ID = 'pwg-tm-canonical-v1.0.2'
-SUPERSEDES = ['pwg-tm-canonical-v1.0.1', 'pwg-tm-canonical-v1.0.0']
+# v1.1.0 is rebuilt from the live store (pwg_tm_republish) and has its own quality check.
+CREATED = '2026-12-28T06:00:00Z'
+RELEASE_ID = 'pwg-tm-canonical-v1.1.0'
+SUPERSEDES = ['pwg-tm-canonical-v1.0.2', 'pwg-tm-canonical-v1.0.1', 'pwg-tm-canonical-v1.0.0']
 RELEASE_URL = 'https://github.com/gasyoun/SanskritLexicography/releases/tag/' + RELEASE_ID
 CONCEPT_DOI = '10.5281/zenodo.21932900'
-VERSION_DOI = '10.5281/zenodo.25591163'
+VERSION_DOI = None  # v1.1.0 is not on Zenodo; the concept DOI still opens v1.0.2
 WAVE1_RECEIPT = os.path.join(
     C.DEFAULT_OUT_DIR, 'wave1_b_receipt', 'quality_report.json')
+PACK_GATE = os.path.join(
+    C.DEFAULT_OUT_DIR, 'pack_gate_2026-12-28', 'quality_report.json')
 WAVE1_RECON = os.path.join(
     C.DEFAULT_OUT_DIR, 'wave1_b_receipt', 'reconciliation.json')
 PRIORITY = os.path.join(C.DEFAULT_OUT_DIR, 'priority_5000.denominators.json')
@@ -78,8 +81,8 @@ def coverage_block(rows, excluded, blocked):
             'exact_fragment': types['exact_fragment'],
             'excluded_unresolved_tokens': len(excluded),
             'excluded_rights': len(blocked),
-            'quality': 'canonical_migrated_lossless',
-            'independent_gate': 'not_applicable_legacy_publication',
+            'quality': 'rebuilt_from_store_then_wrapped_lossless',
+            'independent_gate': 'not_run',
         },
         'wave1_5000': {
             'published_as': 'coverage_denominator_only_not_green_export',
@@ -90,6 +93,19 @@ def coverage_block(rows, excluded, blocked):
             ),
         },
     }
+    # The gate read the committed pack, so its result belongs to that pack only.
+    if len(rows) == C.EXPECTED_PUBLICATION_COUNT and os.path.exists(PACK_GATE):
+        gate = C.load_json(PACK_GATE)
+        cov['publication_green'].update({
+            'independent_gate': gate['independent_gate'],
+            'independent_gate_n': gate['scores']['n'],
+            'independent_gate_floors': gate['floors'],
+            'independent_gate_rates': {
+                k: round(gate['scores'][k]['p'], 4)
+                for k in ('fidelity', 'equivalence', 'serious_error')},
+            'independent_gate_reasons': gate['reasons'],
+            'independent_gate_publication_sha256': gate['sample']['publication_sha256'],
+        })
     if os.path.exists(PRIORITY):
         with open(PRIORITY, encoding='utf-8') as f:
             cov['priority'] = json.load(f)
@@ -188,7 +204,8 @@ def build(out_dir, canonical, limit=None):
         'doi': {
             'concept': CONCEPT_DOI,
             'version': VERSION_DOI,
-            'note': 'Dataset DOI, distinct from repo software concept 10.5281/zenodo.21306715.',
+            'note': 'v1.1.0 is on GitHub only; the concept DOI opens v1.0.2 '
+                    '(10.5281/zenodo.25591163). Dataset DOI, distinct from repo software concept 10.5281/zenodo.21306715.',
         },
         'github_release': RELEASE_URL,
         'supersedes': SUPERSEDES,

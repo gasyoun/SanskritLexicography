@@ -4,7 +4,7 @@
 Two source pools, two very different rights postures:
 
   1. `release/translation_memory/translation_memory.ru.publication.jsonl`
-     (2,376 PWG exact-card/fragment records) -- OUR OWN Sonnet translation of
+     (2,544 PWG exact-card/fragment records) -- OUR OWN Sonnet translation of
      PWG (Boehtlingk-Roth). The German text is Cologne's, so `public_full` has the
      licence in Cologne's headers. A row with no licence stated stops the build.
 

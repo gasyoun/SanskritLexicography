@@ -225,7 +225,7 @@ A **derived dataset** released from this repository carries its own DOI, separat
 from the repository's — see
 [data/FAIR_RELEASE_1.md](https://github.com/gasyoun/SanskritLexicography/blob/master/data/FAIR_RELEASE_1.md)
 and the [PWG translation-memory pack](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm/README.md)
-(2,376 German–Russian records, CC BY-NC-SA 3.0, [10.5281/zenodo.21932900](https://doi.org/10.5281/zenodo.21932900)).
+(2,544 machine-translated German–Russian records, CC BY-NC-SA 3.0, [10.5281/zenodo.21932900](https://doi.org/10.5281/zenodo.21932900)).
 
 ## License
 

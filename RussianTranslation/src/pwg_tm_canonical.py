@@ -43,9 +43,9 @@ WITHHELD_PATH = os.path.join(DEFAULT_OUT_DIR, 'withheld.v1.json')
 SCHEMA = 'pwg.tm.canonical.v1'
 SCHEMA_VERSION = '1.0.0'
 PIPELINE_VERSION = 'pwg_tm_canonical.v1'
-EXPECTED_PUBLICATION_COUNT = 2376
-EXPECTED_EXACT_CARD = 2159
-EXPECTED_EXACT_FRAGMENT = 217
+EXPECTED_PUBLICATION_COUNT = 2544
+EXPECTED_EXACT_CARD = 2343
+EXPECTED_EXACT_FRAGMENT = 201
 
 FRAGMENT_CLASSES = (
     'sense',
@@ -262,8 +262,14 @@ def rights_for(src_key):
 
 
 def is_withheld(pub):
-    """True for a publication row whose source states no licence (Halle NWS)."""
-    return rights_for(src_key_of(pub))['block_class'] is not None
+    """True for a publication row with Halle NWS text, which states no licence.
+
+    The card key names most of them. Some PWG cards also carry NWS senses, and there
+    only the sense tag (`NWS-1`, `NWS 1`) says so.
+    """
+    if rights_for(src_key_of(pub))['block_class'] is not None:
+        return True
+    return any(re.match(r'NWS\b', str(tag)) for tag, _de, _ru, _h, _n in sense_units(pub))
 
 
 def withheld_ids():
