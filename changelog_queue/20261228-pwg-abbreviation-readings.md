@@ -1,0 +1,3 @@
+### Fixed — two PWG abbreviations were misread in the Russian column (28-12-2026)
+
+- "so v. a." now prints «то же, что» instead of «так преим.», and `med.` stays Latin as the middle voice instead of «мед.». Tooltips show the corrected expansions, and the translation-memory formula map takes its wording from the ratified glossary, which also corrects `u.` («под») and `Z.` («стк.»). Released TM files are unchanged. Details: [ABBREVIATIONS_RU.md](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/ABBREVIATIONS_RU.md), [FINDINGS §660](https://github.com/gasyoun/SanskritLexicography/blob/master/FINDINGS.md). Opus 5.6 (`claude-opus-5-6`).

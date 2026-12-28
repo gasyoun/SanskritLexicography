@@ -30,6 +30,17 @@ def norm(s):
     return re.sub(r'\s+', ' ', (s or '').strip())
 
 
+#: Two pwgab expansions are wrong for PWG itself (FINDINGS §660, counted in
+#: csl-orig pwg.txt): 6,528 of 6,566 `v. a.` stand in "so v. a." = "so viel als",
+#: and 39 of 40 sampled `med.` are the middle voice, not medicine ("medicinisch"
+#: is printed `medic.`). pwgab_input.txt is Cologne's file, so the reading is
+#: corrected here; an entry the table does not have is not invented.
+EXPANSION_FIXES = {
+    'v. a.': ('(so) viel als', '(as) much as, i.e. the same as'),
+    'med.': ('Medium', 'middle voice'),
+}
+
+
 _AB = None
 def table():
     global _AB
@@ -56,6 +67,7 @@ def table():
             de, en = (disp.split(' - ', 1) + [disp])[:2] if ' - ' in disp else (disp, disp)
             k = norm(ab)
             if k and k not in _AB:
+                de, en = EXPANSION_FIXES.get(k, (de, en))
                 _AB[k] = {'abbrev': ab.strip(), 'de': de.strip(), 'en': en.strip()}
     return _AB
 

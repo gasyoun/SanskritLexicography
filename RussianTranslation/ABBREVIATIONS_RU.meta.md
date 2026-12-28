@@ -1,6 +1,6 @@
 # ABBREVIATIONS_RU.meta.md — metadoc for the PWG `<ab>`/`<ls>` abbreviation policy
 
-_Created: 02-09-2026 · Last updated: 02-09-2026_
+_Created: 02-09-2026 · Last updated: 28-12-2026_
 
 Companion to [ABBREVIATIONS_RU.md](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/ABBREVIATIONS_RU.md).
 Created during the H3959 propagation sweep, which found the governing doc had no metadoc
@@ -33,7 +33,7 @@ a dead end.*
 1. **Graduate the three sets to a `D##` in [CROSS_REPO_DECISIONS.md](https://github.com/sanskrit-lexicon/csl-observatory/blob/main/docs/CROSS_REPO_DECISIONS.md).** H1303's "unified ratified list" is now satisfied in code, but the decision registry has no tombstone. Bookkeeping, not blocking — and no `D##` has ever actually been minted, so this would be the first.
 2. **Wire `census` into CI.** It is a gate with an exit code and no workflow step; today it only fails when someone runs it. One line in the `RussianTranslation gates` job would make "none remain German" a merge condition instead of a convention.
 3. **Re-examine the 14-token residue against the printed scans.** `o.`, `H.`, `M.`, `Fr.`, `r. V.`, `o. W.` have no `pwgab` entry, but the printed volume may declare them where the machine-readable table does not. A scan check could shrink the residue honestly; guessing cannot.
-4. **Decide `med.` case-sensitivity for real.** `med.` is mapped as "Medizin" (domain), but a genuine medium-voice usage would share the string. Flagged as residual risk since 10-07 and still unmeasured — a corpus probe, not a judgment call.
+4. ~~**Decide `med.` case-sensitivity for real.**~~ Closed 28-12-2026: measured as the middle voice, moved to Bucket B.
 5. **Audit the remaining ~519 `pwgab` entries the corpus has not used yet.** The three sets cover the 272 tokens actually in the store, not the full 791-entry table. New corpus growth surfaces gaps as `A-unmapped` — which is the intended mechanism, but a pre-emptive pass would keep `census` from failing mid-release.
 
 ## Limitations — what this doc does NOT govern

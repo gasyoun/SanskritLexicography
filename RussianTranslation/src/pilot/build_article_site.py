@@ -453,6 +453,8 @@ def _render(text, mode, lang=None):
     # XML/source metalanguage that must never reach the web (Cologne drops it too):
     #  ¦ (U+00A6) = lemma-terminator after the head-word; ⌊..⌋ hidden text.
     t = t.replace('¦', '')
+    if lang == 'ru':
+        t = pwg_ab_ru.drop_so_before_va(t)
     # H3152 A5 (MG review 5): in the NWS layer a Ṛgveda/Atharvaveda address often
     # stands in the running text with no <ls> around it, because csl-orig has
     # none — so there is nothing for the resolver to see. Wrap those here, BEFORE
