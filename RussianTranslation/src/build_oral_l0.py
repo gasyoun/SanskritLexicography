@@ -327,6 +327,8 @@ def pairs_sa_plus_pdf(sa_text, pdf_ru_text):
         for k in shared:
             pairs.append({'sa': sa_keyed[k], 'ru': ru_keyed[k], 'passage': k,
                           'align': 'placeholder-versekey'})
+    elif sa_keyed and ru_keyed:
+        return []  # contradictory explicit passage refs; never align by position
     elif len(sa_lines) == len(ru_lines):          # equal counts -> index pairing
         for i, (s, ru) in enumerate(zip(sa_lines, ru_lines), 1):
             pairs.append({'sa': s, 'ru': ru, 'passage': str(i),
