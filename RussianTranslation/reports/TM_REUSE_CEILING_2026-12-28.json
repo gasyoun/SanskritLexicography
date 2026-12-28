@@ -1,0 +1,202 @@
+{
+ "pwg_entries": {
+  "occurrences": 123366,
+  "distinct": 123360,
+  "avoidable": 6,
+  "avoidable_pct": 0.0
+ },
+ "pwg_glosses": {
+  "occurrences": 192763,
+  "distinct": 126881,
+  "avoidable": 65882,
+  "avoidable_pct": 34.2
+ },
+ "pwg_glosses_1_1_words": {
+  "occurrences": 56177,
+  "distinct": 17397,
+  "avoidable": 38780,
+  "avoidable_pct": 69.0
+ },
+ "pwg_glosses_2_2_words": {
+  "occurrences": 39506,
+  "distinct": 26792,
+  "avoidable": 12714,
+  "avoidable_pct": 32.2
+ },
+ "pwg_glosses_3_5_words": {
+  "occurrences": 71842,
+  "distinct": 58281,
+  "avoidable": 13561,
+  "avoidable_pct": 18.9
+ },
+ "pwg_glosses_6_plus_words": {
+  "occurrences": 25238,
+  "distinct": 24411,
+  "avoidable": 827,
+  "avoidable_pct": 3.3
+ },
+ "top_glosses_cover_pct": {
+  "500": 10.3,
+  "1000": 13.9,
+  "2000": 18.5,
+  "5000": 26.3,
+  "10000": 33.4
+ },
+ "denylisted_occurrences": 3423,
+ "store_rows": 11516,
+ "store_review_status": {
+  "approved": 3,
+  "ai_translated": 11511,
+  "needs_review": 2
+ },
+ "store_human_reviewed": 5,
+ "publication_records": 2376,
+ "harvest_store": {
+  "rows_with_german_gloss": 8737,
+  "aligned": 7359,
+  "count_differs": 299,
+  "russian_has_no_marker": 1079,
+  "distinct_german": 8616,
+  "german_seen_2plus": 1879,
+  "german_with_conflicting_russian": 1234,
+  "pwg_occurrences_in_untranslated_lemmas": 183365,
+  "of_those_covered_unambiguously": 6444,
+  "of_those_known_but_conflicting": 1615,
+  "conflict_examples": {
+   "sprechen": {
+    "говорить": 2,
+    "обращаться (с речью)": 1,
+    "произносить": 1
+   },
+   "verbunden": {
+    "связанный": 1,
+    "соединенный": 1
+   },
+   "versehen mit": {
+    "снабженный": 6,
+    "снабженный чем-л.": 1
+   },
+   "Weib": {
+    "жена, женщина": 1,
+    "жены": 1
+   },
+   "verbunden mit": {
+    "связанный с": 5,
+    "в сочетании с": 1
+   },
+   "binden": {
+    "связывать": 1,
+    "вязать, связывать": 1
+   },
+   "halten für": {
+    "считать за, принимать за": 6,
+    "считать за": 2,
+    "считать за / принимать за": 1,
+    "принимать за": 1
+   },
+   "sterben": {
+    "умирать": 6,
+    "умереть": 1
+   },
+   "zu Jmd": {
+    "к кому-л.": 2,
+    "говорить кому-л.": 1,
+    "кому-либо": 1
+   },
+   "berühren": {
+    "касаться": 3,
+    "прикоснуться": 1
+   },
+   "richten auf": {
+    "направлять на": 11,
+    "направлять взор на": 1,
+    "направлять": 1,
+    "устремлять на": 1
+   },
+   "schlagen": {
+    "бить": 8,
+    "бить, ударять": 2,
+    "ударять": 2,
+    "пускать": 1
+   }
+  }
+ },
+ "harvest_publication": {
+  "rows_with_german_gloss": 8637,
+  "aligned": 5489,
+  "russian_has_no_marker": 2857,
+  "count_differs": 291,
+  "distinct_german": 6908,
+  "german_seen_2plus": 1259,
+  "german_with_conflicting_russian": 720,
+  "pwg_occurrences_in_untranslated_lemmas": 183365,
+  "of_those_covered_unambiguously": 5786,
+  "of_those_known_but_conflicting": 1119,
+  "conflict_examples": {
+   "sprechen": {
+    "говорить": 2,
+    "обращаться (с речью)": 1,
+    "произносить": 1
+   },
+   "verbunden": {
+    "соединенный": 1,
+    "связанный": 1
+   },
+   "versehen mit": {
+    "снабженный": 5,
+    "снабженный чем-л.": 1
+   },
+   "verbunden mit": {
+    "связанный с": 5,
+    "в сочетании с": 1
+   },
+   "halten für": {
+    "считать за, принимать за": 5,
+    "считать кем-либо, принимать за": 1,
+    "считать за / принимать за": 1,
+    "считать за": 1
+   },
+   "binden": {
+    "вязать, связывать": 1,
+    "связывать": 1
+   },
+   "sterben": {
+    "умирать": 6,
+    "умереть": 1
+   },
+   "zu Jmd": {
+    "к кому-л.": 2,
+    "кому-либо": 1,
+    "говорить кому-л.": 1
+   },
+   "berühren": {
+    "касаться": 3,
+    "прикоснуться": 1
+   },
+   "richten auf": {
+    "направлять на": 11,
+    "направлять взор на": 1,
+    "направлять": 1,
+    "устремлять на": 1
+   },
+   "schlagen": {
+    "бить": 8,
+    "ударять": 2,
+    "бить, ударять": 1,
+    "пускать": 1
+   },
+   "schleudern": {
+    "метать": 3,
+    "метать, бросать": 1
+   }
+  }
+ },
+ "publication_vs_store_senses": {
+  "same_russian": 7260,
+  "changed_spelling_or_punctuation_only": 1267,
+  "changed_wording": 732,
+  "changed_gloss_markers_only": 1262,
+  "german_line_differs": 344,
+  "entry_not_in_store": 6
+ }
+}
