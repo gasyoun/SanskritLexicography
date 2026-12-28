@@ -28,7 +28,7 @@ from markup_fidelity_gates import (  # noqa: E402
     SAN_RE, markup_span_flags, markup_wrapper_soft_flags, missing_target_flag,
 )
 
-GATE_VERSION = 'pwg.tm.gate.v2'
+GATE_VERSION = 'pwg.tm.gate.v3'
 PROMOTE_STATUSES = ('pass',)
 QUARANTINE_TIER = 'uncertain'
 
