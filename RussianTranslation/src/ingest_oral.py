@@ -221,6 +221,10 @@ def to_corpus_rows(pairs, work, media=None, extra=None):
             anchors['source_media'] = media
         if extra:
             anchors.update({k: v for k, v in extra.items() if v is not None})
+        # H290: keep known placeholder labels, without replacing explicit extra metadata.
+        align = p.get('align')
+        if type(align) is str and align in ('placeholder-versekey', 'placeholder-index'):
+            anchors.setdefault('align', align)
         if p.get('asr_conf') is not None:
             anchors['asr_conf'] = p['asr_conf']
         sa_row = {'group': group, 'seg': 'sa', 'passage': passage,
