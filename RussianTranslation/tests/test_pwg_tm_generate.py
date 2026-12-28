@@ -234,3 +234,41 @@ def test_refill_moves_drafted_gloss(tmp_path, monkeypatch):
     assert len(promoted) == 1
     assert promoted[0]['target_string'] == '{%огонь%}'
     assert quarantine == []
+
+
+def _synthetic_teaching_fragment():
+    src = '{#rAma#}'
+    digest = C.sha256_text(src)
+    provenance = {
+        'model_id': 'fixture-model',
+        'route_id': 'fixture-route',
+        'prompt_sha256': 'a' * 64,
+        'pipeline_version': 'fixture-v1',
+        'source_hash': digest,
+    }
+    return {
+        'fragment_id': 'fixture', 'fragment_class': 'example', 'parent_record_id': 'fixture-parent',
+        'source_string': src, 'target_string': src, 'source_hash': digest,
+        'sense_alignment': 'mapped', 'generation': provenance | {'origin': 'teaching_example'},
+    }, provenance
+
+
+@pytest.mark.parametrize('changes', ({}, {'sense_alignment': 'unresolved'},
+                                     {'trust_level': 'corpus_translation_witness'}))
+def test_teaching_fragment_never_auto_exact(changes):
+    base, _provenance = _synthetic_teaching_fragment()
+    frag = base | changes
+    rec = G.gate_fragment(frag)
+    assert not rec['ok']
+    assert 'TEACHING-SUGGESTION-ONLY' in rec['hard']
+    assert rec['reuse_policy'] == 'suggest_only'
+    assert rec['trust_level'] == 'suggestion'
+    assert G.apply_gate(frag, rec)['promotion_status'] == 'quarantine'
+
+
+def test_teaching_guard_preserves_legacy_fragment():
+    base, provenance = _synthetic_teaching_fragment()
+    rec = G.gate_fragment(base | {'generation': provenance})
+    assert rec['ok']
+    assert rec['reuse_policy'] == 'auto_exact'
+    assert rec['trust_level'] == 'machine_exact'
