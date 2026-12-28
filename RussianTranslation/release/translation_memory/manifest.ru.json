@@ -1,44 +1,38 @@
 {
   "schema": "pwg.translation_memory.publication_manifest.v1",
   "lang": "ru",
-  "built_at": "2026-07-04T12:23:46Z",
+  "built_at": "2026-12-28T05:43:24Z",
   "artifact": "translation_memory.ru.publication.jsonl",
-  "artifact_sha256": "85d0685a27ba25377d839ff4bd49181bf32b198ad4841acae319b7d4ce2a7ce6",
-  "placeholder_restore": {
-    "ledger": "docs/evidence/PWG_TM_PLACEHOLDER_RESTORE_2026-12-23/ledger.json",
-    "previous_artifact_sha256": "02a24c1eb8b1e1fb73a6991fca49b8350b0e470283c4c12c68a119ce15e16dc6",
-    "rows": 79
-  },
+  "artifact_sha256": "8dcb610e88f5d06651baa12c0509f61dc8f84ee21c91163a0eae19917883f9f2",
+  "previous_artifact_sha256": "85d0685a27ba25377d839ff4bd49181bf32b198ad4841acae319b7d4ce2a7ce6",
   "license": "CC-BY-NC-SA-3.0",
-  "withheld_no_licence": {
-    "date": "2026-12-24",
-    "rows": 16,
-    "previous_artifact_sha256": "bf77efa7197a8f87a3b62307acbed73c14333a41611ceda76980e989500539d4",
-    "ids": "release/pwg_tm_canonical/withheld.v1.json"
+  "excluded": {
+    "denylisted": 20,
+    "fragment_german_line_not_in_store": 16,
+    "no_licence_stated": 78,
+    "unresolved_token": 1
   },
-  "record_count": 2376,
+  "republish_ledger": "docs/evidence/PWG_TM_REPUBLISH_2026-12-28/ledger.json",
+  "record_count": 2544,
   "record_counts": {
-    "exact_card": 2159,
-    "exact_fragment": 217
+    "exact_card": 2343,
+    "exact_fragment": 201
   },
   "trust_counts": {
-    "machine_exact": 2376
+    "machine_exact": 2543,
+    "reviewed_exact": 1
   },
   "validation": {
-    "ok": 2376
+    "ok": 2544
   },
   "source_files": {
-    "card_tm": {
-      "path": "src\\pilot\\translation_memory.ru.json",
-      "sha256": "2506f38708248a46647d2b788240d52d5082744564bc1566e5cfe7e4c64dd56e"
-    },
-    "fragment_tm": {
-      "path": "src\\pilot\\translation_memory.frag.ru.jsonl",
-      "sha256": "2d89aab877e49c6855825f3eae8be0cd412527ea8371a1b4791761a008e06a3d"
-    },
     "store": {
-      "path": "src\\pwg_ru_translated.jsonl",
-      "sha256": "04cfb992fac7eef9f43bd87de90e8280edadc212a3872c4d3ce31cddb67fcc44"
+      "path": "pwg-ru-data/tm/pwg_ru_translated.jsonl",
+      "sha256": "00c31c17574d7718fb51a4e3bbe5510875f09cd07ae8797eb88a776970bb081e"
+    },
+    "denylist": {
+      "path": "pwg-ru-data/tm/translation_memory.denylist.jsonl",
+      "sha256": "39a695fceac86717ad2f552daa0b0d80d1f633a622ef286c6195a50cdf456336"
     }
   }
 }

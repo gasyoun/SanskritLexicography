@@ -1,0 +1,24 @@
+{
+  "schema": "pwg.tm.pack_gate.sample.v1",
+  "seed": 20261228,
+  "pool": 11149,
+  "n": 400,
+  "planted": 40,
+  "sampling": "simple_random_senses",
+  "publication_sha256": "8dcb610e88f5d06651baa12c0509f61dc8f84ee21c91163a0eae19917883f9f2",
+  "drafter": "claude-sonnet-5",
+  "layers": {
+    "pw": 193,
+    "pwg": 191,
+    "pwkvn": 5,
+    "sch": 11
+  },
+  "pool_layers": {
+    "pwkvn": 162,
+    "pwg": 5473,
+    "sch": 210,
+    "pw": 5304
+  },
+  "drawn_from_publication_sha256": "863308f60385c6be107015166804b44c2073a132280449cae451b70282ed66d3",
+  "replaced": 1
+}

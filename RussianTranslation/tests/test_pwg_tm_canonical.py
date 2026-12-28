@@ -1,6 +1,7 @@
 """Schema and Track A CLI tests for the PWG TM canonical v1 layer (H2683)."""
 import json
 import os
+import re
 import sys
 
 import pytest
@@ -162,14 +163,62 @@ def test_committed_store_has_every_placeholder_restored():
     import pwg_tm_restore_placeholders as RP
     receipt = C.load_json(os.path.join(C.DEFAULT_OUT_DIR, 'reconciliation.v1.json'))
     assert receipt['ok'] and receipt['unresolved_token_rows'] == 0
-    assert receipt['out_count'] == 2376 and receipt['rights_blocked_rows'] == 0
-    assert receipt['publishable_count'] == 2376
+    assert receipt['out_count'] == C.EXPECTED_PUBLICATION_COUNT and receipt['rights_blocked_rows'] == 0
+    assert receipt['publishable_count'] == C.EXPECTED_PUBLICATION_COUNT
     ledger = RP.read_ledger(RP.LEDGER)
     fence = C.load_json(os.path.join(C.ROOT, 'docs', 'evidence', 'H3714_validation_fence.json'))
     assert {e['tm_record_id'] for e in ledger['entries']} == set(fence['fence']['identities'])
     for entry in ledger['entries']:
         assert RP._template(entry['before']).fullmatch(entry['after']), entry['path']
-    assert RP.check(C.DEFAULT_PUBLICATION, ledger) == []
+    # The ledger's paths belong to the 23-12-2026 file; the pack is now rebuilt from the store.
+    assert not [r['tm_record_id'] for r in C.read_jsonl(C.DEFAULT_PUBLICATION)
+                if C.unresolved_tokens(r)]
+
+
+def test_committed_pack_is_the_one_rebuilt_from_the_store():
+    import pwg_tm_republish as P
+    ledger = C.load_json(P.DEFAULT_LEDGER)
+    assert C.sha256_file(C.DEFAULT_PUBLICATION) == ledger['artifact_sha256']
+    ids = {r['tm_record_id'] for r in C.read_jsonl(C.DEFAULT_PUBLICATION)}
+    assert len(ids) == ledger['record_count'] == C.EXPECTED_PUBLICATION_COUNT
+    left_out = {i for rows in ledger['excluded'].values() for i in rows}
+    assert left_out and not left_out & ids
+
+
+def _store_row(sub, sha, de, ru, tag='1'):
+    return {'subcard': sub, 'de': de, 'ru': ru, 'sense_tag': tag, 'h': '', 'iast': sub,
+            'provenance': {'input_raw_sha256': sha, 'model': 'm'}}
+
+
+def test_republish_takes_store_text_and_leaves_out_what_it_may_not_publish(tmp_path):
+    import pwg_tm_republish as P
+    store, deny = str(tmp_path / 'store.jsonl'), str(tmp_path / 'deny.jsonl')
+    C.write_jsonl(store, [
+        _store_row('good', 'a' * 64, '{%Haus%}', '{%дом%}'),
+        _store_row('mixed', 'b' * 64, '{%Baum%}', '{%дерево%}'),
+        _store_row('mixed', 'b' * 64, '{%Halle%}', '{%зал%}', tag='NWS 1'),
+        _store_row('x~~h0_zz_nws00', 'c' * 64, '{%Halle%}', '{%зал%}'),
+        _store_row('blocked', 'd' * 64, '{%Weg%}', '{%путь%}'),
+        _store_row('two', 'e' * 64, '{%gut%}', '{%хороший%}'),
+        _store_row('two', 'e' * 64, '{%gut%}', '{%добрый%}', tag='2'),
+    ])
+    C.write_jsonl(deny, [{'schema': 'pwg.translation_memory.denylist.v1', 'kind': 'card',
+                          'address': 'ru:' + 'd' * 64, 'lang': 'ru', 'reason': 'requeue_defect'}])
+
+    def fragment(name, sub, de, ru):
+        return {'tm_record_id': 'exact-fragment:ru:' + name, 'record_type': 'exact_fragment',
+                'evidence': [{'src_key': sub}], 'payload': {'senses': [
+                    {'tag': '1', 'german': de, 'russian': ru}]}}
+    records, ledger = P.republish(store, deny, [
+        fragment('stale', 'good', '{%Haus%}', 'дом'),
+        fragment('gone', 'good', '{%Hof%}', 'двор'),
+        fragment('unsure', 'two', '{%gut%}', 'благой')])
+    assert [r['tm_record_id'] for r in records] == [
+        'exact-card:ru:' + s * 64 for s in 'ae'] + ['exact-fragment:ru:stale']
+    assert records[-1]['payload']['senses'][0]['russian'] == '{%дом%}'
+    assert ledger['excluded_counts'] == {
+        'denylisted': 1, 'no_licence_stated': 2,
+        'fragment_german_line_not_in_store': 1, 'fragment_store_russian_ambiguous': 1}
 
 
 def test_rights_follow_the_source_dictionary():
@@ -197,7 +246,7 @@ def test_committed_store_rights_match_the_generator():
 def test_withheld_halle_rows_are_in_no_public_file():
     ledger = C.load_json(C.WITHHELD_PATH)
     ids = C.withheld_ids()
-    assert len(ids) == 16 and len(set(ids)) == 16
+    assert len(ids) == 78 and len(set(ids)) == 78
     release = os.path.join(C.ROOT, 'release')
     for rel in ('translation_memory/translation_memory.ru.publication.jsonl',
                 'pwg_tm_canonical/canonical.v1.jsonl', 'corpus_tm/public_full.jsonl',
@@ -207,6 +256,7 @@ def test_withheld_halle_rows_are_in_no_public_file():
             text = fh.read()
         assert not [i for i in ids if i in text], rel
         assert 'zz_nws' not in text and 'zz_x5f_nws' not in text, rel
+        assert not re.search(r'"(tag|sense_tag)": "NWS\b', text), rel
     assert all('de' not in r and 'ru' not in r for r in ledger['rows']), 'ids only, no text'
 
 

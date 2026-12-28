@@ -1,4 +1,4 @@
-PWG TM canonical v1 four-format pack (v1.0.2) — data licence
+PWG TM canonical v1 four-format pack (v1.1.0) — data licence
 
 This pack is licensed under the Creative Commons
 Attribution-NonCommercial-ShareAlike 3.0 Unported licence (CC BY-NC-SA 3.0):
@@ -6,7 +6,7 @@ Attribution-NonCommercial-ShareAlike 3.0 Unported licence (CC BY-NC-SA 3.0):
   https://creativecommons.org/licenses/by-nc-sa/3.0/
 
 It covers the four files (JSONL, TMX, TEI Lex-0, OntoLex) here and in the
-matching GitHub and Zenodo releases.
+matching GitHub release.
 
 Credit both:
 
@@ -29,7 +29,7 @@ Why this licence:
 Changes made to the German text: it is split into cards and fragments, and
 stored with identifiers and hashes. Details: DATASHEET.md.
 
-Not included: 16 cards with German text from the Halle Nachtragswörterbuch
+Not included: 78 cards with German text from the Halle Nachtragswörterbuch
 (NWS), for which no licence statement is on file.
 
 Versions 1.0.0 and 1.0.1 were labelled CC BY 4.0. That label did not match the

@@ -24,7 +24,8 @@ VALIDATOR_VERSION = 'pwg_pipeline.validation.v1'
 
 # Unresolved translation-memory placeholder, e.g. {T3}. The canonical pipeline
 # resolves these before publication; one left at any depth is a defect.
-PLACEHOLDER_RE = re.compile(r'\{T\d+\}')
+# {T4}, and the damaged spelling {T T4} that reached the store once.
+PLACEHOLDER_RE = re.compile(r'\{T[T\s]*\d+\}')
 
 # Registered sentinels that must never survive into a promotable row.
 SENTINELS: tuple[str, ...] = ('__TODO__', '__PLACEHOLDER__', '__UNRESOLVED__')

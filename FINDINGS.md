@@ -81,7 +81,7 @@ do), and a blockquoted (`> `) **Source** paragraph linking the exact statement a
 with a `— repo · date` tag — the `>` gives the Source line its left indent and muted rendering
 in plain Markdown; no HTML in this file, ever. Keep findings grounded (a number, a file, a
 probe), never a hunch. **Importance label:** every finding carries a colour dot at the start of its claim line and its index entry — 🔴 3 important · 🟠 2 medium · 🟡 1 not that important — assign one when appending. **Numbers are append-only:** a new finding takes the next free number
-(currently §661) whatever its section, so existing numbers never shift; when a finding is later
+(currently §662) whatever its section, so existing numbers never shift; when a finding is later
 refuted or superseded, strike it and say why — never reuse its number. **Verifiability class (H1362):** every finding has a re-derivability class — **A** auto-reproducible · **B** re-probeable (live host) · **C** historically fixed · **D** not reproducible as stated — ruled in [`epistemic_dashboard/FINDINGS_VERIFIABILITY_RULING_2026.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/epistemic_dashboard/FINDINGS_VERIFIABILITY_RULING_2026.md) and machine-readable in [`epistemic_dashboard/verifiability.json`](https://github.com/gasyoun/SanskritLexicography/blob/master/epistemic_dashboard/verifiability.json). **A class-D finding must be cited with its non-reproducibility named** — never as a bare `§N` carrying the authority of a recomputable row; the D findings are marked `⚠️ class D — not reproducible as stated` in place.
 
 ## Index
@@ -423,6 +423,7 @@ refuted or superseded, strike it and say why — never reuse its number. **Verif
 - 🟡 [§654. The shared NKRYa client's disk-cache key carries the concordance `n`, so asking for fewer lines MISSES every entry a previous run paid for](#654-the-shared-nkrya-clients-disk-cache-key-carries-the-concordance-n-so-asking-for-fewer-lines-misses-every-entry-a-previous-run-paid-for) — match a reused cache entry's exact request shape (`n` included); render an absent pair count as `n/a`, never `0`.
 - 🟠 [§658. The H774 grammatical-annex counterpart prior cannot fire on the semdom↔AK bridge shortlists: 0 of 2,592 annex-varga synsets carry a shortlisted candidate inside the four documented counterpart subtrees, and rank fusion over the frozen 200-synset gold is a measured no-op (P@1 17.5 % unchanged) — agenda DH2-H6 REFUTED as specified](#658-the-h774-grammatical-annex-counterpart-prior-cannot-fire-on-the-semdomak-bridge-shortlists-0-of-2592-annex-varga-synsets-carry-a-shortlisted-candidate-inside-the-four-documented-counterpart-subtrees-and-rank-fusion-over-the-frozen-200-synset-gold-is-a-measured-no-op-p1-175--unchanged--agenda-dh2-h6-refuted-as-specified) — baseline reproduces the record 17.5 % (35/200); the bridge reaches other 9.x branches (264 rows) but never the documented ones; agreed 23–24 % vs adjudicated 0–7 %; named next step: a Grammar-branch-aware candidate generator.
 - 🟡 [§659. Cologne licenses each dictionary in its own header file, not in the csl-orig root LICENSE](#659-cologne-licenses-each-dictionary-in-its-own-header-file-not-in-the-csl-orig-root-license)
+- 🔴 [§661. The published PWG translation memory fails its first independent check, mostly on lost markup](#661-the-published-pwg-translation-memory-fails-its-first-independent-check-mostly-on-lost-markup)
 - 🔴 [§660. PWG `v. a.` is "so viel als" and `med.` is the middle voice; the Russian abbreviation map has both wrong](#660-pwg-v-a-is-so-viel-als-and-med-is-the-middle-voice-the-russian-abbreviation-map-has-both-wrong)
 ## Grammar & morphology data
 
@@ -9898,6 +9899,12 @@ Released TM files that already carry «особенно» or «т. е.» were no
 
 > Source: [code audit 25-12-2026, items 1–3](https://github.com/gasyoun/SanskritLexicography/blob/master/reports/CODE_AUDIT_BUGS_DUPLICATES_ARCHITECTURE_2026-12-25.md) · [`pwg_ab_ru.py`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/pwg_ab_ru.py) · [R15 gate verdict](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm_canonical/wave2_receipt/R15_GATE_VERDICT.md) · Opus 5.6 (`claude-opus-5-6`) -- SanskritLexicography -- 25-12-2026
 
-§661 takes the next number.
+### §661. The published PWG translation memory fails its first independent check, mostly on lost markup
+
+🔴 **The published PWG German→Russian translation memory (v1.1.0) fails its first independent quality check; most of the fidelity loss is markup that a program can restore.** Evidence: 400 random senses of 11,152, judged 28-12-2026 by GLM-5.4 and DeepSeek V4 Pro with a third model on the 54 disputed rows: fidelity 91.75% (target 98%), equivalence 95.5% (target 95%), serious errors 2.75% (limit 1%). 25 of the 33 fidelity failures are lost `<div>` tags or gloss markers. The verdict is the same however the disputed rows are decided. The placeholder scanner matched only `{T4}` and had missed a damaged `{T T4}`. Implication: check the Russian against the German before using a row; repair the markup mechanically before paying for retranslation; do not read a clean placeholder scan as proof that a pack is undamaged.
+
+> **Source:** [verdict](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/release/pwg_tm_canonical/pack_gate_2026-12-28/PACK_GATE_VERDICT.md) · [`pwg_tm_pack_gate.py`](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/pwg_tm_pack_gate.py) · Opus 5.6 (`claude-opus-5-6`) -- SanskritLexicography -- 28-12-2026
+
+§662 takes the next number.
 
 _Dr. Mārcis Gasūns_

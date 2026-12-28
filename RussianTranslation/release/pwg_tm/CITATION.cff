@@ -3,9 +3,10 @@ message: "If you use the PWG German–Russian translation-memory pack, please ci
 title: "PWG TM canonical v1: German–Russian translation memory (JSONL, TMX 1.4b, TEI Lex-0, OntoLex)"
 type: dataset
 abstract: >-
-  2,376 publication-grade German→Russian translation-memory records from the
+  2,544 machine-translated German→Russian translation-memory records from the
   Petersburg dictionary (PWG, Böhtlingk–Roth) and its supplements, in one canonical JSONL and three derived interchange formats (TMX 1.4b,
   TEI Lex-0, OntoLex-Lemon/vartrans/PROV-O), with a zero-loss scholarly-field ledger.
+  An independent quality check of 400 senses failed (serious errors 2.75%, limit 1%).
   The German text is that of the Cologne Digital Sanskrit Dictionaries.
 authors:
   - family-names: "Gasūns"
@@ -15,10 +16,10 @@ authors:
     email: "gasyoun@ya.ru"
     affiliation: "Институт лингвистических исследований РАН (ИЛИ РАН)"
 repository-code: "https://github.com/gasyoun/SanskritLexicography"
-url: "https://github.com/gasyoun/SanskritLexicography/releases/tag/pwg-tm-canonical-v1.0.2"
+url: "https://github.com/gasyoun/SanskritLexicography/releases/tag/pwg-tm-canonical-v1.1.0"
 license: "CC-BY-NC-SA-3.0"
-version: 1.0.2
-date-released: 2026-12-24
+version: 1.1.0
+date-released: 2026-12-28
 doi: 10.5281/zenodo.21932900
 identifiers:
   - type: doi
@@ -32,10 +33,10 @@ identifiers:
     description: "Zenodo version DOI for 1.0.1 (superseded)"
   - type: doi
     value: "10.5281/zenodo.25591163"
-    description: "Zenodo version DOI for 1.0.2"
+    description: "Zenodo version DOI for 1.0.2 (previous version)"
   - type: other
-    value: "pwg-tm-canonical-v1.0.2"
-    description: "GitHub release tag; the four interchange files are identical on Zenodo"
+    value: "pwg-tm-canonical-v1.1.0"
+    description: "GitHub release tag; this version is not on Zenodo"
 keywords:
   - sanskrit
   - russian

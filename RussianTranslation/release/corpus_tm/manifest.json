@@ -5,9 +5,9 @@
   "public_full": {
     "jsonl": "release/corpus_tm/public_full.jsonl",
     "tmx": "release/corpus_tm/public_full.tmx",
-    "record_count": 2376,
-    "sha256_jsonl": "8721642e014a4eb5eedf4c8f9619134237b324a8b1608a1aca1cfa371cffd18a",
-    "sha256_tmx": "585b3534c9c60c9426945f94d996d4fb59478e61e701bba364f602d134c50468",
+    "record_count": 2544,
+    "sha256_jsonl": "3157f4aed14aa96368b92a0c7976357a1668e87d62ccbbee1ed1c7641d40b10a",
+    "sha256_tmx": "f98d9f20c93dcbb0067a89ffd127dca8e79e2a5781f6360a0d638d0e6ac02d37",
     "rights": "own_translation_of_cologne_digital_edition (PWG)",
     "license": "CC-BY-NC-SA-3.0"
   },
