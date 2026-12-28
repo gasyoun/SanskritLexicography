@@ -20,6 +20,11 @@ class OralPlaceholderTest(unittest.TestCase):
             with self.subTest(sa=sa, ru=ru):
                 self.assertEqual(pair(sa, ru), [])
 
+    def test_disjoint_explicit_refs_refuse_position_fallback(self):
+        sa = "1.1 rAma\n1.2 deva"
+        ru = "2.1 первый пример\n2.2 второй пример"
+        self.assertEqual(pair(sa, ru), [])
+
     def test_placeholder_labels(self):
         for sa, ru, expected in [
             ("1.1 rAma\n1.2 deva", "1.1 первый пример\n1.2 второй пример", "placeholder-versekey"),
