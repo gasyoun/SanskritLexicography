@@ -16,6 +16,6 @@ jobs:
     name: test-manifest gate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Compare disk tests with .test-manifest.json
         run: python3 tools/test_manifest_gate.py --check
