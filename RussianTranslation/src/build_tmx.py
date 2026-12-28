@@ -145,6 +145,11 @@ def l0_tu_xml(rec, grade=L0_GRADE):
     parts.append(_prop('period', rec.get('period')))
     parts.append(_prop('date', rec.get('date')))
     # oral-only provenance props (absent -> no prop line, so written TMX is unchanged)
+    align = rec.get('align')
+    if (modality == 'oral' and rec.get('kind') == 'translation'
+            and type(align) is str
+            and align in ('placeholder-versekey', 'placeholder-index')):
+        parts.append(_prop('align', align))
     parts.append(_prop('t_start', rec.get('t_start')))
     parts.append(_prop('t_end', rec.get('t_end')))
     parts.append(_prop('source_media', rec.get('source_media')))

@@ -185,6 +185,12 @@ def units_for_group(group, d, work, strata, with_comm=True):
                 out['orality'] = orality
             if source_type:
                 out['source_type'] = source_type
+            # H290: pair-specific provenance, not an alignment confidence score.
+            align = rec.get('align')
+            if (seg == 'ru' and type(align) is str
+                    and align in ('placeholder-versekey', 'placeholder-index')
+                    and sa.get('align') == align):
+                out['align'] = align
             t_start = rec.get('t_start', sa.get('t_start'))
             t_end = rec.get('t_end', sa.get('t_end'))
             if t_start is not None:

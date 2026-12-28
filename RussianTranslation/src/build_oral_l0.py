@@ -312,16 +312,23 @@ def pairs_sa_plus_pdf(sa_text, pdf_ru_text):
         for ln in lines:
             m = _PASSAGE_RX.search(ln)
             if m:
-                out[m.group(1)] = ln
+                key = m.group(1)
+                if key in out:
+                    return None  # ambiguous verse identity; do not fall back by index
+                out[key] = ln
         return out
 
     sa_keyed, ru_keyed = keyed(sa_lines), keyed(ru_lines)
+    if sa_keyed is None or ru_keyed is None:
+        return []
     pairs = []
     shared = [k for k in sa_keyed if k in ru_keyed]
     if shared:                                    # verse-number join (best available)
         for k in shared:
             pairs.append({'sa': sa_keyed[k], 'ru': ru_keyed[k], 'passage': k,
                           'align': 'placeholder-versekey'})
+    elif sa_keyed and ru_keyed:
+        return []  # contradictory explicit passage refs; never align by position
     elif len(sa_lines) == len(ru_lines):          # equal counts -> index pairing
         for i, (s, ru) in enumerate(zip(sa_lines, ru_lines), 1):
             pairs.append({'sa': s, 'ru': ru, 'passage': str(i),
