@@ -239,6 +239,9 @@ def gate_fragment(fragment, sibling_dup=None):
     if klass == 'definition_gloss' and tgt and not CYR_RE.search(_strip_preserve(tgt)):
         hard.append('EMPTY-RU-GLOSS')
     hard.extend(provenance_flags(fragment))
+    generation = fragment.get('generation')
+    if type(generation) is dict and generation.get('origin') == 'teaching_example':
+        hard.append('TEACHING-SUGGESTION-ONLY')
     if sibling_dup:
         hard.extend(sibling_dup)
     ok = not hard
