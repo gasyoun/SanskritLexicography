@@ -272,3 +272,34 @@ def test_teaching_guard_preserves_legacy_fragment():
     assert rec['ok']
     assert rec['reuse_policy'] == 'auto_exact'
     assert rec['trust_level'] == 'machine_exact'
+
+
+def _synthetic_checkpoint_args(tmp_path, monkeypatch, seed_dir):
+    from types import SimpleNamespace
+    monkeypatch.setattr(Gen, 'load_manifest', lambda _path: {})
+    monkeypatch.setattr(Gen, 'load_queue', lambda _path: [{'k1': 'fixture'}])
+    monkeypatch.setattr(Gen, 'pin_frozen', lambda *_a, **_kw: None)
+    return SimpleNamespace(manifest='fixture', queue='fixture', allow_unfrozen=True,
+                           limit=1, offset=0, max_keys=1, seed_dir=seed_dir,
+                           resume=True, pwg='fixture', drafts=None)
+
+
+@pytest.mark.parametrize('reconciliation', ({'gate_version': 'pwg.tm.gate.v2'}, None, []))
+def test_obsolete_seed_version_rejected_before_copy(tmp_path, monkeypatch, reconciliation):
+    args = _synthetic_checkpoint_args(tmp_path, monkeypatch, str(tmp_path / 'seed'))
+    monkeypatch.setattr(Gen, 'load_checkpoint',
+                        lambda _path: {'schema': Gen._CKPT, 'reconciliation': reconciliation})
+    monkeypatch.setattr(Gen, 'seed_out_dir', lambda *_a: pytest.fail('obsolete seed copied'))
+    out = tmp_path / 'out'
+    with pytest.raises(SystemExit, match='checkpoint gate version mismatch'):
+        Gen._execute_locked(args, False, out, out / 'checkpoint.json')
+
+
+def test_old_resume_identity_rejected_before_restore(tmp_path, monkeypatch):
+    args = _synthetic_checkpoint_args(tmp_path, monkeypatch, None)
+    monkeypatch.setattr(Gen, 'load_checkpoint',
+                        lambda _path: {'schema': Gen._CKPT, 'identity': 'fixture-v2'})
+    monkeypatch.setattr(Gen, '_identity', lambda *_a: 'fixture-v3')
+    monkeypatch.setattr(Gen, '_restore_outputs', lambda *_a: pytest.fail('obsolete output restored'))
+    with pytest.raises(SystemExit, match='checkpoint/source mismatch'):
+        Gen._execute_locked(args, False, tmp_path, tmp_path / 'checkpoint.json')
