@@ -312,10 +312,15 @@ def pairs_sa_plus_pdf(sa_text, pdf_ru_text):
         for ln in lines:
             m = _PASSAGE_RX.search(ln)
             if m:
-                out[m.group(1)] = ln
+                key = m.group(1)
+                if key in out:
+                    return None  # ambiguous verse identity; do not fall back by index
+                out[key] = ln
         return out
 
     sa_keyed, ru_keyed = keyed(sa_lines), keyed(ru_lines)
+    if sa_keyed is None or ru_keyed is None:
+        return []
     pairs = []
     shared = [k for k in sa_keyed if k in ru_keyed]
     if shared:                                    # verse-number join (best available)
