@@ -28,7 +28,7 @@ from markup_fidelity_gates import (  # noqa: E402
     SAN_RE, markup_span_flags, markup_wrapper_soft_flags, missing_target_flag,
 )
 
-GATE_VERSION = 'pwg.tm.gate.v2'
+GATE_VERSION = 'pwg.tm.gate.v3'
 PROMOTE_STATUSES = ('pass',)
 QUARANTINE_TIER = 'uncertain'
 
@@ -239,6 +239,9 @@ def gate_fragment(fragment, sibling_dup=None):
     if klass == 'definition_gloss' and tgt and not CYR_RE.search(_strip_preserve(tgt)):
         hard.append('EMPTY-RU-GLOSS')
     hard.extend(provenance_flags(fragment))
+    generation = fragment.get('generation')
+    if type(generation) is dict and generation.get('origin') == 'teaching_example':
+        hard.append('TEACHING-SUGGESTION-ONLY')
     if sibling_dup:
         hard.extend(sibling_dup)
     ok = not hard

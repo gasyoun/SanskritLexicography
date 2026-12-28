@@ -1023,6 +1023,9 @@ def _execute_locked(args, drain, out, path):
         seed = load_checkpoint(Path(args.seed_dir) / 'checkpoint.json')
         if not seed or seed.get('schema') != _CKPT or not args.resume:
             raise SystemExit('need a sealed v2 seed with --resume; do not mix legacy outputs')
+        reconciliation = seed.get('reconciliation')
+        if type(reconciliation) is not dict or reconciliation.get('gate_version') != G.GATE_VERSION:
+            raise SystemExit('checkpoint gate version mismatch: use a new --out-dir')
         if any((out / name).exists() for name in _OUTPUTS):
             raise SystemExit('seed requires an empty output directory')
         seed_out_dir(out, args.seed_dir)

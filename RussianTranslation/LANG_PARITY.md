@@ -2254,11 +2254,11 @@ verified_sha256   {file: hex} snapshot at last verification; drift trips the gat
       "ru"
     ],
     "verdict": "INTENTIONAL-DIVERGENCE",
-    "note": "H2684 Track B is the Wave-1 German to Russian fragment TM route. The runner is opt-in via --route grok-4.6 and does not change default headless or EN production routes. An EN fragment wave needs its own prompt, residue gate, and independent judge packet; it is not a silent same-session port.",
+    "note": "H2684 Track B is the Wave-1 German to Russian fragment TM route. The runner is opt-in via --route grok-4.6 and does not change default headless or EN production routes. An EN fragment wave needs its own prompt, residue gate, and independent judge packet; it is not a silent same-session port. #2638 (28-12-2026): re-derived, INTENTIONAL-DIVERGENCE stands. Teaching-example origin is quarantined/suggest-only; gate version v3 fences stale resume and seed before restore/copy. No new target-language or default-route branch; RU opt-in, residue gates and independent judge remain. Source-only isolated 21/21 normal and -O, production/importer NOT_RUN.",
     "tracking": "H2684",
     "verified_sha256": {
-      "src/pwg_tm_generate.py": "3cafcadf6ff30b1233e33200993307a1618a9dccecff6b20f36085f8d37f4446",
-      "src/pwg_tm_gates.py": "e24be30a8bb6aa99f168ab7403b7b1b955b1cdf7c27d314ec60af04f5ab74710",
+      "src/pwg_tm_generate.py": "65038d7f147b7a882ecf987aceddadb9dd945ea21de86cfc29f513db9b58560a",
+      "src/pwg_tm_gates.py": "37fa599d51327f0aca2cadd0ea28125b9968f26f4b7c04300b924dd04560bb09",
       "src/pwg_tm_quality.py": "42b7c292f2d2aa28eba3bdb483caaa4509e1ae0c9d4c27ea0fc145c42950531e"
     }
   },
