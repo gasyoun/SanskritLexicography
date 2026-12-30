@@ -5,12 +5,17 @@ when the list was generated "long ago". This regenerates the same key set from
 the *current* csl-orig and reports what changed (added / removed headwords),
 writing the full per-list diffs under HeadwordLists/_diff/.
 
+Usage: headword_diff.py [now] [DICT]. A DICT run writes only that dict's
+snapshots/diffs and a separate scoped summary, never the global summary.
+
 Recipe (validated against the committed files): the list is the sorted-unique set
 of the dictionary's <k1> (key1) or <k2> (key2) field values, verbatim — no
 normalisation. A near-zero added+removed with the recipe confirms the match;
 a large systematic delta means the generator used a different field/normalisation.
 """
 import sys, re, os, collections
+from concurrent.futures import ThreadPoolExecutor
+from itertools import groupby
 sys.stdout.reconfigure(encoding='utf-8'); sys.stderr.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__))
 ORIG = os.environ.get("CSL_ORIG_V02",
@@ -48,9 +53,42 @@ def src_path(d):
             return cand
     return None
 
+def _iter_tag_values(fh, tag, stop=None, chunk_size=65536):
+    """Yield the legacy regex captures without loading unrelated entry bodies."""
+    prefix = tag + ">"
+    candidate = parts = None
+    for chunk in iter(lambda: fh.read(chunk_size), ""):
+        for i, segment in enumerate(chunk.split("<")):
+            if i:
+                if parts is not None:
+                    yield "".join(parts)
+                candidate, parts = "", None
+            if candidate is not None:
+                n = len(prefix) - len(candidate)
+                candidate += segment[:n]
+                segment = segment[n:]
+                if not prefix.startswith(candidate):
+                    candidate = None
+                    continue
+                if candidate != prefix:
+                    continue
+                candidate, parts = None, []
+            if parts is not None:
+                m = stop.search(segment) if stop else None
+                if m:
+                    parts.append(segment[:m.start()])
+                    yield "".join(parts)
+                    parts = None
+                else:
+                    parts.append(segment)
+    if parts is not None:
+        yield "".join(parts)
+
+
 def field_set(path, tag):
-    txt = open(path, encoding="utf-8").read()
-    return set(m.group(1) for m in re.finditer(r'<{}>([^<]*)'.format(tag), txt))
+    with open(path, encoding="utf-8") as fh:
+        return set(_iter_tag_values(fh, tag))
+
 
 def key2_forms(path):
     """Current <k2> headword forms as clean SLP1 (the print/citation form: keeps
@@ -58,14 +96,14 @@ def key2_forms(path):
     separator / next tag / newline; `{#..#}` markup is stripped; comma-lists are
     split into individual forms. This recovers clean lemmas where a naïve
     `<k2>([^<]*)` over-captures entry body text or compound blobs."""
-    txt = open(path, encoding="utf-8").read()
     out = set()
-    for m in re.finditer(r'<k2>([^<¦\n]*)', txt):
-        v = m.group(1).replace('{#', '').replace('#}', '')
-        for part in v.split(','):
-            p = part.strip()
-            if p and len(p) <= 80 and '“' not in p:
-                out.add(p)
+    with open(path, encoding="utf-8") as fh:
+        for value in _iter_tag_values(fh, "k2", re.compile(r"[¦\n]")):
+            v = value.replace('{#', '').replace('#}', '')
+            for part in v.split(','):
+                p = part.strip()
+                if p and len(p) <= 80 and '“' not in p:
+                    out.add(p)
     return out
 
 def now_set(src, kt):
@@ -79,21 +117,60 @@ _ORD = {c: i for i, c in enumerate(_SLP1_ORDER)}
 def sanskrit_key(s):
     return tuple(_ORD.get(c, 200 + ord(c) % 200) for c in s)
 
-def main():
-    files = sorted(f for f in os.listdir(THEN2014)
-                   if re.match(r'^[A-Z]+-unique-key[12]-\d+\.txt$', f))
+def _snapshot_files(code=None):
+    if not os.path.isdir(THEN2014):
+        return []
+    return sorted(f for f in os.listdir(THEN2014)
+                  if re.fullmatch(r"[A-Z]+-unique-key[12]-\d+\.txt", f)
+                  and (code is None or f.startswith(code + "-")))
+
+
+def _source(code):
+    d = CODE2DIR.get(code)
+    return src_path(d) if d else (PD_SRC if code == "PD" and os.path.exists(PD_SRC) else None)
+
+
+def _scan_dict(job):
+    code, files = job
+    src = _source(code)
+    keys = {}
+    result = []
+    for f in files:
+        kt = re.fullmatch(r"[A-Z]+-unique-key([12])-\d+\.txt", f).group(1)
+        if src and kt not in keys:
+            keys[kt] = now_set(src, kt)
+        result.append((f, code, kt, keys.get(kt)))
+    return result
+
+
+def _scans(files, workers=4):
+    """Bound the number of retained dictionaries; consume in serial order."""
+    jobs = [(code, list(group)) for code, group in
+            groupby(files, key=lambda f: f.split("-", 1)[0])]
+    if not jobs:
+        return
+    workers = min(workers, len(jobs))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for start in range(0, len(jobs), workers):
+            for rows in pool.map(_scan_dict, jobs[start:start + workers]):
+                yield from rows
+
+
+def main(code=None, workers=4):
+    files = _snapshot_files(code)
+    if not files:
+        print("ERROR: no matching snapshots", file=sys.stderr)
+        return 2
+    if code is not None and not _source(code):
+        print(f"ERROR: no csl-orig source for {code}", file=sys.stderr)
+        return 1
     os.makedirs(OUT, exist_ok=True)
     rows = []   # (file, then, now, added, removed, overlap_pct, growth_pct, verdict)
-    for f in files:
-        m = re.match(r'^([A-Z]+)-unique-key([12])-(\d+)\.txt$', f)
-        code, kt = m.group(1), m.group(2)
-        d = CODE2DIR.get(code)
-        src = src_path(d) if d else (PD_SRC if code == "PD" and os.path.exists(PD_SRC) else None)
+    for f, dict_code, kt, now in _scans(files, workers):
         then = set(l.rstrip('\n') for l in open(os.path.join(THEN2014, f), encoding='utf-8-sig') if l.strip())
-        if not src:
+        if now is None:
             rows.append((f, len(then), None, None, None, None, None,
                          "no csl-orig source (PD not in csl-orig)")); continue
-        now = now_set(src, kt)
         added, removed = now - then, then - now
         kept = len(then) - len(removed)
         overlap = 100 * kept / max(1, len(then))
@@ -180,8 +257,13 @@ def main():
         elif removed_words:
             md.append(f"removed ({rm}): " + ", ".join(f"`{x}`" for x in removed_words[:40]) + " … (full list in `_diff/`)")
         md.append("")
-    open(os.path.join(HERE, "NOW_VS_THEN.md"), "w", encoding="utf-8", newline="\n").write("\n".join(md))
-    print(f"\nWrote NOW_VS_THEN.md; full per-list diffs in {OUT}/")
+    report_name = "NOW_VS_THEN.md" if code is None else f"NOW_VS_THEN.{code}.md"
+    if code is not None:
+        md[0] += f" — scoped to {code}"
+    with open(os.path.join(HERE, report_name), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(md))
+    print(f"\nWrote {report_name}; full per-list diffs in {OUT}/")
+    return 0
 
 def _has_bom(path):
     """True iff the file byte-begins with a UTF-8 BOM (efbbbf)."""
@@ -201,7 +283,7 @@ def _pin_name(code, kt):
             best, n_best = old, int(m2.group(1))
     return best, n_best
 
-def write_now():
+def write_now(code=None, workers=4):
     """Regenerate every list from current csl-orig into now-2026/, Sanskrit-
     collated. THEN files in then-2014/ are kept untouched for comparison.
     key1 = raw <k1> (machine key, accent-stripped); key2 = clean SLP1 print
@@ -216,9 +298,8 @@ def write_now():
        count drifts off the pin's N, the name is kept and the drift is
        recorded in now-2026/NOW_COUNT_DELTA.md + printed loudly (re-pinning
        is a data-refresh decision: test floors, prose numbers, consumers).
-    2. BOM PRESERVATION — the output byte-begins with the then-2014 sibling's
-       BOM where that sibling has one (MW-unique-key1 does, its key2 sibling
-       does not — AGENTS.md danger fact); never added where absent.
+    2. BOM PRESERVATION — the output retains its own existing BOM state;
+       first-generation outputs are BOM-free.
     3. FAIL-CLOSED — exits non-zero when ZERO snapshots were written (missing
        csl-orig is a loud error naming the CSL_ORIG_V02 override, never a
        silent exit-0); 2 when then-2014 has no snapshot inputs at all.
@@ -227,29 +308,24 @@ def write_now():
     if not os.path.isdir(THEN2014):
         print(f"ERROR: then-2014 snapshot dir not found: {THEN2014}", file=sys.stderr)
         return 2
-    files = sorted(f for f in os.listdir(THEN2014)
-                   if re.match(r'^[A-Z]+-unique-key[12]-\d+\.txt$', f))
+    files = _snapshot_files(code)
     if not files:
         print(f"ERROR: no *-unique-key[12]-N.txt snapshots in {THEN2014} — nothing to regenerate",
               file=sys.stderr)
         return 2
     os.makedirs(NOW2026, exist_ok=True)
     written, skipped, delta, drifted = [], [], [], []
-    for f in files:
-        m = re.match(r'^([A-Z]+)-unique-key([12])-(\d+)\.txt$', f)
-        code, kt = m.group(1), m.group(2)
-        then_path = os.path.join(THEN2014, f)
-        d = CODE2DIR.get(code)
-        src = src_path(d) if d else (PD_SRC if code == "PD" and os.path.exists(PD_SRC) else None)
-        if not src:
-            skipped.append(f"{code} key{kt} (no csl-orig source)"); continue
-        keys = sorted(now_set(src, kt), key=sanskrit_key)
-        pin, pin_n = _pin_name(code, kt)
-        out_name = pin if pin else f"{code}-unique-key{kt}-{len(keys)}.txt"
+    for f, dict_code, kt, raw_keys in _scans(files, workers):
+        if raw_keys is None:
+            skipped.append(f"{dict_code} key{kt} (no csl-orig source)")
+            continue
+        keys = sorted(raw_keys, key=sanskrit_key)
+        pin, pin_n = _pin_name(dict_code, kt)
+        out_name = pin if pin else f"{dict_code}-unique-key{kt}-{len(keys)}.txt"
         if pin:
             # stale same-pair duplicates (legacy multi-snapshot) must not linger
             for old in os.listdir(NOW2026):
-                if old != pin and re.match(rf"^{code}-unique-key{kt}-\d+\.txt$", old):
+                if old != pin and re.match(rf"^{dict_code}-unique-key{kt}-\d+\.txt$", old):
                     os.remove(os.path.join(NOW2026, old))
         out = os.path.join(NOW2026, out_name)
         # BOM PRESERVATION — preserve the BOM state OF THE FILE BEING WRITTEN.
@@ -277,8 +353,9 @@ def write_now():
         print(f"\nSkipped {len(skipped)}:")
         for s in skipped:
             print("  " + s)
+    report_name = "NOW_COUNT_DELTA.md" if code is None else f"NOW_COUNT_DELTA.{code}.md"
     if drifted:
-        print("\nPIN DRIFT — pinned name kept, drift recorded in NOW_COUNT_DELTA.md "
+        print(f"\nPIN DRIFT — pinned name kept, drift recorded in {report_name} "
               "(re-pinning = data-refresh PR: test floors, prose numbers, consumers):")
         for name, was, now_n in drifted:
             print(f"  {name}: pinned {was}, regenerated {now_n}")
@@ -287,7 +364,7 @@ def write_now():
               "This exporter is FAIL-CLOSED (H6518): exiting NON-ZERO instead of "
               "reporting success.\n"
               f"  Looked for csl-orig under: {ORIG}\n"
-              f"  PD source: {PD_SRC} (exists: {os.path.exists(PD_SRC)})\n"
+              + (f"  PD source: {PD_SRC} (exists: {os.path.exists(PD_SRC)})\n" if code in (None, "PD") else "") +
               "  Point CSL_ORIG_V02 at the csl-orig/v02 checkout and retry, e.g.:\n"
               "    CSL_ORIG_V02=/path/to/csl-orig/v02 python3 HeadwordLists/headword_diff.py now",
               file=sys.stderr)
@@ -310,14 +387,24 @@ def write_now():
         md.append(f"| [`{then_f}`](../then-2014/{then_f}) | `{out_name}` | {pin_txt} "
                   f"| {now_n}{mark} | {'✅' if bom else '—'} |")
     md.append("")
-    with open(os.path.join(NOW2026, "NOW_COUNT_DELTA.md"), "w", encoding="utf-8", newline="\n") as fh:
+    if code is not None:
+        md[0] += f" — scoped to {code}"
+    with open(os.path.join(NOW2026, report_name), "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(md) + "\n")
-    print(f"\nCount-delta record: {os.path.join(NOW2026, 'NOW_COUNT_DELTA.md')}")
+    print(f"\nCount-delta record: {os.path.join(NOW2026, report_name)}")
     return 0
 
+def cli(argv=None):
+    args = list(sys.argv[1:] if argv is None else argv)
+    now = bool(args and args[0] == "now")
+    if now:
+        args.pop(0)
+    if len(args) > 1 or (args and args[0] not in CODE2DIR):
+        print("Usage: headword_diff.py [now] [DICT]", file=sys.stderr)
+        return 2
+    code = args[0] if args else None
+    return write_now(code) if now else main(code)
+
+
 if __name__ == "__main__":
-    import sys as _s
-    if len(_s.argv) > 1 and _s.argv[1] == "now":
-        _s.exit(write_now())
-    else:
-        main()
+    sys.exit(cli())

@@ -252,6 +252,108 @@ def test_positive_control_and_stale_duplicate_cleanup():
     body()
 
 
+
+def test_streamed_regex_equivalence():
+    import io
+    samples = [
+        "", "<k1>", "<k1>one\ntwo<k1>three", "<k1><k1>x",
+        "<junk<k1>देव<k2>{#a#},b¦body\n<k2>c\nbody",
+        "<k1>" + "x" * 70000 + "<k2>last",
+        "<k2>“bad”, x, " + "z" * 81 + "<k2>EOF",
+    ]
+    for tag, stop, pattern in (("k1", None, r"<k1>([^<]*)"),
+                               ("k2", re.compile(r"[¦\n]"), r"<k2>([^<¦\n]*)")):
+        for sample in samples:
+            expected = re.findall(pattern, sample)
+            for size in (1, 2, 3, 5, 63, 65536):
+                actual = list(hd._iter_tag_values(io.StringIO(sample), tag, stop, size))
+                check(f"stream {tag} fixture len={len(sample)}, chunk={size}",
+                      actual == expected)
+
+
+def test_scoped_runs_and_parallel_fixture():
+    """In-memory filesystem: trace exact reads/stats/writes, no corpus access."""
+    import contextlib
+    import io
+    import types
+    import posixpath
+    from unittest.mock import patch
+    seed = {
+        "/fixture/then-2014/MW-unique-key1-2.txt": b"a\nb\n",
+        "/fixture/then-2014/MW-unique-key2-2.txt": b"a\nb\n",
+        "/fixture/then-2014/AP-unique-key1-2.txt": b"a\nc\n",
+        "/fixture/v02/mw/mw.txt": b"<k1>a<k1>b<k1>x\ny<k2>a,b<k2>c",
+        "/fixture/v02/ap/ap.txt": b"<k1>a<k1>c<k1>d",
+        "/fixture/now-2026/MW-unique-key1-2.txt": b"\xef\xbb\xbfa\nb\n",
+        "/fixture/now-2026/AP-unique-key1-2.txt": b"a\nc\n",
+        "/fixture/NOW_VS_THEN.md": b"global diff",
+        "/fixture/now-2026/NOW_COUNT_DELTA.md": b"global now",
+    }
+    def run(fn):
+        data = dict(seed)
+        trace = []
+        dirs = {"/fixture", "/fixture/then-2014", "/fixture/v02",
+                "/fixture/now-2026"}
+        class Writer(io.StringIO):
+            def __init__(self, path, enc):
+                super().__init__()
+                self.path, self.enc = path, enc
+            def write(self, s):
+                n = super().write(s)
+                data[self.path] = self.getvalue().encode(self.enc)
+                return n
+        def fake_open(path, mode="r", encoding=None, **kw):
+            trace.append((mode, path))
+            if "w" in mode:
+                data[path] = b""
+                return Writer(path, encoding or "utf-8")
+            if "b" in mode:
+                return io.BytesIO(data[path])
+            return io.StringIO(data[path].decode(encoding or "utf-8"))
+        def exists(path):
+            trace.append(("stat", path))
+            return path in data or path in dirs
+        def listdir(path):
+            return sorted(posixpath.basename(x) for x in data
+                          if posixpath.dirname(x) == path)
+        def makedirs(path, **kw):
+            dirs.add(path)
+        def remove(path):
+            trace.append(("remove", path))
+            del data[path]
+        fakeos = types.SimpleNamespace(
+            path=types.SimpleNamespace(join=posixpath.join, exists=exists,
+                                       isdir=lambda x: x in dirs),
+            listdir=listdir, makedirs=makedirs, remove=remove)
+        with patch.multiple(hd, os=fakeos, open=fake_open,
+                            HERE="/fixture", THEN2014="/fixture/then-2014",
+                            NOW2026="/fixture/now-2026", ORIG="/fixture/v02",
+                            OUT="/fixture/_diff", PD_SRC="/fixture/pd.txt",
+                            create=True):
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                with contextlib.redirect_stderr(io.StringIO()):
+                    rc = fn()
+        return rc, data, trace, output.getvalue()
+    for run_mode in (hd.main, hd.write_now):
+        serial = run(lambda: run_mode(workers=1))
+        parallel = run(lambda: run_mode(workers=4))
+        check(f"{run_mode.__name__}: serial/parallel exact bytes and stdout",
+              serial[:2] == parallel[:2] and serial[3] == parallel[3]
+              and serial[0] == 0)
+        rc, data, trace, _ = run(lambda: run_mode("MW"))
+        check(f"{run_mode.__name__}: scoped RC", rc == 0)
+        check(f"{run_mode.__name__}: no foreign file access",
+              all("/ap/" not in p and "AP-" not in p and p != "/fixture/pd.txt"
+                  for _, p in trace))
+        check(f"{run_mode.__name__}: global reports unchanged",
+              data["/fixture/NOW_VS_THEN.md"] == seed["/fixture/NOW_VS_THEN.md"]
+              and data["/fixture/now-2026/NOW_COUNT_DELTA.md"] ==
+              seed["/fixture/now-2026/NOW_COUNT_DELTA.md"])
+    for args in (["BAD"], ["now", "BAD"], ["MW", "AP"], ["now", "PD"]):
+        rc, data, _, _ = run(lambda: hd.cli(args))
+        check(f"invalid or absent scoped input {args} is fail-closed",
+              rc != 0 and data == seed)
+
 def main():
     print(f"H6518 selftest — headword_diff.py now-mode write contract (python {sys.version.split()[0]})")
     test_fail_closed_zero_written()
@@ -260,6 +362,8 @@ def main():
     test_bom_never_inherited_from_then_2014()
     test_stable_names_and_pin_drift()
     test_positive_control_and_stale_duplicate_cleanup()
+    test_streamed_regex_equivalence()
+    test_scoped_runs_and_parallel_fixture()
     print()
     if _failures:
         print(f"SELFTEST RED — {len(_failures)} failing check(s):")
