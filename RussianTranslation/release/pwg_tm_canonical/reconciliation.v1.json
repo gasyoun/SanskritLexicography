@@ -24,8 +24,8 @@
   "publishable_count": 2544,
   "ok": true,
   "source_path": "release/translation_memory/translation_memory.ru.publication.jsonl",
-  "source_sha256": "8dcb610e88f5d06651baa12c0509f61dc8f84ee21c91163a0eae19917883f9f2",
+  "source_sha256": "b741653eccbc9bab764d5cd9b38145286fe5d88114b8511be0e3451463647a83",
   "artifact": "release/pwg_tm_canonical/canonical.v1.jsonl",
-  "artifact_sha256": "6e01116d796cab3206ad4959d8d817fcf03b169bcfbdb26ed012833b37d454ab",
+  "artifact_sha256": "f35a99068355ae254027eb1f8f25995af02f09b3034e1d077a1e125b3029b8a6",
   "expected_count": 2544
 }

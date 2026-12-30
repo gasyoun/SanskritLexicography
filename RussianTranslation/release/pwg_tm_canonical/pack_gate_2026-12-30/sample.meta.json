@@ -1,0 +1,22 @@
+{
+  "schema": "pwg.tm.pack_gate.sample.v1",
+  "seed": 20261228,
+  "pool": 11149,
+  "n": 400,
+  "planted": 40,
+  "sampling": "simple_random_senses",
+  "publication_sha256": "b741653eccbc9bab764d5cd9b38145286fe5d88114b8511be0e3451463647a83",
+  "drafter": "claude-sonnet-5",
+  "layers": {
+    "pw": 194,
+    "pwg": 193,
+    "pwkvn": 4,
+    "sch": 9
+  },
+  "pool_layers": {
+    "pwkvn": 162,
+    "pwg": 5473,
+    "sch": 210,
+    "pw": 5304
+  }
+}
