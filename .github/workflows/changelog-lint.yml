@@ -17,9 +17,9 @@ name: Changelog lint
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, main]
   pull_request:
-    branches: [main, master]
+    branches: [main, main]
   workflow_dispatch:
 
 permissions:

@@ -7,7 +7,7 @@ name: Features index sync
 # `git diff --exit-code`. The local half is .githooks/pre-commit, which
 # regenerates and stages both files whenever FEATURES_INDEX.md is committed.
 #
-# Check-only on purpose: master is protected by a required status check, so a
+# Check-only on purpose: main is protected by a required status check, so a
 # bot push of a regenerated page would be refused — a red run here is the signal,
 # and Uprava's ci_health sweep turns a red default branch into a repair row.
 
@@ -20,7 +20,7 @@ on:
       - "build_features_index_html.py"
       - ".github/workflows/features-index-sync.yml"
   push:
-    branches: [master]
+    branches: [main]
     paths:
       - "FEATURES_INDEX.md"
       - "features_index.html"
