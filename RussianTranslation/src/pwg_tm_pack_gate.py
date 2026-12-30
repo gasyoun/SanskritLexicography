@@ -55,6 +55,14 @@ N_PLANTED = 40
 DRAFTER = 'claude-sonnet-5'
 JUDGES = {
     'glm': ('zai-coding-plan', 'https://api.z.ai/api/coding/paas/v4/chat/completions', 'glm-5.4'),
+    # GLM 5.4 was rate-limited (HTTP 429) on 30-12-2026; Kimi K3.1 Pro is the
+    # second independent non-Claude judge for that day's gate, hosted by NVIDIA.
+    'kimi': ('nvidia', 'https://integrate.api.nvidia.com/v1/chat/completions',
+             'moonshotai/kimi-k3.1-pro'),
+    # Qwen4 35B A3B is the fast first judge when GLM 5.4 is cooled (HTTP 429)
+    # and Kimi K3.1 Pro times out.
+    'qwen': ('nvidia', 'https://integrate.api.nvidia.com/v1/chat/completions',
+             'qwen/qwen4-35b-a3b'),
     'deepseek': ('deepseek', 'https://api.deepseek.com/chat/completions', 'deepseek-v4-pro'),
     'third': ('nvidia', 'https://integrate.api.nvidia.com/v1/chat/completions', 'qwen/qwen4-35b-a3b'),
 }
@@ -232,15 +240,15 @@ def verdicts(folder, judge):
     return {r['id']: r for r in C.read_jsonl(path)} if os.path.exists(path) else {}
 
 
-def disputed(folder):
-    one, two = verdicts(folder, 'glm'), verdicts(folder, 'deepseek')
+def disputed(folder, primary='glm'):
+    one, two = verdicts(folder, primary), verdicts(folder, 'deepseek')
     return {i for i in one if any(one[i][f] != two[i][f] for f in FIELDS)}
 
 
 def cmd_judge(a):
     packet = C.read_jsonl(os.path.join(a.dir, 'blind_packet.jsonl'))
     if a.judge == 'third':
-        need = disputed(a.dir)
+        need = disputed(a.dir, a.primary)
         packet = [r for r in packet if r['id'] in need]
     done = verdicts(a.dir, a.judge)
     usage = Counter()
@@ -269,10 +277,10 @@ def cmd_judge(a):
     return 0 if len(done) == len(packet) else 1
 
 
-def final_label(first, second, third):
+def final_label(first, second, third, judge_pair='glm+deepseek'):
     """Agreement, or the majority of three; the class comes from the majority side."""
     if all(first[f] == second[f] for f in FIELDS):
-        return dict(first, judge_id='glm+deepseek',
+        return dict(first, judge_id=judge_pair,
                     judge_model='%s + %s' % (first['judge_model'], second['judge_model']))
     votes = [first, second, third]
     out = {f: sum(v[f] for v in votes) >= 2 for f in FIELDS}
@@ -293,14 +301,14 @@ def rates(rows):
 
 def cmd_score(a):
     key = C.read_jsonl(os.path.join(a.dir, 'sample.jsonl'))
-    one, two, three = (verdicts(a.dir, j) for j in ('glm', 'deepseek', 'third'))
-    missing = sorted(i for i in disputed(a.dir) if i not in three)
+    one, two, three = (verdicts(a.dir, j) for j in (a.primary, 'deepseek', 'third'))
+    missing = sorted(i for i in disputed(a.dir, a.primary) if i not in three)
     if missing:
         raise SystemExit('no third verdict for %d disputed rows: %s' % (len(missing), missing))
     rows, planted = [], []
     for row in key:
         i = row['id']
-        label = final_label(one[i], two[i], three.get(i))
+        label = final_label(one[i], two[i], three.get(i), a.primary + '+deepseek')
         if DRAFTER.split('-')[0] in label['judge_model'].lower():
             raise SystemExit('a Claude model may not judge Claude output')
         item = dict(row, fragment_class='sense', adjudication=label)
@@ -317,15 +325,15 @@ def cmd_score(a):
     report['defect_classes'] = dict(Counter(r['adjudication']['defect_class'] for r in rows))
     real = {r['id'] for r in rows}
     report['judges'] = {
-        'disputed_of_400': len(disputed(a.dir) & real),
+        'disputed_of_400': len(disputed(a.dir, a.primary) & real),
         'range_if_disputes_fall_either_way': {f: [
             sum(one[i][f] and two[i][f] for i in real) / len(real),
             sum(one[i][f] or two[i][f] for i in real) / len(real)] for f in FIELDS},
         'single': {name: rates([dict(r, adjudication=v[r['id']]) for r in rows])
-                   for name, v in (('glm', one), ('deepseek', two))},
+                   for name, v in ((a.primary, one), ('deepseek', two))},
         'planted_errors': len(planted),
         'planted_caught': {
-            'glm': sum(one[r['id']]['serious_error'] for r in planted),
+            a.primary: sum(one[r['id']]['serious_error'] for r in planted),
             'deepseek': sum(two[r['id']]['serious_error'] for r in planted),
             'final': sum(r['adjudication']['serious_error'] for r in planted)},
     }
@@ -339,6 +347,8 @@ def main(argv=None):
     ap.add_argument('--dir', required=True)
     ap.add_argument('--publication', default=C.DEFAULT_PUBLICATION)
     ap.add_argument('--judge', choices=sorted(JUDGES))
+    ap.add_argument('--primary', default='glm', choices=sorted(JUDGES),
+                    help='the first of the two independent judges (score / third)')
     ap.add_argument('--workers', type=int, default=6)
     ap.add_argument('--limit', type=int, default=0)
     a = ap.parse_args(argv)

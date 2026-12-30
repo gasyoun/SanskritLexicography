@@ -28,16 +28,18 @@ import pwg_tm_export_loss as L  # noqa: E402
 # restored (#1987). v1.0.2 carries the licence of the Cologne source text and leaves
 # out the 16 Halle NWS cards. C.is_publishable refuses a token or a rights block.
 # v1.1.0 is rebuilt from the live store (pwg_tm_republish) and has its own quality check.
-CREATED = '2026-12-28T06:00:00Z'
-RELEASE_ID = 'pwg-tm-canonical-v1.1.0'
-SUPERSEDES = ['pwg-tm-canonical-v1.0.2', 'pwg-tm-canonical-v1.0.1', 'pwg-tm-canonical-v1.0.0']
+# v1.1.1 restores the markup dropped by the translation in 1,918 store rows (H9450).
+CREATED = '2026-12-30T00:00:00Z'
+RELEASE_ID = 'pwg-tm-canonical-v1.1.1'
+SUPERSEDES = ['pwg-tm-canonical-v1.1.0', 'pwg-tm-canonical-v1.0.2',
+              'pwg-tm-canonical-v1.0.1', 'pwg-tm-canonical-v1.0.0']
 RELEASE_URL = 'https://github.com/gasyoun/SanskritLexicography/releases/tag/' + RELEASE_ID
 CONCEPT_DOI = '10.5281/zenodo.21932900'
-VERSION_DOI = None  # v1.1.0 is not on Zenodo; the concept DOI still opens v1.0.2
+VERSION_DOI = None  # v1.1.1 is not on Zenodo; the concept DOI still opens v1.0.2
 WAVE1_RECEIPT = os.path.join(
     C.DEFAULT_OUT_DIR, 'wave1_b_receipt', 'quality_report.json')
 PACK_GATE = os.path.join(
-    C.DEFAULT_OUT_DIR, 'pack_gate_2026-12-28', 'quality_report.json')
+    C.DEFAULT_OUT_DIR, 'pack_gate_2026-12-30', 'quality_report.json')
 WAVE1_RECON = os.path.join(
     C.DEFAULT_OUT_DIR, 'wave1_b_receipt', 'reconciliation.json')
 PRIORITY = os.path.join(C.DEFAULT_OUT_DIR, 'priority_5000.denominators.json')

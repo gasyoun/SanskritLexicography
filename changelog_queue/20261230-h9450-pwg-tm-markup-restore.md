@@ -1,0 +1,3 @@
+### Fixed — PWG→RU translation memory: 1,918 store rows had dropped markup restored (30-12-2026)
+
+- Step 1 of the H9450 repair of the v1.1.0 pack quality-check failure: a deterministic program (`[pwg_tm_markup_restore.py](https://github.com/gasyoun/SanskritLexicography/blob/master/RussianTranslation/src/pwg_tm_markup_restore.py)`) restored `<div n="…">—` division prefixes, `{%…%}` gloss markers, sense numbers and their brackets in the private `pwg-ru-data` store (sha256 `00c31c17…` → `be6e55d3…`), with a 1,918-row before/after ledger and zero wording changes. No human-approved row was touched. The rebuilt pack stays at 2,544 records; a fresh quality check is in progress.

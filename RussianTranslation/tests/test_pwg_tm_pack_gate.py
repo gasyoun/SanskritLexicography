@@ -13,6 +13,9 @@ import pwg_tm_pack_gate as G  # noqa: E402
 import pwg_tm_release as R  # noqa: E402
 
 GATE = os.path.dirname(R.PACK_GATE)
+#: the first judge recorded in the committed gate (GLM 5.4 was rate-limited on
+#: 30-12-2026, so that day's gate uses Kimi K3.1 Pro as its first judge)
+PRIMARY = 'kimi' if os.path.exists(os.path.join(GATE, 'judge_kimi.jsonl')) else 'glm'
 
 
 def test_gate_result_is_for_the_committed_pack():
@@ -29,7 +32,7 @@ def test_scoring_the_committed_verdicts_gives_the_committed_report(tmp_path):
     work = tmp_path / 'gate'
     shutil.copytree(GATE, work)
     os.remove(work / 'quality_report.json')
-    G.main(['score', '--dir', str(work)])
+    G.main(['score', '--dir', str(work), '--primary', PRIMARY])
     assert C.load_json(str(work / 'quality_report.json')) == C.load_json(R.PACK_GATE)
 
 
@@ -38,7 +41,7 @@ def test_scoring_refuses_a_dispute_without_a_third_verdict(tmp_path):
     shutil.copytree(GATE, work)
     os.remove(work / 'judge_third.jsonl')
     with pytest.raises(SystemExit, match='no third verdict'):
-        G.main(['score', '--dir', str(work)])
+        G.main(['score', '--dir', str(work), '--primary', PRIMARY])
 
 
 def test_no_judge_is_a_claude_model():
