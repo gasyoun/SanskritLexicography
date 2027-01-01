@@ -1,0 +1,37 @@
+{
+  "schema": "pwg_ru.upstream_stale.v1",
+  "month": "2027-01",
+  "generated_at": "2027-01-01T15:33:03",
+  "sources": {
+    "cologne": {
+      "per_layer": {
+        "pwg": {
+          "changed": 1909,
+          "added": 0,
+          "removed": 0,
+          "flagged_rows": 0
+        },
+        "pw": {
+          "changed": 135,
+          "added": 0,
+          "removed": 0,
+          "flagged_rows": 0
+        },
+        "sch": {
+          "changed": 0,
+          "added": 0,
+          "removed": 0,
+          "flagged_rows": 0
+        },
+        "pwkvn": {
+          "changed": 0,
+          "added": 0,
+          "removed": 0,
+          "flagged_rows": 0
+        }
+      },
+      "stale": [],
+      "csl_orig_head": "6fc1ae9665faeac7297a693c717f944a2e98217d"
+    }
+  }
+}
