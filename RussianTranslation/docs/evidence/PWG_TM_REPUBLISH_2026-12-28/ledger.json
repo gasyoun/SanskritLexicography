@@ -19,12 +19,12 @@
     "pw": 279
   },
   "added": 0,
-  "kept_same_payload": 2182,
-  "kept_changed_payload": 362,
+  "kept_same_payload": 2544,
+  "kept_changed_payload": 0,
   "removed": {},
   "fragments": {
-    "fragments_changed": 49,
-    "senses_changed": 49
+    "fragments_changed": 0,
+    "senses_changed": 0
   },
   "excluded_counts": {
     "denylisted": 20,
@@ -138,6 +138,6 @@
       "exact-card:ru:4dbd14c6537b5c39f83e9f5d7fcc5eea2c3d1ca252e1cef4169e4883d9bfc0d3": "y_a~~h0_23_aty_a"
     }
   },
-  "previous_artifact_sha256": "8dcb610e88f5d06651baa12c0509f61dc8f84ee21c91163a0eae19917883f9f2",
+  "previous_artifact_sha256": "b741653eccbc9bab764d5cd9b38145286fe5d88114b8511be0e3451463647a83",
   "artifact_sha256": "b741653eccbc9bab764d5cd9b38145286fe5d88114b8511be0e3451463647a83"
 }

@@ -1,6 +1,6 @@
 # PWG Translation Memory Publication Datasheet (ru)
 
-_Generated: 2026-12-30T14:09:30Z_
+_Generated: 2027-01-02T03:15:40Z_
 
 Rebuilt from the live translation store. The Russian is machine translation.
 
@@ -9,7 +9,7 @@ Rebuilt from the live translation store. The Russian is machine translation.
 - Exact fragments: 201
 - Trust levels: machine_exact 2543, reviewed_exact 1
 - Artifact SHA-256: `b741653eccbc9bab764d5cd9b38145286fe5d88114b8511be0e3451463647a83`
-- Previous artifact SHA-256: `8dcb610e88f5d06651baa12c0509f61dc8f84ee21c91163a0eae19917883f9f2`
+- Previous artifact SHA-256: `b741653eccbc9bab764d5cd9b38145286fe5d88114b8511be0e3451463647a83`
 - Store SHA-256: `be6e55d34a278ec094badffa3c3194c61c2d8c29e3b30177a1beab4b45e95dd3`
 - Licence: [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/), the terms in the Cologne
   dictionary headers. The German text is the Cologne digital edition.
