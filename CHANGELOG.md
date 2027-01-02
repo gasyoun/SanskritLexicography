@@ -16,6 +16,12 @@ not an error.
 
 ## [Unreleased]
 <!-- entries land in changelog_queue/ -- appended via tools/changelog_queue_consume.py, consumed by cut_release.py at release-cut (H3355); direct bullets here are hook-blocked -->
+## H9450 - PWG TM markup restore (30-12-2026)
+- Restored 1,918 PWG->RU store rows with markup prefix/div/enum/gloss fixes
+- Rebuilt TM pack v1.1.1 with repaired store
+- 400-sense quality check: fidelity 92.1% (limit 98%), 37 serious errors
+- Pack gate verdict committed; release pwg-tm-canonical-v1.1.1 planned
+
 
 ## [1.144.179] - 2026-11-30
 
