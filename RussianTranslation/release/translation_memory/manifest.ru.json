@@ -1,10 +1,10 @@
 {
   "schema": "pwg.translation_memory.publication_manifest.v1",
   "lang": "ru",
-  "built_at": "2026-12-30T14:09:30Z",
+  "built_at": "2027-01-02T03:15:40Z",
   "artifact": "translation_memory.ru.publication.jsonl",
   "artifact_sha256": "b741653eccbc9bab764d5cd9b38145286fe5d88114b8511be0e3451463647a83",
-  "previous_artifact_sha256": "8dcb610e88f5d06651baa12c0509f61dc8f84ee21c91163a0eae19917883f9f2",
+  "previous_artifact_sha256": "b741653eccbc9bab764d5cd9b38145286fe5d88114b8511be0e3451463647a83",
   "license": "CC-BY-NC-SA-3.0",
   "excluded": {
     "denylisted": 20,
