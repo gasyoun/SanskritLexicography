@@ -22,7 +22,7 @@ name: Overlay tripwire
 
 on:
   push:
-    branches: [master, main]
+    branches: [main, main]
     paths:
       - "RussianTranslation/data/integrity/**"
       - "RussianTranslation/src/build_integrity_extract.py"

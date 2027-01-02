@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: master
+          ref: main
 
       - uses: actions/setup-python@v7.1.0
         with:
@@ -40,14 +40,14 @@ jobs:
         run: |
           python epistemic_dashboard/build_epistemic_dashboard.py \
             --dir . --side sanskrit \
-            --repo-url https://github.com/gasyoun/SanskritLexicography/blob/master \
+            --repo-url https://github.com/gasyoun/SanskritLexicography/blob/main \
             --out epistemic_dashboard/epistemic.json
 
       - name: Epistemic integrity check (full — after build)
         # Now the dashboards are fresh; prove file↔dashboard count/importance parity.
         run: python tools/epistemic_integrity_check.py --dir .
 
-      - name: Commit data to master (PR — master is protected)
+      - name: Commit data to main (PR — main is protected)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -59,14 +59,14 @@ jobs:
             exit 0
           fi
           git commit -m "chore(dashboards): monthly data refresh [skip ci]"
-          # master requires the 'RussianTranslation gates' status check, so a
+          # main requires the 'RussianTranslation gates' status check, so a
           # direct GITHUB_TOKEN push can never pass (GH006, 03-10-2026 run).
           # Ship the data through a bot-owned branch; the PR auto-merges once
           # required checks pass. The gh-pages publish below uses the local
           # files, so it stays fresh either way.
           BRANCH="bot/findings-dashboard-data"
           git push -f origin "HEAD:$BRANCH"
-          gh pr create --head "$BRANCH" --base master \
+          gh pr create --head "$BRANCH" --base main \
             --title "chore(dashboards): monthly data refresh ($(date -u +%Y-%m))" \
             --body "Automated monthly FINDINGS-dashboard data refresh. Auto-merges when required checks pass." 2>/dev/null || true
           gh pr merge "$BRANCH" --squash --auto || gh pr merge "$BRANCH" --squash
@@ -83,7 +83,7 @@ jobs:
           [ -f findings_dashboard/platform_status.json ] && cp findings_dashboard/platform_status.json pages/findings/ || true
           cp epistemic_dashboard/index.html epistemic_dashboard/epistemic.json pages/episteme/
           # PWG->RU progress dashboard: its data is built LOCALLY (from gitignored
-          # pipeline artifacts CI cannot see) and committed to master, so here we
+          # pipeline artifacts CI cannot see) and committed to main, so here we
           # only COPY the already-committed HTML+JSON — there is no build step.
           cp progress_dashboard/index.html pages/progress/
           [ -f progress_dashboard/progress_data.json ] && cp progress_dashboard/progress_data.json pages/progress/ || true
